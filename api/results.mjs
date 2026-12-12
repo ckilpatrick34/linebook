@@ -1,4 +1,36 @@
 import fs from 'node:fs'
+import {isDeepStrictEqual as equal} from 'node:util'
+
+// A refreshed archive may add observations and append score corrections.
+// Original event identity, forecast, revision and first observed price stay fixed.
+function validArchive(old,next){
+ if(!next||typeof next!=='object'||Array.isArray(next))return false
+ const validScore=s=>Array.isArray(s)&&s.length===2&&s.every(n=>Number.isInteger(n)&&n>=0)
+ for(const [key,r] of Object.entries(next)){
+  if(!r?.m||key!==r.k+'-'+r.id||![r.t,r.observed,r.m.x,r.m.y,r.m.p].every(Number.isFinite)||r.observed>=r.t||r.m.p<0||r.m.p>1)return false
+  if(r.final!=null&&!validScore(r.final))return false
+  if(r.settlements!=null&&!Array.isArray(r.settlements))return false
+  if(r.snapshots!=null&&!Array.isArray(r.snapshots))return false
+  for(const s of [r.first,r.latest,...(r.snapshots||[])]){
+   if(s==null)continue
+   if(!Number.isFinite(s.now)||s.now<r.observed||s.now>=r.t||!Array.isArray(s.books)||!s.books.every(b=>b&&typeof b.book==='string'))return false
+  }
+ }
+ return Object.entries(old).every(([key,a])=>{
+  const b=next[key]
+  if(!b||!['k','id','t','h','a','date','observed','revision','m'].every(k=>equal(a[k],b[k])))return false
+  if(a.first&&!equal(a.first,b.first))return false
+  for(const field of ['settlements','snapshots']){
+   if(!(a[field]||[]).every((v,i)=>equal(v,b[field]?.[i])))return false
+  }
+  let score=a.final??null
+  for(const entry of (b.settlements||[]).slice(a.settlements?.length||0)){
+   if(!entry||!equal(entry.prior,score)||!validScore(entry.final)||!Number.isFinite(entry.at)||entry.at<b.t||!entry.source)return false
+   score=entry.final
+  }
+  return equal(score,b.final??null)
+ })
+}
 const implied=v=>v>0?100/(100+v):-v/(100-v)
 export default async function handler(req,res){
  let log=JSON.parse(fs.readFileSync(process.cwd()+'/observations.json','utf8'))
@@ -7,7 +39,7 @@ export default async function handler(req,res){
   const response=await fetch('https://raw.githubusercontent.com/ckilpatrick34/linebook/main/observations.json',{signal:AbortSignal.timeout(4000)})
   if(response.ok){
    const next=await response.json()
-   if(next&&typeof next==='object'&&!Array.isArray(next)&&Object.keys(log).every(k=>next[k]?.observed===log[k].observed&&(!log[k].final||next[k].final))&&Object.values(next).every(x=>x?.m&&Number.isFinite(x.t)&&Number.isFinite(x.observed))){
+   if(validArchive(log,next)){
     log=next;res.setHeader('X-Linebook-Archive','repository')
    }
   }
