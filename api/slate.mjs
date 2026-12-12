@@ -21,7 +21,7 @@ function parse(e){
  const c=e.competitions?.[0],a=c?.competitors?.find(x=>x.homeAway==='away'),h=c?.competitors?.find(x=>x.homeAway==='home')
  if(!a?.team||!h?.team||!a.id||!h.id)return null
  const status=c.status?.type||e.status?.type||{}
- return {id:e.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote)}
+ return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote)}
 }
 const sum=a=>a.reduce((s,x)=>s+x,0)
 function train(games,at,soccer,ridge=6){
@@ -49,27 +49,27 @@ function train(games,at,soccer,ridge=6){
  }
 }
 async function supplement(key,date,games){
- const league={NBA:'nba',NFL:'nfl',NCAAM:'ncaab',NCAAF:'ncaaf',NHL:'nhl',MLB:'mlb',WNBA:'wnba'}[key]
- if(!league||!games.some(g=>g.state==='pre'))return null
- const books={68:'DraftKings',69:'FanDuel',75:'BetMGM',123:'Caesars',71:'BetRivers',79:'bet365',2988:'Fanatics'}
+ const [sport,league]=catalog[key].split('/')
+ const queue=games.filter(g=>g.state==='pre'&&g.t>Date.now()).sort((a,b)=>a.t-b.t)
+ if(!queue.length)return null
+ const requested=queue.length;queue.splice(40);let count=0,ok=0
+ async function fetchBooks(){while(queue.length){const g=queue.shift()
  try{
- const r=await fetch('https://api.actionnetwork.com/web/v1/scoreboard/'+league+'?period=game&date='+date+'&bookIds='+Object.keys(books).join(','),{signal:AbortSignal.timeout(4500)})
- if(!r.ok)return 'Secondary feed '+r.status
- const json=await r.json();let count=0
- for(const e of json.games||[]){
- const ab=id=>e.teams?.find(t=>t.id===id)?.abbr
- const matches=games.filter(g=>g.aa&&g.hh&&g.state==='pre'&&g.aa===ab(e.away_team_id)&&g.hh===ab(e.home_team_id)&&Math.abs(g.t-Date.parse(e.start_time))<1800000)
- if(matches.length!==1)continue
- const g=matches[0]
- for(const o of e.odds||[]){const book=books[o.book_id];if(!book||(o.type&&o.type!=='game')||g.books.some(b=>b.book===book))continue
- const updated=Date.parse(o.updated_at);if(!Number.isFinite(updated)||Date.now()-updated>900000||updated>Date.now())continue
- const q={book,spread:number(o.spread_home),total:number(o.total),home:number(o.ml_home),away:number(o.ml_away),updated}
- if(q.spread==null&&q.total==null&&!q.home)continue
+ const url='https://sports.core.api.espn.com/v2/sports/'+sport+'/leagues/'+league+'/events/'+g.id+'/competitions/'+g.cid+'/odds?limit=100'
+ const r=await fetch(url,{signal:AbortSignal.timeout(2200)})
+ if(!r.ok)continue
+ const json=await r.json();if(!Array.isArray(json.items))continue;ok++
+ for(const item of json.items){if(!item?.provider?.name)continue
+ const q=quote(item)
+ if(g.books.some(o=>o.book.toLowerCase()===q.book.toLowerCase())||/consensus|average|open|predictor/i.test(q.book))continue
+ if(!q.spread&&!q.total&&!(Math.abs(q.home)>=100&&Math.abs(q.away)>=100))continue
+ if(q.spread===0&&!q.line)q.spread=null
+ if(q.total<=0)q.total=null
  g.books.push(q);count++
  }
- }
- return count+' additional quotes'
- }catch{return 'Secondary feed unavailable'}
+ }catch{}
+ }}
+ await Promise.all(Array.from({length:5},fetchBooks));return count+' more lines · '+ok+'/'+requested+' checked'
 }
 export default async function handler(req,res){
  const key=req.query.league,now=Date.now(),date=day(now)
@@ -82,7 +82,7 @@ export default async function handler(req,res){
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
- cache(120);return res.json({date,now,games,source,limited:events.length>=400})
+ cache(180);return res.json({date,now,games,source,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:key.startsWith('NCAA')?28:35},(_,i)=>i+1),pool=new Map();let missed=0
