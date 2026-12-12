@@ -45,8 +45,8 @@ const data=JSON.parse(require('fs').readFileSync(0,'utf8')),out=[]
 for(const league of ['NFL','NBA']){
  const rows=data.filter(g=>g.l===league).map(g=>({...g,t:Date.parse(g.date+'T18:00Z')})).sort((a,b)=>a.t-b.t)
  for(const t of new Set(rows.map(g=>g.t))){
-  const hist=rows.filter(g=>g.t<t&&g.t>=t-35*D)
-  if(hist.length<20)continue
+  const hist=rows.filter(g=>g.t<t&&g.t>=t-365*D)
+  if(hist.filter(g=>g.t>=t-35*D).length<20)continue
   const predict=fit(hist,t)
   for(const g of rows.filter(g=>g.t===t)){
    const f=predict({h:g.h,a:g.a,neutral:g.neutral})
