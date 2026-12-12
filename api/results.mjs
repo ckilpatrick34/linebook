@@ -65,9 +65,10 @@ export default async function handler(req,res){
    const p=[...brands.values()].sort((a,b)=>a-b),n=p.length
    return {min,brands:n,received:s?.now??null,verified:false,median:n>=3&&!r.m.draw?(p[Math.floor((n-1)/2)]+p[Math.floor(n/2)])/2:null}
   })
+  const reportSeen=(r.teamReports||[]).some(x=>x.received>=r.observed&&x.received<=r.t-900000&&(x.away||x.home))
   const reports=(r.teamReports||[]).filter(x=>x.received>=r.observed&&x.received<=r.t-900000&&x.away&&x.home).sort((a,b)=>b.received-a.received)
   const availability=reports[0]||null
-  rows.push({availability,screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
+  rows.push({reportSeen,availability,screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
  }
  res.setHeader('Cache-Control','public, s-maxage=180, stale-while-revalidate=30')
  res.json(rows.sort((a,b)=>b.t-a.t))
