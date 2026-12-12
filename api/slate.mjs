@@ -27,7 +27,7 @@ const sum=a=>a.reduce((s,x)=>s+x,0)
 function train(games,at,soccer,ridge=6,k=2.13){
  const seen=new Map();for(const g of games)for(const id of [g.h,g.a])seen.set(id,(seen.get(id)||0)+1)
  const kept=games.filter(g=>seen.get(g.h)>2&&seen.get(g.a)>2);if(kept.length>=20)games=kept
- const w=games.map(g=>2**(-(at-g.t)/(D*90))),weight=sum(w),avg=f=>sum(games.map((g,i)=>w[i]*f(g)))/weight
+ const w=games.map(g=>2**(-(at-g.t)/(D*(soccer?365:90)))),weight=sum(w),avg=f=>sum(games.map((g,i)=>w[i]*f(g)))/weight
  const base=avg(g=>(g.x+g.y)/2),raw=sum(games.map((g,i)=>g.neutral?0:w[i]*(g.y-g.x)))/(60+sum(games.map((g,i)=>g.neutral?0:w[i])))
  const cap=2*Math.sqrt(avg(g=>(g.y-g.x-(g.neutral?0:raw))**2))
  let teams=new Map(),home=raw
@@ -89,9 +89,9 @@ export default async function handler(req,res){
  cache(180);return res.json({date,now,games,source,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
- const ids=Array.from({length:120},(_,i)=>i+1),pool=new Map();let missed=0
+ const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
  async function batch(){while(ids.length){const i=ids.shift();try{for(const e of await feed(key,day(anchor-i*D)))pool.set(e.id,e)}catch{missed++}}}
- await Promise.all(Array.from({length:8},batch));const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
+ await Promise.all(Array.from({length:12},batch));const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
  const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
  const today=(await slate()).map(parse).filter(g=>g&&day(g.t)===date)
  cache(14400)
