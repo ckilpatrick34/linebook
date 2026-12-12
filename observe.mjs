@@ -16,19 +16,48 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  projected++;if(books.length)priced++
  log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
  const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
- if(books.length){row.first??={now,books};row.latest={now,books}}
+ if(books.length){
+ const snapshots=row.snapshots??=[]
+ if(!snapshots.some(s=>s.now===now))snapshots.push({now,books,sourceTimeVerified:false})
+ row.first??={now,books};row.latest={now,books}}
  }}
- const pending=[...new Set(Object.values(log).filter(x=>x.k===k&&!x.final&&!x.review&&x.t<Date.now()&&Date.now()-x.t<7*86400000).map(x=>x.date))]
- for(const d of pending){const [sport,league]=catalog[k].split('/');const extra={NCAAM:50,NCAAW:50,NCAAF:80,NCAABaseball:50}[k];const result=await read('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?limit=400&dates='+d+(extra?'&groups='+extra:''))
- for(const e of result.events||[]){const row=log[k+'-'+e.id],c=e.competitions?.[0];if(!row||row.final||row.review||!c?.status?.type?.completed)continue
- const scores=[row.a,row.h].map(id=>c.competitors.find(t=>t.id===id)?.score);if(scores.every(v=>v!=null&&v!==''&&Number.isFinite(+v)))row.final=scores.map(Number)
- }}
- }catch(e){errors.push(k+' '+e.message)}}}
+ }catch(e){errors.push(k+' collection '+e.message)}
+ // Prior dates must settle even when today's projections fail.
+ const due=Object.values(log).filter(r=>r.k===k&&!r.review&&r.t<Date.now()&&(!r.final||Date.now()-r.t<4*86400000))
+ const dates=[...new Set(due.map(r=>r.date))].sort().reverse().slice(0,10)
+ for(const d of dates){
+ const batch=due.filter(r=>r.date===d)
+ try{
+ const extra={NCAAM:50,NCAAW:50,NCAAF:80,NCAABaseball:50}[k]
+ const events=new Map()
+ const utcDates=new Set([d,...batch.map(r=>new Date(r.t).toISOString().slice(0,10).replaceAll('-',''))])
+ for(const dt of utcDates){
+ const result=await read('https://site.api.espn.com/apis/site/v2/sports/'+catalog[k]+'/scoreboard?limit=400&dates='+dt+(extra?'&groups='+extra:''))
+ for(const event of result.events||[])events.set(String(event.id),event)
+ }
+ for(const row of batch){
+ const c=events.get(String(row.id))?.competitions?.[0]
+ if(!c){if(!row.final)row.pending='event missing';continue}
+ const pair=['away','home'].map(side=>c.competitors?.find(t=>t.homeAway===side))
+ if(String(pair[0]?.id)!==String(row.a)||String(pair[1]?.id)!==String(row.h)||Date.parse(c.date)!==row.t){row.review=true;row.pending='identity or time changed';continue}
+ if(!c.status?.type?.completed){if(!row.final)row.pending=c.status?.type?.name||'not final';continue}
+ const values=pair.map(t=>t.score)
+ if(!values.every(v=>v!=null&&String(v).trim()!==''&&Number.isInteger(+v)&&+v>=0)){row.pending='invalid score';continue}
+ const final=values.map(Number)
+ if(!row.final||String(row.final)!==String(final)){
+ const audit=row.settlements??=[]
+ audit.push({at:Date.now(),source:'ESPN',prior:row.final??null,final});row.final=final
+ }
+ delete row.pending
+ }
+ }catch(e){errors.push(k+' settlement '+d+' '+e.message);for(const r of batch)if(!r.final)r.pending='feed error'}
+ }
+}}
 await Promise.all(Array.from({length:3},worker))
 fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
  metrics.push([Math.abs(y-x-r.m.y+r.m.x),Math.abs(y-x+b.spread),Math.abs(x+y-r.m.x-r.m.y),Math.abs(x+y-b.total)])}
-const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),...errors].join('\n\n')
+const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...errors].join('\n\n')
 console.log(text);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text)
 if(errors.length)process.exitCode=1
