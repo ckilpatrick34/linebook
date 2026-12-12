@@ -62,10 +62,10 @@ function availabilityPanel(rows){
  const paired=games.filter(r=>r.availability?.home&&r.availability?.away)
  const recent=paired.filter(r=>r.t-900000-r.availability.received<=3600000)
  const complete=recent.filter(r=>r.final&&r.screens?.some(s=>s.min===15&&s.verified&&s.brands>=3&&Number.isFinite(s.median)))
- lines.push([k,games.length,paired.length,recent.length,complete.length])
+ lines.push([k,games.length,games.filter(r=>r.reportSeen).length,paired.length,recent.length,complete.length])
  }
  if(!lines.length)return ''
- return '<article><small>PLAYER AVAILABILITY · RESEARCH</small><b>Pregame report coverage</b><p>Both teams must have an ESPN status report received by 15 minutes before start. Recent means collected in the preceding hour. Missing reports leave availability unknown. These counts do not confirm starters or change forecasts.</p>'+table(['League','Forecasts by cutoff','Both teams','Recent pairs','Final with verified prices'],lines)+'<p>Testing requires settled games with recent reports and synchronized prices. Team counts alone do not measure player impact.</p></article>'
+ return '<article><small>PLAYER AVAILABILITY · RESEARCH</small><b>Pregame report coverage</b><p>Forecasts include earlier games saved before report collection began. Team reports count only when received from ESPN at least 15 minutes before start. Recent means collected in the preceding hour. Missing reports leave availability unknown. These counts do not confirm starters or change forecasts.</p>'+table(['League','Forecasts by cutoff','At least one team','Both teams','Recent pairs','Final with verified prices'],lines)+'<p>Testing requires settled games with recent reports and synchronized prices. Team counts alone do not measure player impact.</p></article>'
 }
 function coverageAudit(rows){
  const counts=new Map()
