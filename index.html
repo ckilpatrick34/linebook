@@ -2,43 +2,52 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:0 5% 60px;background:#f5f5ed;color:#152f29;font:16px/1.5 system-ui}header,nav,section,article{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #bdc9bd;font-size:24px;font-weight:900;letter-spacing:-1px}small{font:600 12px monospace;letter-spacing:1px}header small{background:#d3efbb;padding:7px 12px;border-radius:30px}h1{font-size:clamp(44px,8vw,78px);letter-spacing:-.064em;margin:28px 0 0;line-height:1.1}p{color:#52655b}section{border-radius:18px;background:#123d33;color:white;padding:24px;margin:24px 0}section div{flex:1}strong{display:block;color:#c2fc86;font-size:32px}button,select{cursor:pointer;background:transparent;border:1px solid #bdc9bd;border-radius:9px;color:inherit;padding:10px;font:600 14px system-ui}button[aria-pressed=true]{background:#153e33;color:white}article{background:white;padding:20px;margin:12px 0;border-radius:14px;border:1px solid #dbe2d7}article div:first-child{flex:1;min-width:180px}b{display:block;font-size:19px}em{font-style:normal;font-weight:bold;color:#127349;font-size:23px}summary{cursor:pointer;font-weight:bold}details{margin-top:25px}#msg{color:#894006}nav{gap:6px;justify-content:start}select{max-width:100%}#sport{margin-left:auto}footer{border-top:1px solid #bdc9bd;margin-top:35px;padding-top:16px}
 #msg:not(:empty){padding:14px 18px;border:1px solid #e5d7a7;background:#fff8df;border-radius:12px;font-size:14px}main{margin-top:20px}article{box-shadow:0 3px 10px #123d3307}article div:nth-child(2){min-width:110px}article div:nth-child(3){min-width:108px}nav button:hover{border-color:#153e33}h1{font-weight:800}header{letter-spacing:-1.3px}section{background:linear-gradient(115deg,#10392e,#1b5345)}section div+div{border-left:1px solid #ffffff38;padding-left:6%}b{margin:5px 0}small{line-height:1.6}@media(max-width:600px){article div:first-child{flex-basis:100%}#sport{width:100%}nav button{flex:1}section{gap:6px;padding:16px}section div+div{padding-left:3%}small{font-size:10px}strong{font-size:24px}article{padding:16px}}</style>
-<header>◩ Linebook <small>PAPER ONLY</small></header>
-<h1>Daily card</h1><p id="date"></p><div id="msg"></div><section id="stats"></section>
-<nav><button>Card</button><button>Coverage</button><button>Results</button><select id="sport" aria-label="Sport"></select></nav>
-<main></main><details><summary>How are signals selected?</summary><p>At least five books must quote the same market and line. Each book’s implied probabilities are normalized to remove its margin. The offer is compared with the median of the other books, normalized again. At least 75% of peers must imply a positive return. Estimated return is probability × decimal price − 1, conditional on no push. Only estimates from 3% through 20% qualify. One signal per event.</p><p>Quotes may move. Results use one simulated unit per selection and manual grading on this device. Pushes return zero.</p></details>
-<footer><small>LINEBOOK / MARKET RESEARCH</small><p>Estimated returns are unverified. No wagers are placed.</p></footer>
-<script src="card.js"></script><script>
-const $=s=>document.querySelector(s),fmt=n=>(100*n).toFixed(1)+'%',ct=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' CT'
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const sample=!window.card,storeKey=sample?'linebook_sample':'linebook'
-const examples=[['Basketball','NBA','Rockets @ Waves','Waves −3.5','Spread',1.95,.55],['Football','NFL','Wolves @ Pioneers','Under 44.5','Total',1.92,.555],['Soccer','Premier League','City @ Athletic','Draw','Three-way',3.4,.31],['Hockey','NHL','Blades @ Foxes','Blades','Moneyline',2.12,.49]]
-const sampleRows=examples.map(([group,sport,event,selection,market,price,p],i)=>({group,sport,event,selection,market,price,p,id:'demo'+i,book:'Example '+(i+1),refs:6-i%3,start:Date.UTC(2026,11,12,18+i*2),ev:p*price-1}))
-const data=window.card||{coverage:sampleRows.map(r=>({name:r.sport,group:r.group,games:1,eligible:1,status:'Sample'})),rows:sampleRows},sport=$('#sport'),main=$('main')
-let page=0,log={}
-try{log=JSON.parse(localStorage[storeKey]||'{}')}catch{}
-function save(){try{localStorage[storeKey]=JSON.stringify(log)}catch{$('#msg').textContent='Device storage unavailable. Results will not persist.'}}
-for(const row of data.rows)log[row.id]??={...row,result:'Open'}
-save()
-sport.add(new Option('All sports',''))
-for(const group of [...new Set([...data.coverage,...Object.values(log)].map(x=>x.group))].sort())sport.add(new Option(group,group))
-const metric=(label,n)=>'<div><small>'+label+'</small><strong>'+n+'</strong></div>'
-function render(){
- const filter=x=>!sport.value||sport.value===x.group
- const cov=data.coverage.filter(filter),rows=data.rows.filter(filter),all=Object.values(log).filter(filter).reverse(),closed=all.filter(x=>x.result!=='Open'),net=closed.reduce((s,x)=>s+(x.result==='Win'?x.price-1:x.result==='Loss'?-1:0),0)
- $('#date').textContent=data.time?'Snapshot · '+ct(data.time):'Demo card · Fictional games and prices'
- $('#msg').textContent=!data.time?'Live feed disconnected. Try a sport filter or grade a sample in Results. Demo grades stay separate.':(Date.now()-data.time>900000?'Historical snapshot · prices may have moved. ':'')+(cov.some(x=>x.status.startsWith('Unavailable'))?'Partial coverage · check unavailable feeds.':'')
- $('#stats').innerHTML=page===2?metric('GRADED',closed.length)+metric('NET UNITS',net.toFixed(2))+metric('PAPER ROI',closed.length?fmt(net/closed.length):'—'):metric('LEAGUES',cov.length)+metric('EVENTS',cov.reduce((s,x)=>s+x.games,0))+metric('SIGNALS',rows.length)
- document.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()}})
- main.replaceChildren()
- if(page===1)for(const x of cov){
- const a=document.createElement('article');a.innerHTML='<div><b>'+esc(x.name)+'</b>'+x.eligible+' of '+x.games+' events comparable</div>'+esc(x.status);main.append(a)
- }else for(const x of page===2?all:rows){
- const a=document.createElement('article')
- a.innerHTML='<div><small>'+esc(x.sport)+' · '+ct(x.start)+'</small><b>'+esc(x.selection)+' · '+esc(x.market)+'</b>'+esc(x.event)+'<br>'+esc(x.book)+' · '+x.price.toFixed(2)+' decimal</div><div>Consensus <b>'+fmt(x.p)+'</b>'+x.refs+' peers</div><div>Est. return<br><em>+'+fmt(x.ev)+'</em></div>'
- if(page===2){const s=document.createElement('select');s.ariaLabel='Grade '+x.selection;for(const v of ['Open','Win','Loss','Push'])s.add(new Option(v,v));s.value=x.result;s.onchange=()=>{x.result=s.value;save();render()};a.append(s)}
- main.append(a)
- }
- if(!main.children.length)main.textContent=page===2?'No saved signals on this device.':!data.time?'No data yet.':cov.some(x=>x.status.startsWith('Unavailable'))?'No results from available feeds.':'No qualifying signals.'
+<style>body{max-width:1280px}h1{font-size:clamp(38px,6vw,66px)}header button{font-size:13px}header small{margin-left:auto}#info{font-size:14px;color:#486256}article{display:block}article>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}article small{color:#537565}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:10px 8px;white-space:nowrap;border-bottom:1px solid #e2e8df}th{color:#52665c;font-size:12px}td:first-child,th:first-child{text-align:left}tr:first-child td{color:#155d41;font-weight:700;background:#f2f8ec}.note{font-size:13px;color:#586b64;margin:10px 0 0}nav{margin-bottom:16px}input{min-width:100px;width:100%;background:white;border:1px solid #ccd6cf;border-radius:10px;padding:12px;font-size:16px}summary{padding:10px}details{margin:8px 0}main{min-height:100px}article b{font-size:18px}section{gap:6px}section div+div{padding-left:3%}#status{font-size:13px;margin:12px 0;color:#6d4a12}@media(max-width:650px){header{font-size:19px;gap:6px}article{padding:12px}header small{padding:5px}section{padding:14px 10px}section small{font-size:9px}td,th{font-size:12px;padding:8px 5px}article b{font-size:16px}nav button{padding:9px 6px}}</style>
+<header>◩ Linebook <small>RESEARCH</small><button id="refresh">Refresh</button></header>
+<h1>Daily board</h1><div id="info" role="status">Loading schedules…</div><section id="stats"></section>
+<nav><button>Games</button><button>Coverage</button><button>Accuracy</button><button>Results</button><select aria-label="League" id="sport"><option value="">All leagues</option></select><input id="find" type="search" placeholder="Search team or league" aria-label="Search games"></nav>
+<div id="status"></div><main></main>
+<details><summary>How to read this board</summary><p>All times are Central. Schedules and available provider prices come from ESPN scoreboards and may be delayed. Refresh checks again. Blank prices mean no quote was returned. Book prices are American odds. Home spread is shown from the home side’s perspective. Model rows use only prior days, including for games already underway. The model does not update from the in-game score.</p><p>Team scoring and points allowed adjust for opponents, home court and a 45-day recency half-life. Six games of shrinkage stabilize thin samples. Soccer uses independent Poisson scores. Other leagues use a logistic approximation to score margins. No injury or starting lineup feed. Fair odds are estimates with no bookmaker margin. Model gaps are not evidence of profit.</p><p>Accuracy tests train on earlier dates and reserve the latest roughly 20% of completed events. Errors are average absolute points. Compare with league home advantage and average total. Brier measures squared home-win probability error. Lower is better. These are retrospective tests without historical bookmaker prices. Scoring rules and overtime may differ.</p></details><footer><small>LINEBOOK / PAPER RESEARCH</small><p>No bets placed. Data may be delayed or incomplete.</p></footer>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),sel=$('#sport'),search=$('#find'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),time=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}),num=x=>Number.isFinite(x)?x.toFixed(1):'—',signed=x=>Number.isFinite(x)?(x>0?'+':'')+x:'—',fair=p=>p>0&&p<1?signed(Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p)):'—',pct=p=>num(100*p)+'%',money=x=>Math.abs(x)>=100?signed(x):'—'
+let data={},page=0,busy=false,date='',historyLog={}
+try{historyLog=JSON.parse(localStorage.lbForecast||'{}')}catch{}
+const metric=(s,n)=>'<div><small>'+s+'</small><strong>'+n+'</strong></div>',table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function game(g){
+ const f=g.f,done=g.done,pre=g.state==='pre'&&!done&&g.t>Date.now(),b=g.books,draw=g.soccer
+ let rows=[],note=''
+ if(f){const line=+(f.x-f.y).toFixed(1),total=f.x+f.y
+ rows.push(['Model',signed(line),num(total),fair(1-f.p-f.draw),fair(f.p),...(draw?[fair(f.draw)]:[])])
+ note='Projected score · '+esc(g.A)+' '+num(f.x)+' — '+esc(g.H)+' '+num(f.y)+' · Home win '+pct(f.p)+(draw?' · Draw '+pct(f.draw):'')+(f.n<4?' · Thin team history':'')
+ }else note=esc(data[g.key].reason||'Calculating projections…')
+ if(pre)for(const o of b){rows.push([o.book,signed(o.spread),num(o.total),money(o.away),money(o.home),...(draw?[money(o.draw)]:[])])}
+ let compare=''
+ const o=b[0];if(pre&&o&&f){const dif=[];if(o.spread!=null)dif.push('Home spread '+signed(+(f.x-f.y-o.spread).toFixed(1)));if(o.total!=null)dif.push('Total '+signed(+(f.x+f.y-o.total).toFixed(1)));const imp=v=>v>0?100/(100+v):-v/(100-v);if([o.home,o.away,...(draw?[o.draw]:[])].every(v=>Math.abs(v)>=100)){const market=imp(o.home)/(imp(o.home)+imp(o.away)+(draw?imp(o.draw):0));dif.push('Home win '+signed(+((f.p-market)*100).toFixed(1))+' pp vs no-vig')}
+ if(dif.length)compare='<p class="note">Model minus '+esc(o.book)+' · '+dif.join(' · ')+'</p>'}
+ return '<article><div><small>'+esc(g.key)+' · '+time(g.t)+' CT</small><small>'+esc(pre?'Pregame':g.label)+' '+(!pre&&g.x!=null&&g.y!=null?g.x+' – '+g.y:'')+'</small></div><b>'+esc(g.A)+' @ '+esc(g.H)+'</b><p class="note">'+note+'</p>'+(rows.length?table(['Source','Home line','Total','Away ML','Home ML',...(draw?['Draw']:[])],rows):'')+compare+(pre&&!b.length?'<p class="note">No sportsbook quote available</p>':'')+'</article>'
 }
-sport.onchange=render;render()
+function render(){
+ const q=search.value.trim().toLowerCase(),keys=Object.keys(data).filter(k=>!sel.value||sel.value===k),all=keys.flatMap(k=>data[k].games||[]).filter(g=>(g.key+' '+g.A+' '+g.H).toLowerCase().includes(q)).sort((a,b)=>(a.done-b.done)||(a.t-b.t)),priced=g=>g.state==='pre'&&g.t>Date.now()&&g.books.length
+ $('#stats').innerHTML=metric('GAMES',all.length)+metric('MODELED',all.filter(g=>g.f).length)+metric('PRICED',all.filter(priced).length)+metric('FINAL',all.filter(g=>g.done).length)
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',page===i);b.onclick=()=>{page=i;render()}})
+ const failed=keys.filter(k=>data[k].error).length
+ $('#status').textContent=(busy?'Updating · ':'')+(failed?failed+' schedules unavailable · ':'')+'Pregame quotes only · All times Central'
+ if(page===0)main.innerHTML=all.map(game).join('')||(busy?'Checking leagues…':'No matching games returned.')
+ if(page===1)main.innerHTML=table(['League','Games','Priced','History','Feed'],keys.filter(k=>k.toLowerCase().includes(q)).map(k=>{const d=data[k];return [k,d.games?.length??'—',d.games?.filter(priced).length??'—',d.n??'—',d.error||d.reason||(d.games?.length?d.limited?'Capped sample':'Ready':d.games?'No games':'Loading')]}))
+ if(page===2)main.innerHTML='<p>Average error on later games · lower is better. The baseline uses league averages. No sportsbook backtest yet.</p>'+table(['League','Test games','Margin','Baseline','Total','Baseline','Brier'],keys.filter(k=>data[k].audit&&k.toLowerCase().includes(q)).map(k=>{const a=data[k].audit;return [k,a.n,...a.metrics.slice(0,4).map(num),a.metrics[4].toFixed(3)]}))
+ if(page===3){const closed=Object.values(historyLog).filter(g=>g.done&&(!sel.value||sel.value===g.key)&&(g.key+' '+g.A+' '+g.H).toLowerCase().includes(q));main.innerHTML='<p>First pregame forecasts seen on this device. Return after games finish to record final scores.</p>'+table(['Game','Forecast','Final','Margin error'],closed.map(g=>[g.A+' @ '+g.H,num(g.f.x)+' – '+num(g.f.y),g.x+' – '+g.y,num(Math.abs(g.x-g.y-g.f.x+g.f.y))]))}
+}
+async function get(path){const r=await fetch('/api/slate'+path,{signal:AbortSignal.timeout(26000)});if(!r.ok)throw Error('Feed '+r.status);return r.json()}
+async function load(){if(busy)return;busy=true;$('#refresh').disabled=true;try{
+ const c=await get('');date=c.date;const list=Object.keys(c.catalog);data={};const selected=sel.value;sel.length=1
+ for(const k of list){sel.add(new Option(k,k));data[k]={}}sel.value=selected
+ const info=()=>{$('#info').textContent=date.slice(4,6)+'/'+date.slice(6)+'/'+date.slice(0,4)+' · ESPN scoreboards · '+Object.values(data).filter(d=>d.games).length+' of '+list.length+' schedules loaded · Checked '+time(Date.now())+' CT'};info();render()
+ async function worker(){while(list.length){const k=list.shift(),d=data[k];try{const board=await get('?league='+k);if(board.date!==date)throw Error('Refresh needed');d.games=board.games.map(g=>({...g,key:k,soccer:c.catalog[k].startsWith('soccer'),books:g.books.filter(o=>o.spread!=null||o.total!=null||Math.abs(o.home)>=100)}));d.limited=board.limited;info();render();if(!d.games.length)continue
+ const hist=await get('?league='+k+'&history=1');if(hist.date!==date)throw Error('Stale history');Object.assign(d,{n:hist.n,audit:hist.audit,limited:d.limited||hist.limited});if(hist.n<20)d.reason='Insufficient history'
+ for(const g of d.games){g.f=hist.models[g.id];if(g.f&&g.t>Date.now()&&g.state==='pre')historyLog[g.id]??=g;if(g.done&&historyLog[g.id])Object.assign(historyLog[g.id],{done:true,x:g.x,y:g.y})}
+ try{localStorage.lbForecast=JSON.stringify(historyLog)}catch{}
+ }catch(e){if(d.games)d.reason='History unavailable · '+e.message;else d.error=e.message}render()}}
+ await Promise.all(Array.from({length:4},worker));info()
+ }catch(e){$('#info').textContent='Schedule unavailable · '+e.message}finally{busy=false;$('#refresh').disabled=false;render()}}
+sel.onchange=search.oninput=render;$('#refresh').onclick=load;load();setInterval(()=>{if(!document.hidden)load()},300000)
 </script></html>
