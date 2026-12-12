@@ -36,12 +36,13 @@ jobs:
               return a/a.sum()
           
           def evaluate(code):
+              rows=[]
               teams=defaultdict(lambda:np.zeros(2))
               for yr in range(21,26):
                   url=f'https://www.football-data.co.uk/mmz4281/{yr}{yr+1}/{code}.csv'
                   for attempt in range(3):
                       try:
-                          raw=urllib.request.urlopen(url,timeout=15).read()
+                          raw=urllib.request.urlopen(url,timeout=30).read()
                           df=pd.read_csv(io.BytesIO(raw),encoding='latin1').dropna(subset=['HomeTeam','AwayTeam','FTHG','FTAG'])
                           assert len(df)>100
                           break
@@ -49,6 +50,7 @@ jobs:
                           if attempt==2: raise
                           time.sleep(2)
                   for v in teams.values(): v*=.7
+                  df=df.copy()
                   df['day']=pd.to_datetime(df.Date,dayfirst=True,format='mixed')
                   assert not df.duplicated(['day','HomeTeam','AwayTeam']).any()
                   for day,g in df.groupby('day'):
@@ -80,9 +82,17 @@ jobs:
                       for h,a,u,v in updates:
                           h+=.045*np.array([u,v]); a+=.045*np.array([v,u])
           
-          for code in leagues:
-              evaluate(code)
-              print(code,len(rows),flush=True)
+              return rows
+          from concurrent.futures import ThreadPoolExecutor
+          with ThreadPoolExecutor(3) as pool:
+              jobs={code:pool.submit(evaluate,code) for code in leagues}
+              for code,job in jobs.items():
+                  try:
+                      rows.extend(job.result())
+                      print(code,len(rows),flush=True)
+                  except Exception as e:
+                      out('Missing',code,type(e).__name__)
+          assert rows
           d=pd.DataFrame(rows,columns='yr day league market weight loss book pnl'.split())
           for market,g in d.groupby('market'):
               weight=g[g.yr<24].groupby('weight').loss.mean().idxmin()
