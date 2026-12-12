@@ -58,7 +58,9 @@ await Promise.all(Array.from({length:3},worker))
 function summarize(team,received){
  const latest=new Map()
  for(const item of team?.injuries||[]){
-  const id=item.athlete?.id,t=Date.parse(item.date)
+  // Use a team-local identity for deduplication only. Never persist it.
+  const athlete=item.athlete
+  const id=athlete?.id||athlete?.uid||athlete?.displayName||athlete?.fullName||athlete?.links?.[0]?.href||(item.id?'report-'+item.id:null),t=Date.parse(item.date)
   if(!id||!Number.isFinite(t)||t>received||latest.get(id)?.t>=t)continue
   const flag=String(item.status||'').trim().toLowerCase()
   const group=['out','injured reserve','ir','suspended'].includes(flag)?'out':['day-to-day','questionable','doubtful','probable','day to day'].includes(flag)?'uncertain':'other'
@@ -80,6 +82,7 @@ function capture(row,map,received){
 }
 const example=summarize({injuries:[{athlete:{id:1},date:'2020-01-01',status:'Out'},{athlete:{id:1},date:'2020-01-02',status:'Questionable'},{athlete:{id:2},date:'2021-01-01',status:'Out'}]},Date.parse('2020-01-03'))
 assert.equal(example.out,0);assert.equal(example.uncertain,1);assert.equal(summarize({},1),null)
+assert.equal(summarize({injuries:[{athlete:{displayName:'fixture'},date:'2020-01-01',status:'Out'},{athlete:{displayName:'fixture'},date:'2020-01-01',status:'Out'}]},Date.parse('2020-01-02')).out,1)
 const demo={t:1000000,observed:1,a:'1',h:'2'},mock=new Map([['1',example]])
 assert.equal(capture(demo,mock,100001),false);assert.equal(capture(demo,mock,100000),true);assert.equal(capture(demo,mock,100000),false);assert.equal(demo.teamReports[0].home,null)
 const availability=[]
@@ -93,9 +96,9 @@ await Promise.all(['NBA','WNBA','NFL','NHL','MLB'].map(async k=>{
  const id=team.id??team.team?.id,info=summarize(team,received)
  if(id!=null&&info)map.set(String(id),info)
  }
- if(!map.size){
+ if(!map.size||!batch.some(r=>map.has(String(r.a))||map.has(String(r.h)))){
  const first=feed.injuries?.[0],item=first?.injuries?.[0]
- availability.push(k+' schema '+JSON.stringify([Object.keys(feed),feed.injuries?.length,Object.keys(first||{}),Object.keys(item||{}),Boolean(item?.athlete?.id),Boolean(first?.id),Number.isFinite(Date.parse(item?.date))]))
+ availability.push(k+' schema '+JSON.stringify([Object.keys(feed),feed.injuries?.length,Object.keys(first||{}),Object.keys(item||{}),Object.keys(item?.athlete||{}),Boolean(item?.athlete?.id),Boolean(first?.id),Number.isFinite(Date.parse(item?.date))]))
  }
  const saved=batch.filter(r=>capture(r,map,received))
  availability.push(k+' availability: '+map.size+' team summaries, '+saved.length+' / '+batch.length+' events, '+saved.filter(r=>map.has(String(r.h))&&map.has(String(r.a))).length+' paired')
