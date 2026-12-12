@@ -1,0 +1,98 @@
+name: Soccer validation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/soccer.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy pandas
+      - name: Evaluate frozen candidates
+        shell: python
+        run: |
+          import os, io, urllib.request, time, math
+          from collections import defaultdict
+          import numpy as np, pandas as pd
+          
+          def out(*args):
+              print(*args,flush=True)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(*args,file=f,end='\n\n')
+          
+          leagues='E0 E1 D1 SP1 I1 F1 N1 P1 SC0'.split()
+          rows=[]
+          i=np.arange(16)
+          diff=i[:,None]-i
+          tot=i[:,None]+i
+          fact=np.array([math.factorial(x) for x in range(16)])
+          def pois(mu):
+              a=mu**i/fact
+              return a/a.sum()
+          
+          def evaluate(code):
+              teams=defaultdict(lambda:np.zeros(2))
+              for yr in range(21,26):
+                  url=f'https://www.football-data.co.uk/mmz4281/{yr}{yr+1}/{code}.csv'
+                  for attempt in range(3):
+                      try:
+                          raw=urllib.request.urlopen(url,timeout=15).read()
+                          df=pd.read_csv(io.BytesIO(raw),encoding='latin1').dropna(subset=['HomeTeam','AwayTeam','FTHG','FTAG'])
+                          assert len(df)>100
+                          break
+                      except Exception:
+                          if attempt==2: raise
+                          time.sleep(2)
+                  for v in teams.values(): v*=.7
+                  df['day']=pd.to_datetime(df.Date,dayfirst=True,format='mixed')
+                  assert not df.duplicated(['day','HomeTeam','AwayTeam']).any()
+                  for day,g in df.groupby('day'):
+                      updates=[]
+                      for r in g.to_dict('records'):
+                          h,a=teams[r['HomeTeam']],teams[r['AwayTeam']]
+                          mh,ma=np.clip([1.52*np.exp(h[0]+a[1]),1.19*np.exp(a[0]+h[1])],.25,4.5)
+                          x,y=r['FTHG'],r['FTAG']
+                          updates.append((h,a,np.clip(x-mh,-3,3),np.clip(y-ma,-3,3)))
+                          if yr<22: continue
+                          mat=np.outer(pois(mh),pois(ma))
+                          def add(m,columns,p,actual):
+                              odds=np.array([r.get(k,np.nan) for k in columns.split()],float)
+                              if not np.all(np.isfinite(odds)&(odds>1)): return
+                              fair=1/odds; fair/=fair.sum()
+                              p=np.array(p); target=np.eye(len(p))[actual]
+                              for w in [.2,.5,1.]:
+                                  q=w*p+(1-w)*fair
+                                  j=np.argmax(q*odds)
+                                  pnl=odds[j]*target[j]-1 if q[j]*odds[j]>=1.03 else np.nan
+                                  rows.append((yr,day,code,m,w,np.sum((q-target)**2),np.sum((fair-target)**2),pnl))
+                          add('1X2','B365H B365D B365A',[mat[diff>0].sum(),mat[diff==0].sum(),mat[diff<0].sum()],0 if x>y else 1 if x==y else 2)
+                          over=mat[tot>2].sum()
+                          add('OU','B365>2.5 B365<2.5',[over,1-over],int(x+y<3))
+                          line=float(r.get('AHh',np.nan))
+                          if line%1==.5:
+                              cover=mat[diff+line>0].sum()
+                              add('AH','B365AHH B365AHA',[cover,1-cover],int(x-y+line<0))
+                      for h,a,u,v in updates:
+                          h+=.045*np.array([u,v]); a+=.045*np.array([v,u])
+          
+          for code in leagues:
+              evaluate(code)
+              print(code,len(rows),flush=True)
+          d=pd.DataFrame(rows,columns='yr day league market weight loss book pnl'.split())
+          for market,g in d.groupby('market'):
+              weight=g[g.yr<24].groupby('weight').loss.mean().idxmin()
+              test=g[(g.yr>=24)&(g.weight==weight)]
+              out(market,'weight',weight,'games',len(test),'Brier vs book',round(test.loss.mean(),5),round(test.book.mean(),5))
+              for code,t in [('ALL',test),*test.groupby('league')]:
+                  s=t.dropna(subset=['pnl'])
+                  if s.empty:
+                      out(code,'no selections');continue
+                  z=s.groupby(s.day.dt.to_period('W')).pnl.agg(['sum','size']).values
+                  b=z[np.random.default_rng(2026).integers(len(z),size=(10000,len(z)))].sum(1)
+                  ci=np.quantile(b[:,0]/b[:,1],[.025,.975])*100
+                  out(code,len(s),len(z),round(s.pnl.mean()*100,2),ci.round(2).tolist())
