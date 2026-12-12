@@ -25,10 +25,12 @@ function parse(e){
 }
 const sum=a=>a.reduce((s,x)=>s+x,0)
 function train(games,at,soccer,ridge=6){
+ const seen=new Map();for(const g of games)for(const id of [g.h,g.a])seen.set(id,(seen.get(id)||0)+1)
+ const kept=games.filter(g=>seen.get(g.h)>2&&seen.get(g.a)>2);if(kept.length>=20)games=kept
  const w=games.map(g=>2**(-(at-g.t)/(D*90))),weight=sum(w),avg=f=>sum(games.map((g,i)=>w[i]*f(g)))/weight
- const base=avg(g=>(g.x+g.y)/2),home=sum(games.map((g,i)=>g.neutral?0:w[i]*(g.y-g.x)))/(60+sum(games.map((g,i)=>g.neutral?0:w[i])))
- const cap=2*Math.sqrt(avg(g=>(g.y-g.x-(g.neutral?0:home))**2))
- let teams=new Map()
+ const base=avg(g=>(g.x+g.y)/2),raw=sum(games.map((g,i)=>g.neutral?0:w[i]*(g.y-g.x)))/(60+sum(games.map((g,i)=>g.neutral?0:w[i])))
+ const cap=2*Math.sqrt(avg(g=>(g.y-g.x-(g.neutral?0:raw))**2))
+ let teams=new Map(),home=raw
  const team=id=>teams.get(id)||{o:0,d:0,n:0}
  for(let pass=0;pass<9;pass++){
   const next=new Map()
@@ -38,6 +40,7 @@ function train(games,at,soccer,ridge=6){
   }
   games.forEach((g,i)=>{const v=g.neutral?0:home/2,m=g.y-g.x,c=(m-Math.sign(m)*Math.min(Math.abs(m),cap))/2,x=g.x+c,y=g.y-c;update(g.h,g.a,y,x,v,w[i]);update(g.a,g.h,x,y,-v,w[i])})
   for(const r of next.values()){r.o/=r.n+ridge;r.d/=r.n+ridge}teams=next
+  home=sum(games.map((g,i)=>{const h=team(g.h),a=team(g.a);return g.neutral?0:w[i]*(g.y-g.x-h.o-a.d+a.o+h.d)}))/(60+sum(games.map((g,i)=>g.neutral?0:w[i])))
  }
  const predict=g=>{const h=team(g.h),a=team(g.a),v=g.neutral?0:home/2;return [Math.max(.1,base+a.o+h.d-v),Math.max(.1,base+h.o+a.d+v),Math.min(a.n,h.n)]}
  const sd=Math.max(.5,Math.sqrt(avg(g=>{const [x,y]=predict(g);return ((g.y-g.x)-(y-x))**2}))*1.12)
@@ -86,7 +89,7 @@ export default async function handler(req,res){
  cache(180);return res.json({date,now,games,source,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
- const ids=Array.from({length:key.startsWith('NCAA')?28:120},(_,i)=>i+1),pool=new Map();let missed=0
+ const ids=Array.from({length:120},(_,i)=>i+1),pool=new Map();let missed=0
  async function batch(){while(ids.length){const i=ids.shift();try{for(const e of await feed(key,day(anchor-i*D)))pool.set(e.id,e)}catch{missed++}}}
  await Promise.all(Array.from({length:8},batch));const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
  const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
@@ -95,12 +98,21 @@ export default async function handler(req,res){
  if(games.length<20)return res.json({date,n:games.length,models:{}})
  const models={}
  const cutoff=games[Math.floor(games.length*.8)].t,prior=games.filter(g=>day(g.t)<day(cutoff)),test=games.filter(g=>day(g.t)>=day(cutoff))
- let audit=null
- const model=train(games,anchor,soccer)
+ // Tune on an earlier validation period. The outer test never selects a parameter.
+ let audit=null,ridge=6,validation=0
+ if(prior.length>=45){
+  const split=day(prior[Math.floor(prior.length*.7)].t),early=prior.filter(g=>day(g.t)<split),valid=prior.filter(g=>day(g.t)>=split)
+  if(early.length>=20&&valid.length>=12){
+   validation=valid.length
+   const scores=[.5,2,6,16].map(k=>{const m=train(early,valid[0].t,soccer,k);return [sum(valid.map(g=>{const f=m(g);return Math.abs(g.y-g.x-f.y+f.x)+.5*Math.abs(g.x+g.y-f.x-f.y)})),k]})
+   ridge=scores.sort((a,b)=>a[0]-b[0])[0][1]
+  }
+ }
+ const model=train(games,anchor,soccer,ridge)
  for(const g of today)models[g.id]=model(g)
  if(prior.length>=20&&test.length){
- const fit=train(prior,cutoff,soccer),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
- audit={n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}
+ const fit=train(prior,cutoff,soccer,ridge),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
+ audit={ridge,validation,n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}
  }
  return res.json({date,n:games.length,models,audit,limited:missed>0})
  }catch(e){return res.status(502).json({error:e.message.slice(0,80)})}
