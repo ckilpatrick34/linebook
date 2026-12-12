@@ -93,6 +93,10 @@ await Promise.all(['NBA','WNBA','NFL','NHL','MLB'].map(async k=>{
  const id=team.id??team.team?.id,info=summarize(team,received)
  if(id!=null&&info)map.set(String(id),info)
  }
+ if(!map.size){
+ const first=feed.injuries?.[0],item=first?.injuries?.[0]
+ availability.push(k+' schema '+JSON.stringify([Object.keys(feed),feed.injuries?.length,Object.keys(first||{}),Object.keys(item||{}),Boolean(item?.athlete?.id),Boolean(first?.id),Number.isFinite(Date.parse(item?.date))]))
+ }
  const saved=batch.filter(r=>capture(r,map,received))
  availability.push(k+' availability: '+map.size+' team summaries, '+saved.length+' / '+batch.length+' events, '+saved.filter(r=>map.has(String(r.h))&&map.has(String(r.a))).length+' paired')
  }catch{availability.push(k+' availability unavailable')}
