@@ -53,6 +53,21 @@ function uncertainty(pairs,digits){
  }).sort((a,b)=>a-b)
  return [w.length,draws[49].toFixed(digits)+' to '+draws[1949].toFixed(digits)]
 }
+function coverageAudit(rows){
+ const counts=new Map()
+ for(const row of rows){
+ const key=row.k+' / '+(row.revision||'legacy')
+ if(!counts.has(key))counts.set(key,[])
+ counts.get(key).push(row)
+ }
+ const summary=[]
+ for(const [key,list] of counts){
+ const eligible=list.filter(r=>r.observed<=r.t-900000)
+ const samples=eligible.map(r=>r.screens?.find(s=>s.min===15)).filter(Boolean)
+ summary.push([key,list.length,list.filter(r=>r.final).length,eligible.length,samples.filter(s=>s.received).length,samples.filter(s=>s.brands>=3).length,samples.filter(s=>s.verified).length,list.filter(r=>!r.final&&Date.now()-r.t>259200000).length])
+ }
+ return '<h3>Forward test readiness</h3><article><small>MONEYLINE · 15 MINUTES BEFORE START</small><b>Paper test blocked</b><p>Provider timestamps and 30-second price rechecks are unavailable. Received prices are diagnostic only. No verified return estimate.</p>'+table(['League / version','Saved','Final','Forecast by cutoff','Quote snapshots','3+ brands','Verified','Overdue 72h'],summary)+'</article>'
+}
 function forward(q){
  $('#status').textContent='Forward test · First saved pregame forecast per event · Central time'
  if(!archive){$('#stats').innerHTML=metric('ARCHIVE','—');main.textContent=archiveError?'Archive unavailable. Select Refresh to retry.':'Loading archived forecasts…';return}
@@ -73,7 +88,7 @@ function forward(q){
  const avg=i=>pairs.reduce((s,p)=>s+p[i],0)/pairs.length,digits=key==='market'?3:2
  for(const j of [0,3])groups.push([k,j?'Blend':'Linebook',{spread:'Margin error',total:'Total error',market:'Home win · Brier'}[key],pairs.length,avg(j).toFixed(digits),avg(1).toFixed(digits),(avg(1)-avg(j)).toFixed(digits),...uncertainty(pairs.map(p=>[p[j],p[1],p[2]]),digits)])
  }}
- main.innerHTML=(archiveError?'<p>Refresh failed. Showing the last available archive.</p>':'')+'<h2>Model vs. sportsbook</h2>'+(groups.length?table(['League','Forecast','Measure','Games','Model','Book','Book − model','Weeks','95% range'],groups)+'<p>Lower errors are better. The experimental blend uses 80% sportsbook and 20% Linebook on the same archived games. Positive differences favor the listed forecast. A range crossing zero leaves the leader uncertain.</p><p>Each range resamples whole UTC weeks 2,000 times after 100 paired games and 12 weeks. These exploratory intervals do not adjust for testing many markets. Only valid prices saved before game time count. Margin and total use mean absolute error. Brier compares home-win probabilities after removing the book margin.</p>':'<p>Waiting for final scores with matching pregame prices. No performance estimate yet.</p>')+'<h3>Saved forecasts</h3><p>Scores show away team first. Lines use the first book in the first recorded price snapshot. Each measure uses only games with that price. Forecast accuracy does not measure betting profit.</p>'+table(['Date','League','Game','Saved CT','Forecast','Final','Source','Home line','Total','Home win','Book win'],rows.map(r=>[new Date(r.t).toLocaleDateString('en-US',{timeZone:'America/Chicago'}),r.k,r.A+' @ '+r.H,time(r.observed),num(r.x)+' – '+num(r.y),r.final?r.final.join(' – '):'Pending',r.book||'—',signed(r.spread),num(r.total),pct(r.p),r.market==null?'—':pct(r.market)]))
+ main.innerHTML=(archiveError?'<p>Refresh failed. Showing the last available archive.</p>':'')+'<h2>Model vs. sportsbook</h2>'+(groups.length?table(['League','Forecast','Measure','Games','Model','Book','Book − model','Weeks','95% range'],groups)+'<p>Lower errors are better. The experimental blend uses 80% sportsbook and 20% Linebook on the same archived games. Positive differences favor the listed forecast. A range crossing zero leaves the leader uncertain.</p><p>Each range resamples whole UTC weeks 2,000 times after 100 paired games and 12 weeks. These exploratory intervals do not adjust for testing many markets. Only valid prices saved before game time count. Margin and total use mean absolute error. Brier compares home-win probabilities after removing the book margin.</p>':'<p>Waiting for final scores with matching pregame prices. No performance estimate yet.</p>')+coverageAudit(rows)+'<h3>Saved forecasts</h3><p>Scores show away team first. Lines use the first book in the first recorded price snapshot. Each measure uses only games with that price. Forecast accuracy does not measure betting profit.</p>'+table(['Date','League','Game','Saved CT','Forecast','Final','Source','Home line','Total','Home win','Book win'],rows.map(r=>[new Date(r.t).toLocaleDateString('en-US',{timeZone:'America/Chicago'}),r.k,r.A+' @ '+r.H,time(r.observed),num(r.x)+' – '+num(r.y),r.final?r.final.join(' – '):'Pending',r.book||'—',signed(r.spread),num(r.total),pct(r.p),r.market==null?'—':pct(r.market)]))
 }
 let study=location.hash==='#college'?'College':'Pro'
 function backtest(){
