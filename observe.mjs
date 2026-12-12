@@ -54,10 +54,53 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  }
 }}
 await Promise.all(Array.from({length:3},worker))
+// Research only. Retain team counts, never names or medical details.
+function summarize(team,received){
+ const latest=new Map()
+ for(const item of team?.injuries||[]){
+  const id=item.athlete?.id,t=Date.parse(item.date)
+  if(!id||!Number.isFinite(t)||t>received||latest.get(id)?.t>=t)continue
+  const flag=String(item.status||'').trim().toLowerCase()
+  const group=['out','injured reserve','ir','suspended'].includes(flag)?'out':['day-to-day','questionable','doubtful','probable','day to day'].includes(flag)?'uncertain':'other'
+  latest.set(id,{t,group})
+ }
+ if(!latest.size)return null
+ const result={out:0,uncertain:0,other:0,lastReport:0}
+ for(const {t,group} of latest.values()){result[group]++;result.lastReport=Math.max(t,result.lastReport)}
+ return result
+}
+function capture(row,map,received){
+ if(row.review||row.final||received<row.observed||received>row.t-900000)return false
+ const a=map.get(String(row.a)),h=map.get(String(row.h))
+ if(!a&&!h)return false
+ const history=row.teamReports??=[]
+ if(history.some(x=>x.received===received))return false
+ history.push({source:'ESPN',received,away:a||null,home:h||null})
+ return true
+}
+const example=summarize({injuries:[{athlete:{id:1},date:'2020-01-01',status:'Out'},{athlete:{id:1},date:'2020-01-02',status:'Questionable'},{athlete:{id:2},date:'2021-01-01',status:'Out'}]},Date.parse('2020-01-03'))
+assert.equal(example.out,0);assert.equal(example.uncertain,1);assert.equal(summarize({},1),null)
+const demo={t:1000000,observed:1,a:'1',h:'2'},mock=new Map([['1',example]])
+assert.equal(capture(demo,mock,100001),false);assert.equal(capture(demo,mock,100000),true);assert.equal(capture(demo,mock,100000),false);assert.equal(demo.teamReports[0].home,null)
+const availability=[]
+await Promise.all(['NBA','WNBA','NFL','NHL','MLB'].map(async k=>{
+ try{
+ const batch=Object.values(log).filter(r=>r.k===k&&r.t>Date.now()+900000&&!r.final&&!r.review)
+ if(!batch.length)return
+ const feed=await read('https://site.api.espn.com/apis/site/v2/sports/'+catalog[k]+'/injuries?limit=1000')
+ const received=Date.now(),map=new Map()
+ for(const team of feed.injuries||[]){
+ const id=team.id??team.team?.id,info=summarize(team,received)
+ if(id!=null&&info)map.set(String(id),info)
+ }
+ const saved=batch.filter(r=>capture(r,map,received))
+ availability.push(k+' availability: '+map.size+' team summaries, '+saved.length+' / '+batch.length+' events, '+saved.filter(r=>map.has(String(r.h))&&map.has(String(r.a))).length+' paired')
+ }catch{availability.push(k+' availability unavailable')}
+}))
 fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
  metrics.push([Math.abs(y-x-r.m.y+r.m.x),Math.abs(y-x+b.spread),Math.abs(x+y-r.m.x-r.m.y),Math.abs(x+y-b.total)])}
-const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...errors].join('\n\n')
+const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
 console.log(text);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text)
 if(errors.length)process.exitCode=1
