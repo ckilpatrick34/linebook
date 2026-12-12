@@ -4,7 +4,7 @@ const day=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'America/Chicago'}
 const D=86400000
 async function feed(key,dates){
  const extra={NCAAM:50,NCAAW:50,NCAAF:80,NCAABaseball:50}[key]
- const url='https://site.api.espn.com/apis/site/v2/sports/'+catalog[key]+'/scoreboard?limit=1000&dates='+dates+(extra?'&groups='+extra:'')
+ const url='https://site.api.espn.com/apis/site/v2/sports/'+catalog[key]+'/scoreboard?limit=400&dates='+dates+(extra?'&groups='+extra:'')
  const r=await fetch(url,{signal:AbortSignal.timeout(9500)})
  if(!r.ok)throw Error('Feed '+r.status)
  const json=await r.json()
@@ -54,15 +54,18 @@ export default async function handler(req,res){
  if(!Object.hasOwn(catalog,key))return res.status(400).json({error:'Unsupported league'})
  try{
  const anchor=Date.parse(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6)+'T18:00Z')
+ async function slate(){const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
  if(req.query.history!=='1'){
- const events=await feed(key,date+'-'+day(anchor+D)),games=events.map(parse).filter(g=>g&&day(g.t)===date)
- cache(120);return res.json({date,now,games,limited:events.length>=1000})
+ const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
+ cache(120);return res.json({date,now,games,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer'),span=key.startsWith('NCAA')?35:120
- const events=await feed(key,day(anchor-span*D)+'-'+day(anchor-D))
+ const ids=Array.from({length:key.startsWith('NCAA')?14:28},(_,i)=>i+1),pool=new Map();let missed=0
+ async function batch(){while(ids.length){const i=ids.shift();try{for(const e of await feed(key,day(anchor-i*D)))pool.set(e.id,e)}catch{missed++}}}
+ await Promise.all(Array.from({length:4},batch));const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
  const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
- const today=(await feed(key,date+'-'+day(anchor+D))).map(parse).filter(g=>g&&day(g.t)===date)
- cache(1800)
+ const today=(await slate()).map(parse).filter(g=>g&&day(g.t)===date)
+ cache(14400)
  if(games.length<20)return res.json({date,n:games.length,models:{}})
  const model=train(games,anchor,soccer),models={}
  for(const g of today)models[g.id]=model(g)
@@ -72,6 +75,6 @@ export default async function handler(req,res){
  const fit=train(prior,cutoff,soccer),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
  audit={n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}
  }
- return res.json({date,n:games.length,models,audit,limited:events.length>=1000})
+ return res.json({date,n:games.length,models,audit,limited:missed>0})
  }catch(e){return res.status(502).json({error:e.message.slice(0,80)})}
 }
