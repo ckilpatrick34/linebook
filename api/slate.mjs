@@ -24,7 +24,7 @@ function parse(e){
  return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote)}
 }
 const sum=a=>a.reduce((s,x)=>s+x,0)
-function train(games,at,soccer,ridge=6){
+function train(games,at,soccer,ridge=6,k=2.13){
  const seen=new Map();for(const g of games)for(const id of [g.h,g.a])seen.set(id,(seen.get(id)||0)+1)
  const kept=games.filter(g=>seen.get(g.h)>2&&seen.get(g.a)>2);if(kept.length>=20)games=kept
  const w=games.map(g=>2**(-(at-g.t)/(D*90))),weight=sum(w),avg=f=>sum(games.map((g,i)=>w[i]*f(g)))/weight
@@ -47,7 +47,7 @@ function train(games,at,soccer,ridge=6){
  const dist=m=>{let p=[Math.exp(-m)];for(let i=1;i<22;i++)p.push(p[i-1]*m/i);return p}
  return g=>{
   const [x,y,n]=predict(g),margin=y-x
-  let p=1/(1+Math.exp(-2.13*margin/sd)),draw=0
+  let p=1/(1+Math.exp(-k*margin/sd)),draw=0
   if(soccer){p=0;const A=dist(x),H=dist(y);H.forEach((v,i)=>{draw+=v*A[i];p+=v*sum(A.slice(0,i))})}
   return {x,y,n,p,draw,sd,baseMargin:g.neutral?0:home,baseTotal:base*2}
  }
@@ -99,20 +99,23 @@ export default async function handler(req,res){
  const models={}
  const cutoff=games[Math.floor(games.length*.8)].t,prior=games.filter(g=>day(g.t)<day(cutoff)),test=games.filter(g=>day(g.t)>=day(cutoff))
  // Tune on an earlier validation period. The outer test never selects a parameter.
- let audit=null,ridge=6,validation=0
+ let audit=null,ridge=6,curve=2.13,validation=0
  if(prior.length>=45){
   const split=day(prior[Math.floor(prior.length*.7)].t),early=prior.filter(g=>day(g.t)<split),valid=prior.filter(g=>day(g.t)>=split)
   if(early.length>=20&&valid.length>=100){
    validation=valid.length
    const scores=[.5,2,6,16].map(k=>{const m=train(early,valid[0].t,soccer,k);return [sum(valid.map(g=>{const f=m(g);return Math.abs(g.y-g.x-f.y+f.x)+.5*Math.abs(g.x+g.y-f.x-f.y)})),k]})
    ridge=scores.sort((a,b)=>a[0]-b[0])[0][1]
+   // Win-curve steepness differs by sport: hockey and baseball margins say less about the winner than basketball's.
+   const m=train(early,valid[0].t,soccer,ridge),decided=valid.filter(g=>g.y!==g.x)
+   curve=[1.2,1.6,1.85,2.13,2.4,2.8].map(k=>[sum(decided.map(g=>{const f=m(g);return (1/(1+Math.exp(-k*(f.y-f.x)/f.sd))-(g.y>g.x))**2})),k]).sort((a,b)=>a[0]-b[0])[0][1]
   }
  }
- const model=train(games,anchor,soccer,ridge)
+ const model=train(games,anchor,soccer,ridge,curve)
  for(const g of today)models[g.id]=model(g)
  if(prior.length>=20&&test.length){
- const fit=train(prior,cutoff,soccer,ridge),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
- audit={ridge,validation,n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}
+ const fit=train(prior,cutoff,soccer,ridge,curve),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
+ audit={ridge,curve,validation,n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}
  }
  return res.json({date,n:games.length,models,audit,limited:missed>0})
  }catch(e){return res.status(502).json({error:e.message.slice(0,80)})}
