@@ -1,7 +1,17 @@
 import fs from 'node:fs'
 const implied=v=>v>0?100/(100+v):-v/(100-v)
-export default function handler(req,res){
- const log=JSON.parse(fs.readFileSync(process.cwd()+'/observations.json','utf8'))
+export default async function handler(req,res){
+ let log=JSON.parse(fs.readFileSync(process.cwd()+'/observations.json','utf8'))
+ // Bot commits may arrive before a hosting rebuild. Keep the bundled fallback.
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/ckilpatrick34/linebook/main/observations.json',{signal:AbortSignal.timeout(4000)})
+  if(response.ok){
+   const next=await response.json()
+   if(next&&typeof next==='object'&&!Array.isArray(next)&&Object.keys(log).every(k=>next[k]?.observed===log[k].observed&&(!log[k].final||next[k].final))&&Object.values(next).every(x=>x?.m&&Number.isFinite(x.t)&&Number.isFinite(x.observed))){
+    log=next;res.setHeader('X-Linebook-Archive','repository')
+   }
+  }
+ }catch{}
  const rows=[]
  for(const r of Object.values(log)){
   if(r.review||!(r.observed<r.t)||![r.m.x,r.m.y,r.m.p].every(Number.isFinite))continue
