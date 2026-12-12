@@ -10,6 +10,7 @@ function validArchive(old,next){
   if(!r?.m||key!==r.k+'-'+r.id||![r.t,r.observed,r.m.x,r.m.y,r.m.p].every(Number.isFinite)||r.observed>=r.t||r.m.p<0||r.m.p>1)return false
   if(r.final!=null&&!validScore(r.final))return false
   if(r.settlements!=null&&!Array.isArray(r.settlements))return false
+  if(r.teamReports!=null&&(!Array.isArray(r.teamReports)||!r.teamReports.every(x=>Number.isFinite(x?.received)&&x.received>=r.observed&&x.received<=r.t-900000&&[x.away,x.home].every(side=>side===null||Number.isFinite(side?.lastReport)&&side.lastReport<=x.received&&[side.out,side.uncertain,side.other].every(n=>Number.isInteger(n)&&n>=0)))))return false
   if(r.snapshots!=null&&!Array.isArray(r.snapshots))return false
   for(const s of [r.first,r.latest,...(r.snapshots||[])]){
    if(s==null)continue
@@ -20,7 +21,7 @@ function validArchive(old,next){
   const b=next[key]
   if(!b||!['k','id','t','h','a','date','observed','revision','m'].every(k=>equal(a[k],b[k])))return false
   if(a.first&&!equal(a.first,b.first))return false
-  for(const field of ['settlements','snapshots']){
+  for(const field of ['settlements','snapshots','teamReports']){
    if(!(a[field]||[]).every((v,i)=>equal(v,b[field]?.[i])))return false
   }
   let score=a.final??null
@@ -64,7 +65,9 @@ export default async function handler(req,res){
    const p=[...brands.values()].sort((a,b)=>a-b),n=p.length
    return {min,brands:n,received:s?.now??null,verified:false,median:n>=3&&!r.m.draw?(p[Math.floor((n-1)/2)]+p[Math.floor(n/2)])/2:null}
   })
-  rows.push({screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
+  const reports=(r.teamReports||[]).filter(x=>x.received>=r.observed&&x.received<=r.t-900000&&x.away&&x.home).sort((a,b)=>b.received-a.received)
+  const availability=reports[0]||null
+  rows.push({availability,screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
  }
  res.setHeader('Cache-Control','public, s-maxage=180, stale-while-revalidate=30')
  res.json(rows.sort((a,b)=>b.t-a.t))
