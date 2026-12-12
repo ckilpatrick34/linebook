@@ -28,26 +28,52 @@ function game(g){
 }
 let archive=null,archiveError=false
 async function refreshArchive(){try{const r=await fetch('/api/results');if(!r.ok)throw Error();const next=await r.json();if(!Array.isArray(next))throw Error();archive=next;archiveError=false}catch{archiveError=true}if(page===3)render()}
+function eligible(r,key){
+ if(!r.book||!Number.isFinite(r[key])||!Number.isFinite(r.t)||!Number.isFinite(r.observed)||r.observed>=r.t)return false
+ if(key==='market')return r.market>0&&r.market<1&&Number.isFinite(r.p)&&r.p>=0&&r.p<=1
+ return [r.x,r.y].every(Number.isFinite)&&(key!=='total'||r.total>0)
+}
+function uncertainty(pairs,digits){
+ const weeks=new Map()
+ for(const [model,book,t] of pairs){
+ const week=Math.floor((t/86400000+3)/7),v=weeks.get(week)||[0,0]
+ v[0]+=book-model;v[1]++;weeks.set(week,v)
+ }
+ const w=[...weeks.values()]
+ if(w.length<12||pairs.length<100)return [w.length,'Collecting data']
+ let seed=1729
+ const draws=Array.from({length:2000},()=>{
+ let sum=0,n=0
+ for(let j=0;j<w.length;j++){
+ seed=(Math.imul(1664525,seed)+1013904223)>>>0
+ const [delta,count]=w[Math.floor(seed/4294967296*w.length)]
+ sum+=delta;n+=count
+ }
+ return sum/n
+ }).sort((a,b)=>a-b)
+ return [w.length,draws[49].toFixed(digits)+' to '+draws[1949].toFixed(digits)]
+}
 function forward(q){
  $('#status').textContent='Forward test · First saved pregame forecast per event · Central time'
  if(!archive){$('#stats').innerHTML=metric('ARCHIVE','—');main.textContent=archiveError?'Archive unavailable. Select Refresh to retry.':'Loading archived forecasts…';return}
  const rows=archive.filter(r=>(!sel.value||sel.value===r.k)&&(r.k+' '+r.A+' '+r.H).toLowerCase().includes(q)).map(r=>{
  const current=data[r.k]?.games?.find(g=>g.id===r.id&&g.done&&g.t===r.t&&g.A===r.A&&g.H===r.H&&[g.x,g.y].every(Number.isFinite));return current&&!r.final?{...r,final:[current.x,current.y]}:r})
- const finals=rows.filter(r=>r.final),paired=finals.filter(r=>r.book)
- $('#stats').innerHTML=metric('SAVED',rows.length)+metric('PRICED',rows.filter(r=>r.book).length)+metric('FINAL',finals.length)+metric('PAIRED',paired.length)
+ const keys=['spread','total','market'],priced=r=>keys.some(k=>eligible(r,k))
+ const finals=rows.filter(r=>Array.isArray(r.final)&&r.final.length===2&&r.final.every(Number.isFinite)),paired=finals.filter(priced)
+ $('#stats').innerHTML=metric('SAVED',rows.length)+metric('PRICED',rows.filter(priced).length)+metric('FINAL',finals.length)+metric('PAIRED',paired.length)
  const groups=[]
  for(const k of new Set(paired.map(r=>r.k))){
  for(const key of ['spread','total','market']){
- const pairs=paired.filter(r=>r.k===k&&Number.isFinite(r[key])&&(key!=='total'||r.total>0)).map(r=>{
+ const pairs=paired.filter(r=>r.k===k&&eligible(r,key)).map(r=>{
  const [a,h]=r.final
- if(key==='spread')return [Math.abs(h-a-(r.y-r.x)),Math.abs(h-a+r.spread)]
- if(key==='total')return [Math.abs(h+a-r.y-r.x),Math.abs(h+a-r.total)]
- return [(r.p-Number(h>a))**2,(r.market-Number(h>a))**2]})
+ const [actual,model,book]=key==='spread'?[h-a,r.y-r.x,-r.spread]:key==='total'?[h+a,r.y+r.x,r.total]:[Number(h>a),r.p,r.market]
+ const loss=x=>key==='market'?(actual-x)**2:Math.abs(actual-x)
+ return [loss(model),loss(book),r.t,loss(.8*book+.2*model)]})
  if(!pairs.length)continue
  const avg=i=>pairs.reduce((s,p)=>s+p[i],0)/pairs.length,digits=key==='market'?3:2
- groups.push([k,{spread:'Margin error',total:'Total error',market:'Home win · Brier'}[key],pairs.length,avg(0).toFixed(digits),avg(1).toFixed(digits),(avg(1)-avg(0)).toFixed(digits)])
+ for(const j of [0,3])groups.push([k,j?'Blend':'Linebook',{spread:'Margin error',total:'Total error',market:'Home win · Brier'}[key],pairs.length,avg(j).toFixed(digits),avg(1).toFixed(digits),(avg(1)-avg(j)).toFixed(digits),...uncertainty(pairs.map(p=>[p[j],p[1],p[2]]),digits)])
  }}
- main.innerHTML=(archiveError?'<p>Refresh failed. Showing the last available archive.</p>':'')+'<h2>Model vs. sportsbook</h2>'+(groups.length?table(['League','Measure','Games','Model','Book','Book − model'],groups)+'<p>Lower errors are better. Positive differences favor Linebook. Margin and total use mean absolute error. Brier compares home-win probabilities after removing the book margin.</p>':'<p>Waiting for final scores with matching pregame prices. No performance estimate yet.</p>')+'<h3>Saved forecasts</h3><p>Scores show away team first. Lines use the first book in the first recorded price snapshot. Each measure uses only games with that price. Forecast accuracy does not measure betting profit.</p>'+table(['Date','League','Game','Saved CT','Forecast','Final','Source','Home line','Total','Home win','Book win'],rows.map(r=>[new Date(r.t).toLocaleDateString('en-US',{timeZone:'America/Chicago'}),r.k,r.A+' @ '+r.H,time(r.observed),num(r.x)+' – '+num(r.y),r.final?r.final.join(' – '):'Pending',r.book||'—',signed(r.spread),num(r.total),pct(r.p),r.market==null?'—':pct(r.market)]))
+ main.innerHTML=(archiveError?'<p>Refresh failed. Showing the last available archive.</p>':'')+'<h2>Model vs. sportsbook</h2>'+(groups.length?table(['League','Forecast','Measure','Games','Model','Book','Book − model','Weeks','95% range'],groups)+'<p>Lower errors are better. The experimental blend uses 80% sportsbook and 20% Linebook on the same archived games. Positive differences favor the listed forecast. A range crossing zero leaves the leader uncertain.</p><p>Each range resamples whole UTC weeks 2,000 times after 100 paired games and 12 weeks. These exploratory intervals do not adjust for testing many markets. Only valid prices saved before game time count. Margin and total use mean absolute error. Brier compares home-win probabilities after removing the book margin.</p>':'<p>Waiting for final scores with matching pregame prices. No performance estimate yet.</p>')+'<h3>Saved forecasts</h3><p>Scores show away team first. Lines use the first book in the first recorded price snapshot. Each measure uses only games with that price. Forecast accuracy does not measure betting profit.</p>'+table(['Date','League','Game','Saved CT','Forecast','Final','Source','Home line','Total','Home win','Book win'],rows.map(r=>[new Date(r.t).toLocaleDateString('en-US',{timeZone:'America/Chicago'}),r.k,r.A+' @ '+r.H,time(r.observed),num(r.x)+' – '+num(r.y),r.final?r.final.join(' – '):'Pending',r.book||'—',signed(r.spread),num(r.total),pct(r.p),r.market==null?'—':pct(r.market)]))
 }
 let study=location.hash==='#college'?'College':'Pro'
 function backtest(){
