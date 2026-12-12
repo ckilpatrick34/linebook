@@ -10,7 +10,7 @@
 <details><summary>How to read this board</summary><p>All times are Central. Schedules and available provider prices come from ESPN scoreboards, with event-level ESPN odds where available. Quotes may be delayed. Refresh checks again. Blank prices mean no quote was returned. Book prices are American odds. Home spread is shown from the home side’s perspective. Model rows use only prior days, including for games already underway. The model does not update from the in-game score.</p><p>Team scoring and points allowed adjust for opponents, home court and a 45-day recency half-life. Shrinkage toward league averages is selected on a separate earlier validation window when enough games exist. Thin samples default to six games of shrinkage. Effective games count recent matches more heavily. Soccer uses independent Poisson scores. Other leagues use a logistic approximation to score margins. No injury or starting lineup feed. Fair odds are estimates with no bookmaker margin. Model gaps are not evidence of profit.</p><p>Accuracy tests train on earlier dates and reserve the latest roughly 20% of completed events. Errors are average absolute points. Compare with league home advantage and average total. Brier measures squared home-win probability error. Lower is better. These are retrospective tests without historical bookmaker prices. Scoring rules and overtime may differ.</p></details><footer><small>LINEBOOK / PAPER RESEARCH</small><p>No bets placed. Data may be delayed or incomplete.</p></footer>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),sel=$('#sport'),search=$('#find'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),time=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}),num=x=>Number.isFinite(x)?x.toFixed(1):'—',signed=x=>Number.isFinite(x)?(x>0?'+':'')+x:'—',fair=p=>p>0&&p<1?signed(Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p)):'—',pct=p=>num(100*p)+'%',money=x=>Math.abs(x)>=100?signed(x):'—'
-let data={},page=0,busy=false,date='',historyLog={}
+let data={},page=location.hash==='#results'?3:0,busy=false,date='',historyLog={}
 try{historyLog=JSON.parse(localStorage.lbForecast||'{}')}catch{}
 const metric=(s,n)=>'<div><small>'+s+'</small><strong>'+n+'</strong></div>',table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>(x==='Model'?'<td data-model>':'<td>')+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 function game(g){
@@ -26,10 +26,33 @@ function game(g){
  if(dif.length)compare+='<p class="note">Model minus '+esc(o.book)+' · '+dif.join(' · ')+'</p>'}
  return '<article><div><small>'+esc(g.key)+' · '+time(g.t)+' CT</small><small>'+esc(pre?'Pregame':g.label)+' '+(!pre&&g.x!=null&&g.y!=null?g.x+' – '+g.y:'')+'</small></div><b>'+esc(g.A)+' @ '+esc(g.H)+'</b><p class="note">'+note+'</p>'+(rows.length?table(['Source','Home line','Total','Away ML','Home ML',...(draw?['Draw']:[])],rows):'')+compare+(pre&&b.length?'<p class="note">Feed fetched '+time(data[g.key].fetched)+' CT · '+(age>300000?'Stale snapshot · refresh':'Quote age unknown')+'</p>':'')+(pre&&!b.length?'<p class="note">No sportsbook quote available</p>':'')+'</article>'
 }
+let archive=null,archiveError=false
+async function refreshArchive(){try{const r=await fetch('/api/results');if(!r.ok)throw Error();const next=await r.json();if(!Array.isArray(next))throw Error();archive=next;archiveError=false}catch{archiveError=true}if(page===3)render()}
+function forward(q){
+ $('#status').textContent='Forward test · First saved pregame forecast per event · Central time'
+ if(!archive){$('#stats').innerHTML=metric('ARCHIVE','—');main.textContent=archiveError?'Archive unavailable. Select Refresh to retry.':'Loading archived forecasts…';return}
+ const rows=archive.filter(r=>(!sel.value||sel.value===r.k)&&(r.k+' '+r.A+' '+r.H).toLowerCase().includes(q)).map(r=>{
+ const current=data[r.k]?.games?.find(g=>g.id===r.id&&g.done&&g.t===r.t&&g.A===r.A&&g.H===r.H&&[g.x,g.y].every(Number.isFinite));return current&&!r.final?{...r,final:[current.x,current.y]}:r})
+ const finals=rows.filter(r=>r.final),paired=finals.filter(r=>r.book)
+ $('#stats').innerHTML=metric('SAVED',rows.length)+metric('PRICED',rows.filter(r=>r.book).length)+metric('FINAL',finals.length)+metric('PAIRED',paired.length)
+ const groups=[]
+ for(const k of new Set(paired.map(r=>r.k))){
+ for(const key of ['spread','total','market']){
+ const pairs=paired.filter(r=>r.k===k&&Number.isFinite(r[key])&&(key!=='total'||r.total>0)).map(r=>{
+ const [a,h]=r.final
+ if(key==='spread')return [Math.abs(h-a-(r.y-r.x)),Math.abs(h-a+r.spread)]
+ if(key==='total')return [Math.abs(h+a-r.y-r.x),Math.abs(h+a-r.total)]
+ return [(r.p-Number(h>a))**2,(r.market-Number(h>a))**2]})
+ if(!pairs.length)continue
+ const avg=i=>pairs.reduce((s,p)=>s+p[i],0)/pairs.length,digits=key==='market'?3:2
+ groups.push([k,{spread:'Margin error',total:'Total error',market:'Home win · Brier'}[key],pairs.length,avg(0).toFixed(digits),avg(1).toFixed(digits),(avg(1)-avg(0)).toFixed(digits)])
+ }}
+ main.innerHTML=(archiveError?'<p>Refresh failed. Showing the last available archive.</p>':'')+'<h2>Model vs. sportsbook</h2>'+(groups.length?table(['League','Measure','Games','Model','Book','Book − model'],groups)+'<p>Lower errors are better. Positive differences favor Linebook. Margin and total use mean absolute error. Brier compares home-win probabilities after removing the book margin.</p>':'<p>Waiting for final scores with matching pregame prices. No performance estimate yet.</p>')+'<h3>Saved forecasts</h3><p>Scores show away team first. Lines use the first book in the first recorded price snapshot. Each measure uses only games with that price. Forecast accuracy does not measure betting profit.</p>'+table(['Date','League','Game','Saved CT','Forecast','Final','Source','Home line','Total','Home win','Book win'],rows.map(r=>[new Date(r.t).toLocaleDateString('en-US',{timeZone:'America/Chicago'}),r.k,r.A+' @ '+r.H,time(r.observed),num(r.x)+' – '+num(r.y),r.final?r.final.join(' – '):'Pending',r.book||'—',signed(r.spread),num(r.total),pct(r.p),r.market==null?'—':pct(r.market)]))
+}
 function render(){
  const q=search.value.trim().toLowerCase(),keys=Object.keys(data).filter(k=>!sel.value||sel.value===k),all=keys.flatMap(k=>data[k].games||[]).filter(g=>(g.key+' '+g.A+' '+g.H).toLowerCase().includes(q)).sort((a,b)=>((a.state==='pre'?0:a.done?2:1)-(b.state==='pre'?0:b.done?2:1))||(a.t-b.t)),priced=g=>g.state==='pre'&&g.t>Date.now()&&g.books.length
  $('#stats').innerHTML=metric('GAMES',all.length)+metric('MODELED',all.filter(g=>g.f).length)+metric('PRICED',all.filter(priced).length)+metric('FINAL',all.filter(g=>g.done).length)
- document.querySelectorAll('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',page===i);b.onclick=()=>{page=i;render()}})
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',page===i);b.onclick=()=>{page=i;history.replaceState(null,'',i===3?'#results':location.pathname);render()}})
  const failed=keys.filter(k=>data[k].error).length
  $('#status').textContent=(busy?'Updating · ':'')+(failed?failed+' schedules unavailable · ':'')+'Pregame prices · Central time · Auto-refresh every 5 minutes'
  $('#view').hidden=page!==0
@@ -37,12 +60,12 @@ function render(){
  if(page===0&&view!=='all')$('#status').textContent+=' · Showing '+filtered.length+' of '+all.length
  if(page===0)main.innerHTML=filtered.map(game).join('')||(busy?'Checking leagues…':'No matching games returned.')
  if(page===1)main.innerHTML=table(['League','Games','Priced','History','Feed','Event odds','Fetched CT'],keys.filter(k=>k.toLowerCase().includes(q)).map(k=>{const d=data[k];return [k,d.games?.length??'—',d.games?.filter(priced).length??'—',d.n??'—',d.error||d.reason||(d.games?.length?d.n==null?'Model loading':d.limited?'Partial history':'Ready':d.games?'No games':'Loading'),d.source||'—',d.fetched?time(d.fetched):'—']}))
- if(page===2)main.innerHTML='<p>Average error on later games · lower is better. The baseline uses league averages. Small samples are unstable. Repeated tuning on the same time window can overstate accuracy. No sportsbook backtest yet.</p>'+table(['League','Test games','Margin','Baseline','Total','Baseline','Brier','Tuning games','Shrinkage'],keys.filter(k=>data[k].audit&&k.toLowerCase().includes(q)).map(k=>{const a=data[k].audit;return [k,a.n,...a.metrics.slice(0,4).map(num),a.metrics[4].toFixed(3),a.validation,a.ridge]}))
+ if(page===2)main.innerHTML='<p>Average error on later games · lower is better. The baseline uses league averages. Small samples are unstable. Repeated tuning on the same time window can overstate accuracy. Results compares saved pregame forecasts with sportsbook lines.</p>'+table(['League','Test games','Margin','Baseline','Total','Baseline','Brier','Tuning games','Shrinkage'],keys.filter(k=>data[k].audit&&k.toLowerCase().includes(q)).map(k=>{const a=data[k].audit;return [k,a.n,...a.metrics.slice(0,4).map(num),a.metrics[4].toFixed(3),a.validation,a.ridge]}))
  if(page===2){const testKeys=keys.filter(k=>data[k].audit&&k.toLowerCase().includes(q));if(testKeys.length){main.innerHTML+='<h3>Margin error against the baseline</h3><p>Each row shows the average points saved per game compared with a home-advantage forecast. Positive values favor the model.</p>'+testKeys.map(k=>{const a=data[k].audit,m=a.metrics,diff=m[1]-m[0],w=Math.min(49,Math.abs(diff)*12);return '<div class="bar"><span>'+esc(k)+'</span><div><i style="left:'+(diff<0?50-w:50)+'%;width:'+w+'%;background:'+(diff<0?'#a74728':'#1e7652')+'"></i></div><span>'+signed(+diff.toFixed(2))+'</span></div>'}).join('')}}
- if(page===3){const closed=Object.values(historyLog).filter(g=>g.done&&(!sel.value||sel.value===g.key)&&(g.key+' '+g.A+' '+g.H).toLowerCase().includes(q));main.innerHTML='<p>First pregame forecasts seen on this device. Return after games finish to record final scores.</p>'+table(['Game','Forecast','Final','Margin error'],closed.map(g=>[g.A+' @ '+g.H,num(g.f.x)+' – '+num(g.f.y),g.x+' – '+g.y,num(Math.abs(g.x-g.y-g.f.x+g.f.y))]))}
+ if(page===3)forward(q)
 }
 async function get(path){const r=await fetch('/api/slate'+path,{signal:AbortSignal.timeout(26000)});if(!r.ok)throw Error('Feed '+r.status);return r.json()}
-async function load(){if(busy)return;busy=true;$('#refresh').disabled=true;try{
+async function load(){if(busy)return;busy=true;refreshArchive();$('#refresh').disabled=true;try{
  const c=await get('');date=c.date;const list=Object.keys(c.catalog);data={};const selected=sel.value;sel.length=1
  for(const k of list){sel.add(new Option(k,k));data[k]={}}sel.value=selected
  const info=()=>{$('#info').textContent=date.slice(4,6)+'/'+date.slice(6)+'/'+date.slice(0,4)+' · ESPN scoreboards · '+Object.values(data).filter(d=>d.games).length+' of '+Object.keys(data).length+' schedules loaded · Checked '+time(Date.now())+' CT'};info();render()
