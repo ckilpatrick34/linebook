@@ -102,7 +102,7 @@ export default async function handler(req,res){
  let audit=null,ridge=6,validation=0
  if(prior.length>=45){
   const split=day(prior[Math.floor(prior.length*.7)].t),early=prior.filter(g=>day(g.t)<split),valid=prior.filter(g=>day(g.t)>=split)
-  if(early.length>=20&&valid.length>=12){
+  if(early.length>=20&&valid.length>=100){
    validation=valid.length
    const scores=[.5,2,6,16].map(k=>{const m=train(early,valid[0].t,soccer,k);return [sum(valid.map(g=>{const f=m(g);return Math.abs(g.y-g.x-f.y+f.x)+.5*Math.abs(g.x+g.y-f.x-f.y)})),k]})
    ridge=scores.sort((a,b)=>a[0]-b[0])[0][1]
