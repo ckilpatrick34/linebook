@@ -57,13 +57,23 @@ async function supplement(key,date,games){
  const [sport,league]=catalog[key].split('/')
  const queue=games.filter(g=>g.state==='pre'&&g.t>Date.now()).sort((a,b)=>a.t-b.t)
  if(!queue.length)return null
- const requested=queue.length;queue.splice(40);let ok=0
+ const requested=queue.length
+ for(const g of queue.splice(40))g.oddsRequest={status:'capped',requested:null,received:null,sourceTime:null}
+ let ok=0
  async function fetchBooks(){while(queue.length){const g=queue.shift()
+ const audit=g.oddsRequest={status:'failed',requested:Date.now(),received:null,sourceTime:null}
  try{
  const url='https://sports.core.api.espn.com/v2/sports/'+sport+'/leagues/'+league+'/events/'+g.id+'/competitions/'+g.cid+'/odds?limit=100'
  const r=await fetch(url,{signal:AbortSignal.timeout(2200)})
- if(!r.ok)continue
- const json=await r.json();if(!Array.isArray(json.items))continue;ok++
+ if(!r.ok){audit.status='httpError';audit.http=r.status;continue}
+ const body=await r.json().catch(error=>{if(error instanceof SyntaxError)audit.status="malformed";throw error})
+ audit.received=Date.now()
+ audit.status='malformed'
+ const json=body
+ if(!Array.isArray(json?.items))continue
+ audit.items=json.items.length
+ audit.status=audit.items?'entries':'empty'
+ ok++
  for(const item of json.items){if(!item?.provider?.name)continue
  const q=quote(item)
  if(!brand(q.book))continue
@@ -72,7 +82,9 @@ async function supplement(key,date,games){
  if(q.total<=0)q.total=null
  g.books.push(q)
  }
- }catch{}
+ }catch(error){
+  if(error?.name==='TimeoutError'||error?.name==='AbortError')audit.status='timeout'
+ }finally{audit.finished=Date.now()}
  }}
  await Promise.all(Array.from({length:5},fetchBooks));return ok+'/'+requested+' checked'
 }
@@ -87,7 +99,13 @@ export default async function handler(req,res){
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
- for(const g of games)g.books=pregame(g.books)
+ for(const g of games){
+  g.books=pregame(g.books)
+  if(!g.oddsRequest)continue
+  // Combined board and supplement coverage, never proof of execution.
+  const sides=catalog[key].startsWith('soccer/')?['home','away','draw']:['home','away']
+  g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
+ }
  cache(180);return res.json({date,now,games,source,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
