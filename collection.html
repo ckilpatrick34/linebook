@@ -7,7 +7,7 @@
 <h1>Collection audit</h1><p id="status" role="status">Loading schedule…</p>
 <div class="bar"><select id="league" aria-label="Competition"></select><label>Load results JSON <input type="file" id="upload" accept=".json"></label></div><br>
 <main hidden><section id="cards"></section>
-<aside>Planning coverage measures when forecasts became available. A missing snapshot cannot tell us whether a request failed or a book had no price. No trades or returns are inferred.</aside>
+<aside>Planning coverage measures when forecasts became available. A missing snapshot cannot tell us whether a request failed or a book had no price. Games under review stay in the saved count but are excluded from planning and scoring.</aside>
 <div class="bar"><h2 id="title">League coverage</h2><button id="toggle">Show batch schedule</button></div>
 <div class="scroll"><table id="report"></table></div>
 <footer>All times Central. The proposed first request is 15 minutes and 30 seconds before scheduled start. A conditional recheck follows 30 seconds after the decision cutoff. No requests are dispatched here. The table uses the archived start time, which may differ from an earlier schedule.</footer></main>
@@ -29,7 +29,7 @@ function render(){
  const ev=data.events.filter(filter),batches=data.batches.filter(filter)
  const count=(a,key,v)=>a.filter(e=>e[key]===v).length
  const ready=a=>count(a,'reason','ready')
- const cards=[['Ready to plan',ready(ev)+' / '+ev.length],['Initial batches',batches.length/2],['No snapshot',count(ev,'snapshot','noRecord')],['Pending cutoff',count(ev,'snapshot','pending')]]
+ const cards=[['Ready to plan',ready(ev)+' / '+ev.length],['Initial batches',batches.length/2],['Under review',count(ev,'reason','review')],['No snapshot',count(ev,'snapshot','noRecord')],['Pending cutoff',count(ev,'snapshot','pending')]]
  $('cards').replaceChildren(...cards.map(([name,v])=>{const a=document.createElement('article');a.innerHTML='<small>'+name+'</small><b>'+v+'</b>';return a}))
  $('title').textContent=detail?'Proposed batches':'League coverage'
  $('toggle').textContent=detail?'Show league coverage':'Show batch schedule'
@@ -48,5 +48,5 @@ function render(){
 $('league').onchange=render
 $('toggle').onclick=()=>{detail=!detail;render()}
 $('upload').onchange=async e=>{try{show(JSON.parse(await e.target.files[0].text()),Date.now(),'Imported results')}catch{fail()}}
-fetch('/api/results').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>show(rows,Date.now(),'Live archive')).catch(fail)
+fetch('/api/results?audit=collection').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>show(rows,Date.now(),'Live archive')).catch(fail)
 </script></html>

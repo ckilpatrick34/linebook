@@ -45,8 +45,14 @@ export default async function handler(req,res){
    }
   }
  }catch{}
+ const audit=req?.query?.audit==='collection'
  const rows=[]
  for(const r of Object.values(log)){
+  if(audit&&r.review){
+   const {k,id,t,observed}=r
+   rows.push({k,id,t,observed,review:true,screens:[]})
+   continue
+  }
   if(r.review||!(r.observed<r.t)||![r.m.x,r.m.y,r.m.p].every(Number.isFinite))continue
   const b=r.first?.now<r.t?r.first.books[0]:null
   const ml=b&&[b.home,b.away,...(r.m.draw>0?[b.draw]:[])].every(v=>Number.isFinite(v)&&Math.abs(v)>=100)
@@ -68,7 +74,8 @@ export default async function handler(req,res){
   const reportSeen=(r.teamReports||[]).some(x=>x.received>=r.observed&&x.received<=r.t-900000&&(x.away||x.home))
   const reports=(r.teamReports||[]).filter(x=>x.received>=r.observed&&x.received<=r.t-900000&&x.away&&x.home).sort((a,b)=>b.received-a.received)
   const availability=reports[0]||null
-  rows.push({reportSeen,availability,screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
+  if(audit)rows.push({k:r.k,id:r.id,t:r.t,observed:r.observed,screens})
+  else rows.push({reportSeen,availability,screens,revision:r.revision?.slice(0,8),pending:r.pending,k:r.k,id:r.id,t:r.t,observed:r.observed,A:r.A,H:r.H,x:r.m.x,y:r.m.y,p:r.m.p,market,book:b?.book,spread:b?.spread,total:b?.total,final:r.final?.length===2&&r.final.every(Number.isFinite)?r.final:null})
  }
  res.setHeader('Cache-Control','public, s-maxage=180, stale-while-revalidate=30')
  res.json(rows.sort((a,b)=>b.t-a.t))
