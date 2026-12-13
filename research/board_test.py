@@ -75,3 +75,26 @@ class TestBoard(unittest.TestCase):
         self.assertFalse(self.run_check())
         self.books[0]["markets"] = None
         self.assertFalse(self.run_check())
+
+class RefreshTest(unittest.TestCase):
+    def test_predecision_cache(self):
+        case = TestBoard()
+        case.setUp()
+        board = case.boards[1]
+        for b in board["fixtures"][0]["bookmakers"]:
+            b["last_update"] = stamp(999)
+        board["generated_at"] = stamp(999)
+        self.assertFalse(case.run_check())
+
+    def test_refresh_boundaries(self):
+        case = TestBoard()
+        case.setUp()
+        board = case.boards[1]
+        board["generated_at"] = stamp(1029.999)
+        self.assertFalse(case.run_check())
+        board["generated_at"] = stamp(1030)
+        book = board["fixtures"][0]["bookmakers"][0]
+        book["last_update"] = stamp(1000)
+        self.assertFalse(case.run_check())
+        book["last_update"] = stamp(1000.001)
+        self.assertTrue(case.run_check())

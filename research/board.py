@@ -33,6 +33,9 @@ def receipt(game, source_id, meta, body, recheck):
     generated = clock(board["generated_at"])
     if generated > seen or board["sport_key"] != "nba" or game["k"] != "NBA":
         raise ValueError("board time or league")
+    # An HTTP response at +30 can carry a cached pre-decision board.
+    if recheck and generated < target:
+        raise ValueError("board generated before recheck")
     teams = (game["H"], game["A"])
     rows = [f for f in board["fixtures"] if f["id"] == source_id or
             (f["home_team"], f["away_team"]) == teams]
@@ -60,6 +63,9 @@ def receipt(game, source_id, meta, body, recheck):
             continue
         if not target-60 <= t <= min(generated, target):
             failures[key] = "stale or future"
+            continue
+        if recheck and t <= target-30:
+            failures[key] = "no update after decision"
             continue
         sides = (b.get("markets") or {}).get("h2h") or []
         if (len(sides) != 2 or {x.get("name") for x in sides} != set(teams)
