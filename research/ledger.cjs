@@ -18,8 +18,11 @@ function open(path){
   try{const result=fn();db.exec('COMMIT');return result}
   catch(e){db.exec('ROLLBACK');throw e}
  }
+ // Only the connection that committed a reservation may finish it.
+ // A crashed worker leaves an unknown receipt, never a synthetic success.
+ const owned=new Set()
  function claim(batch,id,now,current){
-  return transaction(()=>{
+  const status=transaction(()=>{
    const {phase,target}=batch
    if(!['initial','recheck'].includes(phase)||!batch.ids.includes(id)||!Number.isSafeInteger(target)||!Number.isSafeInteger(now))throw Error('bad task')
    if(get.get(id,phase,'claim'))return 'alreadyLogged'
@@ -37,14 +40,19 @@ function open(path){
    put.run(id,phase,'claim',target,now,hash,reason)
    return reason
   })
+  if(status==='reserved')owned.add(JSON.stringify([id,batch.phase]))
+  return status
  }
  function finish(id,phase,at,reason){
-  return transaction(()=>{
+  const key=JSON.stringify([id,phase])
+  if(!owned.has(key))throw Error('not claim owner')
+  transaction(()=>{
    const row=get.get(id,phase,'claim')
    if(row?.reason!=='reserved'||!Number.isSafeInteger(at)||at<row.at||
      !['syntheticPair','feedFailure','missing','incomplete','suspended','unknown'].includes(reason))throw Error('bad result')
    put.run(id,phase,'result',row.target,at,row.fingerprint,reason)
   })
+  owned.delete(key)
  }
  return {claim,finish,history:()=>db.prepare('SELECT * FROM history ORDER BY rowid').all(),close:()=>db.close()}
 }
