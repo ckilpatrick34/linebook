@@ -1,3 +1,4 @@
+import {collegeSchedule} from './college-schedule.mjs'
 // Immutable first-observed pregame projections, latest pregame line and later finals.
 import {createHash} from 'node:crypto'
 import fs from 'node:fs'
@@ -47,10 +48,12 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  for(const d of dates){
  const batch=due.filter(r=>r.date===d)
  try{
- const extra={NCAAM:50,NCAAW:50,NCAAF:80,NCAABaseball:50}[k]
+ const extra={NCAAM:50,NCAAW:50,NCAABaseball:50}[k]
  const events=new Map()
  const utcDates=new Set([d,...batch.map(r=>new Date(r.t).toISOString().slice(0,10).replaceAll('-',''))])
- for(const dt of utcDates){
+ if(k==='NCAAF'){
+ for(const event of await collegeSchedule(d,d,read))events.set(String(event.id),event)
+ }else for(const dt of utcDates){
  const result=await read('https://site.api.espn.com/apis/site/v2/sports/'+catalog[k]+'/scoreboard?limit=400&dates='+dt+(extra?'&groups='+extra:''))
  for(const event of result.events||[])events.set(String(event.id),event)
  }

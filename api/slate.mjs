@@ -1,15 +1,19 @@
+import {collegeSchedule} from '../college-schedule.mjs'
 import {brand,pregame} from '../pregame.mjs'
 // Public scoreboard adapter. All training rows end before the requested Central day.
 const catalog={NBA:'basketball/nba',WNBA:'basketball/wnba',NCAAM:'basketball/mens-college-basketball',NCAAW:'basketball/womens-college-basketball',NFL:'football/nfl',NCAAF:'football/college-football',NHL:'hockey/nhl',MLB:'baseball/mlb',NCAABaseball:'baseball/college-baseball',MLS:'soccer/usa.1',EPL:'soccer/eng.1',LaLiga:'soccer/esp.1',SerieA:'soccer/ita.1',Bundesliga:'soccer/ger.1',Ligue1:'soccer/fra.1',Champions:'soccer/uefa.champions',Europa:'soccer/uefa.europa',LigaMX:'soccer/mex.1',NWSL:'soccer/usa.nwsl',Championship:'soccer/eng.2',Portugal:'soccer/por.1',Netherlands:'soccer/ned.1',Scotland:'soccer/sco.1',Brazil:'soccer/bra.1',Argentina:'soccer/arg.1',CFL:'football/cfl',UFL:'football/ufl',NRL:'rugby-league/3',AFL:'australian-football/afl'}
 const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'})
 const day=t=>fmt.format(new Date(t)).replaceAll('-','')
 const D=86400000
-async function feed(key,dates){
- const extra={NCAAM:50,NCAAW:50,NCAAF:80,NCAABaseball:50}[key]
- const url='https://site.api.espn.com/apis/site/v2/sports/'+catalog[key]+'/scoreboard?limit=400&dates='+dates+(extra?'&groups='+extra:'')
+async function readScoreboard(url){
  const r=await fetch(url,{signal:AbortSignal.timeout(9500)})
  if(!r.ok)throw Error('Feed '+r.status)
- const json=await r.json()
+ return r.json()
+}
+async function feed(key,dates){
+ const extra={NCAAM:50,NCAAW:50,NCAABaseball:50}[key]
+ const url='https://site.api.espn.com/apis/site/v2/sports/'+catalog[key]+'/scoreboard?limit=400&dates='+dates+(extra?'&groups='+extra:'')
+ const json=await readScoreboard(url)
  if(!Array.isArray(json.events))throw Error('Missing schedule')
  return json.events
 }
@@ -95,7 +99,10 @@ export default async function handler(req,res){
  if(!Object.hasOwn(catalog,key))return res.status(400).json({error:'Unsupported league'})
  try{
  const anchor=Date.parse(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6)+'T18:00Z')
- async function slate(){const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
+ const football=key==='NCAAF'
+ const history=req.query.history==='1'
+ const college=football?await collegeSchedule(history?day(anchor-365*D):date,date,readScoreboard):null
+ async function slate(){if(football)return college;const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
@@ -111,7 +118,10 @@ export default async function handler(req,res){
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
  async function batch(){while(ids.length){const i=ids.shift();try{for(const e of await feed(key,day(anchor-i*D)))pool.set(e.id,e)}catch{missed++}}}
- await Promise.all(Array.from({length:12},batch));const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
+ if(football){
+  for(const e of college)pool.set(e.id,e)
+ }else await Promise.all(Array.from({length:12},batch))
+ const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
  const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
  const today=(await slate()).map(parse).filter(g=>g&&day(g.t)===date)
  cache(14400)
