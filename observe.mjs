@@ -1,4 +1,5 @@
 // Immutable first-observed pregame projections, latest pregame line and later finals.
+import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const file='observations.json',log=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{},base='https://linebook-nine.vercel.app/api/slate'
@@ -6,20 +7,38 @@ async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(350
 const {catalog,date}=await read(base),queue=Object.keys(catalog),errors=[]
 let games=0,priced=0,projected=0
 async function worker(){while(queue.length){const k=queue.shift();try{
- const url=base+'?league='+encodeURIComponent(k),board=await read(url);assert.equal(board.date,date)
- const active=board.games.filter(g=>g.state==='pre'&&g.t>Date.now()+300000)
+ const url=base+'?league='+encodeURIComponent(k),board=await read(url),boardReceived=Date.now();assert.equal(board.date,date)
+ const active=board.games.filter(g=>g.state==='pre'&&g.t>boardReceived+300000)
  games+=board.games.length
+ const ids=new Set(),duplicates=new Set(),receipts=new Map()
+ for(const g of active){
+  const id=String(g.id)
+  if(ids.has(id))duplicates.add(id)
+  ids.add(id)
+ }
+ for(const g of active){
+  const q=g.oddsRequest||{}
+  const receipt={k,id:g.id,t:g.t,boardReceived,generated:board.now??null,
+   revision:process.env.GITHUB_SHA??null,duplicate:duplicates.has(String(g.id)),
+   status:q.status??'unknown',requested:q.requested??null,received:q.received??null,
+   finished:q.finished??null,http:q.http??null,complete:q.complete??null,sourceTime:null,
+   hash:createHash('sha256').update(JSON.stringify([k,board.date,board.now,g])).digest('hex')}
+  console.log('LB_RECEIPT '+JSON.stringify(receipt))
+  receipts.set(g,receipt)
+ }
  if(active.length){const hist=await read(url+'&history=1');assert.equal(hist.date,date)
- for(const g of active){const m=hist.models[g.id],now=Date.now();if(!m||g.t<=now+300000)continue
+ for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(receipt.duplicate||!m||now<boardReceived||g.t<=now+300000)continue
  assert.ok(m.x>=0&&m.y>=0&&m.p>=0&&m.p+m.draw<=1.00001)
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
  projected++;if(books.length)priced++
  log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
  const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
+ const attempts=row.receipts??=[]
+ attempts.push(receipt)
  if(books.length){
  const snapshots=row.snapshots??=[]
- if(!snapshots.some(s=>s.now===now))snapshots.push({now,books,sourceTimeVerified:false})
- row.first??={now,books};row.latest={now,books}}
+ if(!snapshots.some(s=>s.now===now))snapshots.push({now,boardReceived,books,sourceTimeVerified:false})
+ row.first??={now,boardReceived,books};row.latest={now,boardReceived,books}}
  }}
  }catch(e){errors.push(k+' collection '+e.message)}
  // Prior dates must settle even when today's projections fail.

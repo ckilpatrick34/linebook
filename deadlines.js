@@ -15,7 +15,7 @@ function planDeadlines(rows,now){
   const cutoff=r.t-900000,at=cutoff-30000
   e.at=at
   const s=r.screens?.find?.(x=>x?.min===15)
-  if(s&&Number.isSafeInteger(s.received)&&s.received>=Math.max(r.observed,cutoff-60000)&&s.received<=Math.min(now,cutoff)){
+  if(s&&Number.isSafeInteger(s.received)&&r.observed<=Math.min(now,cutoff)&&s.received>=cutoff-60000&&s.received<=Math.min(now,cutoff)){
    e.snapshot=s.brands>=3?'threePlus':s.brands>0?'few':'incomplete'
   }else if(now<cutoff)e.snapshot='pending'
   else if(s&&s.received===null)e.snapshot='noRecord'
