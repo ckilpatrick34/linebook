@@ -2,6 +2,7 @@
 //   node research/leagues.mjs fetch          download finished games since 2024-08-01, then closing moneylines (slow, cached)
 //   node research/leagues.mjs [file ...]     score one or more versions of slate.mjs on games from 2025-08-01 on
 // Lower Brier is better. Soccer uses three-way Brier halved. Only checked-out code is run; downloads are JSON data.
+import {footballHistory, footballDay, cacheFile} from "./football-history.mjs";
 import fs from "node:fs";
 import os from "node:os";
 const dir = os.homedir() + "/.cache/linebook-replays/leagues/",
@@ -38,7 +39,17 @@ if (process.argv[2] === "fetch") {
     );
   };
   for (const [key, path] of Object.entries(catalog)) {
-    const file = dir + key + ".json",
+    if (key === "NCAAF") {
+      // Rebuild into a separate file. A daily cache can be incomplete even when sorted.
+      const last = footballDay(Date.now() - 2 * D).replaceAll("-", "");
+      const games = await footballHistory("20240801", last, get);
+      const target = dir + cacheFile(key), temp = target + "." + process.pid;
+      fs.writeFileSync(temp, JSON.stringify(games));
+      fs.renameSync(temp, target);
+      console.log(key, games.length, "games, unpriced");
+      continue;
+    }
+    const file = dir + cacheFile(key),
       old = fs.existsSync(file) ? JSON.parse(text(file)) : [],
       games = new Map(old.map((g) => [g.id, g])),
       days = [];
@@ -51,7 +62,7 @@ if (process.argv[2] === "fetch") {
       t += D
     )
       days.push(day(t).replaceAll("-", ""));
-    const extra = { NCAAM: 50, NCAAW: 50, NCAAF: 80, NCAABaseball: 50 }[key];
+    const extra = { NCAAM: 50, NCAAW: 50, NCAABaseball: 50 }[key];
     await pool(days, 8, async (d) => {
       const j = await get(
         "https://site.api.espn.com/apis/site/v2/sports/" +
@@ -169,8 +180,8 @@ if (process.argv[2] === "fetch") {
     "market",
   );
   for (const key of Object.keys(catalog)) {
-    if (!fs.existsSync(dir + key + ".json")) continue;
-    const games = JSON.parse(text(dir + key + ".json")),
+    if (!fs.existsSync(dir + cacheFile(key))) continue;
+    const games = JSON.parse(text(dir + cacheFile(key))),
       soccer = catalog[key].startsWith("soccer"),
       rows = fits.map(() => []);
     fits.forEach(([fit, win], v) => {
@@ -188,7 +199,14 @@ if (process.argv[2] === "fetch") {
           games.slice(lo, i).filter((g) => g.t >= t - 35 * D).length < 20
         )
           continue;
-        const model = fit(games.slice(lo, i), t, soccer);
+        // Use the earliest Central day in this UTC bucket to purge the prior day.
+        const history = games.slice(lo, i);
+        if (key === "NCAAF") {
+          const purge = footballDay(t - D);
+          while (history.length && footballDay(history.at(-1).t) >= purge) history.pop();
+        }
+        if (key === "NCAAF" && history.filter(g => g.t >= t-35*D).length < 20) continue;
+        const model = fit(history, t, soccer);
         for (const g of games.slice(i, j)) {
           const m = model(g),
             mg = g.y - g.x,
