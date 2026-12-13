@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linebook · Collection audit</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px clamp(16px,5vw,64px);max-width:1170px;background:#f5f5ed;color:#15372e;font:16px/1.5 system-ui}header,.bar,section{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #cbd4c9}strong{font-size:22px;letter-spacing:-1px}small,th{font:600 12px monospace;letter-spacing:.6px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-2px;margin:32px 0 8px}p{margin:8px 0 20px;max-width:780px}article{background:white;padding:20px;flex:1 1 170px;border-radius:15px;border:1px solid #d6ded3}article:first-child{background:#163c32;color:#e0ffbb}b{display:block;font-size:32px;letter-spacing:-1px}button,select,label{background:#fff;color:inherit;font:600 14px system-ui;padding:10px 14px;border:1px solid #bcc9bd;border-radius:10px;cursor:pointer}label,button:hover{background:#d8f3b9}input{max-width:185px}aside{border-left:4px solid #c58233;padding:10px 16px;margin:18px 0;background:#fff5df}div.scroll{overflow:auto;border-radius:12px;background:white}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:12px 16px;border-bottom:1px solid #e5eae3}td:first-child,th:first-child{text-align:left}th{background:#e2e9df}footer{font-size:14px;margin:20px 0}h2{letter-spacing:-.7px}#status{font-size:14px}
+</style>
+<header><strong>Linebook / Research</strong><small>Winner markets · Dry run</small></header>
+<h1>Collection audit</h1><p id="status" role="status">Loading schedule…</p>
+<div class="bar"><select id="league" aria-label="Competition"></select><label>Load results JSON <input type="file" id="upload" accept=".json"></label></div><br>
+<main hidden><section id="cards"></section>
+<aside>Planning coverage measures when forecasts became available. A missing snapshot cannot tell us whether a request failed or a book had no price. No trades or returns are inferred.</aside>
+<div class="bar"><h2 id="title">League coverage</h2><button id="toggle">Show batch schedule</button></div>
+<div class="scroll"><table id="report"></table></div>
+<footer>All times Central. The proposed first request is 15 minutes and 30 seconds before scheduled start. A conditional recheck follows 30 seconds after the decision cutoff. No requests are dispatched here. The table uses the archived start time, which may differ from an earlier schedule.</footer></main>
+<script src="deadlines.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+let data,detail=false
+function show(rows,clock,label){
+ if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r||typeof r.k!=='string'||!Array.isArray(r.screens)))throw Error()
+ data=planDeadlines(rows,clock)
+ $('league').replaceChildren(new Option('All competitions',''),...[...new Set(data.events.map(e=>e.k))].sort().map(k=>new Option(k,k)))
+ $('status').textContent=label+' · '+new Date(clock).toLocaleString('en-US',{timeZone:'America/Chicago'})+' CT'
+ document.querySelector('main').hidden=false
+ render()
+}
+function fail(){document.querySelector('main').hidden=true;$('status').textContent='Results unavailable or invalid. Load a Linebook results JSON export to retry.'}
+function render(){
+ const filter=e=>!$('league').value||e.k===$('league').value
+ const ev=data.events.filter(filter),batches=data.batches.filter(filter)
+ const count=(a,key,v)=>a.filter(e=>e[key]===v).length
+ const ready=a=>count(a,'reason','ready')
+ const cards=[['Ready to plan',ready(ev)+' / '+ev.length],['Initial batches',batches.length/2],['No snapshot',count(ev,'snapshot','noRecord')],['Pending cutoff',count(ev,'snapshot','pending')]]
+ $('cards').replaceChildren(...cards.map(([name,v])=>{const a=document.createElement('article');a.innerHTML='<small>'+name+'</small><b>'+v+'</b>';return a}))
+ $('title').textContent=detail?'Proposed batches':'League coverage'
+ $('toggle').textContent=detail?'Show league coverage':'Show batch schedule'
+ const report=$('report');report.replaceChildren()
+ function line(values,tag='td'){const tr=report.insertRow();for(const v of values){const cell=document.createElement(tag);cell.textContent=v;tr.append(cell)}}
+ if(detail){
+ line(['Date and time CT','League','Phase','Events'],'th')
+ for(const b of batches)line([new Date(b.target).toLocaleString('en-US',{timeZone:'America/Chicago'}),b.k,b.phase,b.ids.length])
+ }else{
+ line(['League','Saved','Ready','Late','Review / other','No snapshot','Pending'],'th')
+ for(const k of [...new Set(ev.map(e=>e.k))].sort()){
+ const a=ev.filter(e=>e.k===k),late=count(a,'reason','late')
+ line([k,a.length,ready(a),late,a.length-ready(a)-late,count(a,'snapshot','noRecord'),count(a,'snapshot','pending')])
+ }}
+}
+$('league').onchange=render
+$('toggle').onclick=()=>{detail=!detail;render()}
+$('upload').onchange=async e=>{try{show(JSON.parse(await e.target.files[0].text()),Date.now(),'Imported results')}catch{fail()}}
+fetch('/api/results').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>show(rows,Date.now(),'Live archive')).catch(fail)
+</script></html>
