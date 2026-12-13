@@ -1,3 +1,4 @@
+import {brand,pregame} from '../pregame.mjs'
 import fs from 'node:fs'
 import {isDeepStrictEqual as equal} from 'node:util'
 
@@ -62,10 +63,10 @@ export default async function handler(req,res){
    const cutoff=r.t-min*60000
    const s=samples.filter(s=>s.now<=cutoff&&cutoff-s.now<=60000).sort((a,b)=>b.now-a.now)[0]
    const brands=new Map()
-   for(const q of s?.books||[]){
+   for(const q of pregame(s?.books||[],r.m.draw>0?['home','away','draw']:['home','away'])){
     const prices=[q.home,q.away,...(r.m.draw>0?[q.draw]:[])]
     if(!q.book||q.book==='Unspecified'||!prices.every(v=>Number.isFinite(v)&&Math.abs(v)>=100))continue
-    const key=q.book.toLowerCase().split(' (')[0].trim()
+    const key=brand(q.book)
     brands.set(key,implied(q.home)/prices.map(implied).reduce((a,b)=>a+b,0))
    }
    const p=[...brands.values()].sort((a,b)=>a-b),n=p.length

@@ -1,3 +1,4 @@
+import {brand,pregame} from '../pregame.mjs'
 // Public scoreboard adapter. All training rows end before the requested Central day.
 const catalog={NBA:'basketball/nba',WNBA:'basketball/wnba',NCAAM:'basketball/mens-college-basketball',NCAAW:'basketball/womens-college-basketball',NFL:'football/nfl',NCAAF:'football/college-football',NHL:'hockey/nhl',MLB:'baseball/mlb',NCAABaseball:'baseball/college-baseball',MLS:'soccer/usa.1',EPL:'soccer/eng.1',LaLiga:'soccer/esp.1',SerieA:'soccer/ita.1',Bundesliga:'soccer/ger.1',Ligue1:'soccer/fra.1',Champions:'soccer/uefa.champions',Europa:'soccer/uefa.europa',LigaMX:'soccer/mex.1',NWSL:'soccer/usa.nwsl',Championship:'soccer/eng.2',Portugal:'soccer/por.1',Netherlands:'soccer/ned.1',Scotland:'soccer/sco.1',Brazil:'soccer/bra.1',Argentina:'soccer/arg.1',CFL:'football/cfl',UFL:'football/ufl',NRL:'rugby-league/3',AFL:'australian-football/afl'}
 const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'})
@@ -56,7 +57,7 @@ async function supplement(key,date,games){
  const [sport,league]=catalog[key].split('/')
  const queue=games.filter(g=>g.state==='pre'&&g.t>Date.now()).sort((a,b)=>a.t-b.t)
  if(!queue.length)return null
- const requested=queue.length;queue.splice(40);let count=0,ok=0
+ const requested=queue.length;queue.splice(40);let ok=0
  async function fetchBooks(){while(queue.length){const g=queue.shift()
  try{
  const url='https://sports.core.api.espn.com/v2/sports/'+sport+'/leagues/'+league+'/events/'+g.id+'/competitions/'+g.cid+'/odds?limit=100'
@@ -65,15 +66,15 @@ async function supplement(key,date,games){
  const json=await r.json();if(!Array.isArray(json.items))continue;ok++
  for(const item of json.items){if(!item?.provider?.name)continue
  const q=quote(item)
- if(g.books.some(o=>o.book.toLowerCase()===q.book.toLowerCase())||/consensus|average|open|predictor/i.test(q.book))continue
+ if(!brand(q.book))continue
  if(!q.spread&&!q.total&&!(Math.abs(q.home)>=100&&Math.abs(q.away)>=100))continue
  if(q.spread===0&&!q.line)q.spread=null
  if(q.total<=0)q.total=null
- g.books.push(q);count++
+ g.books.push(q)
  }
  }catch{}
  }}
- await Promise.all(Array.from({length:5},fetchBooks));return count+' more lines · '+ok+'/'+requested+' checked'
+ await Promise.all(Array.from({length:5},fetchBooks));return ok+'/'+requested+' checked'
 }
 export default async function handler(req,res){
  const key=req.query.league,now=Date.now(),date=day(now)
@@ -86,6 +87,7 @@ export default async function handler(req,res){
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
+ for(const g of games)g.books=pregame(g.books)
  cache(180);return res.json({date,now,games,source,limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
