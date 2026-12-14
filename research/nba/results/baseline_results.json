@@ -1,0 +1,5843 @@
+{
+ "eval_from": "2021-22",
+ "n_eval": 6975,
+ "missing_predictions": {
+  "market": 0,
+  "linebook": 0,
+  "elo": 0,
+  "mov_elo": 0,
+  "blend_linebook": 0,
+  "blend_mov_elo": 0
+ },
+ "seasons": {
+  "all": {
+   "market": {
+    "n": 6975,
+    "brier": 0.2052869526987519,
+    "log_loss": 0.5962294430307666,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 6975,
+    "brier": 0.21811218592518208,
+    "log_loss": 0.6263587806463077,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.01282523322643013,
+    "brier_diff_lo": 0.010530106796312255,
+    "brier_diff_hi": 0.015115283209542708,
+    "brier_diff_cluster_lo": 0.01059090541550613,
+    "brier_diff_cluster_hi": 0.015184663964496905,
+    "logloss_diff": 0.030129337615541048,
+    "logloss_diff_lo": 0.02470309765834332,
+    "logloss_diff_hi": 0.03559301319158959,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 6975,
+    "brier": 0.22388909169358398,
+    "log_loss": 0.6395888553093465,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.018602138994832082,
+    "brier_diff_lo": 0.015758378286428433,
+    "brier_diff_hi": 0.021464372139660643,
+    "brier_diff_cluster_lo": 0.01591768666749255,
+    "brier_diff_cluster_hi": 0.021411503312808108,
+    "logloss_diff": 0.04335941227857982,
+    "logloss_diff_lo": 0.03687435588587852,
+    "logloss_diff_hi": 0.0498282802062803,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 6975,
+    "brier": 0.2218890305120761,
+    "log_loss": 0.6356568613427408,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.016602077813324217,
+    "brier_diff_lo": 0.013879648506780683,
+    "brier_diff_hi": 0.01936774007407524,
+    "brier_diff_cluster_lo": 0.014096999184008654,
+    "brier_diff_cluster_hi": 0.019293063009829164,
+    "logloss_diff": 0.039427418311974195,
+    "logloss_diff_lo": 0.033070711171119926,
+    "logloss_diff_hi": 0.045718967698392836,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 6975,
+    "brier": 0.20880472654249488,
+    "log_loss": 0.6048639473247337,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.003517773843742977,
+    "brier_diff_lo": 0.002379509554535638,
+    "brier_diff_hi": 0.00465143667312729,
+    "brier_diff_cluster_lo": 0.0024244132299235284,
+    "brier_diff_cluster_hi": 0.00465300846559851,
+    "logloss_diff": 0.00863450429396711,
+    "logloss_diff_lo": 0.005872326230676449,
+    "logloss_diff_hi": 0.011318825822456899,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 6975,
+    "brier": 0.21005712694296563,
+    "log_loss": 0.6073607605713239,
+    "brier_close": 0.2052869526987519,
+    "log_loss_close": 0.5962294430307666,
+    "brier_diff": 0.004770174244213712,
+    "brier_diff_lo": 0.0034229300160876015,
+    "brier_diff_hi": 0.006095758417605245,
+    "brier_diff_cluster_lo": 0.003550780417741615,
+    "brier_diff_cluster_hi": 0.006072749839981549,
+    "logloss_diff": 0.011131317540557286,
+    "logloss_diff_lo": 0.008035152220580441,
+    "logloss_diff_hi": 0.014135055601279969,
+    "leak_flags": []
+   }
+  },
+  "2021-22": {
+   "market": {
+    "n": 1323,
+    "brier": 0.20967965707565742,
+    "log_loss": 0.6068360691461384,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 1323,
+    "brier": 0.22285163358469084,
+    "log_loss": 0.6373646714642761,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.0131719765090334,
+    "brier_diff_lo": 0.008180664039224864,
+    "brier_diff_hi": 0.018089514032166697,
+    "brier_diff_cluster_lo": 0.007783905310391524,
+    "brier_diff_cluster_hi": 0.01865957871222966,
+    "logloss_diff": 0.03052860231813757,
+    "logloss_diff_lo": 0.0192130257648723,
+    "logloss_diff_hi": 0.04167069955138582,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 1323,
+    "brier": 0.22920604041113332,
+    "log_loss": 0.6523978030493622,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.019526383335475895,
+    "brier_diff_lo": 0.013465465642323978,
+    "brier_diff_hi": 0.02597577989046518,
+    "brier_diff_cluster_lo": 0.013170901693220487,
+    "brier_diff_cluster_hi": 0.025940046672398583,
+    "logloss_diff": 0.04556173390322372,
+    "logloss_diff_lo": 0.03172853862630517,
+    "logloss_diff_hi": 0.06011613800994823,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 1323,
+    "brier": 0.22718454418628192,
+    "log_loss": 0.6491605191226046,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.017504887110624503,
+    "brier_diff_lo": 0.011797615442089323,
+    "brier_diff_hi": 0.023557443025772146,
+    "brier_diff_cluster_lo": 0.011597140839715794,
+    "brier_diff_cluster_hi": 0.023640623877703482,
+    "logloss_diff": 0.042324449976466005,
+    "logloss_diff_lo": 0.02881779721783476,
+    "logloss_diff_hi": 0.05636139966778546,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 1323,
+    "brier": 0.21365133897578178,
+    "log_loss": 0.6166695998311188,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.0039716819001243565,
+    "brier_diff_lo": 0.0015405728317980612,
+    "brier_diff_hi": 0.006396383418651844,
+    "brier_diff_cluster_lo": 0.0013805792586067743,
+    "brier_diff_cluster_hi": 0.006581400625608116,
+    "logloss_diff": 0.00983353068498028,
+    "logloss_diff_lo": 0.0039460721783828034,
+    "logloss_diff_hi": 0.015571637093536534,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 1323,
+    "brier": 0.2151789787033208,
+    "log_loss": 0.6201875825194318,
+    "brier_close": 0.20967965707565742,
+    "log_loss_close": 0.6068360691461384,
+    "brier_diff": 0.005499321627663372,
+    "brier_diff_lo": 0.002652516271407247,
+    "brier_diff_hi": 0.008421840826410126,
+    "brier_diff_cluster_lo": 0.002639013989383671,
+    "brier_diff_cluster_hi": 0.008465387868976814,
+    "logloss_diff": 0.013351513373293402,
+    "logloss_diff_lo": 0.0069990458053786975,
+    "logloss_diff_hi": 0.020007798619679107,
+    "leak_flags": []
+   }
+  },
+  "2022-23": {
+   "market": {
+    "n": 1320,
+    "brier": 0.21775321419038263,
+    "log_loss": 0.626373811483099,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 1320,
+    "brier": 0.2281488640474502,
+    "log_loss": 0.6479500957218178,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.010395649857067573,
+    "brier_diff_lo": 0.004658594907658531,
+    "brier_diff_hi": 0.01617356714053966,
+    "brier_diff_cluster_lo": 0.004694844769619859,
+    "brier_diff_cluster_hi": 0.01588059713688189,
+    "logloss_diff": 0.021576284238718907,
+    "logloss_diff_lo": 0.008407132034227589,
+    "logloss_diff_hi": 0.03479127945507202,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 1320,
+    "brier": 0.23057909974074037,
+    "log_loss": 0.6553455668388322,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.012825885550357762,
+    "brier_diff_lo": 0.006405048013213447,
+    "brier_diff_hi": 0.019396540042158468,
+    "brier_diff_cluster_lo": 0.006369710943385305,
+    "brier_diff_cluster_hi": 0.019144845759952706,
+    "logloss_diff": 0.0289717553557332,
+    "logloss_diff_lo": 0.014446934945688873,
+    "logloss_diff_hi": 0.043785146701361605,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 1320,
+    "brier": 0.23062504285506338,
+    "log_loss": 0.6556240892407572,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.012871828664680755,
+    "brier_diff_lo": 0.0066451602515820475,
+    "brier_diff_hi": 0.019380782820588544,
+    "brier_diff_cluster_lo": 0.006654451362659364,
+    "brier_diff_cluster_hi": 0.018853767154479444,
+    "logloss_diff": 0.029250277757658236,
+    "logloss_diff_lo": 0.01503870483012808,
+    "logloss_diff_hi": 0.044073872401186646,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 1320,
+    "brier": 0.21968142068628133,
+    "log_loss": 0.6296932877384098,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.0019282064958987104,
+    "brier_diff_lo": -0.0009060073358787773,
+    "brier_diff_hi": 0.004761263303915383,
+    "brier_diff_cluster_lo": -0.0008411321190347147,
+    "brier_diff_cluster_hi": 0.0046498831824016654,
+    "logloss_diff": 0.0033194762553108827,
+    "logloss_diff_lo": -0.0034777381651836907,
+    "logloss_diff_hi": 0.010026329579249472,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 1320,
+    "brier": 0.22042816545621283,
+    "log_loss": 0.6320038361639365,
+    "brier_close": 0.21775321419038263,
+    "log_loss_close": 0.626373811483099,
+    "brier_diff": 0.0026749512658302073,
+    "brier_diff_lo": -0.0004012568660826634,
+    "brier_diff_hi": 0.0058963946120094085,
+    "brier_diff_cluster_lo": -0.00027323242466099586,
+    "brier_diff_cluster_hi": 0.0055620217267681425,
+    "logloss_diff": 0.0056300246808375295,
+    "logloss_diff_lo": -0.00131300973511694,
+    "logloss_diff_hi": 0.01283746671619114,
+    "leak_flags": []
+   }
+  },
+  "2023-24": {
+   "market": {
+    "n": 1319,
+    "brier": 0.19967799421298388,
+    "log_loss": 0.5839028050865566,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 1319,
+    "brier": 0.21389550903976445,
+    "log_loss": 0.6161998730054628,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.0142175148267806,
+    "brier_diff_lo": 0.009402830082257375,
+    "brier_diff_hi": 0.01899574760873419,
+    "brier_diff_cluster_lo": 0.009243530714031464,
+    "brier_diff_cluster_hi": 0.01930962608055338,
+    "logloss_diff": 0.03229706791890611,
+    "logloss_diff_lo": 0.02105599402638323,
+    "logloss_diff_hi": 0.04346026400473904,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 1319,
+    "brier": 0.21941270462354986,
+    "log_loss": 0.6271799001574205,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.019734710410566004,
+    "brier_diff_lo": 0.014152384502350271,
+    "brier_diff_hi": 0.02564294336834592,
+    "brier_diff_cluster_lo": 0.014124206840955524,
+    "brier_diff_cluster_hi": 0.0255455101939425,
+    "logloss_diff": 0.04327709507086391,
+    "logloss_diff_lo": 0.030436699581203715,
+    "logloss_diff_hi": 0.05694857776925366,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 1319,
+    "brier": 0.21816174398899837,
+    "log_loss": 0.625028820133776,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.01848374977601453,
+    "brier_diff_lo": 0.013150473557838589,
+    "brier_diff_hi": 0.02427577185397917,
+    "brier_diff_cluster_lo": 0.012736528059737842,
+    "brier_diff_cluster_hi": 0.024124783488166924,
+    "logloss_diff": 0.041126015047219446,
+    "logloss_diff_lo": 0.02881227891261944,
+    "logloss_diff_hi": 0.05467313553923163,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 1319,
+    "brier": 0.2043191253454221,
+    "log_loss": 0.5946507782375943,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.004641131132438255,
+    "brier_diff_lo": 0.0022850253481008975,
+    "brier_diff_hi": 0.0069794069292929565,
+    "brier_diff_cluster_lo": 0.0022082820526515153,
+    "brier_diff_cluster_hi": 0.007052914405332926,
+    "logloss_diff": 0.010747973151037543,
+    "logloss_diff_lo": 0.004905580261603785,
+    "logloss_diff_hi": 0.016456210939118896,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 1319,
+    "brier": 0.2059107279114126,
+    "log_loss": 0.5972963093484636,
+    "brier_close": 0.19967799421298388,
+    "log_loss_close": 0.5839028050865566,
+    "brier_diff": 0.006232733698428734,
+    "brier_diff_lo": 0.0036211494397882594,
+    "brier_diff_hi": 0.009029875840087284,
+    "brier_diff_cluster_lo": 0.003467381631734985,
+    "brier_diff_cluster_hi": 0.008937060653725208,
+    "logloss_diff": 0.013393504261906946,
+    "logloss_diff_lo": 0.007472020788817862,
+    "logloss_diff_hi": 0.01980554604467321,
+    "leak_flags": []
+   }
+  },
+  "2024-25": {
+   "market": {
+    "n": 1321,
+    "brier": 0.20105084812736998,
+    "log_loss": 0.5856518038737997,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 1321,
+    "brier": 0.2135335617300001,
+    "log_loss": 0.6154394172773918,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.012482713602630096,
+    "brier_diff_lo": 0.0074839459706690144,
+    "brier_diff_hi": 0.0174414590706872,
+    "brier_diff_cluster_lo": 0.007356749050433652,
+    "brier_diff_cluster_hi": 0.017508769522624267,
+    "logloss_diff": 0.029787613403592157,
+    "logloss_diff_lo": 0.01821421839941037,
+    "logloss_diff_hi": 0.041235955575432574,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 1321,
+    "brier": 0.22067473266793566,
+    "log_loss": 0.6311449982464296,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.019623884540565673,
+    "brier_diff_lo": 0.013380240736877765,
+    "brier_diff_hi": 0.026056996065752146,
+    "brier_diff_cluster_lo": 0.012863912211997645,
+    "brier_diff_cluster_hi": 0.026151082252726367,
+    "logloss_diff": 0.04549319437262986,
+    "logloss_diff_lo": 0.03146267786407187,
+    "logloss_diff_hi": 0.06027173746616309,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 1321,
+    "brier": 0.21847779216943644,
+    "log_loss": 0.626675712833523,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.017426944042066503,
+    "brier_diff_lo": 0.011394963275617884,
+    "brier_diff_hi": 0.023661234592920483,
+    "brier_diff_cluster_lo": 0.011274569806771986,
+    "brier_diff_cluster_hi": 0.02364271636168446,
+    "logloss_diff": 0.04102390895972328,
+    "logloss_diff_lo": 0.02734152246381989,
+    "logloss_diff_hi": 0.05548118313966944,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 1321,
+    "brier": 0.20441040350805337,
+    "log_loss": 0.594727635968721,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.0033595553806833644,
+    "brier_diff_lo": 0.0008731824415570176,
+    "brier_diff_hi": 0.005796187281840893,
+    "brier_diff_cluster_lo": 0.0008738272884502449,
+    "brier_diff_cluster_hi": 0.005802884765464342,
+    "logloss_diff": 0.00907583209492132,
+    "logloss_diff_lo": 0.0030494882814569866,
+    "logloss_diff_hi": 0.014965103523053209,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 1321,
+    "brier": 0.20599000363507144,
+    "log_loss": 0.5971981340627054,
+    "brier_close": 0.20105084812736998,
+    "log_loss_close": 0.5856518038737997,
+    "brier_diff": 0.004939155507701512,
+    "brier_diff_lo": 0.001958980027006627,
+    "brier_diff_hi": 0.007978748086109435,
+    "brier_diff_cluster_lo": 0.0019079457888556283,
+    "brier_diff_cluster_hi": 0.007940965619745678,
+    "logloss_diff": 0.01154633018890572,
+    "logloss_diff_lo": 0.004816998537072452,
+    "logloss_diff_hi": 0.0184297788095722,
+    "leak_flags": []
+   }
+  },
+  "2025-26": {
+   "market": {
+    "n": 1322,
+    "brier": 0.19736970883657076,
+    "log_loss": 0.5766525923092372,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 1322,
+    "brier": 0.20846581824759922,
+    "log_loss": 0.6048758614355986,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.011096109411028395,
+    "brier_diff_lo": 0.005930938442216956,
+    "brier_diff_hi": 0.01598165206986457,
+    "brier_diff_cluster_lo": 0.0060435890818012605,
+    "brier_diff_cluster_hi": 0.0160347604559542,
+    "logloss_diff": 0.028223269126361427,
+    "logloss_diff_lo": 0.016477884032397916,
+    "logloss_diff_hi": 0.039418952237534624,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 1322,
+    "brier": 0.21592242790941307,
+    "log_loss": 0.6230330251610573,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.01855271907284229,
+    "brier_diff_lo": 0.011877481854222787,
+    "brier_diff_hi": 0.025037162735156677,
+    "brier_diff_cluster_lo": 0.01220660204864827,
+    "brier_diff_cluster_hi": 0.024720354046409067,
+    "logloss_diff": 0.04638043285182009,
+    "logloss_diff_lo": 0.03102242887805091,
+    "logloss_diff_hi": 0.061078169465365297,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 1322,
+    "brier": 0.21098745214029097,
+    "log_loss": 0.6122046350379304,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.013617743303720184,
+    "brier_diff_lo": 0.007699341358906347,
+    "brier_diff_hi": 0.019808460823213022,
+    "brier_diff_cluster_lo": 0.007867303364824321,
+    "brier_diff_cluster_hi": 0.019190054113528802,
+    "logloss_diff": 0.03555204272869325,
+    "logloss_diff_lo": 0.021633993029458187,
+    "logloss_diff_hi": 0.04987872523913323,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 1322,
+    "brier": 0.20002173905487514,
+    "log_loss": 0.5848867744368415,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.0026520302183043708,
+    "brier_diff_lo": 8.015504649693545e-05,
+    "brier_diff_hi": 0.005064516722856521,
+    "brier_diff_cluster_lo": 0.00019386282634698497,
+    "brier_diff_cluster_hi": 0.005082956124584122,
+    "logloss_diff": 0.008234182127604333,
+    "logloss_diff_lo": 0.0021176993054695145,
+    "logloss_diff_hi": 0.014007147943739676,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 1322,
+    "brier": 0.20043246428471514,
+    "log_loss": 0.585320365786592,
+    "brier_close": 0.19736970883657076,
+    "log_loss_close": 0.5766525923092372,
+    "brier_diff": 0.003062755448144377,
+    "brier_diff_lo": 6.619247520966897e-05,
+    "brier_diff_hi": 0.006140976154475531,
+    "brier_diff_cluster_lo": 0.0001885678731447284,
+    "brier_diff_cluster_hi": 0.00583382252299439,
+    "logloss_diff": 0.00866777347735485,
+    "logloss_diff_lo": 0.0017879749433851767,
+    "logloss_diff_hi": 0.015732956294333817,
+    "leak_flags": []
+   }
+  },
+  "2026-27": {
+   "market": {
+    "n": 370,
+    "brier": 0.20851315190882905,
+    "log_loss": 0.6024169044386393,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 370,
+    "brier": 0.2312039509752947,
+    "log_loss": 0.6619349101958328,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.0226907990664656,
+    "brier_diff_lo": 0.0099321050286614,
+    "brier_diff_hi": 0.03573984153514319,
+    "brier_diff_cluster_lo": 0.011756014357538836,
+    "brier_diff_cluster_hi": 0.03380274875595268,
+    "logloss_diff": 0.059518005757193626,
+    "logloss_diff_lo": 0.025826798092777808,
+    "logloss_diff_hi": 0.09417446018934016,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 370,
+    "brier": 0.23690887159997934,
+    "log_loss": 0.6711117131541574,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.028395719691150293,
+    "brier_diff_lo": 0.016005597912528185,
+    "brier_diff_hi": 0.040780855424532976,
+    "brier_diff_cluster_lo": 0.017238803348725688,
+    "brier_diff_cluster_hi": 0.03927938922034986,
+    "logloss_diff": 0.0686948087155182,
+    "logloss_diff_lo": 0.038892040501662443,
+    "logloss_diff_hi": 0.09899194365798396,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 370,
+    "brier": 0.23620503726437103,
+    "log_loss": 0.6698845549700913,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.027691885355541904,
+    "brier_diff_lo": 0.015157044668166763,
+    "brier_diff_hi": 0.0402435757709807,
+    "brier_diff_cluster_lo": 0.016420708407875836,
+    "brier_diff_cluster_hi": 0.03922507534687453,
+    "logloss_diff": 0.06746765053145208,
+    "logloss_diff_lo": 0.03703572626968752,
+    "logloss_diff_hi": 0.0982684601002606,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 370,
+    "brier": 0.2157323309939352,
+    "log_loss": 0.6180462507653388,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.007219179085106168,
+    "brier_diff_lo": 0.0008090008707114718,
+    "brier_diff_hi": 0.013611674951987101,
+    "brier_diff_cluster_lo": 0.0018147530523042253,
+    "brier_diff_cluster_hi": 0.012694129488639808,
+    "logloss_diff": 0.015629346326699517,
+    "logloss_diff_lo": 0.000809617240385442,
+    "logloss_diff_hi": 0.03065445866518087,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 370,
+    "brier": 0.2184344067540941,
+    "log_loss": 0.6244918348055353,
+    "brier_close": 0.20851315190882905,
+    "log_loss_close": 0.6024169044386393,
+    "brier_diff": 0.009921254845265005,
+    "brier_diff_lo": 0.0035153117542622583,
+    "brier_diff_hi": 0.016089265135336123,
+    "brier_diff_cluster_lo": 0.004125362223027182,
+    "brier_diff_cluster_hi": 0.015718847083812576,
+    "logloss_diff": 0.02207493036689605,
+    "logloss_diff_lo": 0.0077550004556082176,
+    "logloss_diff_hi": 0.0361097271510022,
+    "leak_flags": []
+   }
+  }
+ },
+ "calibration": {
+  "market": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 29,
+    "mean_pred": 0.0852,
+    "home_win_rate": 0.0
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 300,
+    "mean_pred": 0.1576,
+    "home_win_rate": 0.1433
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 523,
+    "mean_pred": 0.2546,
+    "home_win_rate": 0.2314
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 794,
+    "mean_pred": 0.3541,
+    "home_win_rate": 0.3539
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 981,
+    "mean_pred": 0.4477,
+    "home_win_rate": 0.4373
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1184,
+    "mean_pred": 0.5518,
+    "home_win_rate": 0.5633
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1210,
+    "mean_pred": 0.6478,
+    "home_win_rate": 0.6322
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 1090,
+    "mean_pred": 0.7473,
+    "home_win_rate": 0.7495
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 767,
+    "mean_pred": 0.8463,
+    "home_win_rate": 0.8357
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 97,
+    "mean_pred": 0.9162,
+    "home_win_rate": 0.9485
+   }
+  ],
+  "linebook": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 29,
+    "mean_pred": 0.0711,
+    "home_win_rate": 0.1724
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 109,
+    "mean_pred": 0.1613,
+    "home_win_rate": 0.211
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 414,
+    "mean_pred": 0.2579,
+    "home_win_rate": 0.2391
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 742,
+    "mean_pred": 0.3555,
+    "home_win_rate": 0.3127
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 1181,
+    "mean_pred": 0.4518,
+    "home_win_rate": 0.4395
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1676,
+    "mean_pred": 0.5511,
+    "home_win_rate": 0.5794
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1437,
+    "mean_pred": 0.646,
+    "home_win_rate": 0.65
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 918,
+    "mean_pred": 0.745,
+    "home_win_rate": 0.7418
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 401,
+    "mean_pred": 0.8396,
+    "home_win_rate": 0.8279
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 68,
+    "mean_pred": 0.9281,
+    "home_win_rate": 0.8824
+   }
+  ],
+  "elo": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 1,
+    "mean_pred": 0.099,
+    "home_win_rate": 0.0
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 51,
+    "mean_pred": 0.1587,
+    "home_win_rate": 0.1176
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 265,
+    "mean_pred": 0.2613,
+    "home_win_rate": 0.1925
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 525,
+    "mean_pred": 0.3553,
+    "home_win_rate": 0.299
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 831,
+    "mean_pred": 0.454,
+    "home_win_rate": 0.3827
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1172,
+    "mean_pred": 0.5529,
+    "home_win_rate": 0.4838
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1562,
+    "mean_pred": 0.6522,
+    "home_win_rate": 0.5787
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 1405,
+    "mean_pred": 0.7481,
+    "home_win_rate": 0.6648
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 991,
+    "mean_pred": 0.8444,
+    "home_win_rate": 0.777
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 172,
+    "mean_pred": 0.9218,
+    "home_win_rate": 0.8663
+   }
+  ],
+  "mov_elo": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 4,
+    "mean_pred": 0.092,
+    "home_win_rate": 0.0
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 87,
+    "mean_pred": 0.1657,
+    "home_win_rate": 0.1264
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 304,
+    "mean_pred": 0.2569,
+    "home_win_rate": 0.2138
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 566,
+    "mean_pred": 0.3535,
+    "home_win_rate": 0.2933
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 796,
+    "mean_pred": 0.4527,
+    "home_win_rate": 0.392
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1125,
+    "mean_pred": 0.5531,
+    "home_win_rate": 0.4809
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1457,
+    "mean_pred": 0.6509,
+    "home_win_rate": 0.5868
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 1356,
+    "mean_pred": 0.749,
+    "home_win_rate": 0.66
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 1040,
+    "mean_pred": 0.8468,
+    "home_win_rate": 0.7712
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 240,
+    "mean_pred": 0.9234,
+    "home_win_rate": 0.8708
+   }
+  ],
+  "blend_linebook": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 8,
+    "mean_pred": 0.0813,
+    "home_win_rate": 0.0
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 156,
+    "mean_pred": 0.1665,
+    "home_win_rate": 0.109
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 487,
+    "mean_pred": 0.2539,
+    "home_win_rate": 0.2033
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 779,
+    "mean_pred": 0.3539,
+    "home_win_rate": 0.3286
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 1114,
+    "mean_pred": 0.4521,
+    "home_win_rate": 0.4192
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1410,
+    "mean_pred": 0.5502,
+    "home_win_rate": 0.5773
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1430,
+    "mean_pred": 0.6476,
+    "home_win_rate": 0.651
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 1024,
+    "mean_pred": 0.748,
+    "home_win_rate": 0.7666
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 533,
+    "mean_pred": 0.8395,
+    "home_win_rate": 0.8537
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 34,
+    "mean_pred": 0.9168,
+    "home_win_rate": 0.9412
+   }
+  ],
+  "blend_mov_elo": [
+   {
+    "bin": "[0.0,0.1)",
+    "n": 6,
+    "mean_pred": 0.0904,
+    "home_win_rate": 0.0
+   },
+   {
+    "bin": "[0.1,0.2)",
+    "n": 136,
+    "mean_pred": 0.1653,
+    "home_win_rate": 0.1103
+   },
+   {
+    "bin": "[0.2,0.3)",
+    "n": 406,
+    "mean_pred": 0.2546,
+    "home_win_rate": 0.1995
+   },
+   {
+    "bin": "[0.3,0.4)",
+    "n": 662,
+    "mean_pred": 0.3529,
+    "home_win_rate": 0.3112
+   },
+   {
+    "bin": "[0.4,0.5)",
+    "n": 916,
+    "mean_pred": 0.4523,
+    "home_win_rate": 0.381
+   },
+   {
+    "bin": "[0.5,0.6)",
+    "n": 1246,
+    "mean_pred": 0.5499,
+    "home_win_rate": 0.5305
+   },
+   {
+    "bin": "[0.6,0.7)",
+    "n": 1448,
+    "mean_pred": 0.65,
+    "home_win_rate": 0.6098
+   },
+   {
+    "bin": "[0.7,0.8)",
+    "n": 1180,
+    "mean_pred": 0.7484,
+    "home_win_rate": 0.7093
+   },
+   {
+    "bin": "[0.8,0.9)",
+    "n": 856,
+    "mean_pred": 0.8461,
+    "home_win_rate": 0.8306
+   },
+   {
+    "bin": "[0.9,1.0]",
+    "n": 119,
+    "mean_pred": 0.9176,
+    "home_win_rate": 0.9496
+   }
+  ]
+ },
+ "paper_secondary": {
+  "linebook": {
+   "bets": 5798,
+   "roi": -0.05860407631553379,
+   "profit_units": -339.7864344774649
+  },
+  "elo": {
+   "bets": 5850,
+   "roi": -0.06829260136328481,
+   "profit_units": -399.51171797521613
+  },
+  "mov_elo": {
+   "bets": 5828,
+   "roi": -0.06208378390022331,
+   "profit_units": -361.8242925705014
+  },
+  "blend_linebook": {
+   "bets": 4894,
+   "roi": -0.06456423569074353,
+   "profit_units": -315.97736947049884
+  },
+  "blend_mov_elo": {
+   "bets": 4810,
+   "roi": -0.07388373446780593,
+   "profit_units": -355.3807627901465
+  }
+ },
+ "by_type": {
+  "playin": {
+   "market": {
+    "n": 30,
+    "brier": 0.2219464313174596,
+    "log_loss": 0.6337563154331399,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 30,
+    "brier": 0.2384509049812167,
+    "log_loss": 0.6696005226429735,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.016504473663757065,
+    "brier_diff_lo": -0.010763937568157163,
+    "brier_diff_hi": 0.04292676362633005,
+    "brier_diff_cluster_lo": -0.01607331296807053,
+    "brier_diff_cluster_hi": 0.045479902403921496,
+    "logloss_diff": 0.035844207209833535,
+    "logloss_diff_lo": -0.022471782389374074,
+    "logloss_diff_hi": 0.09212204407079518,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 30,
+    "brier": 0.2362932562336363,
+    "log_loss": 0.6682443147435726,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.014346824916176663,
+    "brier_diff_lo": -0.024305543045088192,
+    "brier_diff_hi": 0.05435335243762143,
+    "brier_diff_cluster_lo": -0.025343768963268894,
+    "brier_diff_cluster_hi": 0.05292160122137974,
+    "logloss_diff": 0.03448799931043235,
+    "logloss_diff_lo": -0.04827869758931445,
+    "logloss_diff_hi": 0.12000259942205405,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 30,
+    "brier": 0.23749970803322287,
+    "log_loss": 0.6684117959343863,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.01555327671576325,
+    "brier_diff_lo": -0.018087064240369467,
+    "brier_diff_hi": 0.04863135055969952,
+    "brier_diff_cluster_lo": -0.017361959227457473,
+    "brier_diff_cluster_hi": 0.046842248403906245,
+    "logloss_diff": 0.03465548050124626,
+    "logloss_diff_lo": -0.038608092900723395,
+    "logloss_diff_hi": 0.1068429678261183,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 30,
+    "brier": 0.22814561534020256,
+    "log_loss": 0.6482471171466923,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.00619918402274297,
+    "brier_diff_lo": -0.007134888732559622,
+    "brier_diff_hi": 0.019035817235764644,
+    "brier_diff_cluster_lo": -0.009608115812463918,
+    "brier_diff_cluster_hi": 0.020173921397319154,
+    "logloss_diff": 0.014490801713552307,
+    "logloss_diff_lo": -0.01447722044798295,
+    "logloss_diff_hi": 0.042194514208358944,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 30,
+    "brier": 0.22733419039746341,
+    "log_loss": 0.6459532443461302,
+    "brier_close": 0.2219464313174596,
+    "log_loss_close": 0.6337563154331399,
+    "brier_diff": 0.005387759080003782,
+    "brier_diff_lo": -0.011636772224769045,
+    "brier_diff_hi": 0.021933548744990504,
+    "brier_diff_cluster_lo": -0.011748773155753123,
+    "brier_diff_cluster_hi": 0.021051688296206617,
+    "logloss_diff": 0.012196928912990382,
+    "logloss_diff_lo": -0.023810091735206783,
+    "logloss_diff_hi": 0.047040938406197726,
+    "leak_flags": []
+   }
+  },
+  "post": {
+   "market": {
+    "n": 422,
+    "brier": 0.22686617814529278,
+    "log_loss": 0.6462297033920721,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 422,
+    "brier": 0.2301117799051808,
+    "log_loss": 0.6529579474928859,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": 0.00324560175988804,
+    "brier_diff_lo": -0.005729716568637737,
+    "brier_diff_hi": 0.012305789196833174,
+    "brier_diff_cluster_lo": -0.0055127040390099595,
+    "brier_diff_cluster_hi": 0.01206055295506796,
+    "logloss_diff": 0.006728244100813747,
+    "logloss_diff_lo": -0.013710268968671698,
+    "logloss_diff_hi": 0.027582624487634766,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 422,
+    "brier": 0.23244684340596664,
+    "log_loss": 0.6579673724459721,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": 0.005580665260673868,
+    "brier_diff_lo": -0.004044665947201889,
+    "brier_diff_hi": 0.015520463704517203,
+    "brier_diff_cluster_lo": -0.0038343237826365677,
+    "brier_diff_cluster_hi": 0.015485454376129179,
+    "logloss_diff": 0.011737669053900082,
+    "logloss_diff_lo": -0.009605945146882747,
+    "logloss_diff_hi": 0.03314712696263058,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 422,
+    "brier": 0.23149190286384064,
+    "log_loss": 0.6577242452490336,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": 0.0046257247185479,
+    "brier_diff_lo": -0.004485908879063077,
+    "brier_diff_hi": 0.013811874708491519,
+    "brier_diff_cluster_lo": -0.004592558122848156,
+    "brier_diff_cluster_hi": 0.014115401747573007,
+    "logloss_diff": 0.011494541856961497,
+    "logloss_diff_lo": -0.008438489942126782,
+    "logloss_diff_hi": 0.03162253612833285,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 422,
+    "brier": 0.2258892604845623,
+    "log_loss": 0.6437241309427679,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": -0.0009769176607304446,
+    "brier_diff_lo": -0.005422545746346047,
+    "brier_diff_hi": 0.003561992533984862,
+    "brier_diff_cluster_lo": -0.005391427204045588,
+    "brier_diff_cluster_hi": 0.003471559738879769,
+    "logloss_diff": -0.002505572449304097,
+    "logloss_diff_lo": -0.013187744569715528,
+    "logloss_diff_hi": 0.008365044929078046,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 422,
+    "brier": 0.2264560642446728,
+    "log_loss": 0.646128428060344,
+    "brier_close": 0.22686617814529278,
+    "log_loss_close": 0.6462297033920721,
+    "brier_diff": -0.0004101139006199399,
+    "brier_diff_lo": -0.005029960808191126,
+    "brier_diff_hi": 0.004173587302551835,
+    "brier_diff_cluster_lo": -0.005043082872127856,
+    "brier_diff_cluster_hi": 0.004355946826329313,
+    "logloss_diff": -0.00010127533172806175,
+    "logloss_diff_lo": -0.010403013369581821,
+    "logloss_diff_hi": 0.010048366847758939,
+    "leak_flags": []
+   }
+  },
+  "regular": {
+   "market": {
+    "n": 6523,
+    "brier": 0.2038142840651475,
+    "log_loss": 0.5928221279848458,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.0,
+    "brier_diff_lo": 0.0,
+    "brier_diff_hi": 0.0,
+    "brier_diff_cluster_lo": 0.0,
+    "brier_diff_cluster_hi": 0.0,
+    "logloss_diff": 0.0,
+    "logloss_diff_lo": 0.0,
+    "logloss_diff_hi": 0.0,
+    "leak_flags": []
+   },
+   "linebook": {
+    "n": 6523,
+    "brier": 0.21724234225950054,
+    "log_loss": 0.6244390963493346,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.013428058194353014,
+    "brier_diff_lo": 0.011080652133675675,
+    "brier_diff_hi": 0.015716048123157272,
+    "brier_diff_cluster_lo": 0.01106998372036046,
+    "brier_diff_cluster_hi": 0.015822392477344082,
+    "logloss_diff": 0.031616968364488796,
+    "logloss_diff_lo": 0.0261403575575802,
+    "logloss_diff_hi": 0.03698943170494685,
+    "leak_flags": []
+   },
+   "elo": {
+    "n": 6523,
+    "brier": 0.22327840701493507,
+    "log_loss": 0.6382680829630821,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.019464122949787537,
+    "brier_diff_lo": 0.016612759648952594,
+    "brier_diff_hi": 0.02225515507855392,
+    "brier_diff_cluster_lo": 0.0166305396276064,
+    "brier_diff_cluster_hi": 0.022320630284459676,
+    "logloss_diff": 0.0454459549782363,
+    "logloss_diff_lo": 0.038901142439614324,
+    "logloss_diff_hi": 0.05188633014263146,
+    "leak_flags": []
+   },
+   "mov_elo": {
+    "n": 6523,
+    "brier": 0.2211959855238684,
+    "log_loss": 0.6340785869220441,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.01738170145872088,
+    "brier_diff_lo": 0.014592358268079874,
+    "brier_diff_hi": 0.020060356194276686,
+    "brier_diff_cluster_lo": 0.014715798004168175,
+    "brier_diff_cluster_hi": 0.02013382035961772,
+    "logloss_diff": 0.04125645893719835,
+    "logloss_diff_lo": 0.034742507201195635,
+    "logloss_diff_hi": 0.0475115189947502,
+    "leak_flags": []
+   },
+   "blend_linebook": {
+    "n": 6523,
+    "brier": 0.20761050609370083,
+    "log_loss": 0.6021503964154177,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.003796222028553307,
+    "brier_diff_lo": 0.00261549976430626,
+    "brier_diff_hi": 0.004943170285298047,
+    "brier_diff_cluster_lo": 0.002654227283168715,
+    "brier_diff_cluster_hi": 0.00492739785234644,
+    "logloss_diff": 0.00932826843057188,
+    "logloss_diff_lo": 0.006544789624315519,
+    "logloss_diff_hi": 0.012061895647606404,
+    "leak_flags": []
+   },
+   "blend_mov_elo": {
+    "n": 6523,
+    "brier": 0.20891675235382637,
+    "log_loss": 0.6046752278113039,
+    "brier_close": 0.2038142840651475,
+    "log_loss_close": 0.5928221279848458,
+    "brier_diff": 0.005102468288678849,
+    "brier_diff_lo": 0.003738297904093864,
+    "brier_diff_hi": 0.006427274878830947,
+    "brier_diff_cluster_lo": 0.0037943843249093456,
+    "brier_diff_cluster_hi": 0.006416836649739594,
+    "logloss_diff": 0.011853099826458166,
+    "logloss_diff_lo": 0.00876107795376808,
+    "logloss_diff_hi": 0.014844695900595105,
+    "leak_flags": []
+   }
+  }
+ },
+ "linebook_params": {
+  "2021-10-19": [
+   6,
+   2.4
+  ],
+  "2021-10-20": [
+   6,
+   2.4
+  ],
+  "2021-10-21": [
+   6,
+   2.4
+  ],
+  "2021-10-22": [
+   6,
+   2.4
+  ],
+  "2021-10-23": [
+   6,
+   2.4
+  ],
+  "2021-10-24": [
+   6,
+   2.4
+  ],
+  "2021-10-25": [
+   6,
+   2.4
+  ],
+  "2021-10-26": [
+   6,
+   2.13
+  ],
+  "2021-10-27": [
+   6,
+   2.4
+  ],
+  "2021-10-28": [
+   6,
+   2.4
+  ],
+  "2021-10-29": [
+   6,
+   2.4
+  ],
+  "2021-10-30": [
+   6,
+   2.4
+  ],
+  "2021-10-31": [
+   6,
+   2.4
+  ],
+  "2021-11-01": [
+   6,
+   2.4
+  ],
+  "2021-11-02": [
+   6,
+   2.4
+  ],
+  "2021-11-03": [
+   6,
+   2.4
+  ],
+  "2021-11-04": [
+   6,
+   2.4
+  ],
+  "2021-11-05": [
+   6,
+   2.4
+  ],
+  "2021-11-06": [
+   16,
+   2.8
+  ],
+  "2021-11-07": [
+   16,
+   2.8
+  ],
+  "2021-11-08": [
+   6,
+   2.13
+  ],
+  "2021-11-09": [
+   6,
+   2.13
+  ],
+  "2021-11-10": [
+   6,
+   2.13
+  ],
+  "2021-11-11": [
+   6,
+   2.4
+  ],
+  "2021-11-12": [
+   6,
+   2.4
+  ],
+  "2021-11-13": [
+   6,
+   2.4
+  ],
+  "2021-11-14": [
+   6,
+   2.4
+  ],
+  "2021-11-15": [
+   6,
+   2.4
+  ],
+  "2021-11-16": [
+   6,
+   2.4
+  ],
+  "2021-11-17": [
+   6,
+   2.4
+  ],
+  "2021-11-18": [
+   2,
+   2.13
+  ],
+  "2021-11-19": [
+   2,
+   2.13
+  ],
+  "2021-11-20": [
+   2,
+   2.13
+  ],
+  "2021-11-21": [
+   2,
+   2.13
+  ],
+  "2021-11-22": [
+   2,
+   2.4
+  ],
+  "2021-11-23": [
+   0.5,
+   2.4
+  ],
+  "2021-11-24": [
+   0.5,
+   2.13
+  ],
+  "2021-11-26": [
+   2,
+   2.13
+  ],
+  "2021-11-27": [
+   2,
+   2.13
+  ],
+  "2021-11-28": [
+   2,
+   2.13
+  ],
+  "2021-11-29": [
+   2,
+   2.13
+  ],
+  "2021-11-30": [
+   2,
+   2.13
+  ],
+  "2021-12-01": [
+   2,
+   2.13
+  ],
+  "2021-12-02": [
+   2,
+   2.13
+  ],
+  "2021-12-03": [
+   2,
+   2.13
+  ],
+  "2021-12-04": [
+   2,
+   2.13
+  ],
+  "2021-12-05": [
+   2,
+   2.13
+  ],
+  "2021-12-06": [
+   2,
+   2.13
+  ],
+  "2021-12-07": [
+   2,
+   2.13
+  ],
+  "2021-12-08": [
+   2,
+   2.13
+  ],
+  "2021-12-09": [
+   6,
+   2.13
+  ],
+  "2021-12-10": [
+   6,
+   2.13
+  ],
+  "2021-12-11": [
+   6,
+   2.13
+  ],
+  "2021-12-12": [
+   6,
+   2.13
+  ],
+  "2021-12-13": [
+   6,
+   2.13
+  ],
+  "2021-12-14": [
+   6,
+   2.13
+  ],
+  "2021-12-15": [
+   6,
+   2.13
+  ],
+  "2021-12-16": [
+   6,
+   2.13
+  ],
+  "2021-12-17": [
+   6,
+   2.13
+  ],
+  "2021-12-18": [
+   6,
+   2.13
+  ],
+  "2021-12-19": [
+   6,
+   2.13
+  ],
+  "2021-12-20": [
+   6,
+   2.13
+  ],
+  "2021-12-21": [
+   6,
+   2.13
+  ],
+  "2021-12-22": [
+   6,
+   2.13
+  ],
+  "2021-12-23": [
+   6,
+   2.13
+  ],
+  "2021-12-25": [
+   6,
+   2.13
+  ],
+  "2021-12-26": [
+   6,
+   2.13
+  ],
+  "2021-12-27": [
+   16,
+   2.8
+  ],
+  "2021-12-28": [
+   16,
+   2.8
+  ],
+  "2021-12-29": [
+   16,
+   2.8
+  ],
+  "2021-12-30": [
+   6,
+   2.13
+  ],
+  "2021-12-31": [
+   16,
+   2.4
+  ],
+  "2022-01-01": [
+   6,
+   1.85
+  ],
+  "2022-01-02": [
+   6,
+   1.85
+  ],
+  "2022-01-03": [
+   16,
+   2.4
+  ],
+  "2022-01-04": [
+   16,
+   2.4
+  ],
+  "2022-01-05": [
+   16,
+   2.4
+  ],
+  "2022-01-06": [
+   16,
+   2.4
+  ],
+  "2022-01-07": [
+   16,
+   2.4
+  ],
+  "2022-01-08": [
+   16,
+   2.4
+  ],
+  "2022-01-09": [
+   16,
+   2.4
+  ],
+  "2022-01-10": [
+   16,
+   2.4
+  ],
+  "2022-01-11": [
+   16,
+   2.4
+  ],
+  "2022-01-12": [
+   16,
+   2.13
+  ],
+  "2022-01-13": [
+   16,
+   2.13
+  ],
+  "2022-01-14": [
+   16,
+   2.13
+  ],
+  "2022-01-15": [
+   16,
+   2.13
+  ],
+  "2022-01-16": [
+   16,
+   2.13
+  ],
+  "2022-01-17": [
+   16,
+   2.13
+  ],
+  "2022-01-18": [
+   16,
+   2.13
+  ],
+  "2022-01-19": [
+   16,
+   1.85
+  ],
+  "2022-01-20": [
+   16,
+   1.85
+  ],
+  "2022-01-21": [
+   16,
+   1.85
+  ],
+  "2022-01-22": [
+   16,
+   1.85
+  ],
+  "2022-01-23": [
+   16,
+   1.85
+  ],
+  "2022-01-24": [
+   16,
+   1.85
+  ],
+  "2022-01-25": [
+   16,
+   1.85
+  ],
+  "2022-01-26": [
+   16,
+   1.85
+  ],
+  "2022-01-27": [
+   16,
+   1.85
+  ],
+  "2022-01-28": [
+   16,
+   2.8
+  ],
+  "2022-01-29": [
+   16,
+   2.8
+  ],
+  "2022-01-30": [
+   16,
+   2.8
+  ],
+  "2022-01-31": [
+   16,
+   2.8
+  ],
+  "2022-02-01": [
+   16,
+   2.4
+  ],
+  "2022-02-02": [
+   16,
+   2.4
+  ],
+  "2022-02-03": [
+   16,
+   2.4
+  ],
+  "2022-02-04": [
+   16,
+   2.4
+  ],
+  "2022-02-05": [
+   6,
+   1.85
+  ],
+  "2022-02-06": [
+   6,
+   1.85
+  ],
+  "2022-02-07": [
+   6,
+   1.6
+  ],
+  "2022-02-08": [
+   6,
+   1.6
+  ],
+  "2022-02-09": [
+   16,
+   2.4
+  ],
+  "2022-02-10": [
+   16,
+   2.4
+  ],
+  "2022-02-11": [
+   16,
+   2.4
+  ],
+  "2022-02-12": [
+   16,
+   2.4
+  ],
+  "2022-02-13": [
+   6,
+   1.85
+  ],
+  "2022-02-14": [
+   6,
+   1.85
+  ],
+  "2022-02-15": [
+   6,
+   1.6
+  ],
+  "2022-02-16": [
+   6,
+   1.85
+  ],
+  "2022-02-17": [
+   6,
+   1.85
+  ],
+  "2022-02-24": [
+   6,
+   1.85
+  ],
+  "2022-02-25": [
+   6,
+   1.85
+  ],
+  "2022-02-26": [
+   6,
+   1.85
+  ],
+  "2022-02-27": [
+   6,
+   1.85
+  ],
+  "2022-02-28": [
+   6,
+   1.6
+  ],
+  "2022-03-01": [
+   6,
+   1.6
+  ],
+  "2022-03-02": [
+   6,
+   1.6
+  ],
+  "2022-03-03": [
+   6,
+   1.6
+  ],
+  "2022-03-04": [
+   6,
+   1.6
+  ],
+  "2022-03-05": [
+   6,
+   1.6
+  ],
+  "2022-03-06": [
+   6,
+   1.6
+  ],
+  "2022-03-07": [
+   6,
+   1.2
+  ],
+  "2022-03-08": [
+   6,
+   1.2
+  ],
+  "2022-03-09": [
+   6,
+   1.2
+  ],
+  "2022-03-10": [
+   6,
+   1.2
+  ],
+  "2022-03-11": [
+   6,
+   1.2
+  ],
+  "2022-03-12": [
+   6,
+   1.2
+  ],
+  "2022-03-13": [
+   6,
+   1.2
+  ],
+  "2022-03-14": [
+   6,
+   1.2
+  ],
+  "2022-03-15": [
+   6,
+   1.6
+  ],
+  "2022-03-16": [
+   6,
+   1.6
+  ],
+  "2022-03-17": [
+   6,
+   1.6
+  ],
+  "2022-03-18": [
+   6,
+   1.6
+  ],
+  "2022-03-19": [
+   6,
+   1.85
+  ],
+  "2022-03-20": [
+   6,
+   1.85
+  ],
+  "2022-03-21": [
+   6,
+   2.13
+  ],
+  "2022-03-22": [
+   6,
+   2.13
+  ],
+  "2022-03-23": [
+   6,
+   1.85
+  ],
+  "2022-03-24": [
+   6,
+   2.13
+  ],
+  "2022-03-25": [
+   6,
+   1.85
+  ],
+  "2022-03-26": [
+   6,
+   1.6
+  ],
+  "2022-03-27": [
+   6,
+   1.6
+  ],
+  "2022-03-28": [
+   6,
+   1.6
+  ],
+  "2022-03-29": [
+   6,
+   1.85
+  ],
+  "2022-03-30": [
+   6,
+   1.85
+  ],
+  "2022-03-31": [
+   6,
+   1.85
+  ],
+  "2022-04-01": [
+   6,
+   1.85
+  ],
+  "2022-04-02": [
+   6,
+   1.85
+  ],
+  "2022-04-03": [
+   6,
+   2.13
+  ],
+  "2022-04-05": [
+   2,
+   2.13
+  ],
+  "2022-04-06": [
+   2,
+   2.13
+  ],
+  "2022-04-07": [
+   2,
+   2.13
+  ],
+  "2022-04-08": [
+   2,
+   1.85
+  ],
+  "2022-04-09": [
+   2,
+   1.85
+  ],
+  "2022-04-10": [
+   2,
+   1.85
+  ],
+  "2022-04-12": [
+   2,
+   1.85
+  ],
+  "2022-04-13": [
+   2,
+   1.85
+  ],
+  "2022-04-15": [
+   6,
+   1.85
+  ],
+  "2022-04-16": [
+   6,
+   2.13
+  ],
+  "2022-04-17": [
+   6,
+   1.85
+  ],
+  "2022-04-18": [
+   6,
+   2.13
+  ],
+  "2022-04-19": [
+   6,
+   2.13
+  ],
+  "2022-04-20": [
+   6,
+   2.13
+  ],
+  "2022-04-21": [
+   6,
+   2.13
+  ],
+  "2022-04-22": [
+   6,
+   2.13
+  ],
+  "2022-04-23": [
+   6,
+   2.13
+  ],
+  "2022-04-24": [
+   6,
+   1.85
+  ],
+  "2022-04-25": [
+   6,
+   2.13
+  ],
+  "2022-04-26": [
+   6,
+   2.13
+  ],
+  "2022-04-27": [
+   6,
+   1.85
+  ],
+  "2022-04-28": [
+   6,
+   1.85
+  ],
+  "2022-04-29": [
+   6,
+   1.85
+  ],
+  "2022-05-01": [
+   6,
+   1.85
+  ],
+  "2022-05-02": [
+   6,
+   2.13
+  ],
+  "2022-05-03": [
+   6,
+   2.13
+  ],
+  "2022-05-04": [
+   6,
+   2.13
+  ],
+  "2022-05-06": [
+   6,
+   2.4
+  ],
+  "2022-05-07": [
+   6,
+   2.4
+  ],
+  "2022-05-08": [
+   6,
+   2.4
+  ],
+  "2022-05-09": [
+   6,
+   2.4
+  ],
+  "2022-05-10": [
+   6,
+   2.4
+  ],
+  "2022-05-11": [
+   6,
+   2.13
+  ],
+  "2022-05-12": [
+   6,
+   2.13
+  ],
+  "2022-05-13": [
+   6,
+   2.13
+  ],
+  "2022-05-15": [
+   6,
+   2.4
+  ],
+  "2022-05-17": [
+   6,
+   2.4
+  ],
+  "2022-05-18": [
+   6,
+   2.4
+  ],
+  "2022-05-19": [
+   2,
+   2.13
+  ],
+  "2022-05-20": [
+   2,
+   2.13
+  ],
+  "2022-05-21": [
+   2,
+   2.13
+  ],
+  "2022-05-22": [
+   2,
+   2.13
+  ],
+  "2022-05-23": [
+   2,
+   2.13
+  ],
+  "2022-05-24": [
+   2,
+   2.13
+  ],
+  "2022-05-25": [
+   2,
+   2.13
+  ],
+  "2022-05-26": [
+   0.5,
+   2.4
+  ],
+  "2022-05-27": [
+   0.5,
+   2.4
+  ],
+  "2022-05-29": [
+   0.5,
+   2.4
+  ],
+  "2022-06-02": [
+   0.5,
+   2.13
+  ],
+  "2022-06-05": [
+   0.5,
+   2.13
+  ],
+  "2022-06-08": [
+   0.5,
+   2.13
+  ],
+  "2022-06-10": [
+   0.5,
+   2.13
+  ],
+  "2022-06-13": [
+   0.5,
+   2.13
+  ],
+  "2022-06-16": [
+   0.5,
+   2.13
+  ],
+  "2022-10-18": [
+   0.5,
+   2.13
+  ],
+  "2022-10-19": [
+   0.5,
+   2.13
+  ],
+  "2022-10-20": [
+   0.5,
+   1.85
+  ],
+  "2022-10-21": [
+   0.5,
+   2.13
+  ],
+  "2022-10-22": [
+   0.5,
+   2.13
+  ],
+  "2022-10-23": [
+   0.5,
+   2.13
+  ],
+  "2022-10-24": [
+   0.5,
+   2.4
+  ],
+  "2022-10-25": [
+   0.5,
+   2.13
+  ],
+  "2022-10-26": [
+   0.5,
+   2.13
+  ],
+  "2022-10-27": [
+   0.5,
+   2.13
+  ],
+  "2022-10-28": [
+   2,
+   1.85
+  ],
+  "2022-10-29": [
+   2,
+   1.85
+  ],
+  "2022-10-30": [
+   2,
+   1.85
+  ],
+  "2022-10-31": [
+   6,
+   2.13
+  ],
+  "2022-11-01": [
+   6,
+   2.13
+  ],
+  "2022-11-02": [
+   16,
+   2.4
+  ],
+  "2022-11-03": [
+   16,
+   2.4
+  ],
+  "2022-11-04": [
+   16,
+   2.4
+  ],
+  "2022-11-05": [
+   16,
+   2.4
+  ],
+  "2022-11-06": [
+   16,
+   2.4
+  ],
+  "2022-11-07": [
+   16,
+   2.4
+  ],
+  "2022-11-09": [
+   6,
+   2.4
+  ],
+  "2022-11-10": [
+   6,
+   2.4
+  ],
+  "2022-11-11": [
+   6,
+   2.4
+  ],
+  "2022-11-12": [
+   2,
+   2.13
+  ],
+  "2022-11-13": [
+   2,
+   2.13
+  ],
+  "2022-11-14": [
+   2,
+   2.13
+  ],
+  "2022-11-15": [
+   2,
+   2.13
+  ],
+  "2022-11-16": [
+   0.5,
+   2.13
+  ],
+  "2022-11-17": [
+   0.5,
+   2.4
+  ],
+  "2022-11-18": [
+   0.5,
+   2.4
+  ],
+  "2022-11-19": [
+   0.5,
+   2.4
+  ],
+  "2022-11-20": [
+   0.5,
+   2.4
+  ],
+  "2022-11-21": [
+   0.5,
+   2.4
+  ],
+  "2022-11-22": [
+   2,
+   2.8
+  ],
+  "2022-11-23": [
+   2,
+   2.8
+  ],
+  "2022-11-25": [
+   0.5,
+   2.8
+  ],
+  "2022-11-26": [
+   2,
+   2.8
+  ],
+  "2022-11-27": [
+   2,
+   2.8
+  ],
+  "2022-11-28": [
+   2,
+   2.4
+  ],
+  "2022-11-29": [
+   6,
+   2.8
+  ],
+  "2022-11-30": [
+   6,
+   2.4
+  ],
+  "2022-12-01": [
+   6,
+   2.13
+  ],
+  "2022-12-02": [
+   6,
+   2.13
+  ],
+  "2022-12-03": [
+   6,
+   2.13
+  ],
+  "2022-12-04": [
+   6,
+   2.13
+  ],
+  "2022-12-05": [
+   6,
+   2.4
+  ],
+  "2022-12-06": [
+   6,
+   2.13
+  ],
+  "2022-12-07": [
+   6,
+   2.13
+  ],
+  "2022-12-08": [
+   6,
+   2.13
+  ],
+  "2022-12-09": [
+   6,
+   2.13
+  ],
+  "2022-12-10": [
+   16,
+   2.4
+  ],
+  "2022-12-11": [
+   16,
+   2.4
+  ],
+  "2022-12-12": [
+   16,
+   2.13
+  ],
+  "2022-12-13": [
+   16,
+   2.13
+  ],
+  "2022-12-14": [
+   16,
+   2.13
+  ],
+  "2022-12-15": [
+   16,
+   2.13
+  ],
+  "2022-12-16": [
+   16,
+   1.85
+  ],
+  "2022-12-17": [
+   16,
+   1.85
+  ],
+  "2022-12-18": [
+   16,
+   1.85
+  ],
+  "2022-12-19": [
+   16,
+   1.85
+  ],
+  "2022-12-20": [
+   16,
+   1.85
+  ],
+  "2022-12-21": [
+   16,
+   1.6
+  ],
+  "2022-12-22": [
+   16,
+   1.85
+  ],
+  "2022-12-23": [
+   16,
+   1.6
+  ],
+  "2022-12-25": [
+   16,
+   1.2
+  ],
+  "2022-12-26": [
+   16,
+   1.2
+  ],
+  "2022-12-27": [
+   16,
+   1.6
+  ],
+  "2022-12-28": [
+   16,
+   1.6
+  ],
+  "2022-12-29": [
+   16,
+   1.6
+  ],
+  "2022-12-30": [
+   16,
+   1.2
+  ],
+  "2022-12-31": [
+   16,
+   1.2
+  ],
+  "2023-01-01": [
+   16,
+   1.2
+  ],
+  "2023-01-02": [
+   16,
+   1.2
+  ],
+  "2023-01-03": [
+   16,
+   1.2
+  ],
+  "2023-01-04": [
+   16,
+   1.6
+  ],
+  "2023-01-05": [
+   16,
+   1.6
+  ],
+  "2023-01-06": [
+   16,
+   1.6
+  ],
+  "2023-01-07": [
+   16,
+   1.6
+  ],
+  "2023-01-08": [
+   16,
+   2.8
+  ],
+  "2023-01-09": [
+   16,
+   2.8
+  ],
+  "2023-01-10": [
+   16,
+   2.8
+  ],
+  "2023-01-11": [
+   16,
+   2.8
+  ],
+  "2023-01-12": [
+   16,
+   2.8
+  ],
+  "2023-01-13": [
+   16,
+   2.8
+  ],
+  "2023-01-14": [
+   16,
+   2.8
+  ],
+  "2023-01-15": [
+   16,
+   2.8
+  ],
+  "2023-01-16": [
+   16,
+   2.4
+  ],
+  "2023-01-17": [
+   16,
+   2.4
+  ],
+  "2023-01-18": [
+   16,
+   2.4
+  ],
+  "2023-01-19": [
+   16,
+   2.4
+  ],
+  "2023-01-20": [
+   16,
+   2.8
+  ],
+  "2023-01-21": [
+   16,
+   2.4
+  ],
+  "2023-01-22": [
+   16,
+   2.4
+  ],
+  "2023-01-23": [
+   16,
+   2.13
+  ],
+  "2023-01-24": [
+   16,
+   2.4
+  ],
+  "2023-01-25": [
+   16,
+   2.4
+  ],
+  "2023-01-26": [
+   16,
+   2.8
+  ],
+  "2023-01-27": [
+   16,
+   2.4
+  ],
+  "2023-01-28": [
+   16,
+   2.4
+  ],
+  "2023-01-29": [
+   16,
+   2.4
+  ],
+  "2023-01-30": [
+   16,
+   2.4
+  ],
+  "2023-01-31": [
+   16,
+   2.4
+  ],
+  "2023-02-01": [
+   6,
+   1.85
+  ],
+  "2023-02-02": [
+   6,
+   1.85
+  ],
+  "2023-02-03": [
+   6,
+   1.85
+  ],
+  "2023-02-04": [
+   6,
+   2.13
+  ],
+  "2023-02-05": [
+   6,
+   2.13
+  ],
+  "2023-02-06": [
+   6,
+   2.13
+  ],
+  "2023-02-07": [
+   6,
+   2.4
+  ],
+  "2023-02-08": [
+   6,
+   2.4
+  ],
+  "2023-02-09": [
+   6,
+   2.13
+  ],
+  "2023-02-10": [
+   6,
+   2.13
+  ],
+  "2023-02-11": [
+   16,
+   2.8
+  ],
+  "2023-02-12": [
+   6,
+   2.13
+  ],
+  "2023-02-13": [
+   6,
+   2.13
+  ],
+  "2023-02-14": [
+   6,
+   1.85
+  ],
+  "2023-02-15": [
+   6,
+   1.85
+  ],
+  "2023-02-16": [
+   6,
+   2.13
+  ],
+  "2023-02-23": [
+   16,
+   2.4
+  ],
+  "2023-02-24": [
+   16,
+   2.4
+  ],
+  "2023-02-25": [
+   6,
+   1.85
+  ],
+  "2023-02-26": [
+   6,
+   1.85
+  ],
+  "2023-02-27": [
+   6,
+   1.6
+  ],
+  "2023-02-28": [
+   6,
+   1.6
+  ],
+  "2023-03-01": [
+   6,
+   1.85
+  ],
+  "2023-03-02": [
+   16,
+   2.13
+  ],
+  "2023-03-03": [
+   16,
+   2.13
+  ],
+  "2023-03-04": [
+   6,
+   1.85
+  ],
+  "2023-03-05": [
+   16,
+   2.13
+  ],
+  "2023-03-06": [
+   6,
+   1.6
+  ],
+  "2023-03-07": [
+   6,
+   1.6
+  ],
+  "2023-03-08": [
+   6,
+   1.6
+  ],
+  "2023-03-09": [
+   6,
+   1.6
+  ],
+  "2023-03-10": [
+   6,
+   1.6
+  ],
+  "2023-03-11": [
+   2,
+   1.6
+  ],
+  "2023-03-12": [
+   2,
+   1.6
+  ],
+  "2023-03-13": [
+   6,
+   1.6
+  ],
+  "2023-03-14": [
+   6,
+   1.6
+  ],
+  "2023-03-15": [
+   16,
+   1.85
+  ],
+  "2023-03-16": [
+   16,
+   1.85
+  ],
+  "2023-03-17": [
+   16,
+   1.85
+  ],
+  "2023-03-18": [
+   6,
+   1.6
+  ],
+  "2023-03-19": [
+   6,
+   1.6
+  ],
+  "2023-03-20": [
+   6,
+   1.85
+  ],
+  "2023-03-21": [
+   6,
+   1.85
+  ],
+  "2023-03-22": [
+   6,
+   2.13
+  ],
+  "2023-03-23": [
+   2,
+   1.85
+  ],
+  "2023-03-24": [
+   2,
+   1.85
+  ],
+  "2023-03-25": [
+   2,
+   1.85
+  ],
+  "2023-03-26": [
+   2,
+   1.85
+  ],
+  "2023-03-27": [
+   0.5,
+   1.85
+  ],
+  "2023-03-28": [
+   2,
+   1.85
+  ],
+  "2023-03-29": [
+   0.5,
+   1.85
+  ],
+  "2023-03-30": [
+   0.5,
+   1.85
+  ],
+  "2023-03-31": [
+   2,
+   1.85
+  ],
+  "2023-04-01": [
+   2,
+   1.85
+  ],
+  "2023-04-02": [
+   0.5,
+   1.85
+  ],
+  "2023-04-04": [
+   2,
+   1.85
+  ],
+  "2023-04-05": [
+   2,
+   1.85
+  ],
+  "2023-04-06": [
+   2,
+   1.85
+  ],
+  "2023-04-07": [
+   2,
+   1.85
+  ],
+  "2023-04-08": [
+   6,
+   2.13
+  ],
+  "2023-04-09": [
+   6,
+   1.85
+  ],
+  "2023-04-11": [
+   6,
+   1.85
+  ],
+  "2023-04-12": [
+   6,
+   1.85
+  ],
+  "2023-04-14": [
+   6,
+   1.85
+  ],
+  "2023-04-15": [
+   6,
+   1.85
+  ],
+  "2023-04-16": [
+   6,
+   1.85
+  ],
+  "2023-04-17": [
+   16,
+   1.85
+  ],
+  "2023-04-18": [
+   16,
+   1.85
+  ],
+  "2023-04-19": [
+   16,
+   1.85
+  ],
+  "2023-04-20": [
+   16,
+   1.85
+  ],
+  "2023-04-21": [
+   16,
+   1.85
+  ],
+  "2023-04-22": [
+   6,
+   1.6
+  ],
+  "2023-04-23": [
+   6,
+   1.6
+  ],
+  "2023-04-24": [
+   6,
+   1.85
+  ],
+  "2023-04-25": [
+   6,
+   1.6
+  ],
+  "2023-04-26": [
+   6,
+   1.6
+  ],
+  "2023-04-27": [
+   6,
+   1.6
+  ],
+  "2023-04-28": [
+   6,
+   1.6
+  ],
+  "2023-04-29": [
+   6,
+   1.85
+  ],
+  "2023-04-30": [
+   6,
+   1.85
+  ],
+  "2023-05-01": [
+   6,
+   1.85
+  ],
+  "2023-05-02": [
+   6,
+   1.85
+  ],
+  "2023-05-03": [
+   6,
+   1.85
+  ],
+  "2023-05-04": [
+   6,
+   1.85
+  ],
+  "2023-05-05": [
+   6,
+   1.85
+  ],
+  "2023-05-06": [
+   6,
+   1.85
+  ],
+  "2023-05-07": [
+   6,
+   1.85
+  ],
+  "2023-05-08": [
+   6,
+   1.85
+  ],
+  "2023-05-09": [
+   6,
+   1.85
+  ],
+  "2023-05-10": [
+   6,
+   1.85
+  ],
+  "2023-05-11": [
+   6,
+   1.85
+  ],
+  "2023-05-12": [
+   6,
+   1.85
+  ],
+  "2023-05-14": [
+   6,
+   1.85
+  ],
+  "2023-05-16": [
+   6,
+   1.85
+  ],
+  "2023-05-17": [
+   6,
+   1.85
+  ],
+  "2023-05-18": [
+   6,
+   1.85
+  ],
+  "2023-05-19": [
+   6,
+   1.85
+  ],
+  "2023-05-20": [
+   6,
+   1.85
+  ],
+  "2023-05-21": [
+   6,
+   1.85
+  ],
+  "2023-05-22": [
+   6,
+   1.85
+  ],
+  "2023-05-23": [
+   6,
+   1.85
+  ],
+  "2023-05-25": [
+   6,
+   1.85
+  ],
+  "2023-05-27": [
+   6,
+   1.85
+  ],
+  "2023-05-29": [
+   6,
+   1.85
+  ],
+  "2023-06-01": [
+   6,
+   1.85
+  ],
+  "2023-06-04": [
+   6,
+   1.85
+  ],
+  "2023-06-07": [
+   6,
+   1.85
+  ],
+  "2023-06-09": [
+   6,
+   1.85
+  ],
+  "2023-06-12": [
+   2,
+   1.85
+  ],
+  "2023-10-24": [
+   0.5,
+   1.85
+  ],
+  "2023-10-25": [
+   0.5,
+   1.85
+  ],
+  "2023-10-26": [
+   0.5,
+   1.85
+  ],
+  "2023-10-27": [
+   0.5,
+   1.85
+  ],
+  "2023-10-28": [
+   0.5,
+   1.85
+  ],
+  "2023-10-29": [
+   0.5,
+   2.13
+  ],
+  "2023-10-30": [
+   0.5,
+   1.85
+  ],
+  "2023-10-31": [
+   0.5,
+   1.85
+  ],
+  "2023-11-01": [
+   0.5,
+   1.85
+  ],
+  "2023-11-02": [
+   0.5,
+   1.85
+  ],
+  "2023-11-03": [
+   2,
+   1.85
+  ],
+  "2023-11-04": [
+   2,
+   1.85
+  ],
+  "2023-11-05": [
+   2,
+   1.85
+  ],
+  "2023-11-06": [
+   6,
+   1.85
+  ],
+  "2023-11-08": [
+   6,
+   1.85
+  ],
+  "2023-11-09": [
+   6,
+   1.85
+  ],
+  "2023-11-10": [
+   6,
+   1.85
+  ],
+  "2023-11-11": [
+   2,
+   1.6
+  ],
+  "2023-11-12": [
+   2,
+   1.85
+  ],
+  "2023-11-13": [
+   2,
+   1.6
+  ],
+  "2023-11-14": [
+   0.5,
+   1.6
+  ],
+  "2023-11-15": [
+   0.5,
+   1.6
+  ],
+  "2023-11-16": [
+   2,
+   1.6
+  ],
+  "2023-11-17": [
+   2,
+   1.2
+  ],
+  "2023-11-18": [
+   2,
+   1.6
+  ],
+  "2023-11-19": [
+   2,
+   1.6
+  ],
+  "2023-11-20": [
+   0.5,
+   1.6
+  ],
+  "2023-11-21": [
+   0.5,
+   1.6
+  ],
+  "2023-11-22": [
+   0.5,
+   1.6
+  ],
+  "2023-11-24": [
+   0.5,
+   1.2
+  ],
+  "2023-11-25": [
+   0.5,
+   1.2
+  ],
+  "2023-11-26": [
+   2,
+   1.6
+  ],
+  "2023-11-27": [
+   0.5,
+   1.6
+  ],
+  "2023-11-28": [
+   0.5,
+   1.6
+  ],
+  "2023-11-29": [
+   0.5,
+   1.2
+  ],
+  "2023-11-30": [
+   0.5,
+   1.2
+  ],
+  "2023-12-01": [
+   0.5,
+   1.6
+  ],
+  "2023-12-02": [
+   0.5,
+   1.6
+  ],
+  "2023-12-04": [
+   0.5,
+   1.2
+  ],
+  "2023-12-05": [
+   0.5,
+   1.2
+  ],
+  "2023-12-06": [
+   0.5,
+   1.2
+  ],
+  "2023-12-07": [
+   0.5,
+   1.2
+  ],
+  "2023-12-08": [
+   0.5,
+   1.2
+  ],
+  "2023-12-09": [
+   0.5,
+   1.2
+  ],
+  "2023-12-11": [
+   0.5,
+   1.2
+  ],
+  "2023-12-12": [
+   0.5,
+   1.2
+  ],
+  "2023-12-13": [
+   2,
+   1.2
+  ],
+  "2023-12-14": [
+   2,
+   1.2
+  ],
+  "2023-12-15": [
+   0.5,
+   1.2
+  ],
+  "2023-12-16": [
+   0.5,
+   1.2
+  ],
+  "2023-12-17": [
+   2,
+   1.2
+  ],
+  "2023-12-18": [
+   2,
+   1.2
+  ],
+  "2023-12-19": [
+   2,
+   1.2
+  ],
+  "2023-12-20": [
+   6,
+   1.2
+  ],
+  "2023-12-21": [
+   6,
+   1.2
+  ],
+  "2023-12-22": [
+   6,
+   1.2
+  ],
+  "2023-12-23": [
+   6,
+   1.2
+  ],
+  "2023-12-25": [
+   6,
+   1.2
+  ],
+  "2023-12-26": [
+   6,
+   1.6
+  ],
+  "2023-12-27": [
+   6,
+   1.6
+  ],
+  "2023-12-28": [
+   2,
+   1.6
+  ],
+  "2023-12-29": [
+   6,
+   1.6
+  ],
+  "2023-12-30": [
+   6,
+   1.6
+  ],
+  "2023-12-31": [
+   6,
+   1.6
+  ],
+  "2024-01-01": [
+   6,
+   1.6
+  ],
+  "2024-01-02": [
+   6,
+   1.6
+  ],
+  "2024-01-03": [
+   6,
+   1.6
+  ],
+  "2024-01-04": [
+   6,
+   1.6
+  ],
+  "2024-01-05": [
+   6,
+   1.85
+  ],
+  "2024-01-06": [
+   6,
+   1.85
+  ],
+  "2024-01-07": [
+   6,
+   1.85
+  ],
+  "2024-01-08": [
+   6,
+   1.85
+  ],
+  "2024-01-09": [
+   6,
+   1.85
+  ],
+  "2024-01-10": [
+   6,
+   1.85
+  ],
+  "2024-01-11": [
+   6,
+   2.13
+  ],
+  "2024-01-12": [
+   2,
+   2.13
+  ],
+  "2024-01-13": [
+   2,
+   2.13
+  ],
+  "2024-01-14": [
+   2,
+   2.13
+  ],
+  "2024-01-15": [
+   2,
+   2.13
+  ],
+  "2024-01-16": [
+   2,
+   2.4
+  ],
+  "2024-01-17": [
+   6,
+   2.8
+  ],
+  "2024-01-18": [
+   2,
+   2.13
+  ],
+  "2024-01-19": [
+   2,
+   2.13
+  ],
+  "2024-01-20": [
+   2,
+   2.13
+  ],
+  "2024-01-21": [
+   2,
+   2.4
+  ],
+  "2024-01-22": [
+   2,
+   2.4
+  ],
+  "2024-01-23": [
+   2,
+   2.4
+  ],
+  "2024-01-24": [
+   2,
+   2.4
+  ],
+  "2024-01-25": [
+   2,
+   2.4
+  ],
+  "2024-01-26": [
+   2,
+   2.4
+  ],
+  "2024-01-27": [
+   2,
+   2.4
+  ],
+  "2024-01-28": [
+   2,
+   2.4
+  ],
+  "2024-01-29": [
+   2,
+   2.4
+  ],
+  "2024-01-30": [
+   2,
+   2.4
+  ],
+  "2024-01-31": [
+   2,
+   2.4
+  ],
+  "2024-02-01": [
+   2,
+   2.13
+  ],
+  "2024-02-02": [
+   0.5,
+   2.13
+  ],
+  "2024-02-03": [
+   2,
+   2.4
+  ],
+  "2024-02-04": [
+   2,
+   2.4
+  ],
+  "2024-02-05": [
+   2,
+   2.13
+  ],
+  "2024-02-06": [
+   2,
+   2.13
+  ],
+  "2024-02-07": [
+   2,
+   2.13
+  ],
+  "2024-02-08": [
+   2,
+   2.4
+  ],
+  "2024-02-09": [
+   2,
+   2.4
+  ],
+  "2024-02-10": [
+   2,
+   2.13
+  ],
+  "2024-02-11": [
+   6,
+   2.8
+  ],
+  "2024-02-12": [
+   6,
+   2.4
+  ],
+  "2024-02-13": [
+   2,
+   2.13
+  ],
+  "2024-02-14": [
+   2,
+   1.85
+  ],
+  "2024-02-15": [
+   6,
+   2.13
+  ],
+  "2024-02-22": [
+   6,
+   2.13
+  ],
+  "2024-02-23": [
+   6,
+   2.13
+  ],
+  "2024-02-24": [
+   2,
+   2.13
+  ],
+  "2024-02-25": [
+   2,
+   2.13
+  ],
+  "2024-02-26": [
+   2,
+   2.13
+  ],
+  "2024-02-27": [
+   2,
+   2.13
+  ],
+  "2024-02-28": [
+   6,
+   2.4
+  ],
+  "2024-02-29": [
+   6,
+   2.13
+  ],
+  "2024-03-01": [
+   6,
+   2.13
+  ],
+  "2024-03-02": [
+   6,
+   2.13
+  ],
+  "2024-03-03": [
+   6,
+   1.85
+  ],
+  "2024-03-04": [
+   6,
+   1.85
+  ],
+  "2024-03-05": [
+   6,
+   1.85
+  ],
+  "2024-03-06": [
+   6,
+   1.85
+  ],
+  "2024-03-07": [
+   6,
+   1.85
+  ],
+  "2024-03-08": [
+   6,
+   1.6
+  ],
+  "2024-03-09": [
+   6,
+   1.6
+  ],
+  "2024-03-10": [
+   6,
+   1.6
+  ],
+  "2024-03-11": [
+   6,
+   1.85
+  ],
+  "2024-03-12": [
+   6,
+   1.85
+  ],
+  "2024-03-13": [
+   6,
+   1.85
+  ],
+  "2024-03-14": [
+   6,
+   1.6
+  ],
+  "2024-03-15": [
+   6,
+   1.6
+  ],
+  "2024-03-16": [
+   6,
+   1.85
+  ],
+  "2024-03-17": [
+   6,
+   1.85
+  ],
+  "2024-03-18": [
+   6,
+   1.85
+  ],
+  "2024-03-19": [
+   6,
+   1.85
+  ],
+  "2024-03-20": [
+   6,
+   1.85
+  ],
+  "2024-03-21": [
+   6,
+   1.6
+  ],
+  "2024-03-22": [
+   6,
+   1.6
+  ],
+  "2024-03-23": [
+   6,
+   1.85
+  ],
+  "2024-03-24": [
+   6,
+   1.85
+  ],
+  "2024-03-25": [
+   6,
+   1.85
+  ],
+  "2024-03-26": [
+   6,
+   1.85
+  ],
+  "2024-03-27": [
+   6,
+   1.85
+  ],
+  "2024-03-28": [
+   6,
+   1.85
+  ],
+  "2024-03-29": [
+   6,
+   1.85
+  ],
+  "2024-03-30": [
+   6,
+   2.13
+  ],
+  "2024-03-31": [
+   6,
+   2.13
+  ],
+  "2024-04-01": [
+   6,
+   2.13
+  ],
+  "2024-04-02": [
+   6,
+   2.13
+  ],
+  "2024-04-03": [
+   6,
+   2.13
+  ],
+  "2024-04-04": [
+   6,
+   1.85
+  ],
+  "2024-04-05": [
+   6,
+   1.85
+  ],
+  "2024-04-06": [
+   6,
+   1.85
+  ],
+  "2024-04-07": [
+   6,
+   1.85
+  ],
+  "2024-04-09": [
+   6,
+   1.6
+  ],
+  "2024-04-10": [
+   6,
+   1.6
+  ],
+  "2024-04-11": [
+   6,
+   1.6
+  ],
+  "2024-04-12": [
+   6,
+   1.6
+  ],
+  "2024-04-14": [
+   6,
+   1.6
+  ],
+  "2024-04-16": [
+   6,
+   1.6
+  ],
+  "2024-04-17": [
+   6,
+   1.6
+  ],
+  "2024-04-19": [
+   6,
+   1.6
+  ],
+  "2024-04-20": [
+   6,
+   1.6
+  ],
+  "2024-04-21": [
+   6,
+   1.6
+  ],
+  "2024-04-22": [
+   6,
+   1.6
+  ],
+  "2024-04-23": [
+   6,
+   1.6
+  ],
+  "2024-04-24": [
+   6,
+   1.6
+  ],
+  "2024-04-25": [
+   6,
+   1.6
+  ],
+  "2024-04-26": [
+   6,
+   1.6
+  ],
+  "2024-04-27": [
+   6,
+   1.6
+  ],
+  "2024-04-28": [
+   6,
+   1.6
+  ],
+  "2024-04-29": [
+   6,
+   1.6
+  ],
+  "2024-04-30": [
+   6,
+   1.6
+  ],
+  "2024-05-01": [
+   6,
+   1.6
+  ],
+  "2024-05-02": [
+   6,
+   1.6
+  ],
+  "2024-05-03": [
+   6,
+   1.6
+  ],
+  "2024-05-04": [
+   6,
+   1.6
+  ],
+  "2024-05-05": [
+   6,
+   1.6
+  ],
+  "2024-05-06": [
+   6,
+   1.6
+  ],
+  "2024-05-07": [
+   6,
+   1.6
+  ],
+  "2024-05-08": [
+   6,
+   1.6
+  ],
+  "2024-05-09": [
+   6,
+   1.6
+  ],
+  "2024-05-10": [
+   6,
+   1.85
+  ],
+  "2024-05-11": [
+   6,
+   1.85
+  ],
+  "2024-05-12": [
+   6,
+   1.6
+  ],
+  "2024-05-13": [
+   6,
+   1.6
+  ],
+  "2024-05-14": [
+   6,
+   1.85
+  ],
+  "2024-05-15": [
+   6,
+   1.85
+  ],
+  "2024-05-16": [
+   6,
+   1.85
+  ],
+  "2024-05-17": [
+   6,
+   1.85
+  ],
+  "2024-05-18": [
+   6,
+   1.85
+  ],
+  "2024-05-19": [
+   6,
+   1.85
+  ],
+  "2024-05-21": [
+   6,
+   1.85
+  ],
+  "2024-05-22": [
+   6,
+   1.85
+  ],
+  "2024-05-23": [
+   6,
+   1.85
+  ],
+  "2024-05-24": [
+   6,
+   1.85
+  ],
+  "2024-05-25": [
+   6,
+   1.85
+  ],
+  "2024-05-26": [
+   6,
+   1.85
+  ],
+  "2024-05-27": [
+   6,
+   1.85
+  ],
+  "2024-05-28": [
+   6,
+   1.85
+  ],
+  "2024-05-30": [
+   6,
+   1.85
+  ],
+  "2024-06-06": [
+   6,
+   1.85
+  ],
+  "2024-06-09": [
+   6,
+   1.85
+  ],
+  "2024-06-12": [
+   6,
+   1.85
+  ],
+  "2024-06-14": [
+   6,
+   1.85
+  ],
+  "2024-06-17": [
+   6,
+   1.85
+  ],
+  "2024-10-22": [
+   6,
+   1.85
+  ],
+  "2024-10-23": [
+   6,
+   1.85
+  ],
+  "2024-10-24": [
+   6,
+   1.85
+  ],
+  "2024-10-25": [
+   6,
+   1.85
+  ],
+  "2024-10-26": [
+   6,
+   1.6
+  ],
+  "2024-10-27": [
+   6,
+   1.85
+  ],
+  "2024-10-28": [
+   6,
+   1.85
+  ],
+  "2024-10-29": [
+   6,
+   1.85
+  ],
+  "2024-10-30": [
+   6,
+   1.85
+  ],
+  "2024-10-31": [
+   6,
+   1.85
+  ],
+  "2024-11-01": [
+   2,
+   1.85
+  ],
+  "2024-11-02": [
+   6,
+   1.85
+  ],
+  "2024-11-03": [
+   6,
+   1.85
+  ],
+  "2024-11-04": [
+   6,
+   1.85
+  ],
+  "2024-11-06": [
+   6,
+   1.85
+  ],
+  "2024-11-07": [
+   6,
+   1.85
+  ],
+  "2024-11-08": [
+   6,
+   1.85
+  ],
+  "2024-11-09": [
+   6,
+   1.85
+  ],
+  "2024-11-10": [
+   6,
+   2.13
+  ],
+  "2024-11-11": [
+   2,
+   1.85
+  ],
+  "2024-11-12": [
+   2,
+   1.85
+  ],
+  "2024-11-13": [
+   2,
+   1.85
+  ],
+  "2024-11-14": [
+   2,
+   1.85
+  ],
+  "2024-11-15": [
+   2,
+   1.85
+  ],
+  "2024-11-16": [
+   2,
+   1.85
+  ],
+  "2024-11-17": [
+   2,
+   2.13
+  ],
+  "2024-11-18": [
+   2,
+   2.13
+  ],
+  "2024-11-19": [
+   2,
+   2.13
+  ],
+  "2024-11-20": [
+   2,
+   2.13
+  ],
+  "2024-11-21": [
+   2,
+   2.13
+  ],
+  "2024-11-22": [
+   2,
+   2.4
+  ],
+  "2024-11-23": [
+   2,
+   2.4
+  ],
+  "2024-11-24": [
+   2,
+   2.4
+  ],
+  "2024-11-25": [
+   0.5,
+   2.4
+  ],
+  "2024-11-26": [
+   2,
+   2.4
+  ],
+  "2024-11-27": [
+   2,
+   2.13
+  ],
+  "2024-11-29": [
+   6,
+   2.4
+  ],
+  "2024-11-30": [
+   6,
+   2.4
+  ],
+  "2024-12-01": [
+   6,
+   2.4
+  ],
+  "2024-12-02": [
+   16,
+   2.8
+  ],
+  "2024-12-03": [
+   16,
+   2.8
+  ],
+  "2024-12-04": [
+   16,
+   2.4
+  ],
+  "2024-12-05": [
+   16,
+   2.4
+  ],
+  "2024-12-06": [
+   16,
+   2.4
+  ],
+  "2024-12-07": [
+   16,
+   2.13
+  ],
+  "2024-12-08": [
+   16,
+   2.13
+  ],
+  "2024-12-09": [
+   16,
+   2.13
+  ],
+  "2024-12-10": [
+   16,
+   2.13
+  ],
+  "2024-12-11": [
+   16,
+   2.4
+  ],
+  "2024-12-12": [
+   16,
+   2.4
+  ],
+  "2024-12-13": [
+   16,
+   2.4
+  ],
+  "2024-12-14": [
+   16,
+   2.4
+  ],
+  "2024-12-15": [
+   16,
+   2.4
+  ],
+  "2024-12-16": [
+   16,
+   2.4
+  ],
+  "2024-12-17": [
+   16,
+   2.4
+  ],
+  "2024-12-19": [
+   16,
+   2.4
+  ],
+  "2024-12-20": [
+   16,
+   2.4
+  ],
+  "2024-12-21": [
+   16,
+   2.4
+  ],
+  "2024-12-22": [
+   16,
+   2.8
+  ],
+  "2024-12-23": [
+   16,
+   2.8
+  ],
+  "2024-12-25": [
+   16,
+   2.8
+  ],
+  "2024-12-26": [
+   16,
+   2.4
+  ],
+  "2024-12-27": [
+   16,
+   2.4
+  ],
+  "2024-12-28": [
+   16,
+   2.4
+  ],
+  "2024-12-29": [
+   16,
+   2.13
+  ],
+  "2024-12-30": [
+   16,
+   2.13
+  ],
+  "2024-12-31": [
+   16,
+   2.13
+  ],
+  "2025-01-01": [
+   16,
+   2.4
+  ],
+  "2025-01-02": [
+   16,
+   2.4
+  ],
+  "2025-01-03": [
+   16,
+   2.4
+  ],
+  "2025-01-04": [
+   16,
+   2.13
+  ],
+  "2025-01-05": [
+   16,
+   2.13
+  ],
+  "2025-01-06": [
+   16,
+   2.13
+  ],
+  "2025-01-07": [
+   16,
+   2.13
+  ],
+  "2025-01-08": [
+   16,
+   1.85
+  ],
+  "2025-01-09": [
+   16,
+   1.85
+  ],
+  "2025-01-10": [
+   16,
+   2.13
+  ],
+  "2025-01-11": [
+   16,
+   2.13
+  ],
+  "2025-01-12": [
+   16,
+   2.13
+  ],
+  "2025-01-13": [
+   16,
+   2.13
+  ],
+  "2025-01-14": [
+   16,
+   2.13
+  ],
+  "2025-01-15": [
+   6,
+   2.13
+  ],
+  "2025-01-16": [
+   6,
+   2.13
+  ],
+  "2025-01-17": [
+   6,
+   2.13
+  ],
+  "2025-01-18": [
+   6,
+   1.85
+  ],
+  "2025-01-19": [
+   6,
+   1.85
+  ],
+  "2025-01-20": [
+   6,
+   2.4
+  ],
+  "2025-01-21": [
+   6,
+   2.4
+  ],
+  "2025-01-22": [
+   6,
+   2.13
+  ],
+  "2025-01-23": [
+   6,
+   2.13
+  ],
+  "2025-01-24": [
+   6,
+   2.4
+  ],
+  "2025-01-25": [
+   6,
+   2.4
+  ],
+  "2025-01-26": [
+   6,
+   1.85
+  ],
+  "2025-01-27": [
+   6,
+   1.85
+  ],
+  "2025-01-28": [
+   6,
+   2.13
+  ],
+  "2025-01-29": [
+   6,
+   2.13
+  ],
+  "2025-01-30": [
+   6,
+   2.13
+  ],
+  "2025-01-31": [
+   6,
+   1.85
+  ],
+  "2025-02-01": [
+   6,
+   1.85
+  ],
+  "2025-02-02": [
+   2,
+   1.6
+  ],
+  "2025-02-03": [
+   2,
+   1.6
+  ],
+  "2025-02-04": [
+   2,
+   1.6
+  ],
+  "2025-02-05": [
+   2,
+   1.6
+  ],
+  "2025-02-06": [
+   2,
+   1.6
+  ],
+  "2025-02-07": [
+   2,
+   1.6
+  ],
+  "2025-02-08": [
+   2,
+   1.6
+  ],
+  "2025-02-09": [
+   2,
+   1.6
+  ],
+  "2025-02-10": [
+   2,
+   1.6
+  ],
+  "2025-02-11": [
+   6,
+   1.85
+  ],
+  "2025-02-12": [
+   6,
+   1.85
+  ],
+  "2025-02-13": [
+   6,
+   1.85
+  ],
+  "2025-02-19": [
+   6,
+   1.85
+  ],
+  "2025-02-20": [
+   6,
+   1.85
+  ],
+  "2025-02-21": [
+   6,
+   1.85
+  ],
+  "2025-02-22": [
+   6,
+   1.85
+  ],
+  "2025-02-23": [
+   6,
+   1.85
+  ],
+  "2025-02-24": [
+   6,
+   1.6
+  ],
+  "2025-02-25": [
+   6,
+   1.6
+  ],
+  "2025-02-26": [
+   6,
+   1.6
+  ],
+  "2025-02-27": [
+   6,
+   1.6
+  ],
+  "2025-02-28": [
+   6,
+   1.6
+  ],
+  "2025-03-01": [
+   6,
+   1.6
+  ],
+  "2025-03-02": [
+   6,
+   1.6
+  ],
+  "2025-03-03": [
+   6,
+   1.6
+  ],
+  "2025-03-04": [
+   6,
+   1.6
+  ],
+  "2025-03-05": [
+   6,
+   1.6
+  ],
+  "2025-03-06": [
+   6,
+   1.2
+  ],
+  "2025-03-07": [
+   6,
+   1.6
+  ],
+  "2025-03-08": [
+   6,
+   1.6
+  ],
+  "2025-03-09": [
+   6,
+   1.6
+  ],
+  "2025-03-10": [
+   6,
+   1.6
+  ],
+  "2025-03-11": [
+   6,
+   1.6
+  ],
+  "2025-03-12": [
+   6,
+   1.6
+  ],
+  "2025-03-13": [
+   6,
+   1.6
+  ],
+  "2025-03-14": [
+   6,
+   1.6
+  ],
+  "2025-03-15": [
+   6,
+   1.6
+  ],
+  "2025-03-16": [
+   6,
+   1.6
+  ],
+  "2025-03-17": [
+   6,
+   1.6
+  ],
+  "2025-03-18": [
+   6,
+   1.6
+  ],
+  "2025-03-19": [
+   6,
+   1.6
+  ],
+  "2025-03-20": [
+   6,
+   1.6
+  ],
+  "2025-03-21": [
+   6,
+   1.6
+  ],
+  "2025-03-22": [
+   6,
+   1.6
+  ],
+  "2025-03-23": [
+   6,
+   1.6
+  ],
+  "2025-03-24": [
+   6,
+   1.6
+  ],
+  "2025-03-25": [
+   6,
+   1.6
+  ],
+  "2025-03-26": [
+   6,
+   1.6
+  ],
+  "2025-03-27": [
+   6,
+   1.6
+  ],
+  "2025-03-28": [
+   6,
+   1.6
+  ],
+  "2025-03-29": [
+   6,
+   1.85
+  ],
+  "2025-03-30": [
+   6,
+   1.85
+  ],
+  "2025-03-31": [
+   2,
+   1.6
+  ],
+  "2025-04-01": [
+   2,
+   1.6
+  ],
+  "2025-04-02": [
+   2,
+   1.6
+  ],
+  "2025-04-03": [
+   2,
+   1.6
+  ],
+  "2025-04-04": [
+   2,
+   1.6
+  ],
+  "2025-04-05": [
+   2,
+   1.6
+  ],
+  "2025-04-06": [
+   6,
+   1.6
+  ],
+  "2025-04-07": [
+   6,
+   1.6
+  ],
+  "2025-04-08": [
+   6,
+   1.6
+  ],
+  "2025-04-09": [
+   2,
+   1.6
+  ],
+  "2025-04-10": [
+   2,
+   1.6
+  ],
+  "2025-04-11": [
+   6,
+   1.6
+  ],
+  "2025-04-13": [
+   6,
+   1.6
+  ],
+  "2025-04-15": [
+   2,
+   1.6
+  ],
+  "2025-04-16": [
+   2,
+   1.6
+  ],
+  "2025-04-18": [
+   2,
+   1.6
+  ],
+  "2025-04-19": [
+   2,
+   1.6
+  ],
+  "2025-04-20": [
+   6,
+   1.85
+  ],
+  "2025-04-21": [
+   6,
+   1.85
+  ],
+  "2025-04-22": [
+   6,
+   2.13
+  ],
+  "2025-04-23": [
+   6,
+   2.13
+  ],
+  "2025-04-24": [
+   6,
+   2.13
+  ],
+  "2025-04-25": [
+   6,
+   2.13
+  ],
+  "2025-04-26": [
+   6,
+   2.13
+  ],
+  "2025-04-27": [
+   6,
+   2.13
+  ],
+  "2025-04-28": [
+   6,
+   2.13
+  ],
+  "2025-04-29": [
+   6,
+   2.13
+  ],
+  "2025-04-30": [
+   6,
+   2.13
+  ],
+  "2025-05-01": [
+   6,
+   2.13
+  ],
+  "2025-05-02": [
+   6,
+   2.13
+  ],
+  "2025-05-03": [
+   6,
+   2.13
+  ],
+  "2025-05-04": [
+   6,
+   2.13
+  ],
+  "2025-05-05": [
+   6,
+   2.13
+  ],
+  "2025-05-06": [
+   6,
+   2.13
+  ],
+  "2025-05-07": [
+   6,
+   2.13
+  ],
+  "2025-05-08": [
+   6,
+   2.13
+  ],
+  "2025-05-09": [
+   6,
+   2.13
+  ],
+  "2025-05-10": [
+   6,
+   2.13
+  ],
+  "2025-05-11": [
+   6,
+   2.13
+  ],
+  "2025-05-12": [
+   6,
+   2.13
+  ],
+  "2025-05-13": [
+   6,
+   2.13
+  ],
+  "2025-05-14": [
+   6,
+   2.13
+  ],
+  "2025-05-15": [
+   6,
+   2.13
+  ],
+  "2025-05-16": [
+   6,
+   2.13
+  ],
+  "2025-05-18": [
+   6,
+   2.13
+  ],
+  "2025-05-20": [
+   6,
+   2.13
+  ],
+  "2025-05-21": [
+   6,
+   2.13
+  ],
+  "2025-05-22": [
+   6,
+   2.13
+  ],
+  "2025-05-23": [
+   6,
+   2.13
+  ],
+  "2025-05-24": [
+   6,
+   2.13
+  ],
+  "2025-05-25": [
+   6,
+   2.13
+  ],
+  "2025-05-26": [
+   6,
+   2.13
+  ],
+  "2025-05-27": [
+   6,
+   2.13
+  ],
+  "2025-05-28": [
+   6,
+   2.13
+  ],
+  "2025-05-29": [
+   6,
+   2.13
+  ],
+  "2025-05-31": [
+   6,
+   2.13
+  ],
+  "2025-06-05": [
+   6,
+   2.13
+  ],
+  "2025-06-08": [
+   6,
+   2.13
+  ],
+  "2025-06-11": [
+   6,
+   2.13
+  ],
+  "2025-06-13": [
+   6,
+   2.13
+  ],
+  "2025-06-16": [
+   6,
+   2.13
+  ],
+  "2025-06-19": [
+   6,
+   2.13
+  ],
+  "2025-06-22": [
+   6,
+   2.13
+  ],
+  "2025-10-21": [
+   6,
+   2.13
+  ],
+  "2025-10-22": [
+   6,
+   2.13
+  ],
+  "2025-10-23": [
+   2,
+   2.13
+  ],
+  "2025-10-24": [
+   2,
+   2.13
+  ],
+  "2025-10-25": [
+   2,
+   2.13
+  ],
+  "2025-10-26": [
+   2,
+   2.13
+  ],
+  "2025-10-27": [
+   2,
+   2.13
+  ],
+  "2025-10-28": [
+   2,
+   2.13
+  ],
+  "2025-10-29": [
+   6,
+   2.13
+  ],
+  "2025-10-30": [
+   6,
+   2.13
+  ],
+  "2025-10-31": [
+   2,
+   1.85
+  ],
+  "2025-11-01": [
+   6,
+   2.13
+  ],
+  "2025-11-02": [
+   6,
+   2.13
+  ],
+  "2025-11-03": [
+   2,
+   1.85
+  ],
+  "2025-11-04": [
+   2,
+   1.85
+  ],
+  "2025-11-05": [
+   2,
+   2.13
+  ],
+  "2025-11-06": [
+   2,
+   2.13
+  ],
+  "2025-11-07": [
+   2,
+   2.13
+  ],
+  "2025-11-08": [
+   2,
+   2.13
+  ],
+  "2025-11-09": [
+   0.5,
+   2.13
+  ],
+  "2025-11-10": [
+   2,
+   2.13
+  ],
+  "2025-11-11": [
+   2,
+   2.13
+  ],
+  "2025-11-12": [
+   0.5,
+   2.13
+  ],
+  "2025-11-13": [
+   0.5,
+   2.13
+  ],
+  "2025-11-14": [
+   2,
+   2.13
+  ],
+  "2025-11-15": [
+   2,
+   2.13
+  ],
+  "2025-11-16": [
+   2,
+   2.13
+  ],
+  "2025-11-17": [
+   2,
+   2.13
+  ],
+  "2025-11-18": [
+   2,
+   2.13
+  ],
+  "2025-11-19": [
+   0.5,
+   2.13
+  ],
+  "2025-11-20": [
+   2,
+   2.13
+  ],
+  "2025-11-21": [
+   2,
+   2.13
+  ],
+  "2025-11-22": [
+   0.5,
+   1.85
+  ],
+  "2025-11-23": [
+   0.5,
+   1.85
+  ],
+  "2025-11-24": [
+   0.5,
+   1.85
+  ],
+  "2025-11-25": [
+   0.5,
+   1.85
+  ],
+  "2025-11-26": [
+   0.5,
+   1.85
+  ],
+  "2025-11-28": [
+   0.5,
+   1.85
+  ],
+  "2025-11-29": [
+   2,
+   1.85
+  ],
+  "2025-11-30": [
+   2,
+   1.85
+  ],
+  "2025-12-01": [
+   2,
+   1.85
+  ],
+  "2025-12-02": [
+   6,
+   2.13
+  ],
+  "2025-12-03": [
+   2,
+   2.13
+  ],
+  "2025-12-04": [
+   6,
+   2.4
+  ],
+  "2025-12-05": [
+   6,
+   2.4
+  ],
+  "2025-12-06": [
+   6,
+   2.4
+  ],
+  "2025-12-07": [
+   6,
+   2.13
+  ],
+  "2025-12-08": [
+   6,
+   2.13
+  ],
+  "2025-12-09": [
+   6,
+   2.13
+  ],
+  "2025-12-10": [
+   6,
+   2.13
+  ],
+  "2025-12-11": [
+   6,
+   2.13
+  ],
+  "2025-12-12": [
+   6,
+   2.13
+  ],
+  "2025-12-13": [
+   6,
+   2.13
+  ],
+  "2025-12-14": [
+   16,
+   2.8
+  ],
+  "2025-12-15": [
+   16,
+   2.8
+  ],
+  "2025-12-16": [
+   16,
+   2.4
+  ],
+  "2025-12-17": [
+   16,
+   2.4
+  ],
+  "2025-12-18": [
+   16,
+   2.4
+  ],
+  "2025-12-19": [
+   16,
+   2.4
+  ],
+  "2025-12-20": [
+   16,
+   2.4
+  ],
+  "2025-12-21": [
+   16,
+   2.4
+  ],
+  "2025-12-22": [
+   16,
+   2.4
+  ],
+  "2025-12-23": [
+   16,
+   2.4
+  ],
+  "2025-12-25": [
+   16,
+   2.4
+  ],
+  "2025-12-26": [
+   16,
+   2.4
+  ],
+  "2025-12-27": [
+   16,
+   2.13
+  ],
+  "2025-12-28": [
+   16,
+   2.4
+  ],
+  "2025-12-29": [
+   16,
+   2.4
+  ],
+  "2025-12-30": [
+   16,
+   2.4
+  ],
+  "2025-12-31": [
+   16,
+   2.13
+  ],
+  "2026-01-01": [
+   16,
+   2.13
+  ],
+  "2026-01-02": [
+   16,
+   2.13
+  ],
+  "2026-01-03": [
+   16,
+   2.13
+  ],
+  "2026-01-04": [
+   16,
+   2.13
+  ],
+  "2026-01-05": [
+   16,
+   1.85
+  ],
+  "2026-01-06": [
+   16,
+   1.85
+  ],
+  "2026-01-07": [
+   16,
+   1.85
+  ],
+  "2026-01-08": [
+   16,
+   1.85
+  ],
+  "2026-01-09": [
+   16,
+   1.85
+  ],
+  "2026-01-10": [
+   16,
+   1.85
+  ],
+  "2026-01-11": [
+   16,
+   2.13
+  ],
+  "2026-01-12": [
+   16,
+   2.13
+  ],
+  "2026-01-13": [
+   16,
+   2.13
+  ],
+  "2026-01-14": [
+   6,
+   1.85
+  ],
+  "2026-01-15": [
+   6,
+   1.85
+  ],
+  "2026-01-16": [
+   6,
+   2.4
+  ],
+  "2026-01-17": [
+   6,
+   2.4
+  ],
+  "2026-01-18": [
+   6,
+   2.4
+  ],
+  "2026-01-19": [
+   6,
+   2.13
+  ],
+  "2026-01-20": [
+   6,
+   2.13
+  ],
+  "2026-01-21": [
+   6,
+   2.13
+  ],
+  "2026-01-22": [
+   6,
+   1.85
+  ],
+  "2026-01-23": [
+   6,
+   1.6
+  ],
+  "2026-01-24": [
+   6,
+   1.85
+  ],
+  "2026-01-25": [
+   6,
+   1.85
+  ],
+  "2026-01-26": [
+   6,
+   1.85
+  ],
+  "2026-01-27": [
+   6,
+   1.85
+  ],
+  "2026-01-28": [
+   6,
+   1.85
+  ],
+  "2026-01-29": [
+   6,
+   1.85
+  ],
+  "2026-01-30": [
+   6,
+   1.85
+  ],
+  "2026-01-31": [
+   6,
+   1.85
+  ],
+  "2026-02-01": [
+   6,
+   1.6
+  ],
+  "2026-02-02": [
+   6,
+   1.6
+  ],
+  "2026-02-03": [
+   6,
+   1.6
+  ],
+  "2026-02-04": [
+   6,
+   1.6
+  ],
+  "2026-02-05": [
+   6,
+   1.6
+  ],
+  "2026-02-06": [
+   6,
+   1.6
+  ],
+  "2026-02-07": [
+   6,
+   1.6
+  ],
+  "2026-02-08": [
+   6,
+   1.6
+  ],
+  "2026-02-09": [
+   6,
+   1.6
+  ],
+  "2026-02-10": [
+   6,
+   1.2
+  ],
+  "2026-02-11": [
+   6,
+   1.6
+  ],
+  "2026-02-12": [
+   6,
+   1.2
+  ],
+  "2026-02-19": [
+   6,
+   1.6
+  ],
+  "2026-02-20": [
+   6,
+   1.6
+  ],
+  "2026-02-21": [
+   6,
+   1.6
+  ],
+  "2026-02-22": [
+   6,
+   1.2
+  ],
+  "2026-02-23": [
+   16,
+   1.85
+  ],
+  "2026-02-24": [
+   16,
+   1.6
+  ],
+  "2026-02-25": [
+   16,
+   1.85
+  ],
+  "2026-02-26": [
+   6,
+   1.2
+  ],
+  "2026-02-27": [
+   6,
+   1.2
+  ],
+  "2026-02-28": [
+   16,
+   1.6
+  ],
+  "2026-03-01": [
+   6,
+   1.2
+  ],
+  "2026-03-02": [
+   16,
+   1.6
+  ],
+  "2026-03-03": [
+   6,
+   1.2
+  ],
+  "2026-03-04": [
+   16,
+   1.85
+  ],
+  "2026-03-05": [
+   6,
+   1.2
+  ],
+  "2026-03-06": [
+   16,
+   1.6
+  ],
+  "2026-03-07": [
+   16,
+   1.6
+  ],
+  "2026-03-08": [
+   16,
+   1.6
+  ],
+  "2026-03-09": [
+   16,
+   1.6
+  ],
+  "2026-03-10": [
+   16,
+   1.6
+  ],
+  "2026-03-11": [
+   16,
+   1.6
+  ],
+  "2026-03-12": [
+   16,
+   1.6
+  ],
+  "2026-03-13": [
+   16,
+   1.6
+  ],
+  "2026-03-14": [
+   16,
+   1.85
+  ],
+  "2026-03-15": [
+   16,
+   1.85
+  ],
+  "2026-03-16": [
+   16,
+   1.85
+  ],
+  "2026-03-17": [
+   16,
+   1.85
+  ],
+  "2026-03-18": [
+   16,
+   1.85
+  ],
+  "2026-03-19": [
+   16,
+   1.85
+  ],
+  "2026-03-20": [
+   16,
+   1.85
+  ],
+  "2026-03-21": [
+   16,
+   2.13
+  ],
+  "2026-03-22": [
+   16,
+   2.13
+  ],
+  "2026-03-23": [
+   6,
+   1.85
+  ],
+  "2026-03-24": [
+   6,
+   1.6
+  ],
+  "2026-03-25": [
+   6,
+   1.6
+  ],
+  "2026-03-26": [
+   6,
+   1.6
+  ],
+  "2026-03-27": [
+   6,
+   1.6
+  ],
+  "2026-03-28": [
+   6,
+   1.85
+  ],
+  "2026-03-29": [
+   6,
+   1.85
+  ],
+  "2026-03-30": [
+   2,
+   1.85
+  ],
+  "2026-03-31": [
+   2,
+   1.85
+  ],
+  "2026-04-01": [
+   0.5,
+   1.85
+  ],
+  "2026-04-02": [
+   2,
+   1.85
+  ],
+  "2026-04-03": [
+   0.5,
+   1.6
+  ],
+  "2026-04-04": [
+   0.5,
+   1.85
+  ],
+  "2026-04-05": [
+   0.5,
+   2.13
+  ],
+  "2026-04-06": [
+   0.5,
+   2.13
+  ],
+  "2026-04-07": [
+   0.5,
+   2.4
+  ],
+  "2026-04-08": [
+   0.5,
+   2.13
+  ],
+  "2026-04-09": [
+   0.5,
+   2.4
+  ],
+  "2026-04-10": [
+   0.5,
+   2.4
+  ],
+  "2026-04-12": [
+   0.5,
+   2.13
+  ],
+  "2026-04-14": [
+   0.5,
+   2.13
+  ],
+  "2026-04-15": [
+   0.5,
+   2.13
+  ],
+  "2026-04-17": [
+   0.5,
+   2.13
+  ],
+  "2026-04-18": [
+   0.5,
+   2.13
+  ],
+  "2026-04-19": [
+   0.5,
+   2.13
+  ],
+  "2026-04-20": [
+   0.5,
+   2.13
+  ],
+  "2026-04-21": [
+   0.5,
+   2.13
+  ],
+  "2026-04-22": [
+   0.5,
+   2.13
+  ],
+  "2026-04-23": [
+   0.5,
+   2.13
+  ],
+  "2026-04-24": [
+   0.5,
+   2.4
+  ],
+  "2026-04-25": [
+   0.5,
+   2.4
+  ],
+  "2026-04-26": [
+   0.5,
+   2.4
+  ],
+  "2026-04-27": [
+   0.5,
+   2.4
+  ],
+  "2026-04-28": [
+   0.5,
+   2.8
+  ],
+  "2026-04-29": [
+   0.5,
+   2.8
+  ],
+  "2026-04-30": [
+   0.5,
+   2.8
+  ],
+  "2026-05-01": [
+   0.5,
+   2.8
+  ],
+  "2026-05-02": [
+   0.5,
+   2.8
+  ],
+  "2026-05-03": [
+   0.5,
+   2.8
+  ],
+  "2026-05-04": [
+   0.5,
+   2.8
+  ],
+  "2026-05-05": [
+   0.5,
+   2.8
+  ],
+  "2026-05-06": [
+   0.5,
+   2.8
+  ],
+  "2026-05-07": [
+   0.5,
+   2.8
+  ],
+  "2026-05-08": [
+   0.5,
+   2.8
+  ],
+  "2026-05-09": [
+   0.5,
+   2.8
+  ],
+  "2026-05-10": [
+   0.5,
+   2.8
+  ],
+  "2026-05-11": [
+   0.5,
+   2.8
+  ],
+  "2026-05-12": [
+   0.5,
+   2.8
+  ],
+  "2026-05-13": [
+   0.5,
+   2.8
+  ],
+  "2026-05-15": [
+   0.5,
+   2.8
+  ],
+  "2026-05-17": [
+   0.5,
+   2.8
+  ],
+  "2026-05-18": [
+   0.5,
+   2.8
+  ],
+  "2026-05-19": [
+   0.5,
+   2.8
+  ],
+  "2026-05-20": [
+   0.5,
+   2.8
+  ],
+  "2026-05-21": [
+   0.5,
+   2.8
+  ],
+  "2026-05-22": [
+   0.5,
+   2.8
+  ],
+  "2026-05-23": [
+   0.5,
+   2.8
+  ],
+  "2026-05-24": [
+   0.5,
+   2.8
+  ],
+  "2026-05-25": [
+   0.5,
+   2.8
+  ],
+  "2026-05-26": [
+   0.5,
+   2.8
+  ],
+  "2026-05-28": [
+   0.5,
+   2.8
+  ],
+  "2026-05-30": [
+   0.5,
+   2.8
+  ],
+  "2026-06-03": [
+   0.5,
+   2.8
+  ],
+  "2026-06-05": [
+   0.5,
+   2.8
+  ],
+  "2026-06-08": [
+   0.5,
+   2.8
+  ],
+  "2026-06-10": [
+   0.5,
+   2.8
+  ],
+  "2026-06-13": [
+   0.5,
+   2.8
+  ],
+  "2026-10-20": [
+   0.5,
+   2.8
+  ],
+  "2026-10-21": [
+   0.5,
+   2.8
+  ],
+  "2026-10-22": [
+   0.5,
+   2.8
+  ],
+  "2026-10-23": [
+   0.5,
+   2.8
+  ],
+  "2026-10-24": [
+   0.5,
+   2.8
+  ],
+  "2026-10-25": [
+   0.5,
+   2.8
+  ],
+  "2026-10-26": [
+   0.5,
+   2.8
+  ],
+  "2026-10-27": [
+   0.5,
+   2.8
+  ],
+  "2026-10-28": [
+   0.5,
+   2.8
+  ],
+  "2026-10-29": [
+   0.5,
+   2.8
+  ],
+  "2026-10-30": [
+   0.5,
+   2.8
+  ],
+  "2026-10-31": [
+   0.5,
+   2.8
+  ],
+  "2026-11-01": [
+   0.5,
+   2.8
+  ],
+  "2026-11-02": [
+   0.5,
+   2.8
+  ],
+  "2026-11-04": [
+   0.5,
+   2.8
+  ],
+  "2026-11-05": [
+   0.5,
+   2.8
+  ],
+  "2026-11-06": [
+   0.5,
+   2.8
+  ],
+  "2026-11-07": [
+   0.5,
+   2.8
+  ],
+  "2026-11-08": [
+   0.5,
+   2.8
+  ],
+  "2026-11-09": [
+   0.5,
+   2.8
+  ],
+  "2026-11-10": [
+   0.5,
+   2.8
+  ],
+  "2026-11-11": [
+   0.5,
+   2.8
+  ],
+  "2026-11-12": [
+   0.5,
+   2.8
+  ],
+  "2026-11-13": [
+   0.5,
+   2.8
+  ],
+  "2026-11-14": [
+   0.5,
+   2.8
+  ],
+  "2026-11-15": [
+   0.5,
+   2.8
+  ],
+  "2026-11-16": [
+   0.5,
+   2.8
+  ],
+  "2026-11-17": [
+   0.5,
+   2.8
+  ],
+  "2026-11-18": [
+   0.5,
+   2.8
+  ],
+  "2026-11-19": [
+   0.5,
+   2.8
+  ],
+  "2026-11-20": [
+   0.5,
+   2.8
+  ],
+  "2026-11-21": [
+   0.5,
+   2.8
+  ],
+  "2026-11-22": [
+   0.5,
+   2.8
+  ],
+  "2026-11-23": [
+   0.5,
+   2.8
+  ],
+  "2026-11-24": [
+   0.5,
+   2.8
+  ],
+  "2026-11-25": [
+   0.5,
+   2.8
+  ],
+  "2026-11-27": [
+   0.5,
+   2.8
+  ],
+  "2026-11-28": [
+   0.5,
+   2.8
+  ],
+  "2026-11-29": [
+   0.5,
+   2.8
+  ],
+  "2026-11-30": [
+   0.5,
+   2.4
+  ],
+  "2026-12-01": [
+   0.5,
+   2.4
+  ],
+  "2026-12-02": [
+   0.5,
+   2.4
+  ],
+  "2026-12-03": [
+   0.5,
+   2.4
+  ],
+  "2026-12-04": [
+   0.5,
+   2.4
+  ],
+  "2026-12-05": [
+   0.5,
+   2.4
+  ],
+  "2026-12-06": [
+   0.5,
+   2.4
+  ],
+  "2026-12-07": [
+   0.5,
+   2.13
+  ],
+  "2026-12-08": [
+   0.5,
+   2.13
+  ],
+  "2026-12-10": [
+   0.5,
+   2.13
+  ],
+  "2026-12-11": [
+   0.5,
+   2.13
+  ],
+  "2026-12-12": [
+   0.5,
+   1.85
+  ],
+  "2026-12-13": [
+   0.5,
+   1.85
+  ]
+ }
+}
