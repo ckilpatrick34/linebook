@@ -1,15 +1,29 @@
 import {collegeSchedule} from './college-schedule.mjs'
+import {LABELS,dueLabel,recordWindow,migrateRow} from './snapshots.mjs'
 // Immutable first-observed pregame projections, latest pregame line and later finals.
 import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const file='observations.json',log=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{},base='https://linebook-nine.vercel.app/api/slate'
+// One frequent runner replaces the two fixed crons. Each run only writes a game when a
+// T-60/T-15/T-5 window is due, so runs that find nothing due leave the archive unchanged.
+for(const row of Object.values(log))migrateRow(row)
+const captured={}
+const ctDay=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date(t)).replaceAll('-','')
 async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(35000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 const {catalog,date}=await read(base),queue=Object.keys(catalog),errors=[]
 let games=0,priced=0,projected=0
 async function worker(){while(queue.length){const k=queue.shift();try{
- const url=base+'?league='+encodeURIComponent(k),board=await read(url),boardReceived=Date.now();assert.equal(board.date,date)
+ const url=base+'?league='+encodeURIComponent(k)+'&scope=windows',board=await read(url),boardReceived=Date.now();assert.equal(board.date,date)
+ // Receipts keep the original rule (more than 5 minutes before start) for audit continuity.
  const active=board.games.filter(g=>g.state==='pre'&&g.t>boardReceived+300000)
+ // Snapshot candidates: pregame, not under review, inside a window not yet recorded for this game.
+ const candidates=board.games.filter(g=>{
+  const label=dueLabel(g,boardReceived);if(!label)return false
+  const row=log[k+'-'+g.id]
+  return !row||(!row.review&&!row.final&&row.t===g.t&&!(row.windows||[]).some(w=>w.label===label))
+ })
+ const watch=[...new Set([...active,...candidates])]
  games+=board.games.length
  const ids=new Set(),duplicates=new Set(),receipts=new Map()
  for(const g of active){
@@ -27,19 +41,22 @@ async function worker(){while(queue.length){const k=queue.shift();try{
   console.log('LB_RECEIPT '+JSON.stringify(receipt))
   receipts.set(g,receipt)
  }
- if(active.length){const hist=await read(url+'&history=1');assert.equal(hist.date,date)
- for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(receipt.duplicate||!m||now<boardReceived||g.t<=now+300000)continue
+ if(watch.length){const hist=await read(url+'&history=1');assert.equal(hist.date,date)
+ for(const g of watch){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(duplicates.has(String(g.id))||!m||now<boardReceived)continue
  assert.ok(m.x>=0&&m.y>=0&&m.p>=0&&m.p+m.draw<=1.00001)
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
- projected++;if(books.length)priced++
- log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
+ const legacyActive=!!receipt&&g.t>now+300000
+ if(legacyActive){projected++;if(books.length)priced++}
+ if(!log[id]&&!legacyActive&&!dueLabel(g,now))continue
+ const created=!log[id]
+ // Next-CT-day games are stored under their own Central date so settlement looks them up there.
+ log[id]??={date:ctDay(g.t),k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
  const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
- const attempts=row.receipts??=[]
- attempts.push(receipt)
- if(books.length){
- const snapshots=row.snapshots??=[]
- if(!snapshots.some(s=>s.now===now))snapshots.push({now,boardReceived,books,sourceTimeVerified:false})
- row.first??={now,boardReceived,books};row.latest={now,boardReceived,books}}
+ const saved=recordWindow(row,g,{books,boardReceived},now)
+ // Frequent runs must not rewrite the archive when nothing is due: keep a receipt only
+ // when the row is first saved or a window snapshot is written.
+ if(receipt&&(created||saved))(row.receipts??=[]).push(receipt)
+ if(saved)captured[saved.label]=(captured[saved.label]||0)+1
  }}
  }catch(e){errors.push(k+' collection '+e.message)}
  // Prior dates must settle even when today's projections fail.
@@ -130,6 +147,6 @@ fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
  metrics.push([Math.abs(y-x-r.m.y+r.m.x),Math.abs(y-x+b.spread),Math.abs(x+y-r.m.x-r.m.y),Math.abs(x+y-b.total)])}
-const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
+const text=['# Forward test · '+date,'Window snapshots this run: '+LABELS.map(l=>l+' '+(captured[l]||0)).join(', '),games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
 console.log(text);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text)
 if(errors.length)process.exitCode=1

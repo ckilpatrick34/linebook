@@ -101,10 +101,14 @@ export default async function handler(req,res){
  const anchor=Date.parse(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6)+'T18:00Z')
  const football=key==='NCAAF'
  const history=req.query.history==='1'
- const college=football?await collegeSchedule(history?day(anchor-365*D):date,date,readScoreboard):null
+ // scope=windows (collector only): also expose the next Central day so games just after
+ // midnight CT can be snapshotted at T-60 on the previous evening. Default board unchanged.
+ const ahead=req.query.scope==='windows',until=day(anchor+(ahead?D:0))
+ const college=football?await collegeSchedule(history?day(anchor-365*D):date,until,readScoreboard):null
  async function slate(){if(football)return college;const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
+ const onBoard=g=>day(g.t)===date||(ahead&&day(g.t)===until)
  if(req.query.history!=='1'){
- const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
+ const events=await slate(),games=events.map(parse).filter(g=>g&&onBoard(g))
  const source=await supplement(key,date,games)
  for(const g of games){
   g.books=pregame(g.books)
@@ -123,7 +127,7 @@ export default async function handler(req,res){
  }else await Promise.all(Array.from({length:12},batch))
  const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
  const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
- const today=(await slate()).map(parse).filter(g=>g&&day(g.t)===date)
+ const today=(await slate()).map(parse).filter(g=>g&&onBoard(g))
  cache(14400)
  if(games.length<20)return res.json({date,n:games.length,models:{}})
  const models={}

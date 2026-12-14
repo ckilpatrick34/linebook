@@ -2,9 +2,10 @@ name: Forward test
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/forward.yml','observe.mjs']
+    paths: ['.github/workflows/forward.yml','observe.mjs','snapshots.mjs']
   schedule:
-    - cron: '23 13,22 * * *'
+    # Every 5 minutes (UTC). Each run writes only games whose T-60/T-15/T-5 window is due.
+    - cron: '*/5 * * * *'
 permissions:
   contents: write
 concurrency: linebook-forward
@@ -17,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: node --check api/slate.mjs && node --check observe.mjs
+      - run: node --check api/slate.mjs && node --check observe.mjs && node --check snapshots.mjs
+      - run: node research/snapshots.test.mjs && node research/snapshot-collector.test.mjs
       - run: node observe.mjs
       - name: Keep observations in private repository
         if: always() && hashFiles('observations.json') != ''
