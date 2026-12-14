@@ -1,6 +1,7 @@
 import {brand,pregame} from '../pregame.mjs'
 import fs from 'node:fs'
 import {isDeepStrictEqual as equal} from 'node:util'
+import fresh from '../freshness.js'
 
 // A refreshed archive may add observations and append score corrections.
 // Original event identity, forecast, revision and first observed price stay fixed.
@@ -48,6 +49,8 @@ export default async function handler(req,res){
    }
   }
  }catch{}
+ const updated=fresh.newestObservation(log)
+ if(updated!==null)res.setHeader('X-Linebook-Updated',String(updated))
  const audit=req?.query?.audit==='collection'
  const rows=[]
  for(const r of Object.values(log)){
