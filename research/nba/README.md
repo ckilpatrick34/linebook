@@ -136,3 +136,21 @@ Flipping results from a CT day onward leaves earlier and same-day predictions un
 baselines. Changing closing prices leaves baseline predictions unchanged. A final-score leak
 (0.99/0.01, Brier 0.0001) and a noisy leak (0.8/0.2, Brier 0.0400) are flagged; honest baselines are not.
 An Elo whose ratings include the game's own result is caught by the perturbation test.
+
+## Phase 2: injuries, player ratings, rest (Dec 14 2026)
+
+| File | Purpose |
+| --- | --- |
+| `injuries.py` | Fetches official NBA injury report PDFs (`ak-static.cms.nba.com/referee/injury/`) into `/workspace/nba-data/injury` (not committed), parses them with `pdftotext -layout`, and writes `data/nba_injuries.csv.gz`: for each game, the rows of the last report whose printed header time is strictly before tip. |
+| `fetch_boxscores.py` | Caches ESPN game summaries (player minutes and box stats) in `/workspace/nba-data/box` (not committed). |
+| `ratings.py` | Walk-forward player ratings: game-level ridge plus-minus on minute shares with a learned Game Score per 48 prior, refit daily on earlier CT days (lam 30, half-life 365 days, 730-day window). |
+| `features.py` | Availability-adjusted team strength, rating value lost to Out/Doubtful players, Questionable weighted by a walk-forward play probability, rest and back-to-back. `leak_*` columns use actual minutes and are for the upper-bound diagnostic only. |
+| `models.py` | (a) base logit + k * injury delta, (b) + rest terms, (c) walk-forward logistic regression; disagreement-vs-residual slope. |
+| `phase2.py` | Runs everything; validation 2021-22..2024-25 (all choices made there), test 2025-26 + 2026-27 (reported separately). Writes `results/phase2_results.json`. |
+| `test_phase2.py` | Parser, slot, selection, rating, feature and model tests. |
+
+Report format: hourly files `YYYY-MM-DD_HHPM` (header HH:30) until 2025-12-21; 15-minute files
+`YYYY-MM-DD_HH_MMPM` from 2025-12-22. Times are Eastern. The header time printed inside the PDF is the as-of time.
+
+Run order: `fetch_boxscores.py`, `injuries.py fetch`, `injuries.py build`, `phase2.py`, `sanity.py --phase2`.
+Set `OMP_NUM_THREADS=1` (many small solves; BLAS threading slows them down badly).
