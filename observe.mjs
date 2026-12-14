@@ -1,19 +1,24 @@
 import {collegeSchedule} from './college-schedule.mjs'
 import {LABELS,dueLabel,recordWindow,migrateRow} from './snapshots.mjs'
+import {attachKalshi,fetchLeagueEvents,SERIES as KALSHI_SERIES} from './kalshi.mjs'
 // Immutable first-observed pregame projections, latest pregame line and later finals.
 import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+// Prefetch Kalshi events once per league; attachKalshi consumes the completed result.
+async function fetchLeagueEventsSafe(k){try{const r=await fetchLeagueEvents(k);return r}catch(e){return {ok:false,error:e?.message||'fetch failed',events:[],timing:{fetched_at:Date.now()}}}}
 const file='observations.json',log=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{},base='https://linebook-nine.vercel.app/api/slate'
 // One frequent runner replaces the two fixed crons. Each run only writes a game when a
 // T-60/T-15/T-5 window is due, so runs that find nothing due leave the archive unchanged.
 for(const row of Object.values(log))migrateRow(row)
-const captured={}
+const captured={},kalshiCounts={matched:0,unmatched:0,error:0,late:0},kalshiJobs=[]
 const ctDay=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date(t)).replaceAll('-','')
 async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(35000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 const {catalog,date}=await read(base),queue=Object.keys(catalog),errors=[]
 let games=0,priced=0,projected=0
-async function worker(){while(queue.length){const k=queue.shift();try{
+async function worker(){while(queue.length){const k=queue.shift()
+ let kalshiJob=null,kalshiSaved=[],boardGames=[]
+ try{
  const url=base+'?league='+encodeURIComponent(k)+'&scope=windows',board=await read(url),boardReceived=Date.now();assert.equal(board.date,date)
  // Receipts keep the original rule (more than 5 minutes before start) for audit continuity.
  const active=board.games.filter(g=>g.state==='pre'&&g.t>boardReceived+300000)
@@ -24,6 +29,10 @@ async function worker(){while(queue.length){const k=queue.shift();try{
   return !row||(!row.review&&!row.final&&row.t===g.t&&!(row.windows||[]).some(w=>w.label===label))
  })
  const watch=[...new Set([...active,...candidates])]
+ // Kalshi: one batched public read per league, started only when a window is due, in parallel
+ // with the history read so the Kalshi and book timestamps stay close. Never throws.
+ boardGames=board.games
+ kalshiJob=candidates.length&&KALSHI_SERIES[k]?fetchLeagueEventsSafe(k):null
  games+=board.games.length
  const ids=new Set(),duplicates=new Set(),receipts=new Map()
  for(const g of active){
@@ -56,9 +65,16 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  // Frequent runs must not rewrite the archive when nothing is due: keep a receipt only
  // when the row is first saved or a window snapshot is written.
  if(receipt&&(created||saved))(row.receipts??=[]).push(receipt)
- if(saved)captured[saved.label]=(captured[saved.label]||0)+1
+ if(saved){captured[saved.label]=(captured[saved.label]||0)+1;kalshiSaved.push({entry:saved,row,game:g})}
  }}
  }catch(e){errors.push(k+' collection '+e.message)}
+ // Attach Kalshi quotes to the windows saved above, even if a later step of collection failed.
+ // A Kalshi failure never blocks the book capture.
+ if(kalshiSaved.length)kalshiJobs.push((async()=>{try{
+  const pre=kalshiJob?await kalshiJob:null
+  const c=await attachKalshi(k,kalshiSaved,boardGames,{prefetched:pre})
+  for(const key of Object.keys(kalshiCounts))kalshiCounts[key]+=c[key]||0
+ }catch(e){for(const x of kalshiSaved)if(x.entry.kalshi==null)x.entry.kalshi={status:'error',reason:String(e?.message||'kalshi failed').slice(0,120)};kalshiCounts.error+=kalshiSaved.length}})())
  // Prior dates must settle even when today's projections fail.
  const due=Object.values(log).filter(r=>r.k===k&&!r.review&&r.t<Date.now()&&(!r.final||Date.now()-r.t<4*86400000))
  const dates=[...new Set(due.map(r=>r.date))].sort().reverse().slice(0,10)
@@ -93,6 +109,7 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  }
 }}
 await Promise.all(Array.from({length:3},worker))
+await Promise.all(kalshiJobs)
 // Research only. Retain team counts, never names or medical details.
 function summarize(team,received){
  const latest=new Map()
@@ -147,6 +164,7 @@ fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
  metrics.push([Math.abs(y-x-r.m.y+r.m.x),Math.abs(y-x+b.spread),Math.abs(x+y-r.m.x-r.m.y),Math.abs(x+y-b.total)])}
-const text=['# Forward test · '+date,'Window snapshots this run: '+LABELS.map(l=>l+' '+(captured[l]||0)).join(', '),games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
+const text=['# Forward test · '+date,'Window snapshots this run: '+LABELS.map(l=>l+' '+(captured[l]||0)).join(', '),
+ 'Kalshi quotes this run: '+Object.entries(kalshiCounts).map(([s,n])=>s+' '+n).join(', '),games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
 console.log(text);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text)
 if(errors.length)process.exitCode=1
