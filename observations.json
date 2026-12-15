@@ -22700,7 +22700,21 @@
     }
    }
   ],
-  "pending": "STATUS_IN_PROGRESS"
+  "settlements": [
+   {
+    "at": 1797331990093,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     122,
+     110
+    ]
+   }
+  ],
+  "final": [
+   122,
+   110
+  ]
  },
  "NCAAM-401920432": {
   "date": "20261213",
@@ -36473,7 +36487,21 @@
     }
    }
   ],
-  "pending": "STATUS_IN_PROGRESS"
+  "settlements": [
+   {
+    "at": 1797331990689,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     40,
+     37
+    ]
+   }
+  ],
+  "final": [
+   40,
+   37
+  ]
  },
  "NHL-401892922": {
   "date": "20261213",
@@ -39736,11 +39764,23 @@
      0,
      1
     ]
+   },
+   {
+    "at": 1797331995041,
+    "source": "ESPN",
+    "prior": [
+     0,
+     1
+    ],
+    "final": [
+     1,
+     2
+    ]
    }
   ],
   "final": [
-   0,
-   1
+   1,
+   2
   ]
  },
  "Portugal-401885374": {
@@ -40836,6 +40876,6689 @@
   "final": [
    0,
    3
+  ]
+ },
+ "NBA-401910115": {
+  "date": "20261215",
+  "k": "NBA",
+  "id": "401910115",
+  "h": "5",
+  "a": "24",
+  "H": "Cleveland Cavaliers",
+  "A": "San Antonio Spurs",
+  "t": 1797382800000,
+  "observed": 1797331989848,
+  "m": {
+   "x": 117.72082822979719,
+   "y": 110.64313080188109,
+   "n": 30.435834154056387,
+   "p": 0.3306675738338906,
+   "draw": 0,
+   "sd": 16.059049093943788,
+   "baseMargin": 1.5563137052163096,
+   "baseTotal": 226.22863641014695
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NBA",
+    "id": "401910115",
+    "t": 1797382800000,
+    "boardReceived": 1797331986605,
+    "generated": 1797331986382,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986562,
+    "received": 1797331986580,
+    "finished": 1797331986581,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f721db44ebc285ea6cd4e3340d887d45a6b5b966baeb04606109eb1b990ccdaa"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331989848,
+    "boardReceived": 1797331986605,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SA -4.5",
+      "spread": 4.5,
+      "total": 225.5,
+      "home": 162,
+      "away": -194,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331989848,
+   "boardReceived": 1797331986605,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SA -4.5",
+     "spread": 4.5,
+     "total": 225.5,
+     "home": 162,
+     "away": -194,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331989848,
+   "boardReceived": 1797331986605,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SA -4.5",
+     "spread": 4.5,
+     "total": 225.5,
+     "home": 162,
+     "away": -194,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996138,
+    "away": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797287520000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797285900000
+    }
+   }
+  ]
+ },
+ "NBA-401910116": {
+  "date": "20261215",
+  "k": "NBA",
+  "id": "401910116",
+  "h": "22",
+  "a": "7",
+  "H": "Portland Trail Blazers",
+  "A": "Denver Nuggets",
+  "t": 1797393600000,
+  "observed": 1797331989848,
+  "m": {
+   "x": 113.4443374586361,
+   "y": 116.55039268125292,
+   "n": 28.176352415718007,
+   "p": 0.5767542841850934,
+   "draw": 0,
+   "sd": 16.059049093943788,
+   "baseMargin": 1.5563137052163096,
+   "baseTotal": 226.22863641014695
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NBA",
+    "id": "401910116",
+    "t": 1797393600000,
+    "boardReceived": 1797331986605,
+    "generated": 1797331986382,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986564,
+    "received": 1797331986581,
+    "finished": 1797331986581,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8e3bc5adbaefcb5982c0130a2dff1f0a409d9d167992284c8a26b4bee0d22fc3"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331989848,
+    "boardReceived": 1797331986605,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DEN -1.5",
+      "spread": 1.5,
+      "total": 231.5,
+      "home": 102,
+      "away": -121,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331989848,
+   "boardReceived": 1797331986605,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DEN -1.5",
+     "spread": 1.5,
+     "total": 231.5,
+     "home": 102,
+     "away": -121,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331989848,
+   "boardReceived": 1797331986605,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DEN -1.5",
+     "spread": 1.5,
+     "total": 231.5,
+     "home": 102,
+     "away": -121,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996138,
+    "away": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796251500000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797297060000
+    }
+   }
+  ]
+ },
+ "NCAAM-401919854": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401919854",
+  "h": "284",
+  "a": "2517",
+  "H": "Stonehill Skyhawks",
+  "A": "Regis College Pride",
+  "t": 1797350400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 71.32849978043222,
+   "y": 69.7251677666282,
+   "n": 0,
+   "p": 0.453183738208784,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401919854",
+    "t": 1797350400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986192,
+    "received": 1797331986221,
+    "finished": 1797331986221,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "95cb606b0d8b462493c437d166b8b47e6214a446b12629f230accb8ae01b5087"
+   }
+  ]
+ },
+ "NCAAM-401929361": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401929361",
+  "h": "250",
+  "a": "2326",
+  "H": "UT Arlington Mavericks",
+  "A": "LeTourneau Yellow Jackets",
+  "t": 1797354000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 75.13890889027509,
+   "y": 79.56147406814671,
+   "n": 0,
+   "p": 0.6266944220277336,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401929361",
+    "t": 1797354000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986193,
+    "received": 1797331986223,
+    "finished": 1797331986223,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f1be439074a50ae94399bec75898bbc5f0deac8b539bdb65d984744fae4a289b"
+   }
+  ]
+ },
+ "NCAAM-401928349": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401928349",
+  "h": "2506",
+  "a": "2019",
+  "H": "Presbyterian Blue Hose",
+  "A": "Allen Yellow Jackets",
+  "t": 1797354000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 73.10135375934541,
+   "y": 75.11050988697696,
+   "n": 0,
+   "p": 0.5585683158298433,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401928349",
+    "t": 1797354000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986194,
+    "received": 1797331986222,
+    "finished": 1797331986222,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "45940283cf2c16765c3a1da69aebe53fc610ea7079f4814de3977af321b51cd9"
+   }
+  ]
+ },
+ "NCAAM-401926119": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401926119",
+  "h": "2535",
+  "a": "2081",
+  "H": "Samford Bulldogs",
+  "A": "Bryan Lions",
+  "t": 1797354000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 75.01112572263115,
+   "y": 81.23662956020794,
+   "n": 0,
+   "p": 0.6746426352341585,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401926119",
+    "t": 1797354000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986195,
+    "received": 1797331986223,
+    "finished": 1797331986223,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "82bdd4caebb3050f0d18ee2463510fd8824625d6b4b1d0c7f81108beac1d7895"
+   }
+  ]
+ },
+ "NCAAM-401926121": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401926121",
+  "h": "2504",
+  "a": "2637",
+  "H": "Prairie View A&M Panthers",
+  "A": "Texas College Steers",
+  "t": 1797372000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 73.34155711227653,
+   "y": 73.3840595743398,
+   "n": 0,
+   "p": 0.5012446879013029,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401926121",
+    "t": 1797372000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986195,
+    "received": 1797331986224,
+    "finished": 1797331986224,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "00057564e0279a35adaa7335c9e7e8aaa78a3175b105b74aa498642c18a382cb"
+   }
+  ]
+ },
+ "NCAAM-401924885": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401924885",
+  "h": "2405",
+  "a": "2561",
+  "H": "Monmouth Hawks",
+  "A": "Siena Saints",
+  "t": 1797372000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 83.75696390317488,
+   "y": 80.72004345116103,
+   "n": 11.418270573497292,
+   "p": 0.41198959728369533,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401924885",
+    "t": 1797372000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986221,
+    "received": 1797331986240,
+    "finished": 1797331986240,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "221251263b81683cbe760bf831fe299c46eca98c5114b8256b7c25e26711ba2a"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SIE -6.5",
+      "spread": 6.5,
+      "total": 167.5,
+      "home": 215,
+      "away": -264,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SIE -6.5",
+     "spread": 6.5,
+     "total": 167.5,
+     "home": 215,
+     "away": -264,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SIE -6.5",
+     "spread": 6.5,
+     "total": 167.5,
+     "home": 215,
+     "away": -264,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  }
+ },
+ "NCAAM-401920968": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920968",
+  "h": "2413",
+  "a": "2453",
+  "H": "Morehead State Eagles",
+  "A": "North Alabama Lions",
+  "t": 1797372000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 72.86815647703914,
+   "y": 78.37057029825024,
+   "n": 8.50525227338813,
+   "p": 0.6557825770096453,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920968",
+    "t": 1797372000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986222,
+    "received": 1797331986247,
+    "finished": 1797331986247,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "2317c8702af63a5a21cfd80b5676c3d7c9a67cfea75c32af778d4fb844696edb"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNA -1.5",
+      "spread": 1.5,
+      "total": 151.5,
+      "home": 101,
+      "away": -122,
+      "draw": null,
+      "over": -110,
+      "under": null
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNA -1.5",
+     "spread": 1.5,
+     "total": 151.5,
+     "home": 101,
+     "away": -122,
+     "draw": null,
+     "over": -110,
+     "under": null
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNA -1.5",
+     "spread": 1.5,
+     "total": 151.5,
+     "home": 101,
+     "away": -122,
+     "draw": null,
+     "over": -110,
+     "under": null
+    }
+   ]
+  }
+ },
+ "NCAAM-401916322": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401916322",
+  "h": "194",
+  "a": "2619",
+  "H": "Ohio State Buckeyes",
+  "A": "Stony Brook Seawolves",
+  "t": 1797375600000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 62.05389128681403,
+   "y": 79.27441361027702,
+   "n": 8.683006764361657,
+   "p": 0.8825934004844254,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401916322",
+    "t": 1797375600000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986223,
+    "received": 1797331986238,
+    "finished": 1797331986238,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "34530b762109556d7222970e309dd7e3497dbf1dd71479d5e6dbafb9add5b004"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "OSU -19.5",
+      "spread": -19.5,
+      "total": 143.5,
+      "home": -3300,
+      "away": 1700,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "OSU -19.5",
+     "spread": -19.5,
+     "total": 143.5,
+     "home": -3300,
+     "away": 1700,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "OSU -19.5",
+     "spread": -19.5,
+     "total": 143.5,
+     "home": -3300,
+     "away": 1700,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  }
+ },
+ "NCAAM-401909570": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401909570",
+  "h": "150",
+  "a": "2097",
+  "H": "Duke Blue Devils",
+  "A": "Campbell Fighting Camels",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 61.71154897386105,
+   "y": 87.30313919367201,
+   "n": 10.961792214533755,
+   "p": 0.9524752284465192,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401909570",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986223,
+    "received": 1797331986262,
+    "finished": 1797331986262,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "58686d66775c465adf8d1451765cc581608c570d79ce30befa911dcc37897779"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DUKE -32.5",
+      "spread": -32.5,
+      "total": 149.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DUKE -32.5",
+     "spread": -32.5,
+     "total": 149.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DUKE -32.5",
+     "spread": -32.5,
+     "total": 149.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  }
+ },
+ "NCAAM-401920689": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920689",
+  "h": "41",
+  "a": "2169",
+  "H": "UConn Huskies",
+  "A": "Delaware State Hornets",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 53.39154137532523,
+   "y": 87.13548723145044,
+   "n": 11.043878938271407,
+   "p": 0.9811605764643115,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920689",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986224,
+    "received": 1797331986237,
+    "finished": 1797331986237,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "54885f27c0f8105234781680c70d3046028c98873da95d2255423f32bc3afe40"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CONN -43.5",
+      "spread": -43.5,
+      "total": 139.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CONN -43.5",
+     "spread": -43.5,
+     "total": 139.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CONN -43.5",
+     "spread": -43.5,
+     "total": 139.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  }
+ },
+ "NCAAM-401920754": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920754",
+  "h": "145",
+  "a": "2754",
+  "H": "Ole Miss Rebels",
+  "A": "Youngstown State Penguins",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 58.49686515220788,
+   "y": 85.02699945825509,
+   "n": 10.023035502151536,
+   "p": 0.9572114834467006,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920754",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986237,
+    "received": 1797331986243,
+    "finished": 1797331986243,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3caa30efd91b87829bd5bcc7e54832bab635f5230d4a5bbda07e3a89d67e3756"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MISS -27.5",
+      "spread": -27.5,
+      "total": 146.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MISS -27.5",
+     "spread": -27.5,
+     "total": 146.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MISS -27.5",
+     "spread": -27.5,
+     "total": 146.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
+ },
+ "NCAAM-401929043": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401929043",
+  "h": "2815",
+  "a": "433",
+  "H": "Lindenwood Lions",
+  "A": "Westminster (MO) Blue Jays",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 71.80601262281236,
+   "y": 73.60663234369544,
+   "n": 0,
+   "p": 0.5525367632047529,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401929043",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986238,
+    "received": 1797331986280,
+    "finished": 1797331986280,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "2465bfc7bb4892455498b3c518c71ee9e7520f6fff4b9856b839776f5b577bcc"
+   }
+  ]
+ },
+ "NCAAM-401926110": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401926110",
+  "h": "2193",
+  "a": "94",
+  "H": "East Tennessee State Buccaneers",
+  "A": "Northern Kentucky Norse",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 68.97673794400279,
+   "y": 78.3969974312322,
+   "n": 11.118479750981669,
+   "p": 0.7509142783894378,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401926110",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986240,
+    "received": 1797331986283,
+    "finished": 1797331986283,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4a48150917d68fca60c563dd6912ae9d71db0fc2c50ded33c0757e1e3b378da0"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ETSU -6.5",
+      "spread": -6.5,
+      "total": 144.5,
+      "home": -313,
+      "away": 251,
+      "draw": null,
+      "over": -113,
+      "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "ETSU -6.5",
+     "spread": -6.5,
+     "total": 144.5,
+     "home": -313,
+     "away": 251,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "ETSU -6.5",
+     "spread": -6.5,
+     "total": 144.5,
+     "home": -313,
+     "away": 251,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ]
+  }
+ },
+ "NCAAM-401922512": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401922512",
+  "h": "82",
+  "a": "282",
+  "H": "UIC Flames",
+  "A": "Indiana State Sycamores",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 63.069087350549985,
+   "y": 75.66105716219182,
+   "n": 9.340232076615433,
+   "p": 0.8138207632578436,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401922512",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986243,
+    "received": 1797331986263,
+    "finished": 1797331986263,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b64bfa012757accc350fb8169b52205b13def03992f0463f65340551f386d22d"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UIC -11.5",
+      "spread": -11.5,
+      "total": 139.5,
+      "home": -770,
+      "away": 564,
+      "draw": null,
+      "over": -110,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UIC -11.5",
+     "spread": -11.5,
+     "total": 139.5,
+     "home": -770,
+     "away": 564,
+     "draw": null,
+     "over": -110,
+     "under": -109
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UIC -11.5",
+     "spread": -11.5,
+     "total": 139.5,
+     "home": -770,
+     "away": 564,
+     "draw": null,
+     "over": -110,
+     "under": -109
+    }
+   ]
+  }
+ },
+ "NCAAM-401922057": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401922057",
+  "h": "2515",
+  "a": "495",
+  "H": "Radford Highlanders",
+  "A": "Bluefield Ramblin' Rams",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 71.41828429944238,
+   "y": 75.62040826951889,
+   "n": 0,
+   "p": 0.6206337706090088,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401922057",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986247,
+    "received": 1797331986280,
+    "finished": 1797331986280,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "69727e61c74547985b2f04ad4ecedb591de674b225f0339302a03778468fd809"
+   }
+  ]
+ },
+ "NCAAM-401921290": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401921290",
+  "h": "107",
+  "a": "477",
+  "H": "Holy Cross Crusaders",
+  "A": "Lesley Lynx",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 76.6572522015442,
+   "y": 67.86241971877604,
+   "n": 0,
+   "p": 0.2630392184725677,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401921290",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986262,
+    "received": 1797331986285,
+    "finished": 1797331986285,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "eb511c7bee8e011e175b54aefe1d54493fb25bffe0f127b18b31ebbb405284fc"
+   }
+  ]
+ },
+ "NCAAM-401921195": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401921195",
+  "h": "2429",
+  "a": "314",
+  "H": "Charlotte 49ers",
+  "A": "Iona Gaels",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 59.863890534908045,
+   "y": 75.34921592805605,
+   "n": 10.31796961983437,
+   "p": 0.859839743822166,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401921195",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986263,
+    "received": 1797331986299,
+    "finished": 1797331986299,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4f74e062f62bda49f6fc3c01d8a2d61078a65b9bcbc40c9c7e09b47dc16b858a"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CLT -13.5",
+      "spread": -13.5,
+      "total": 134.5,
+      "home": -1060,
+      "away": 730,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CLT -13.5",
+     "spread": -13.5,
+     "total": 134.5,
+     "home": -1060,
+     "away": 730,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CLT -13.5",
+     "spread": -13.5,
+     "total": 134.5,
+     "home": -1060,
+     "away": 730,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  }
+ },
+ "NCAAM-401920909": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920909",
+  "h": "2184",
+  "a": "48",
+  "H": "Duquesne Dukes",
+  "A": "Delaware Blue Hens",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 65.67615566175496,
+   "y": 71.02424766366627,
+   "n": 10.197118980627321,
+   "p": 0.6516905336880978,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920909",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986280,
+    "received": 1797331986297,
+    "finished": 1797331986297,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f9ac69a717bf5abff8566a2db1280cce47a82d0d31116e389491f41fcedc5399"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DUQ -8.5",
+      "spread": -8.5,
+      "total": 135.5,
+      "home": -357,
+      "away": 284,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DUQ -8.5",
+     "spread": -8.5,
+     "total": 135.5,
+     "home": -357,
+     "away": 284,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DUQ -8.5",
+     "spread": -8.5,
+     "total": 135.5,
+     "home": -357,
+     "away": 284,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
+ },
+ "NCAAM-401920892": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920892",
+  "h": "2550",
+  "a": "2430",
+  "H": "Seton Hall Pirates",
+  "A": "UNC Greensboro Spartans",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 56.45980411650231,
+   "y": 78.2209145455409,
+   "n": 10.38724804716148,
+   "p": 0.9275135999852874,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920892",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986280,
+    "received": 1797331986297,
+    "finished": 1797331986297,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "95a12068d0da81ad758d92103aec3fb80dc83874c72e233860bca62949dd9d6d"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "HALL -22.5",
+      "spread": -22.5,
+      "total": 135.5,
+      "home": -4500,
+      "away": 2000,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "HALL -22.5",
+     "spread": -22.5,
+     "total": 135.5,
+     "home": -4500,
+     "away": 2000,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "HALL -22.5",
+     "spread": -22.5,
+     "total": 135.5,
+     "home": -4500,
+     "away": 2000,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  }
+ },
+ "NCAAM-401920418": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920418",
+  "h": "2272",
+  "a": "2428",
+  "H": "High Point Panthers",
+  "A": "North Carolina Central Eagles",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 58.07399966130742,
+   "y": 83.66379501631805,
+   "n": 11.263777326478143,
+   "p": 0.9524657102634729,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920418",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986283,
+    "received": 1797331986308,
+    "finished": 1797331986308,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "84a61435c9b0fbac5f4c24d3455f83b0c5e8ebe2a9aec0d1cbb9cc52291f63fc"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "HPU -31.5",
+      "spread": -31.5,
+      "total": 145.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -116,
+      "under": -104
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "HPU -31.5",
+     "spread": -31.5,
+     "total": 145.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -116,
+     "under": -104
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "HPU -31.5",
+     "spread": -31.5,
+     "total": 145.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -116,
+     "under": -104
+    }
+   ]
+  }
+ },
+ "NCAAM-401920206": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920206",
+  "h": "2670",
+  "a": "2115",
+  "H": "VCU Rams",
+  "A": "Central Connecticut Blue Devils",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 56.79404972546927,
+   "y": 82.83221552357806,
+   "n": 9.197258878971,
+   "p": 0.9547879283540015,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920206",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986285,
+    "received": 1797331986300,
+    "finished": 1797331986300,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "68fcdd0846b338be5bea4d99edd3007a28d8d254a3b6708bed95b644e91aa117"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "VCU -28.5",
+      "spread": -28.5,
+      "total": 138.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "VCU -28.5",
+     "spread": -28.5,
+     "total": 138.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "VCU -28.5",
+     "spread": -28.5,
+     "total": 138.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  }
+ },
+ "NCAAM-401912713": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401912713",
+  "h": "152",
+  "a": "153",
+  "H": "NC State Wolfpack",
+  "A": "North Carolina Tar Heels",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 76.69165171842687,
+   "y": 77.72395914037517,
+   "n": 10.409768739272987,
+   "p": 0.5301944802445921,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 0,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401912713",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986297,
+    "received": 1797331986308,
+    "finished": 1797331986308,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1a6e162b08e2cec28784f80411b6c31acc5e21ba0b32b1b1b7ff0ba78de437bf"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NCSU -1.5",
+      "spread": -1.5,
+      "total": 151.5,
+      "home": -116,
+      "away": -104,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NCSU -1.5",
+     "spread": -1.5,
+     "total": 151.5,
+     "home": -116,
+     "away": -104,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NCSU -1.5",
+     "spread": -1.5,
+     "total": 151.5,
+     "home": -116,
+     "away": -104,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ]
+  }
+ },
+ "NCAAM-401911192": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401911192",
+  "h": "2168",
+  "a": "292",
+  "H": "Dayton Flyers",
+  "A": "UT Rio Grande Valley Vaqueros",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 65.8264814055166,
+   "y": 73.52517917069748,
+   "n": 9.690480624956697,
+   "p": 0.711325363397785,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401911192",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986297,
+    "received": 1797331986305,
+    "finished": 1797331986305,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b6a2e87ea0ab93e8d5629a166101c7ca4af8f03f77b3343fc6125f3c68600bc1"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DAY -12.5",
+      "spread": -12.5,
+      "total": 140.5,
+      "home": -790,
+      "away": 576,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DAY -12.5",
+     "spread": -12.5,
+     "total": 140.5,
+     "home": -790,
+     "away": 576,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DAY -12.5",
+     "spread": -12.5,
+     "total": 140.5,
+     "home": -790,
+     "away": 576,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
+ },
+ "NCAAM-401909713": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401909713",
+  "h": "221",
+  "a": "2182",
+  "H": "Pittsburgh Panthers",
+  "A": "Drexel Dragons",
+  "t": 1797379200000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 57.88474130040541,
+   "y": 78.03486084149985,
+   "n": 10.363357719869958,
+   "p": 0.9137570282021327,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401909713",
+    "t": 1797379200000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986299,
+    "received": 1797331986309,
+    "finished": 1797331986309,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4aa3c8fadce2f457c966a4a6387105df1c7458dcea49969aed5284ce0c4dba22"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "PITT -20.5",
+      "spread": -20.5,
+      "total": 136.5,
+      "home": -3800,
+      "away": 1860,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "PITT -20.5",
+     "spread": -20.5,
+     "total": 136.5,
+     "home": -3800,
+     "away": 1860,
+     "draw": null,
+     "over": -107,
+     "under": -113
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "PITT -20.5",
+     "spread": -20.5,
+     "total": 136.5,
+     "home": -3800,
+     "away": 1860,
+     "draw": null,
+     "over": -107,
+     "under": -113
+    }
+   ]
+  }
+ },
+ "NCAAM-401921137": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401921137",
+  "h": "2641",
+  "a": "2916",
+  "H": "Texas Tech Red Raiders",
+  "A": "Incarnate Word Cardinals",
+  "t": 1797381000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 50.259266779578304,
+   "y": 79.85999156018035,
+   "n": 10.141813028894369,
+   "p": 0.969747158313717,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401921137",
+    "t": 1797381000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986300,
+    "received": 1797331986310,
+    "finished": 1797331986310,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0f6b22c8ad7538d3f5a268d9016016e743ab76b212bc7c73464120e2b1c183a9"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TTU -34.5",
+      "spread": -34.5,
+      "total": 138.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TTU -34.5",
+     "spread": -34.5,
+     "total": 138.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TTU -34.5",
+     "spread": -34.5,
+     "total": 138.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
+ },
+ "NCAAM-401929622": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401929622",
+  "h": "2636",
+  "a": "3158",
+  "H": "UTSA Roadrunners",
+  "A": "Our Lady of the Lake Saints",
+  "t": 1797381000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 77.77284288259816,
+   "y": 74.82613863120336,
+   "n": 0,
+   "p": 0.4145520929351524,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401929622",
+    "t": 1797381000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986305,
+    "received": 1797331986311,
+    "finished": 1797331986311,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "19c88dfb8e365dbb64d7039188e0aaf88e21d1bbc219ecef0120b42cf1d8b84c"
+   }
+  ]
+ },
+ "NCAAM-401917943": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401917943",
+  "h": "2110",
+  "a": "2837",
+  "H": "Central Arkansas Bears",
+  "A": "East Texas A&M Lions",
+  "t": 1797381000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 64.88507023587042,
+   "y": 82.24169470709636,
+   "n": 9.230741203938132,
+   "p": 0.8842354084585522,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401917943",
+    "t": 1797381000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986308,
+    "received": 1797331986323,
+    "finished": 1797331986323,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "1766897d3b292ef13854a2b8bac06a7587ee1e101d5ab06176e3f59fb4d33b6d"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CARK -12.5",
+      "spread": -12.5,
+      "total": 143.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CARK -12.5",
+     "spread": -12.5,
+     "total": 143.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CARK -12.5",
+     "spread": -12.5,
+     "total": 143.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  }
+ },
+ "NCAAM-401906798": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401906798",
+  "h": "344",
+  "a": "2400",
+  "H": "Mississippi State Bulldogs",
+  "A": "Mississippi Valley State Delta Devils",
+  "t": 1797381000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 59.279529610064905,
+   "y": 85.30020012474851,
+   "n": 9.524459884726866,
+   "p": 0.9546993771651682,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401906798",
+    "t": 1797381000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986308,
+    "received": 1797331986324,
+    "finished": 1797331986324,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c862b565c171cae5ac80fb06aee3b5924cf10241d49d423207d692d0636f7867"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MSST -32.5",
+      "spread": -32.5,
+      "total": 146.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MSST -32.5",
+     "spread": -32.5,
+     "total": 146.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MSST -32.5",
+     "spread": -32.5,
+     "total": 146.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  }
+ },
+ "NCAAM-401926872": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401926872",
+  "h": "2031",
+  "a": "270",
+  "H": "Little Rock Trojans",
+  "A": "Milwaukee Panthers",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 76.7262831451657,
+   "y": 82.28534800951232,
+   "n": 9.286893753037036,
+   "p": 0.6572790110226107,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401926872",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986309,
+    "received": 1797331986325,
+    "finished": 1797331986325,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a1aee762f09bb775dc8db43761fd9c89b1f67ae14ceddb3c6d071e43b730b4b6"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "LR -3.5",
+      "spread": -3.5,
+      "total": 150.5,
+      "home": -185,
+      "away": 152,
+      "draw": null,
+      "over": -114,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "LR -3.5",
+     "spread": -3.5,
+     "total": 150.5,
+     "home": -185,
+     "away": 152,
+     "draw": null,
+     "over": -114,
+     "under": -106
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "LR -3.5",
+     "spread": -3.5,
+     "total": 150.5,
+     "home": -185,
+     "away": 152,
+     "draw": null,
+     "over": -114,
+     "under": -106
+    }
+   ]
+  }
+ },
+ "NCAAM-401925643": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401925643",
+  "h": "2010",
+  "a": "2917",
+  "H": "Alabama A&M Bulldogs",
+  "A": "LeMoyne-Owen Magicians",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 75.15847566216964,
+   "y": 73.2960825389512,
+   "n": 0,
+   "p": 0.4456748544962594,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401925643",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986310,
+    "received": 1797331986324,
+    "finished": 1797331986324,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "7c16d06cf917b33c3569ba700aebc71725b28585d0f251200c75ccf9905b6d67"
+   }
+  ]
+ },
+ "NCAAM-401922511": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401922511",
+  "h": "339",
+  "a": "2181",
+  "H": "Evansville Purple Aces",
+  "A": "Drake Bulldogs",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 71.23421377167635,
+   "y": 76.15143518892374,
+   "n": 10.338550601555838,
+   "p": 0.6401478778833023,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401922511",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986311,
+    "received": 1797331986326,
+    "finished": 1797331986326,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "bfe82cd01c15b8c56de2d364511b95f2fe166b1d299633ddd9b76dd7aa9b4cff"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DRKE -3.5",
+      "spread": 3.5,
+      "total": 143.5,
+      "home": 139,
+      "away": -168,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DRKE -3.5",
+     "spread": 3.5,
+     "total": 143.5,
+     "home": 139,
+     "away": -168,
+     "draw": null,
+     "over": -111,
+     "under": -109
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DRKE -3.5",
+     "spread": 3.5,
+     "total": 143.5,
+     "home": 139,
+     "away": -168,
+     "draw": null,
+     "over": -111,
+     "under": -109
+    }
+   ]
+  }
+ },
+ "NCAAM-401921039": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401921039",
+  "h": "202",
+  "a": "2296",
+  "H": "Tulsa Golden Hurricane",
+  "A": "Jackson State Tigers",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 60.0256009617147,
+   "y": 83.09002509972832,
+   "n": 9.350930135375043,
+   "p": 0.9371315598939204,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401921039",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986323,
+    "received": 1797331986348,
+    "finished": 1797331986348,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5c26b457c6fabd077ce131bbecee2368b8c5477286423b4a1ea8b57532dc8900"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TLSA -24.5",
+      "spread": -24.5,
+      "total": 146.5,
+      "home": -7000,
+      "away": 2600,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TLSA -24.5",
+     "spread": -24.5,
+     "total": 146.5,
+     "home": -7000,
+     "away": 2600,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TLSA -24.5",
+     "spread": -24.5,
+     "total": 146.5,
+     "home": -7000,
+     "away": 2600,
+     "draw": null,
+     "over": -109,
+     "under": -111
+    }
+   ]
+  }
+ },
+ "NCAAM-401920802": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920802",
+  "h": "2",
+  "a": "2393",
+  "H": "Auburn Tigers",
+  "A": "Middle Tennessee Blue Raiders",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 65.50723655906461,
+   "y": 82.28303508745793,
+   "n": 10.972842313167869,
+   "p": 0.8770866665991391,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 0,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920802",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986324,
+    "received": 1797331986344,
+    "finished": 1797331986344,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0ab57f372e351d06898608041da06d25dc9cd17207d223e273b67703cf76a098"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "AUB -22.5",
+      "spread": -22.5,
+      "total": 143.5,
+      "home": -5500,
+      "away": 2300,
+      "draw": null,
+      "over": -116,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "AUB -22.5",
+     "spread": -22.5,
+     "total": 143.5,
+     "home": -5500,
+     "away": 2300,
+     "draw": null,
+     "over": -116,
+     "under": -105
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "AUB -22.5",
+     "spread": -22.5,
+     "total": 143.5,
+     "home": -5500,
+     "away": 2300,
+     "draw": null,
+     "over": -116,
+     "under": -105
+    }
+   ]
+  }
+ },
+ "NCAAM-401920375": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401920375",
+  "h": "2900",
+  "a": "28",
+  "H": "St. Thomas Tommies",
+  "A": "UC San Diego Tritons",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 73.9303008026716,
+   "y": 87.73347753934212,
+   "n": 10.555399316522,
+   "p": 0.8343687818489199,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401920375",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986324,
+    "received": 1797331986342,
+    "finished": 1797331986342,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b065c665c72c0b2663def1a180c5aa0fb00e68d22d713c36a642a456162851d8"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "STMN -5.5",
+      "spread": -5.5,
+      "total": 156.5,
+      "home": -250,
+      "away": 203,
+      "draw": null,
+      "over": -111,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "STMN -5.5",
+     "spread": -5.5,
+     "total": 156.5,
+     "home": -250,
+     "away": 203,
+     "draw": null,
+     "over": -111,
+     "under": -108
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "STMN -5.5",
+     "spread": -5.5,
+     "total": 156.5,
+     "home": -250,
+     "away": 203,
+     "draw": null,
+     "over": -111,
+     "under": -108
+    }
+   ]
+  }
+ },
+ "NCAAM-401916300": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401916300",
+  "h": "120",
+  "a": "2415",
+  "H": "Maryland Terrapins",
+  "A": "Morgan State Bears",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 60.908114832490334,
+   "y": 85.78222979596426,
+   "n": 10.737855383788283,
+   "p": 0.9485228358633724,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401916300",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986325,
+    "received": 1797331986344,
+    "finished": 1797331986344,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "df84bb186aebaf87967c2c3e70b731f91ca90a515ec9a6867cf9b52c7556c73e"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MD -31.5",
+      "spread": -31.5,
+      "total": 150.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MD -31.5",
+     "spread": -31.5,
+     "total": 150.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MD -31.5",
+     "spread": -31.5,
+     "total": 150.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -115,
+     "under": -105
+    }
+   ]
+  }
+ },
+ "NCAAM-401911258": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401911258",
+  "h": "139",
+  "a": "50",
+  "H": "Saint Louis Billikens",
+  "A": "Florida A&M Rattlers",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 62.15442731789238,
+   "y": 95.99033118721131,
+   "n": 10.541915019145211,
+   "p": 0.9813586631132447,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401911258",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986326,
+    "received": 1797331986343,
+    "finished": 1797331986343,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "bd1dc20dd3f8508e025632e5f351ba0c6ad021763836918130e723d9431516e1"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SLU -41.5",
+      "spread": -41.5,
+      "total": 159.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SLU -41.5",
+     "spread": -41.5,
+     "total": 159.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SLU -41.5",
+     "spread": -41.5,
+     "total": 159.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ]
+  }
+ },
+ "NCAAM-401909499": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401909499",
+  "h": "156",
+  "a": "116",
+  "H": "Creighton Bluejays",
+  "A": "Mount St. Mary's Mountaineers",
+  "t": 1797382800000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 58.39024658634869,
+   "y": 87.8914987464307,
+   "n": 10.205159897034479,
+   "p": 0.9694034308200363,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401909499",
+    "t": 1797382800000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986342,
+    "received": 1797331986355,
+    "finished": 1797331986355,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3a3ddf4900bf4d25dd867eb5eaade9e4c2816d16f1cf22dd212bb026bb46baee"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CREI -32.5",
+      "spread": -32.5,
+      "total": 151.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CREI -32.5",
+     "spread": -32.5,
+     "total": 151.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CREI -32.5",
+     "spread": -32.5,
+     "total": 151.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  }
+ },
+ "NCAAM-401917575": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401917575",
+  "h": "166",
+  "a": "279",
+  "H": "New Mexico State Aggies",
+  "A": "Pacific Tigers",
+  "t": 1797384600000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 65.72856492228655,
+   "y": 67.6108934379208,
+   "n": 9.569702000680225,
+   "p": 0.5549019909633297,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401917575",
+    "t": 1797384600000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986343,
+    "received": 1797331986356,
+    "finished": 1797331986356,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "c5bf803c6d3b6596fc98300b9e6e00313f9d4d0d4c34dd08d5cc8e6d8e60f523"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NMSU -1.5",
+      "spread": -1.5,
+      "total": 135.5,
+      "home": -119,
+      "away": -101,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NMSU -1.5",
+     "spread": -1.5,
+     "total": 135.5,
+     "home": -119,
+     "away": -101,
+     "draw": null,
+     "over": -111,
+     "under": -109
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NMSU -1.5",
+     "spread": -1.5,
+     "total": 135.5,
+     "home": -119,
+     "away": -101,
+     "draw": null,
+     "over": -111,
+     "under": -109
+    }
+   ]
+  }
+ },
+ "NCAAM-401928798": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401928798",
+  "h": "2437",
+  "a": "2534",
+  "H": "Omaha Mavericks",
+  "A": "Sam Houston Bearkats",
+  "t": 1797385500000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 77.8654324914351,
+   "y": 72.66714330863171,
+   "n": 10.190307825066123,
+   "p": 0.3523032114312662,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401928798",
+    "t": 1797385500000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986344,
+    "received": 1797331986355,
+    "finished": 1797331986355,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "e64154eb5751f119952eb8161467aad38b15b4a34db337bff69bf0e468750d3a"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SHSU -5.5",
+      "spread": 5.5,
+      "total": 151.5,
+      "home": 178,
+      "away": -217,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SHSU -5.5",
+     "spread": 5.5,
+     "total": 151.5,
+     "home": 178,
+     "away": -217,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SHSU -5.5",
+     "spread": 5.5,
+     "total": 151.5,
+     "home": 178,
+     "away": -217,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
+ },
+ "NCAAM-401921744": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401921744",
+  "h": "252",
+  "a": "2692",
+  "H": "BYU Cougars",
+  "A": "Weber State Wildcats",
+  "t": 1797386400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 69.43157797731872,
+   "y": 100.02927155228747,
+   "n": 11.093575973993293,
+   "p": 0.9729916843809209,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401921744",
+    "t": 1797386400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331986344,
+    "received": 1797331986356,
+    "finished": 1797331986356,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e4a497d7b7bd69cedc7fd77884994cea41c5caa3e853d8a4240695f301d65faa"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BYU -33.5",
+      "spread": -33.5,
+      "total": 170.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -114,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BYU -33.5",
+     "spread": -33.5,
+     "total": 170.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -114,
+     "under": -106
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BYU -33.5",
+     "spread": -33.5,
+     "total": 170.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -114,
+     "under": -106
+    }
+   ]
+  }
+ },
+ "NCAAM-401924900": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401924900",
+  "h": "167",
+  "a": "2382",
+  "H": "New Mexico Lobos",
+  "A": "Mercer Bears",
+  "t": 1797386400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 73.23280666715986,
+   "y": 90.88265772034998,
+   "n": 10.00027448554715,
+   "p": 0.8877053150916532,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401924900",
+    "t": 1797386400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "d5b5b1f3b34f168f1cd20bac3b913b4b595df3057b75053ee4320261db757841"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNM -21.5",
+      "spread": -21.5,
+      "total": 162.5,
+      "home": -4400,
+      "away": 2000,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNM -21.5",
+     "spread": -21.5,
+     "total": 162.5,
+     "home": -4400,
+     "away": 2000,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNM -21.5",
+     "spread": -21.5,
+     "total": 162.5,
+     "home": -4400,
+     "away": 2000,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ]
+  }
+ },
+ "NCAAM-401918080": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401918080",
+  "h": "2579",
+  "a": "228",
+  "H": "South Carolina Gamecocks",
+  "A": "Clemson Tigers",
+  "t": 1797386400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 62.305134973417914,
+   "y": 70.88627687610041,
+   "n": 10.302629245796957,
+   "p": 0.7320796733574517,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401918080",
+    "t": 1797386400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8718dfc6082f8ca5344254f5568c043a2cc33cf362666a42a8e4af867f881690"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SC -3.5",
+      "spread": -3.5,
+      "total": 134.5,
+      "home": -162,
+      "away": 134,
+      "draw": null,
+      "over": -116,
+      "under": -104
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SC -3.5",
+     "spread": -3.5,
+     "total": 134.5,
+     "home": -162,
+     "away": 134,
+     "draw": null,
+     "over": -116,
+     "under": -104
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SC -3.5",
+     "spread": -3.5,
+     "total": 134.5,
+     "home": -162,
+     "away": 134,
+     "draw": null,
+     "over": -116,
+     "under": -104
+    }
+   ]
+  }
+ },
+ "NCAAM-401909767": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401909767",
+  "h": "38",
+  "a": "13",
+  "H": "Colorado Buffaloes",
+  "A": "Cal Poly Mustangs",
+  "t": 1797386400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 70.41243970968026,
+   "y": 85.47762705511978,
+   "n": 8.651442735889415,
+   "p": 0.853802863786984,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401909767",
+    "t": 1797386400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f2e777b05a0ec6aa209482acd2abb6b2fd4fc7f4376686e0e373860d0b085c24"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "COLO -16.5",
+      "spread": -16.5,
+      "total": 156.5,
+      "home": -1900,
+      "away": 1160,
+      "draw": null,
+      "over": -113,
+      "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "COLO -16.5",
+     "spread": -16.5,
+     "total": 156.5,
+     "home": -1900,
+     "away": 1160,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "COLO -16.5",
+     "spread": -16.5,
+     "total": 156.5,
+     "home": -1900,
+     "away": 1160,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ]
+  }
+ },
+ "NCAAM-401909734": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401909734",
+  "h": "154",
+  "a": "2241",
+  "H": "Wake Forest Demon Deacons",
+  "A": "Gardner-Webb Runnin' Bulldogs",
+  "t": 1797386400000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 61.82668009455457,
+   "y": 89.21549144403217,
+   "n": 11.000306826873405,
+   "p": 0.961146941199028,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401909734",
+    "t": 1797386400000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "5ebb002b8ab1ae4f3be7815fe163b14b1cbbcff7cc50e07d8af2d88a53d57822"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "WAKE -28.5",
+      "spread": -28.5,
+      "total": 149.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "WAKE -28.5",
+     "spread": -28.5,
+     "total": 149.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "WAKE -28.5",
+     "spread": -28.5,
+     "total": 149.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -106,
+     "under": -114
+    }
+   ]
+  }
+ },
+ "NCAAM-401917574": {
+  "date": "20261215",
+  "k": "NCAAM",
+  "id": "401917574",
+  "h": "2547",
+  "a": "2046",
+  "H": "Seattle U Redhawks",
+  "A": "Austin Peay Governors",
+  "t": 1797390000000,
+  "observed": 1797331992601,
+  "m": {
+   "x": 64.2124452872195,
+   "y": 79.77309090056768,
+   "n": 7.888492230128593,
+   "p": 0.8608996850573184,
+   "draw": 0,
+   "sd": 13.658805303025636,
+   "baseMargin": 5.662263698874096,
+   "baseTotal": 149.79058665127275
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAM",
+    "id": "401917574",
+    "t": 1797390000000,
+    "boardReceived": 1797331986384,
+    "generated": 1797331986098,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b783b918f11c20014238295df82ba0cbadf4b2b723bd285183b15255f33903aa"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331992601,
+    "boardReceived": 1797331986384,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SEA -14.5",
+      "spread": -14.5,
+      "total": 146.5,
+      "home": -1120,
+      "away": 770,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SEA -14.5",
+     "spread": -14.5,
+     "total": 146.5,
+     "home": -1120,
+     "away": 770,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331992601,
+   "boardReceived": 1797331986384,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SEA -14.5",
+     "spread": -14.5,
+     "total": 146.5,
+     "home": -1120,
+     "away": 770,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
+ },
+ "NCAAW-401915892": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401915892",
+  "h": "228",
+  "a": "2717",
+  "H": "Clemson Tigers",
+  "A": "Western Carolina Catamounts",
+  "t": 1797350400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 45.16528767277048,
+   "y": 71.99422145066161,
+   "n": 11.461110092933058,
+   "p": 0.9065808311552593,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401915892",
+    "t": 1797350400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986318,
+    "received": 1797331986329,
+    "finished": 1797331986329,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "03dfa1cea68e20a282298b0e35da1702865dee01df9232ed05255876ca63ded6"
+   }
+  ]
+ },
+ "NCAAW-401915601": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401915601",
+  "h": "2750",
+  "a": "2099",
+  "H": "Wright State Raiders",
+  "A": "Canisius Golden Griffins",
+  "t": 1797350400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 63.85428745371198,
+   "y": 67.23284501380574,
+   "n": 8.318104668032065,
+   "p": 0.5710620503256351,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401915601",
+    "t": 1797350400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986318,
+    "received": 1797331986345,
+    "finished": 1797331986345,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "d3bab8f6aacfe84b0bbf9819411c70c8d4b05e298008f90294080a9eae13bb92"
+   }
+  ]
+ },
+ "NCAAW-401927944": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401927944",
+  "h": "2405",
+  "a": "110419",
+  "H": "Monmouth Hawks",
+  "A": "Georgian Court Lions",
+  "t": 1797352200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 52.75801545319253,
+   "y": 85.31378994061687,
+   "n": 1.9145724234340977,
+   "p": 0.9403458470107584,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401927944",
+    "t": 1797352200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986318,
+    "received": 1797331986329,
+    "finished": 1797331986329,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "4b65f71dda470d9d385d508fe563af240efbd6a1ac9ef7e8d1224208ca04780f"
+   }
+  ]
+ },
+ "NCAAW-401912975": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401912975",
+  "h": "99",
+  "a": "284",
+  "H": "LSU Tigers",
+  "A": "Stonehill Skyhawks",
+  "t": 1797354000000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 42.39478618892515,
+   "y": 101.18594348540724,
+   "n": 9.19966302542033,
+   "p": 0.9931727998030878,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401912975",
+    "t": 1797354000000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986319,
+    "received": 1797331986345,
+    "finished": 1797331986345,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "211e858cdd5d391d50a83c3acce45e24223ec6cf63744210c122ceeafd21d607"
+   }
+  ]
+ },
+ "NCAAW-401916160": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401916160",
+  "h": "252",
+  "a": "2692",
+  "H": "BYU Cougars",
+  "A": "Weber State Wildcats",
+  "t": 1797368400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 56.61240639607721,
+   "y": 83.4892657708867,
+   "n": 9.576029691912114,
+   "p": 0.906924080479326,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401916160",
+    "t": 1797368400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986319,
+    "received": 1797331986330,
+    "finished": 1797331986330,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f1f9199782062ff3e302ae1a5daff6db81896d6ab76ed0351a8e513714afa0d5"
+   }
+  ]
+ },
+ "NCAAW-401923477": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401923477",
+  "h": "38",
+  "a": "3101",
+  "H": "Colorado Buffaloes",
+  "A": "Utah Tech Trailblazers",
+  "t": 1797375600000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 51.052910577511646,
+   "y": 83.56671259187243,
+   "n": 9.505534554451941,
+   "p": 0.9401460958497655,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401923477",
+    "t": 1797375600000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986329,
+    "received": 1797331986346,
+    "finished": 1797331986346,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "2c46590f006d759e684bd5a49a022cca0cb523515cc078b3717c50331629300c"
+   }
+  ]
+ },
+ "NCAAW-401918693": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918693",
+  "h": "290",
+  "a": "232",
+  "H": "Georgia Southern Eagles",
+  "A": "Charleston Cougars",
+  "t": 1797375600000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 70.46809028014786,
+   "y": 71.9657409325953,
+   "n": 7.961807934186537,
+   "p": 0.531672700117968,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918693",
+    "t": 1797375600000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986329,
+    "received": 1797331986346,
+    "finished": 1797331986346,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "8d9bb0a74bde6be8fd2b27ffeaf866277059462af5bf6cc4008304b34183f6fa"
+   }
+  ]
+ },
+ "NCAAW-401929345": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401929345",
+  "h": "295",
+  "a": "2676",
+  "H": "Old Dominion Monarchs",
+  "A": "Virginia Union Panthers",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 68.23762928353419,
+   "y": 70.21455178953315,
+   "n": 0,
+   "p": 0.541766962421047,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401929345",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986330,
+    "received": 1797331986348,
+    "finished": 1797331986348,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c868a9c9eb96670b34e59b59019211f4f84d287d23f1df6f7300af8ecc4569e1"
+   }
+  ]
+ },
+ "NCAAW-401919715": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401919715",
+  "h": "91",
+  "a": "93",
+  "H": "Bellarmine Knights",
+  "A": "Murray State Racers",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 95.71111715029242,
+   "y": 68.1593207587252,
+   "n": 10.13730933358173,
+   "p": 0.08836088906791353,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401919715",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986345,
+    "received": 1797331986363,
+    "finished": 1797331986363,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "012c22858dc0410494d8235e0e3c7ca127f0cb89cb104c823a1b3ff35a4e75ff"
+   }
+  ]
+ },
+ "NCAAW-401919630": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401919630",
+  "h": "2325",
+  "a": "2379",
+  "H": "La Salle Explorers",
+  "A": "Maryland Eastern Shore Hawks",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 57.84590528113707,
+   "y": 74.31532509658891,
+   "n": 9.605846023311294,
+   "p": 0.8013997735981896,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401919630",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986345,
+    "received": 1797331986363,
+    "finished": 1797331986363,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3b7e07b28bbb43cf7fe0765deb16cfcd80a4d70cffa1bcfacc2e4ba0dbeefd33"
+   }
+  ]
+ },
+ "NCAAW-401919065": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401919065",
+  "h": "2116",
+  "a": "2226",
+  "H": "UCF Knights",
+  "A": "Florida Atlantic Owls",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 63.05518003196351,
+   "y": 75.4974441916796,
+   "n": 10.208701372262073,
+   "p": 0.7415307654704384,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401919065",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986346,
+    "received": 1797331986358,
+    "finished": 1797331986358,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "85c00cfbf451e1b993f65a71205574d833e6ef0fd4f4409e57aecfa9a9de7680"
+   }
+  ]
+ },
+ "NCAAW-401918790": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918790",
+  "h": "2437",
+  "a": "2458",
+  "H": "Omaha Mavericks",
+  "A": "Northern Colorado Bears",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 70.86047573582938,
+   "y": 53.83478331508289,
+   "n": 9.833625086320334,
+   "p": 0.19120707769761813,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918790",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986346,
+    "received": 1797331986364,
+    "finished": 1797331986364,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "818b2742b2b75103fdc3b6d5174a363982ce33f9fa755a977e4dfcbfe3b3e2bd"
+   }
+  ]
+ },
+ "NCAAW-401913023": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401913023",
+  "h": "2752",
+  "a": "2132",
+  "H": "Xavier Musketeers",
+  "A": "Cincinnati Bearcats",
+  "t": 1797377400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 61.33528468469622,
+   "y": 68.1139654930199,
+   "n": 9.91531618234072,
+   "p": 0.6397312674820625,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401913023",
+    "t": 1797377400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986348,
+    "received": 1797331986364,
+    "finished": 1797331986364,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "ae51cda1c272757f80c6e97e1af0efb86da1ef65dab14f17e9b2558241faa93a"
+   }
+  ]
+ },
+ "NCAAW-401919652": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401919652",
+  "h": "2450",
+  "a": "145",
+  "H": "Norfolk State Spartans",
+  "A": "Ole Miss Rebels",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 70.77422083789932,
+   "y": 47.34925977066726,
+   "n": 9.403677946722457,
+   "p": 0.12086702357568699,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401919652",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986358,
+    "received": 1797331986367,
+    "finished": 1797331986367,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3be9beb1f9a95836d59918fe18b20c10de4b50c90da8f07ae1ee32b26e97b54d"
+   }
+  ]
+ },
+ "NCAAW-401907172": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401907172",
+  "h": "277",
+  "a": "2523",
+  "H": "West Virginia Mountaineers",
+  "A": "Robert Morris Colonials",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 48.95507101122073,
+   "y": 80.68161102483226,
+   "n": 10.020447989890977,
+   "p": 0.9362815728422315,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401907172",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986363,
+    "received": 1797331986373,
+    "finished": 1797331986373,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c01a9553c3b3ca75918b26fa311eb4ce5f35cb87a3d470ffa5e54ccfe61d9637"
+   }
+  ]
+ },
+ "NCAAW-401927983": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401927983",
+  "h": "2729",
+  "a": "3229",
+  "H": "William & Mary Tribe",
+  "A": "Virginia Lynchburg Dragons",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 31.387638896508964,
+   "y": 80.11412584640318,
+   "n": 3.541353777772793,
+   "p": 0.9841318753076127,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401927983",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986363,
+    "received": 1797331986382,
+    "finished": 1797331986382,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f2401a2a59cc6a88d0e2f2fd1dec714ded79b766af7c0e5c09981fb436cd802f"
+   }
+  ]
+ },
+ "NCAAW-401926084": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401926084",
+  "h": "5",
+  "a": "2029",
+  "H": "UAB Blazers",
+  "A": "Arkansas-Pine Bluff Golden Lions",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 60.86273685357795,
+   "y": 73.22955498122978,
+   "n": 9.467223115702792,
+   "p": 0.7403040035226558,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401926084",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986364,
+    "received": 1797331986381,
+    "finished": 1797331986381,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "b594d289d51fcbc6f9b20c24839c87f30ac412b5069a17123737ab61d15cc21a"
+   }
+  ]
+ },
+ "NCAAW-401919972": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401919972",
+  "h": "2459",
+  "a": "82",
+  "H": "Northern Illinois Huskies",
+  "A": "UIC Flames",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 68.14159285945594,
+   "y": 56.68801371079783,
+   "n": 10.183080129161187,
+   "p": 0.27484223691477205,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401919972",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986364,
+    "received": 1797331986380,
+    "finished": 1797331986380,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "5e13a57a87cf31a616f76d5b87e2e8a5c5c5efcc662bc06a72d28f1e6f2cc2ae"
+   }
+  ]
+ },
+ "NCAAW-401918733": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918733",
+  "h": "189",
+  "a": "2900",
+  "H": "Bowling Green Falcons",
+  "A": "St. Thomas Tommies",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 63.52157896085921,
+   "y": 57.98458809080863,
+   "n": 9.415502559827132,
+   "p": 0.3848485021669253,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918733",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986367,
+    "received": 1797331986386,
+    "finished": 1797331986386,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "72e0c949458f3dc35690b76f8fbc109f91364fd55a99b68fee8e1215a116c3f5"
+   }
+  ]
+ },
+ "NCAAW-401915697": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401915697",
+  "h": "2363",
+  "a": "2115",
+  "H": "Manhattan Jaspers",
+  "A": "Central Connecticut Blue Devils",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 57.294091647642055,
+   "y": 68.39570704443855,
+   "n": 9.374661953567022,
+   "p": 0.7191760836343496,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401915697",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986373,
+    "received": 1797331986386,
+    "finished": 1797331986386,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "72732ed9a9848e4c60522a1f6297f83daf9ef13f86ac39fabd2da54cb9f64e05"
+   }
+  ]
+ },
+ "NCAAW-401913882": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401913882",
+  "h": "2724",
+  "a": "55",
+  "H": "Wichita State Shockers",
+  "A": "Jacksonville State Gamecocks",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 59.058701713700884,
+   "y": 70.79971994450786,
+   "n": 6.993931242783166,
+   "p": 0.7299837102328469,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401913882",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986381,
+    "received": 1797331986398,
+    "finished": 1797331986398,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "6bc420278e5c75dce0223ba642cb9da61997833fd52f28a3c3d6bc2944df9f1b"
+   }
+  ]
+ },
+ "NCAAW-401913870": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401913870",
+  "h": "58",
+  "a": "2344",
+  "H": "South Florida Bulls",
+  "A": "Longwood Lancers",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 56.004099860988845,
+   "y": 72.14158808125892,
+   "n": 7.603463549729077,
+   "p": 0.7968868163934634,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401913870",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986381,
+    "received": 1797331986399,
+    "finished": 1797331986399,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "1ea7ea1c97d93f6eff5eabbb045f6d8b2a34ff2229361d32cfb02783ad546699"
+   }
+  ]
+ },
+ "NCAAW-401912961": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401912961",
+  "h": "2633",
+  "a": "2010",
+  "H": "Tennessee Lady Volunteers",
+  "A": "Alabama A&M Bulldogs",
+  "t": 1797379200000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 53.021330566388954,
+   "y": 92.89713016400636,
+   "n": 7.816967895640922,
+   "p": 0.9670014787443886,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401912961",
+    "t": 1797379200000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986382,
+    "received": 1797331986400,
+    "finished": 1797331986400,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "cd00b9e7ff4f54dcda05ef89adc11ad47fde78d5eef9bb0ce193b7cc87b47f64"
+   }
+  ]
+ },
+ "NCAAW-401918524": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918524",
+  "h": "8",
+  "a": "2110",
+  "H": "Arkansas Razorbacks",
+  "A": "Central Arkansas Sugar Bears",
+  "t": 1797381000000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 65.44756387266439,
+   "y": 75.43029649528464,
+   "n": 7.74324254633413,
+   "p": 0.6996437074195668,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918524",
+    "t": 1797381000000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986386,
+    "received": 1797331986400,
+    "finished": 1797331986400,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3f2e0062204d36e0c616f2377945af4feeeeafd09bf64e27bb79ed3da54270c9"
+   }
+  ]
+ },
+ "NCAAW-401918913": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918913",
+  "h": "135",
+  "a": "2385",
+  "H": "Minnesota Golden Gophers",
+  "A": "Mercyhurst Lakers",
+  "t": 1797382800000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 44.129529165286485,
+   "y": 83.77880527235482,
+   "n": 10.405819796512764,
+   "p": 0.9663836799504342,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918913",
+    "t": 1797382800000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986386,
+    "received": 1797331986402,
+    "finished": 1797331986402,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "20004029281919b716823d09f50843591713b61cce97d3568cccb1b89b273a1d"
+   }
+  ]
+ },
+ "NCAAW-401920092": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401920092",
+  "h": "357",
+  "a": "2320",
+  "H": "Texas A&M-Corpus Christi Islanders",
+  "A": "Lamar Cardinals",
+  "t": 1797382800000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 52.76229345891361,
+   "y": 51.38566606014846,
+   "n": 6.877644211497087,
+   "p": 0.4708806851709253,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401920092",
+    "t": 1797382800000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986398,
+    "received": 1797331986416,
+    "finished": 1797331986416,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "ef3ea8a1775a755624571f18c26918fc999854cb2780e5138e1eb1df5c7130cf"
+   }
+  ]
+ },
+ "NCAAW-401918813": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918813",
+  "h": "155",
+  "a": "561",
+  "H": "North Dakota Fighting Hawks",
+  "A": "Mayville State Comets",
+  "t": 1797382800000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 71.27411005629084,
+   "y": 58.86417840293921,
+   "n": 0,
+   "p": 0.2589945025643225,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918813",
+    "t": 1797382800000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986399,
+    "received": 1797331986416,
+    "finished": 1797331986416,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "604545409d45ed2fc84b017a0c4dcf0d3242767db95aa2dfe0b2bcbd03f1966e"
+   }
+  ]
+ },
+ "NCAAW-401918747": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918747",
+  "h": "233",
+  "a": "2181",
+  "H": "South Dakota Coyotes",
+  "A": "Drake Bulldogs",
+  "t": 1797382800000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 55.641343050383604,
+   "y": 68.59761707076481,
+   "n": 9.832803427153793,
+   "p": 0.7497876224055926,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918747",
+    "t": 1797382800000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986400,
+    "received": 1797331986416,
+    "finished": 1797331986416,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "a609409914118faecdb18704ed9a44f677936006e8a4113bab4ed687c582e1f3"
+   }
+  ]
+ },
+ "NCAAW-401918440": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918440",
+  "h": "245",
+  "a": "2627",
+  "H": "Texas A&M Aggies",
+  "A": "Tarleton State Texans",
+  "t": 1797382800000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 51.776298567222774,
+   "y": 65.7664330098778,
+   "n": 7.73553731198657,
+   "p": 0.765855411676578,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918440",
+    "t": 1797382800000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986400,
+    "received": 1797331986415,
+    "finished": 1797331986415,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "564117f4f486e144a1408de5fbee6edd2b9a7e836a8c507753836a64396bf7a2"
+   }
+  ]
+ },
+ "NCAAW-401918939": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401918939",
+  "h": "254",
+  "a": "149",
+  "H": "Utah Utes",
+  "A": "Montana Lady Griz",
+  "t": 1797386400000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 63.60995502635678,
+   "y": 81.59394182762134,
+   "n": 7.8827800717722205,
+   "p": 0.8210326677468454,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401918939",
+    "t": 1797386400000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986402,
+    "received": 1797331986416,
+    "finished": 1797331986416,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "6f573c610790d1cd04f549fd21f635d706a5bd5793f646e78fcd757150ee417c"
+   }
+  ]
+ },
+ "NCAAW-401927004": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401927004",
+  "h": "2502",
+  "a": "2930",
+  "H": "Portland State Vikings",
+  "A": "Willamette Bearcats",
+  "t": 1797390000000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 68.72774730079672,
+   "y": 63.26948165570682,
+   "n": 0,
+   "p": 0.3864284191486384,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401927004",
+    "t": 1797390000000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986415,
+    "received": 1797331986426,
+    "finished": 1797331986426,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "07c3a86a98d39ba452c9c09f3a1f42ba39472910dd0de7615bc53c7da3b7ccbc"
+   }
+  ]
+ },
+ "NCAAW-401917755": {
+  "date": "20261215",
+  "k": "NCAAW",
+  "id": "401917755",
+  "h": "2608",
+  "a": "22",
+  "H": "Saint Mary's Gaels",
+  "A": "San Francisco State Gators",
+  "t": 1797390000000,
+  "observed": 1797331993204,
+  "m": {
+   "x": 68.26759660051614,
+   "y": 60.67093553845191,
+   "n": 0,
+   "p": 0.3444589134718036,
+   "draw": 0,
+   "sd": 14.166572360879286,
+   "baseMargin": 5.082000539466473,
+   "baseTotal": 131.24763471595122
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAW",
+    "id": "401917755",
+    "t": 1797390000000,
+    "boardReceived": 1797331986453,
+    "generated": 1797331986180,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797331986416,
+    "received": 1797331986426,
+    "finished": 1797331986426,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "48f6f9e35bebe825753f5f2c571b216cf7bb7a8f990aa16bf73aa06a3b6be353"
+   }
+  ]
+ },
+ "NCAAF-401874403": {
+  "date": "20261215",
+  "k": "NCAAF",
+  "id": "401874403",
+  "h": "202",
+  "a": "338",
+  "H": "Tulsa Golden Hurricane",
+  "A": "Kennesaw State Owls",
+  "t": 1797373800000,
+  "observed": 1797331993660,
+  "m": {
+   "x": 25.066586621109998,
+   "y": 29.839480110791754,
+   "n": 7.189206417981143,
+   "p": 0.6270312438095567,
+   "draw": 0,
+   "sd": 16.996773367991878,
+   "baseMargin": 0,
+   "baseTotal": 51.961755597368274
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAF",
+    "id": "401874403",
+    "t": 1797373800000,
+    "boardReceived": 1797331991850,
+    "generated": 1797331990764,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331991754,
+    "received": 1797331991828,
+    "finished": 1797331991828,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "21162ca0e4a7f55ecc82d9dc70286cd1d5b70d79d9eee67e2a9e1dd7551db1c8"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331993660,
+    "boardReceived": 1797331991850,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TLSA -4",
+      "spread": -4,
+      "total": 53.5,
+      "home": -198,
+      "away": 164,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331993660,
+   "boardReceived": 1797331991850,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TLSA -4",
+     "spread": -4,
+     "total": 53.5,
+     "home": -198,
+     "away": 164,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331993660,
+   "boardReceived": 1797331991850,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TLSA -4",
+     "spread": -4,
+     "total": 53.5,
+     "home": -198,
+     "away": 164,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
+ },
+ "NCAAF-401874404": {
+  "date": "20261215",
+  "k": "NCAAF",
+  "id": "401874404",
+  "h": "249",
+  "a": "2084",
+  "H": "North Texas Mean Green",
+  "A": "Buffalo Bulls",
+  "t": 1797386400000,
+  "observed": 1797331993660,
+  "m": {
+   "x": 27.511370156761384,
+   "y": 29.270924799302627,
+   "n": 7.579608229238923,
+   "p": 0.547733512337165,
+   "draw": 0,
+   "sd": 16.996773367991878,
+   "baseMargin": 0,
+   "baseTotal": 51.961755597368274
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NCAAF",
+    "id": "401874404",
+    "t": 1797386400000,
+    "boardReceived": 1797331991850,
+    "generated": 1797331990764,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331991762,
+    "received": 1797331991828,
+    "finished": 1797331991829,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9da6034facb03c701ab59ee0f582e8df8727914d3aeae82149994047da02b323"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331993660,
+    "boardReceived": 1797331991850,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNT -12.5",
+      "spread": -12.5,
+      "total": 57.5,
+      "home": -440,
+      "away": 340,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331993660,
+   "boardReceived": 1797331991850,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNT -12.5",
+     "spread": -12.5,
+     "total": 57.5,
+     "home": -440,
+     "away": 340,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331993660,
+   "boardReceived": 1797331991850,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNT -12.5",
+     "spread": -12.5,
+     "total": 57.5,
+     "home": -440,
+     "away": 340,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
+ },
+ "NHL-401892931": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892931",
+  "h": "1",
+  "a": "26",
+  "H": "Boston Bruins",
+  "A": "Florida Panthers",
+  "t": 1797379200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.161052841717788,
+   "y": 3.199361840116912,
+   "n": 32.028846750103966,
+   "p": 0.5064436100956806,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892931",
+    "t": 1797379200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993172,
+    "received": 1797331993198,
+    "finished": 1797331993198,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1367f210207d905debbb412dadafe7757185d5dfdd91194b64d8f3e46e631443"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BOS -115",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -115,
+      "away": -105,
+      "draw": null,
+      "over": 102,
+      "under": -122
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BOS -115",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -115,
+     "away": -105,
+     "draw": null,
+     "over": 102,
+     "under": -122
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BOS -115",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -115,
+     "away": -105,
+     "draw": null,
+     "over": 102,
+     "under": -122
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797269640000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797260220000
+    }
+   }
+  ]
+ },
+ "NHL-401892932": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892932",
+  "h": "2",
+  "a": "3",
+  "H": "Buffalo Sabres",
+  "A": "Calgary Flames",
+  "t": 1797379200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 2.52569008970778,
+   "y": 3.5361343856199,
+   "n": 32.904627705809645,
+   "p": 0.6637093293327464,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892932",
+    "t": 1797379200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993179,
+    "received": 1797331993198,
+    "finished": 1797331993198,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b7a5e1a46b959746efd1d98f3aa2802068616d3696236c4cf6afa83b4ec40f7b"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BUF -162",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -162,
+      "away": 136,
+      "draw": null,
+      "over": 102,
+      "under": -122
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BUF -162",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -162,
+     "away": 136,
+     "draw": null,
+     "over": 102,
+     "under": -122
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "BUF -162",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -162,
+     "away": 136,
+     "draw": null,
+     "over": 102,
+     "under": -122
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796858940000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796509800000
+    }
+   }
+  ]
+ },
+ "NHL-401892934": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892934",
+  "h": "11",
+  "a": "13",
+  "H": "New Jersey Devils",
+  "A": "New York Rangers",
+  "t": 1797379200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 2.7310275867207854,
+   "y": 3.929707219236722,
+   "n": 31.712307774601477,
+   "p": 0.6913676307334108,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892934",
+    "t": 1797379200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993180,
+    "received": 1797331993199,
+    "finished": 1797331993199,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "72f5767ecf168749fd97b75d1f442bd0276c1d4180e636edaf03668ae684dc3d"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NJ -225",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -225,
+      "away": 185,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NJ -225",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -225,
+     "away": 185,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NJ -225",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -225,
+     "away": 185,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 9,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796926680000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797171900000
+    }
+   }
+  ]
+ },
+ "NHL-401892935": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892935",
+  "h": "16",
+  "a": "20",
+  "H": "Pittsburgh Penguins",
+  "A": "Tampa Bay Lightning",
+  "t": 1797379200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.348709978330826,
+   "y": 2.9636670728415635,
+   "n": 32.704035305795564,
+   "p": 0.4355916776888329,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892935",
+    "t": 1797379200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993180,
+    "received": 1797331993199,
+    "finished": 1797331993200,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0cba71201753e928293d75a28f32da636f9588fe4bd44a7949ba115c92ccc392"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TB -130",
+      "spread": 1.5,
+      "total": 6.5,
+      "home": 110,
+      "away": -130,
+      "draw": null,
+      "over": 110,
+      "under": -130
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TB -130",
+     "spread": 1.5,
+     "total": 6.5,
+     "home": 110,
+     "away": -130,
+     "draw": null,
+     "over": 110,
+     "under": -130
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "TB -130",
+     "spread": 1.5,
+     "total": 6.5,
+     "home": 110,
+     "away": -130,
+     "draw": null,
+     "over": 110,
+     "under": -130
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 5,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797260220000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797285480000
+    }
+   }
+  ]
+ },
+ "NHL-401892936": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892936",
+  "h": "29",
+  "a": "7",
+  "H": "Columbus Blue Jackets",
+  "A": "Carolina Hurricanes",
+  "t": 1797379200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.55690827686196,
+   "y": 2.2523889701388633,
+   "n": 31.027795994894163,
+   "p": 0.2936475357898799,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892936",
+    "t": 1797379200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993180,
+    "received": 1797331993199,
+    "finished": 1797331993199,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "d457571ac17554b820f8169e3712a5c8350f2b9ac53c32e2feb4873d165548ed"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CAR -265",
+      "spread": 1.5,
+      "total": 6.5,
+      "home": 215,
+      "away": -265,
+      "draw": null,
+      "over": 110,
+      "under": -130
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CAR -265",
+     "spread": 1.5,
+     "total": 6.5,
+     "home": 215,
+     "away": -265,
+     "draw": null,
+     "over": 110,
+     "under": -130
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CAR -265",
+     "spread": 1.5,
+     "total": 6.5,
+     "home": 215,
+     "away": -265,
+     "draw": null,
+     "over": 110,
+     "under": -130
+    }
+   ]
+  }
+ },
+ "NHL-401892933": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892933",
+  "h": "5",
+  "a": "8",
+  "H": "Detroit Red Wings",
+  "A": "Los Angeles Kings",
+  "t": 1797381000000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.017679365352746,
+   "y": 2.842104649584658,
+   "n": 30.79172575327854,
+   "p": 0.47050082878561206,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892933",
+    "t": 1797381000000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993198,
+    "received": 1797331993214,
+    "finished": 1797331993214,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "255535d12c8713e84a75dabff4a8063f352bebb0ff9ebe7c8659a4abbf312ecb"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DET -112",
+      "spread": -1.5,
+      "total": 5.5,
+      "home": -112,
+      "away": -108,
+      "draw": null,
+      "over": -130,
+      "under": 110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DET -112",
+     "spread": -1.5,
+     "total": 5.5,
+     "home": -112,
+     "away": -108,
+     "draw": null,
+     "over": -130,
+     "under": 110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DET -112",
+     "spread": -1.5,
+     "total": 5.5,
+     "home": -112,
+     "away": -108,
+     "draw": null,
+     "over": -130,
+     "under": 110
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 0,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797171900000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797171900000
+    }
+   }
+  ]
+ },
+ "NHL-401892937": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892937",
+  "h": "19",
+  "a": "28",
+  "H": "St. Louis Blues",
+  "A": "Winnipeg Jets",
+  "t": 1797382800000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.048089137562325,
+   "y": 3.2819451838953535,
+   "n": 33.06824685610704,
+   "p": 0.539256028436018,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892937",
+    "t": 1797382800000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993198,
+    "received": 1797331993205,
+    "finished": 1797331993205,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b95b114c40a7288f07163ffe310e2389dc0e9819d5ca76b0d4b8f475b83ab6c6"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "STL -130",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -130,
+      "away": 110,
+      "draw": null,
+      "over": 100,
+      "under": -120
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "STL -130",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -130,
+     "away": 110,
+     "draw": null,
+     "over": 100,
+     "under": -120
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "STL -130",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -130,
+     "away": 110,
+     "draw": null,
+     "over": 100,
+     "under": -120
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 2,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797171900000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796922600000
+    }
+   }
+  ]
+ },
+ "NHL-401892938": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892938",
+  "h": "27",
+  "a": "124292",
+  "H": "Nashville Predators",
+  "A": "Seattle Kraken",
+  "t": 1797382800000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 2.913034761017697,
+   "y": 3.664723529540619,
+   "n": 30.862485304151956,
+   "p": 0.6238136547595231,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892938",
+    "t": 1797382800000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993199,
+    "received": 1797331993205,
+    "finished": 1797331993205,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "ec4be40c5bd3ef81292cccfeb62bfb8a6c7d4793f27c03090a8dc2245961dec6"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NSH -218",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -218,
+      "away": 180,
+      "draw": null,
+      "over": -102,
+      "under": -118
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NSH -218",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -218,
+     "away": 180,
+     "draw": null,
+     "over": -102,
+     "under": -118
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NSH -218",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -218,
+     "away": 180,
+     "draw": null,
+     "over": -102,
+     "under": -118
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796922120000
+    },
+    "home": null
+   }
+  ]
+ },
+ "NHL-401892939": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892939",
+  "h": "30",
+  "a": "21",
+  "H": "Minnesota Wild",
+  "A": "Toronto Maple Leafs",
+  "t": 1797382800000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 2.670629125880242,
+   "y": 3.64324871407256,
+   "n": 32.49302893341053,
+   "p": 0.6580054477267889,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892939",
+    "t": 1797382800000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993199,
+    "received": 1797331993206,
+    "finished": 1797331993206,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "e302ccb7f448d91685bfe65ecf98e29dd08cbd4f7f36afe5f1d64ece79344072"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MIN -192",
+      "spread": -1.5,
+      "total": 5.5,
+      "home": -192,
+      "away": 160,
+      "draw": null,
+      "over": -135,
+      "under": 114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MIN -192",
+     "spread": -1.5,
+     "total": 5.5,
+     "home": -192,
+     "away": 160,
+     "draw": null,
+     "over": -135,
+     "under": 114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "MIN -192",
+     "spread": -1.5,
+     "total": 5.5,
+     "home": -192,
+     "away": 160,
+     "draw": null,
+     "over": -135,
+     "under": 114
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 8,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797178380000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797107580000
+    }
+   }
+  ]
+ },
+ "NHL-401892940": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892940",
+  "h": "129764",
+  "a": "12",
+  "H": "Utah Mammoth",
+  "A": "New York Islanders",
+  "t": 1797386400000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 2.8768214895099153,
+   "y": 3.2557595775120256,
+   "n": 31.256261522412103,
+   "p": 0.5633982034955631,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892940",
+    "t": 1797386400000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993200,
+    "received": 1797331993205,
+    "finished": 1797331993205,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9bede613bd009b4001f972d8bf401353db0dd1ed3eda5a8d2eb388234086f411"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UTAH -130",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -130,
+      "away": 110,
+      "draw": null,
+      "over": 114,
+      "under": -135
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UTAH -130",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -130,
+     "away": 110,
+     "draw": null,
+     "over": 114,
+     "under": -135
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UTAH -130",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -130,
+     "away": 110,
+     "draw": null,
+     "over": 114,
+     "under": -135
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797183900000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796080980000
+    }
+   }
+  ]
+ },
+ "NHL-401892941": {
+  "date": "20261215",
+  "k": "NHL",
+  "id": "401892941",
+  "h": "9",
+  "a": "23",
+  "H": "Dallas Stars",
+  "A": "Washington Capitals",
+  "t": 1797388200000,
+  "observed": 1797331995236,
+  "m": {
+   "x": 3.049997033784318,
+   "y": 3.273386577153292,
+   "n": 29.787730676198596,
+   "p": 0.5375058309898734,
+   "draw": 0,
+   "sd": 2.7495349015310535,
+   "baseMargin": 0.12438453292982522,
+   "baseTotal": 6.289432719309861
+  },
+  "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+  "receipts": [
+   {
+    "k": "NHL",
+    "id": "401892941",
+    "t": 1797388200000,
+    "boardReceived": 1797331993236,
+    "generated": 1797331993097,
+    "revision": "7f1acdd7fad9dbdf384d7101b48b7a9391d94a8f",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797331993205,
+    "received": 1797331993210,
+    "finished": 1797331993210,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f43b8c88588fb423bdce2dfa0b2bd2893ab6ab7a7a13561d2bb1547a2344c603"
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797331995236,
+    "boardReceived": 1797331993236,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DAL -122",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -122,
+      "away": 102,
+      "draw": null,
+      "over": 105,
+      "under": -125
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DAL -122",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -122,
+     "away": 102,
+     "draw": null,
+     "over": 105,
+     "under": -125
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797331995236,
+   "boardReceived": 1797331993236,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "DAL -122",
+     "spread": -1.5,
+     "total": 6.5,
+     "home": -122,
+     "away": 102,
+     "draw": null,
+     "over": 105,
+     "under": -125
+    }
+   ]
+  },
+  "teamReports": [
+   {
+    "source": "ESPN",
+    "received": 1797331996096,
+    "away": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796051460000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797135300000
+    }
+   }
   ]
  }
 }
