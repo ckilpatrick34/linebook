@@ -41118,7 +41118,21 @@
     }
    }
   ],
-  "pending": "STATUS_IN_PROGRESS"
+  "settlements": [
+   {
+    "at": 1797457748104,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     120,
+     111
+    ]
+   }
+  ],
+  "final": [
+   120,
+   111
+  ]
  },
  "NCAAM-401919854": {
   "date": "20261215",
@@ -48925,6 +48939,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ccda736245ac96f17c8f296d6ee810df2571041a6ffa31131e8bd784a141a79a"
+   },
+   {
+    "k": "NBA",
+    "id": "401910117",
+    "t": 1797465600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741178,
+    "received": 1797457741208,
+    "finished": 1797457741208,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "12cdc58e34587945593d61109a020a46247a7695d23ad0517898e9c349d64164"
    }
   ],
   "snapshots": [
@@ -48942,6 +48973,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747827,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BOS -11.5",
+      "spread": -11.5,
+      "total": 217.5,
+      "home": -543,
+      "away": 409,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -48965,19 +49014,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747827,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
      "line": "BOS -11.5",
      "spread": -11.5,
-     "total": 218.5,
-     "home": -610,
-     "away": 447,
+     "total": 217.5,
+     "home": -543,
+     "away": 409,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -112,
+     "under": -108
     }
    ]
   },
@@ -48996,6 +49045,22 @@
      "uncertain": 2,
      "other": 0,
      "lastReport": 1797365400000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796244480000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797443520000
     }
    }
   ]
@@ -49038,6 +49103,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "f684355b83dd37c0ad974ab295347ab9cc83faf6e42a66fbf6c4d2a361d828ae"
+   },
+   {
+    "k": "NBA",
+    "id": "401910118",
+    "t": 1797465600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741180,
+    "received": 1797457741206,
+    "finished": 1797457741206,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "c40e63c5ec12dc2288280d842276788b366ddef092b5861052b747f0124fb932"
    }
   ],
   "snapshots": [
@@ -49055,6 +49137,24 @@
       "draw": null,
       "over": -105,
       "under": -115
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747827,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CHA -3.5",
+      "spread": -3.5,
+      "total": 210.5,
+      "home": -160,
+      "away": 135,
+      "draw": null,
+      "over": -114,
+      "under": -106
      }
     ],
     "sourceTimeVerified": false
@@ -49078,19 +49178,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747827,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
      "line": "CHA -3.5",
      "spread": -3.5,
-     "total": 213.5,
-     "home": -154,
-     "away": 130,
+     "total": 210.5,
+     "home": -160,
+     "away": 135,
      "draw": null,
-     "over": -105,
-     "under": -115
+     "over": -114,
+     "under": -106
     }
    ]
   },
@@ -49103,6 +49203,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797372300000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796942640000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797436620000
     },
     "home": {
      "out": 1,
@@ -49151,6 +49267,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "d4b374160922453a6e3f165414478f51d465f765f557f9e9d6cd50084704fe52"
+   },
+   {
+    "k": "NBA",
+    "id": "401910119",
+    "t": 1797465600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741180,
+    "received": 1797457741209,
+    "finished": 1797457741209,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "e9d74cdf5baee00faf68c70678e7e72ff748cc8cc030038ba477b3ca468db0e9"
    }
   ],
   "snapshots": [
@@ -49168,6 +49301,24 @@
       "draw": null,
       "over": -107,
       "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DET -5.5",
+      "spread": -5.5,
+      "total": 214.5,
+      "home": -202,
+      "away": 168,
+      "draw": null,
+      "over": -115,
+      "under": -105
      }
     ],
     "sourceTimeVerified": false
@@ -49191,19 +49342,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "DET -4.5",
-     "spread": -4.5,
-     "total": 216.5,
-     "home": -195,
-     "away": 163,
+     "line": "DET -5.5",
+     "spread": -5.5,
+     "total": 214.5,
+     "home": -202,
+     "away": 168,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -115,
+     "under": -105
     }
    ]
   },
@@ -49222,6 +49373,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797372960000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797456780000
+    },
+    "home": {
+     "out": 5,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797456060000
     }
    }
   ]
@@ -49264,6 +49431,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ae1374ec3d4d9925cc1c06bfe90b450dd520e8d05b746ed7c974bec7b80b747b"
+   },
+   {
+    "k": "NBA",
+    "id": "401910120",
+    "t": 1797465600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741180,
+    "received": 1797457741210,
+    "finished": 1797457741210,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "699df99ebe47b723ee6c560a504adcdbe7ea4a1c3f962d2dc68ed93c5776486e"
    }
   ],
   "snapshots": [
@@ -49281,6 +49465,24 @@
       "draw": null,
       "over": -105,
       "under": -115
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "IND -5.5",
+      "spread": -5.5,
+      "total": 226.5,
+      "home": -214,
+      "away": 178,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -49304,19 +49506,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "IND -1.5",
-     "spread": -1.5,
-     "total": 233.5,
-     "home": -121,
-     "away": 102,
+     "line": "IND -5.5",
+     "spread": -5.5,
+     "total": 226.5,
+     "home": -214,
+     "away": 178,
      "draw": null,
-     "over": -105,
-     "under": -115
+     "over": -110,
+     "under": -110
     }
    ]
   },
@@ -49335,6 +49537,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797373680000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797456840000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797438240000
     }
    }
   ]
@@ -49377,6 +49595,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "724b88e329a829d07ea4b05fc45e6fbb71544a717c28954eddcd2e9328aa7d2a"
+   },
+   {
+    "k": "NBA",
+    "id": "401910121",
+    "t": 1797465600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741181,
+    "received": 1797457741209,
+    "finished": 1797457741209,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "dca1696ded1c577a7445f762eea173140e50b1e5cfbce7cdcd61ac05c2b0153d"
    }
   ],
   "snapshots": [
@@ -49394,6 +49629,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ORL -2.5",
+      "spread": -2.5,
+      "total": 220.5,
+      "home": -142,
+      "away": 120,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -49417,19 +49670,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ORL -3.5",
-     "spread": -3.5,
-     "total": 217.5,
-     "home": -161,
-     "away": 135,
+     "line": "ORL -2.5",
+     "spread": -2.5,
+     "total": 220.5,
+     "home": -142,
+     "away": 120,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -112,
+     "under": -108
     }
    ]
   },
@@ -49437,6 +49690,22 @@
    {
     "source": "ESPN",
     "received": 1797403148925,
+    "away": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797285900000
+    },
+    "home": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797374220000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
     "away": {
      "out": 1,
      "uncertain": 0,
@@ -49490,6 +49759,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "b6d73421061b425284c35e56b35832349540592ec0f315a87d34441732714087"
+   },
+   {
+    "k": "NBA",
+    "id": "401910122",
+    "t": 1797467400000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741206,
+    "received": 1797457741222,
+    "finished": 1797457741222,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0711b7fb0a52920f4648caac45d9de5ba8c951b4b69ea90cc6aa6a5f4208255f"
    }
   ],
   "snapshots": [
@@ -49504,6 +49790,24 @@
       "total": 225.5,
       "home": 136,
       "away": -161,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "DAL -4.5",
+      "spread": 4.5,
+      "total": 224.5,
+      "home": 159,
+      "away": -191,
       "draw": null,
       "over": -110,
       "under": -110
@@ -49530,16 +49834,16 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "DAL -3.5",
-     "spread": 3.5,
-     "total": 225.5,
-     "home": 136,
-     "away": -161,
+     "line": "DAL -4.5",
+     "spread": 4.5,
+     "total": 224.5,
+     "home": 159,
+     "away": -191,
      "draw": null,
      "over": -110,
      "under": -110
@@ -49561,6 +49865,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797379080000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797443160000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796852040000
     }
    }
   ]
@@ -49603,6 +49923,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "3cbe25a1bbab1f11412dc7dd4da4690a4da2923ea0abf1de451eea1b3ea7ad5b"
+   },
+   {
+    "k": "NBA",
+    "id": "401910123",
+    "t": 1797467400000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741208,
+    "received": 1797457741221,
+    "finished": 1797457741221,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "108f8565ff23c7a7c67ef34a6327e7ae8a967d5471c7bebb3cc522b983b18b98"
    }
   ],
   "snapshots": [
@@ -49620,6 +49957,24 @@
       "draw": null,
       "over": -110,
       "under": null
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TOR -4.5",
+      "spread": -4.5,
+      "total": 217.5,
+      "home": -173,
+      "away": 145,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -49643,19 +49998,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "SA -1.5",
-     "spread": 1.5,
-     "total": 218.5,
-     "home": 104,
-     "away": -123,
+     "line": "TOR -4.5",
+     "spread": -4.5,
+     "total": 217.5,
+     "home": -173,
+     "away": 145,
      "draw": null,
      "over": -110,
-     "under": null
+     "under": -110
     }
    ]
   },
@@ -49674,6 +50029,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797369600000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 5,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797447000000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797444900000
     }
    }
   ]
@@ -49716,6 +50087,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "bf5649aab6d2210c9bb4c35ba8ada35a4a45d31ba8b91d84a3374edbc3029920"
+   },
+   {
+    "k": "NBA",
+    "id": "401910124",
+    "t": 1797469200000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741209,
+    "received": 1797457741226,
+    "finished": 1797457741226,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8e14d583185271133283bf84233a434d8cb241f78dedba26ea93081250cc23b6"
    }
   ],
   "snapshots": [
@@ -49733,6 +50121,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UTAH -1.5",
+      "spread": 1.5,
+      "total": 236.5,
+      "home": -108,
+      "away": -110,
+      "draw": null,
+      "over": -113,
+      "under": -107
      }
     ],
     "sourceTimeVerified": false
@@ -49756,19 +50162,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "CHI -2.5",
-     "spread": -2.5,
-     "total": 235.5,
-     "home": -130,
-     "away": 110,
+     "line": "UTAH -1.5",
+     "spread": 1.5,
+     "total": 236.5,
+     "home": -108,
+     "away": -110,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -113,
+     "under": -107
     }
    ]
   },
@@ -49787,6 +50193,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797366060000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797355920000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797447420000
     }
    }
   ]
@@ -49829,6 +50251,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "8a079dd5890ef82bf4b4a71b425933939a9008d08d5b6c09155154f425ce6013"
+   },
+   {
+    "k": "NBA",
+    "id": "401910125",
+    "t": 1797469200000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741209,
+    "received": 1797457741223,
+    "finished": 1797457741223,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "30f2b6e207d9cde6ec950bf40ca2eafe44d6ed5602c1f78f27c0e9e02d528385"
    }
   ],
   "snapshots": [
@@ -49846,6 +50285,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MIA -1.5",
+      "spread": 1.5,
+      "total": 228.5,
+      "home": -102,
+      "away": -116,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -49869,19 +50326,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
      "line": "MIA -1.5",
      "spread": 1.5,
-     "total": 229.5,
-     "home": 118,
-     "away": -140,
+     "total": 228.5,
+     "home": -102,
+     "away": -116,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -107,
+     "under": -113
     }
    ]
   },
@@ -49895,6 +50352,17 @@
      "other": 0,
      "lastReport": 1797376080000
     },
+    "home": {
+     "out": 5,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797376800000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": null,
     "home": {
      "out": 5,
      "uncertain": 1,
@@ -49942,6 +50410,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "33b2d34c3297778a65ecba60c910b6ea1dcb0cd9b49da08d06e5582999b23268"
+   },
+   {
+    "k": "NBA",
+    "id": "401910126",
+    "t": 1797469200000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741210,
+    "received": 1797457741226,
+    "finished": 1797457741226,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "18663fe6b6536bbee674c22b44e791c20e1e119699bb3530b62ef6bd2fb1566f"
    }
   ],
   "snapshots": [
@@ -49959,6 +50444,24 @@
       "draw": null,
       "over": -115,
       "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NY -6.5",
+      "spread": 6.5,
+      "total": 224.5,
+      "home": 199,
+      "away": -242,
+      "draw": null,
+      "over": -109,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -49982,19 +50485,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
      "line": "NY -6.5",
      "spread": 6.5,
-     "total": 223.5,
+     "total": 224.5,
      "home": 199,
      "away": -242,
      "draw": null,
-     "over": -115,
-     "under": -105
+     "over": -109,
+     "under": -110
     }
    ]
   },
@@ -50013,6 +50516,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797376440000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 3,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797375120000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797442080000
     }
    }
   ]
@@ -50055,6 +50574,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "4fc8e2eb139b05bee1b932f05ba8c3fbd111b01b26ad1b2a1ad8a970a6b255be"
+   },
+   {
+    "k": "NBA",
+    "id": "401910127",
+    "t": 1797469200000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741221,
+    "received": 1797457741228,
+    "finished": 1797457741228,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "814098fd13d1efcd968cb7e26c63b2270ad588837de42e168c27d53c649ae790"
    }
   ],
   "snapshots": [
@@ -50072,6 +50608,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "OKC -14.5",
+      "spread": -14.5,
+      "total": 224.5,
+      "home": -700,
+      "away": 503,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -50095,19 +50649,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
      "line": "OKC -14.5",
      "spread": -14.5,
-     "total": 227.5,
-     "home": -840,
-     "away": 578,
+     "total": 224.5,
+     "home": -700,
+     "away": 503,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -112,
+     "under": -108
     }
    ]
   },
@@ -50120,6 +50674,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797373680000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797376680000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1792556520000
     },
     "home": {
      "out": 4,
@@ -50168,6 +50738,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "b433f60f362851048aa7adf5ad6410a8e05533d947e70156ac4b70d8e9bf7aed"
+   },
+   {
+    "k": "NBA",
+    "id": "401910128",
+    "t": 1797471000000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741222,
+    "received": 1797457741231,
+    "finished": 1797457741231,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5e84125cdbcdcfcab617854366a14783fd9d68b8b2fe21362f24690702b47972"
    }
   ],
   "snapshots": [
@@ -50185,6 +50772,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "HOU -15.5",
+      "spread": -15.5,
+      "total": 229.5,
+      "home": -920,
+      "away": 620,
+      "draw": null,
+      "over": -115,
+      "under": -105
      }
     ],
     "sourceTimeVerified": false
@@ -50208,19 +50813,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "HOU -14.5",
-     "spread": -14.5,
-     "total": 228.5,
-     "home": -960,
-     "away": 640,
+     "line": "HOU -15.5",
+     "spread": -15.5,
+     "total": 229.5,
+     "home": -920,
+     "away": 620,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -115,
+     "under": -105
     }
    ]
   },
@@ -50233,6 +50838,22 @@
      "uncertain": 2,
      "other": 0,
      "lastReport": 1797373260000
+    },
+    "home": {
+     "out": 0,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797376860000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797445560000
     },
     "home": {
      "out": 0,
@@ -50281,6 +50902,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "acbb784798f6b8b421bd6939da0a19fd4b94a231244a69733a200e03798f0d9c"
+   },
+   {
+    "k": "NBA",
+    "id": "401910129",
+    "t": 1797474600000,
+    "boardReceived": 1797457741292,
+    "generated": 1797457740952,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741223,
+    "received": 1797457741232,
+    "finished": 1797457741232,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a0db5a67dfc54d5bed1b890b5434b2a9817b76d581969bd299d02db8540c9d15"
    }
   ],
   "snapshots": [
@@ -50298,6 +50936,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457747828,
+    "boardReceived": 1797457741292,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MIN -3.5",
+      "spread": -3.5,
+      "total": 223.5,
+      "home": -154,
+      "away": 130,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -50321,19 +50977,19 @@
    ]
   },
   "latest": {
-   "now": 1797403136084,
-   "boardReceived": 1797403130336,
+   "now": 1797457747828,
+   "boardReceived": 1797457741292,
    "books": [
     {
      "book": "DraftKings",
-     "line": "MIN -2.5",
-     "spread": -2.5,
-     "total": 225.5,
-     "home": -147,
-     "away": 124,
+     "line": "MIN -3.5",
+     "spread": -3.5,
+     "total": 223.5,
+     "home": -154,
+     "away": 130,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -112,
+     "under": -108
     }
    ]
   },
@@ -50352,6 +51008,22 @@
      "uncertain": 2,
      "other": 0,
      "lastReport": 1797376320000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760005,
+    "away": {
+     "out": 1,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797376140000
+    },
+    "home": {
+     "out": 5,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797448860000
     }
    }
   ]
@@ -50394,6 +51066,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ed5dc433648fe43c6846748bac1265c2d1712cb88112c34e279f093d2174364b"
+   },
+   {
+    "k": "NCAAF",
+    "id": "401932016",
+    "t": 1797467400000,
+    "boardReceived": 1797457749212,
+    "generated": 1797457748978,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457749150,
+    "received": 1797457749163,
+    "finished": 1797457749163,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b839d74763800491ec2c1df04fceed1048a3fced18688d839ca32fb026187136"
    }
   ],
   "snapshots": [
@@ -50411,6 +51100,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457750329,
+    "boardReceived": 1797457749212,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "FRES -3",
+      "spread": -3,
+      "total": 56.5,
+      "home": -155,
+      "away": 130,
+      "draw": null,
+      "over": -108,
+      "under": -112
      }
     ],
     "sourceTimeVerified": false
@@ -50434,19 +51141,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144392,
-   "boardReceived": 1797403137246,
+   "now": 1797457750329,
+   "boardReceived": 1797457749212,
    "books": [
     {
      "book": "DraftKings",
-     "line": "FRES -4",
-     "spread": -4,
-     "total": 55.5,
-     "home": -175,
-     "away": 145,
+     "line": "FRES -3",
+     "spread": -3,
+     "total": 56.5,
+     "home": -155,
+     "away": 130,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -108,
+     "under": -112
     }
    ]
   }
@@ -50490,6 +51197,21 @@
     "sourceTime": null,
     "hash": "d65bdd3ebaa7d755d87f82931a81f7de4bc9e443104cacdc23a3a1ddaf523e45"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457756455,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     70,
+     128
+    ]
+   }
+  ],
+  "final": [
+   70,
+   128
   ]
  },
  "NCAAM-401926786": {
@@ -50531,6 +51253,21 @@
     "sourceTime": null,
     "hash": "5933ffabf95b44652203a2e40e119fe06afc0b5c76eeab7910f73e944956fb09"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457756455,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     50,
+     93
+    ]
+   }
+  ],
+  "final": [
+   50,
+   93
   ]
  },
  "NCAAM-401921101": {
@@ -50572,6 +51309,21 @@
     "sourceTime": null,
     "hash": "af836acd73d46b6283836b8879d967760f8f1aca6afc069baa0b3e636a2d6882"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457756455,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     64,
+     74
+    ]
+   }
+  ],
+  "final": [
+   64,
+   74
   ]
  },
  "NCAAM-401924708": {
@@ -50612,6 +51364,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1bf301b0a3404ddd75116cc6bb776c3e20a8326ffa150d8abd0a371507acfe97"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401924708",
+    "t": 1797462000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741517,
+    "received": 1797457741538,
+    "finished": 1797457741539,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f66b98edf3f3a2571671a1fadb8910aa6c87a9382e1ce345be4b68b9805a81f1"
    }
   ],
   "snapshots": [
@@ -50629,6 +51398,24 @@
       "draw": null,
       "over": -111,
       "under": -109
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "COLU -10.5",
+      "spread": -10.5,
+      "total": 144.5,
+      "home": -610,
+      "away": 463,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -50652,19 +51439,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "COLU -11.5",
-     "spread": -11.5,
-     "total": 143.5,
-     "home": null,
-     "away": null,
+     "line": "COLU -10.5",
+     "spread": -10.5,
+     "total": 144.5,
+     "home": -610,
+     "away": 463,
      "draw": null,
-     "over": -111,
-     "under": -109
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -50707,6 +51494,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "b79b146a25c9fc930700f6c4c1b25937005e780e0b1832264f0a037ffde0898a"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401923450",
+    "t": 1797462000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741519,
+    "received": 1797457741541,
+    "finished": 1797457741541,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "97a61477f8883261b1ce70032a3e6210296fca32dddf9188763d09c5ddeed4f4"
    }
   ]
  },
@@ -50803,7 +51607,8 @@
      "under": -106
     }
    ]
-  }
+  },
+  "review": true
  },
  "NCAAM-401906788": {
   "date": "20261216",
@@ -50843,6 +51648,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "dacdba06e15a218ac95ee88f836ed9e3cc7fd8f96c19dd5829270d0b739d72e4"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401906788",
+    "t": 1797462000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741520,
+    "received": 1797457741540,
+    "finished": 1797457741540,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "20277a253cfaec4d7f42a24d2f283430fd293b52379fc9515f8e5bba98d37c4c"
    }
   ],
   "snapshots": [
@@ -50860,6 +51682,24 @@
       "draw": null,
       "over": -106,
       "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UGA -27.5",
+      "spread": -27.5,
+      "total": 163.5,
+      "home": -10000,
+      "away": 3900,
+      "draw": null,
+      "over": -105,
+      "under": -115
      }
     ],
     "sourceTimeVerified": false
@@ -50883,19 +51723,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "UGA -30.5",
-     "spread": -30.5,
-     "total": 161.5,
-     "home": null,
-     "away": null,
+     "line": "UGA -27.5",
+     "spread": -27.5,
+     "total": 163.5,
+     "home": -10000,
+     "away": 3900,
      "draw": null,
-     "over": -106,
-     "under": -114
+     "over": -105,
+     "under": -115
     }
    ]
   }
@@ -50938,6 +51778,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "0ecff5dff218f1b38c5e8eca966918b44dbae82dbd794970eed0aaea21dcd70d"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926136",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741520,
+    "received": 1797457741542,
+    "finished": 1797457741542,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "adc81352d23b9cd165bbf8d5cd154c15e83fef16eff175cef33165871bda82b1"
    }
   ],
   "snapshots": [
@@ -50955,6 +51812,24 @@
       "draw": null,
       "over": -109,
       "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "RUTG -21.5",
+      "spread": -21.5,
+      "total": 137.5,
+      "home": -4900,
+      "away": 2100,
+      "draw": null,
+      "over": -104,
+      "under": -116
      }
     ],
     "sourceTimeVerified": false
@@ -50978,19 +51853,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "RUTG -22.5",
-     "spread": -22.5,
-     "total": 135.5,
+     "line": "RUTG -21.5",
+     "spread": -21.5,
+     "total": 137.5,
      "home": -4900,
      "away": 2100,
      "draw": null,
-     "over": -109,
-     "under": -111
+     "over": -104,
+     "under": -116
     }
    ]
   }
@@ -51033,6 +51908,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c61f7024d5293dbca4d85d434cf0c1b7b83b55098f0a8a66c479c0ee2e39242a"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926115",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741521,
+    "received": 1797457741548,
+    "finished": 1797457741548,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e99c8c9b87a67be827c8280a2728b65f83f7d951a2500f2d97d1c0d45b5b69b9"
    }
   ]
  },
@@ -51074,6 +51966,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "d4bba4a81c61d8113f4f4354baa343b80e2b2a1259c6cccfab1282ee89d76cba"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401920242",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741539,
+    "received": 1797457741562,
+    "finished": 1797457741562,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "e9954a278f911d767e31c83c6755c5b3061e0d20179d4bd12d758f5b1b1516db"
    }
   ],
   "snapshots": [
@@ -51091,6 +52000,24 @@
       "draw": null,
       "over": -107,
       "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TEM -10.5",
+      "spread": -10.5,
+      "total": 148.5,
+      "home": -563,
+      "away": 430,
+      "draw": null,
+      "over": -109,
+      "under": -111
      }
     ],
     "sourceTimeVerified": false
@@ -51114,19 +52041,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "TEM -10.5",
      "spread": -10.5,
-     "total": 151.5,
-     "home": -518,
-     "away": 399,
+     "total": 148.5,
+     "home": -563,
+     "away": 430,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -109,
+     "under": -111
     }
    ]
   }
@@ -51169,6 +52096,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "f0aa08d2b395ec30bcaff90ab10dbb7139ed825a7808ecaf7aeb6ba548800c11"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401917180",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741540,
+    "received": 1797457741564,
+    "finished": 1797457741564,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9237fd8a19476c7b17f2679b1bc2d8af234b73bcd34b4676a93ceb2f0e9a1ca7"
    }
   ],
   "snapshots": [
@@ -51186,6 +52130,24 @@
       "draw": null,
       "over": -113,
       "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "PSU -9.5",
+      "spread": -9.5,
+      "total": 148.5,
+      "home": -444,
+      "away": 347,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -51209,19 +52171,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "PSU -8.5",
-     "spread": -8.5,
-     "total": 147.5,
-     "home": -340,
-     "away": 272,
+     "line": "PSU -9.5",
+     "spread": -9.5,
+     "total": 148.5,
+     "home": -444,
+     "away": 347,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -51264,6 +52226,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "97d12ad2975e6c42dfddec19631fc6b7c6d893822ab733a1ae84e9b618a4f307"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911053",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741541,
+    "received": 1797457741563,
+    "finished": 1797457741563,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "35c81dd750f53065a54bcd8d53b4af712720501c2ada47ef5fd7f955ef1433a6"
    }
   ],
   "snapshots": [
@@ -51281,6 +52260,24 @@
       "draw": null,
       "over": -115,
       "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "AKR -4.5",
+      "spread": 4.5,
+      "total": 143.5,
+      "home": 150,
+      "away": -182,
+      "draw": null,
+      "over": -109,
+      "under": -111
      }
     ],
     "sourceTimeVerified": false
@@ -51304,19 +52301,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "AKR -4.5",
      "spread": 4.5,
-     "total": 141.5,
+     "total": 143.5,
      "home": 150,
      "away": -182,
      "draw": null,
-     "over": -115,
-     "under": -105
+     "over": -109,
+     "under": -111
     }
    ]
   }
@@ -51359,6 +52356,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "f0d7e82d1f6f757396988b5d9515f8036c4463b421138b07fa63a9fe32468a44"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401909521",
+    "t": 1797463800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741542,
+    "received": 1797457741565,
+    "finished": 1797457741565,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5215fa12bbdc9358d6171d76bd71d2a4026b74269e0d9540678d42f83dfb7ade"
    }
   ],
   "snapshots": [
@@ -51376,6 +52390,24 @@
       "draw": null,
       "over": -113,
       "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "GTWN -21.5",
+      "spread": -21.5,
+      "total": 160.5,
+      "home": -4000,
+      "away": 1900,
+      "draw": null,
+      "over": -108,
+      "under": -112
      }
     ],
     "sourceTimeVerified": false
@@ -51399,19 +52431,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "GTWN -21.5",
      "spread": -21.5,
-     "total": 162.5,
-     "home": -5000,
-     "away": 2100,
+     "total": 160.5,
+     "home": -4000,
+     "away": 1900,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -108,
+     "under": -112
     }
    ]
   }
@@ -51454,6 +52486,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "af0cbf8bc92dde7a329f023ec30c85b1a8a38e640c2f8aa18c86019dc355897c"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921725",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741548,
+    "received": 1797457741565,
+    "finished": 1797457741565,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "89bc8a506b452a54dee5d9ae40363e6eac361798b1f51541e4002ba8bb62c188"
    }
   ],
   "snapshots": [
@@ -51471,6 +52520,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MIA -47.5",
+      "spread": -47.5,
+      "total": 159.5,
+      "home": null,
+      "away": 10000,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -51494,19 +52561,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "MIA -47.5",
      "spread": -47.5,
-     "total": 160.5,
+     "total": 159.5,
      "home": null,
-     "away": null,
+     "away": 10000,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -51549,6 +52616,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "3d07ef11a4593b349b86268a3ee99a66bbb561c7154250a64b479645bfe8f28d"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921770",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741562,
+    "received": 1797457741576,
+    "finished": 1797457741576,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1b9ef491e771a1b470ccefaaf93d429c7a65797b8976db018c8bd5f99ec423a3"
    }
   ],
   "snapshots": [
@@ -51566,6 +52650,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "WVU -29.5",
+      "spread": -29.5,
+      "total": 133.5,
+      "home": -10000,
+      "away": 3200,
+      "draw": null,
+      "over": -111,
+      "under": -109
      }
     ],
     "sourceTimeVerified": false
@@ -51589,19 +52691,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "WVU -28.5",
-     "spread": -28.5,
-     "total": 135.5,
-     "home": null,
-     "away": null,
+     "line": "WVU -29.5",
+     "spread": -29.5,
+     "total": 133.5,
+     "home": -10000,
+     "away": 3200,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -111,
+     "under": -109
     }
    ]
   }
@@ -51644,6 +52746,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "c81975a5380cf10b003fb3187df7aae1554bc65c9f965007b0521597f5658618"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401928816",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741563,
+    "received": 1797457741578,
+    "finished": 1797457741578,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "bc15530c9af6d0cf9c01751876b508b19859d68a807cc16fe4d6e342cb422099"
    }
   ],
   "snapshots": [
@@ -51658,6 +52777,24 @@
       "total": 153.5,
       "home": -227,
       "away": 186,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TOL -5.5",
+      "spread": -5.5,
+      "total": 156.5,
+      "home": -247,
+      "away": 201,
       "draw": null,
       "over": -107,
       "under": -113
@@ -51684,16 +52821,16 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "TOL -5.5",
      "spread": -5.5,
-     "total": 153.5,
-     "home": -227,
-     "away": 186,
+     "total": 156.5,
+     "home": -247,
+     "away": 201,
      "draw": null,
      "over": -107,
      "under": -113
@@ -51739,6 +52876,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "93b65450bfbc6852234aff25cfa8bd9fee7113f64d32cf83b1e2af16c5cc2130"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926828",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741564,
+    "received": 1797457741577,
+    "finished": 1797457741577,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "52e83952776e5e764fac668b22fa2cb5dda6fc488596a2acbe610066c92889a9"
    }
   ]
  },
@@ -51780,6 +52934,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "7261b366017c9bf585f1191f980191179ff1b05756cb60274ee394b0e6f37432"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926163",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741565,
+    "received": 1797457741576,
+    "finished": 1797457741577,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "8c7f0faa60e795c9d935f5f02dcbfaf5a9d29dd37e20166413636ef41c962a7d"
    }
   ]
  },
@@ -51821,6 +52992,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "4fbb79250b87521fd3ab8714c14fc36988be1666a3675ddb31333d51241415f5"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401922243",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741576,
+    "received": 1797457741588,
+    "finished": 1797457741588,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1eb3bc6353a9adf85d357002719db151f3a9ee5adc06170cdd3c3da076f72bc4"
    }
   ],
   "snapshots": [
@@ -51838,6 +53026,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "WRST -17.5",
+      "spread": -17.5,
+      "total": 151.5,
+      "home": -1880,
+      "away": 1160,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -51861,19 +53067,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "WRST -17.5",
      "spread": -17.5,
-     "total": 147.5,
-     "home": -2100,
-     "away": 1240,
+     "total": 151.5,
+     "home": -1880,
+     "away": 1160,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -51916,6 +53122,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "1d17091a9efe10de884bdc1327f8be045d12092f17ea307385e667fd5d61918d"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401922236",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741577,
+    "received": 1797457741588,
+    "finished": 1797457741588,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "e8c6ca60a4d68f118569e1fbaf8aa1e82fb2d4a06f290168fd6df1968023eef2"
    }
   ],
   "snapshots": [
@@ -51933,6 +53156,24 @@
       "draw": null,
       "over": -113,
       "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "QUC -9.5",
+      "spread": -9.5,
+      "total": 164.5,
+      "home": -437,
+      "away": 342,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -51956,19 +53197,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "QUC -9.5",
      "spread": -9.5,
      "total": 164.5,
-     "home": -412,
-     "away": 324,
+     "home": -437,
+     "away": 342,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -52011,6 +53252,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "57e5d36eeb987779dff644782a8bdaeef667a24a796e65e50c6a41c2c3e0a5de"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921758",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741577,
+    "received": 1797457741589,
+    "finished": 1797457741589,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "190cea2257ecd3dfb7979dc696f737be2ad42a9d296e22b474e753ba5a17b070"
    }
   ],
   "snapshots": [
@@ -52028,6 +53286,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UCF -16.5",
+      "spread": -16.5,
+      "total": 168.5,
+      "home": -1920,
+      "away": 1180,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -52051,19 +53327,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "UCF -17.5",
-     "spread": -17.5,
-     "total": 167.5,
-     "home": -2100,
-     "away": 1240,
+     "line": "UCF -16.5",
+     "spread": -16.5,
+     "total": 168.5,
+     "home": -1920,
+     "away": 1180,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -52106,6 +53382,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "240497e0dfbbdd2970f5e34daa468615a2641542c9d468476b88968dd4d39e8a"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921145",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741578,
+    "received": 1797457741590,
+    "finished": 1797457741590,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "3ad353cc4b92dc7cfda73cd5faa8a4189e44a48c9d2efa82e2e46461f609f93a"
    }
   ],
   "snapshots": [
@@ -52123,6 +53416,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ELON -5.5",
+      "spread": -5.5,
+      "total": 156.5,
+      "home": -222,
+      "away": 181,
+      "draw": null,
+      "over": -108,
+      "under": -112
      }
     ],
     "sourceTimeVerified": false
@@ -52146,19 +53457,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ELON -4.5",
-     "spread": -4.5,
-     "total": 155.5,
-     "home": -212,
-     "away": 173,
+     "line": "ELON -5.5",
+     "spread": -5.5,
+     "total": 156.5,
+     "home": -222,
+     "away": 181,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -108,
+     "under": -112
     }
    ]
   }
@@ -52201,6 +53512,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "bb54d5d93e29f0c6d4660310d8f08486cfce41b5e814e4e6402f17af9eb30e33"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401920199",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741579,
+    "received": 1797457741590,
+    "finished": 1797457741590,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "579dba1d5112cc2c34d2deb691d3cb1e52a94a34fcb3199c8537da722a80eacc"
    }
   ],
   "snapshots": [
@@ -52218,6 +53546,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "JOES -26.5",
+      "spread": -26.5,
+      "total": 131.5,
+      "home": -10000,
+      "away": 4100,
+      "draw": null,
+      "over": -109,
+      "under": -111
      }
     ],
     "sourceTimeVerified": false
@@ -52241,19 +53587,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "JOES -27.5",
-     "spread": -27.5,
-     "total": 133.5,
+     "line": "JOES -26.5",
+     "spread": -26.5,
+     "total": 131.5,
      "home": -10000,
      "away": 4100,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -109,
+     "under": -111
     }
    ]
   }
@@ -52296,6 +53642,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "f431b95c9b62fe768bd63c7477ea459148a3255dd929cd8a1503362d138d0210"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911947",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741588,
+    "received": 1797457741597,
+    "finished": 1797457741597,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5a6a8c2877d5b76f43ab43f1ed6aef14e3fb35f55d32e0371c3e8f04a5f371bc"
    }
   ],
   "snapshots": [
@@ -52313,6 +53676,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MRSH -2.5",
+      "spread": -2.5,
+      "total": 138.5,
+      "home": -141,
+      "away": 117,
+      "draw": null,
+      "over": -111,
+      "under": -109
      }
     ],
     "sourceTimeVerified": false
@@ -52336,19 +53717,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "MRSH -2.5",
      "spread": -2.5,
-     "total": 140.5,
-     "home": -132,
-     "away": 109,
+     "total": 138.5,
+     "home": -141,
+     "away": 117,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -111,
+     "under": -109
     }
    ]
   }
@@ -52391,6 +53772,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "bc872c7d3d54593f96168d750700587491197d5b37a4de41ec0b63f4c64d4fcc"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911946",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741588,
+    "received": 1797457741597,
+    "finished": 1797457741597,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "6b4e6400b071daf51ef765c0073c8d2aaa1a4602bc29c6b511101fe8c009aa87"
    }
   ],
   "snapshots": [
@@ -52408,6 +53806,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "JMU -7.5",
+      "spread": -7.5,
+      "total": 149.5,
+      "home": -342,
+      "away": 273,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -52431,19 +53847,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "JMU -7.5",
      "spread": -7.5,
-     "total": 148.5,
-     "home": -351,
-     "away": 280,
+     "total": 149.5,
+     "home": -342,
+     "away": 273,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -52486,6 +53902,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "3aa8d78b160d169712ea9f9b991ad675cf55e53eea6f64eb7c065e65bbda6a89"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911945",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741589,
+    "received": 1797457741601,
+    "finished": 1797457741601,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0df47bcbbfbcd88c7d37bb134047e1278377b9fe554bef6d6dde4b53c4eb5ccb"
    }
   ],
   "snapshots": [
@@ -52503,6 +53936,24 @@
       "draw": null,
       "over": -115,
       "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "GASO -2.5",
+      "spread": -2.5,
+      "total": 155.5,
+      "home": -137,
+      "away": 114,
+      "draw": null,
+      "over": -113,
+      "under": -107
      }
     ],
     "sourceTimeVerified": false
@@ -52526,19 +53977,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "GASO -2.5",
      "spread": -2.5,
-     "total": 153.5,
-     "home": -146,
-     "away": 121,
+     "total": 155.5,
+     "home": -137,
+     "away": 114,
      "draw": null,
-     "over": -115,
-     "under": -105
+     "over": -113,
+     "under": -107
     }
    ]
   }
@@ -52581,6 +54032,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6c9c3c9c49d10b12a537c1abd071dd112cec4ce6c0b655910de0a1fb5718250a"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911385",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741590,
+    "received": 1797457741602,
+    "finished": 1797457741602,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "70aebdc91d2605f906efe84b6280f33b07fda1a9ea2edcb7efe31e15b8c985f5"
    }
   ],
   "snapshots": [
@@ -52598,6 +54066,24 @@
       "draw": null,
       "over": -113,
       "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNF -2.5",
+      "spread": -2.5,
+      "total": 165.5,
+      "home": -145,
+      "away": 120,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -52621,19 +54107,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "UNF -2.5",
      "spread": -2.5,
-     "total": 163.5,
-     "home": -166,
-     "away": 137,
+     "total": 165.5,
+     "home": -145,
+     "away": 120,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -52676,6 +54162,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "5ff6a30a5a782714f332b68b9a949caa1a93571d8fed69f3e13ed0cfe48f95ae"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911267",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741590,
+    "received": 1797457741601,
+    "finished": 1797457741601,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0afafb28a5b9aaa84401cd6090638af9f3479967d457d3391165867efb9f35bf"
    }
   ],
   "snapshots": [
@@ -52693,6 +54196,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SBU -18.5",
+      "spread": -18.5,
+      "total": 143.5,
+      "home": -2200,
+      "away": 1300,
+      "draw": null,
+      "over": -110,
+      "under": -109
      }
     ],
     "sourceTimeVerified": false
@@ -52716,19 +54237,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "SBU -20.5",
-     "spread": -20.5,
-     "total": 142.5,
-     "home": null,
-     "away": null,
+     "line": "SBU -18.5",
+     "spread": -18.5,
+     "total": 143.5,
+     "home": -2200,
+     "away": 1300,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -110,
+     "under": -109
     }
    ]
   }
@@ -52771,6 +54292,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ac385af12d4f4fae7e179c5aadbf413e96180eb17b812ea961f47aa2ce70b2ad"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911055",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741597,
+    "received": 1797457741603,
+    "finished": 1797457741603,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "280b8b60ad3975bb8d2339f3de122622944927956329908f5f4b5240c76f12e8"
    }
   ],
   "snapshots": [
@@ -52785,6 +54323,24 @@
       "total": 156.5,
       "home": 110,
       "away": -133,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "M-OH -1.5",
+      "spread": 1.5,
+      "total": 156.5,
+      "home": 106,
+      "away": -128,
       "draw": null,
       "over": -110,
       "under": -110
@@ -52811,16 +54367,16 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "M-OH -1.5",
      "spread": 1.5,
      "total": 156.5,
-     "home": 110,
-     "away": -133,
+     "home": 106,
+     "away": -128,
      "draw": null,
      "over": -110,
      "under": -110
@@ -52866,6 +54422,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "e827f7fecb3c72e9b34e0e0f73367e71e103befb79fe7b0ceb144c293b456a9c"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911054",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741597,
+    "received": 1797457741604,
+    "finished": 1797457741604,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "19d041be4cda559d3dbcf01cbcbf78ebc98aa0d0f27d385eb8fa9484c0938b12"
    }
   ],
   "snapshots": [
@@ -52883,6 +54456,24 @@
       "draw": null,
       "over": -107,
       "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "OHIO -4.5",
+      "spread": 4.5,
+      "total": 152.5,
+      "home": 171,
+      "away": -208,
+      "draw": null,
+      "over": -109,
+      "under": -111
      }
     ],
     "sourceTimeVerified": false
@@ -52906,19 +54497,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "OHIO -4.5",
      "spread": 4.5,
-     "total": 150.5,
-     "home": 159,
-     "away": -193,
+     "total": 152.5,
+     "home": 171,
+     "away": -208,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -109,
+     "under": -111
     }
    ]
   }
@@ -52961,6 +54552,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "3ac82680fee274007fa1a9526f19f04286c0dbe7db2c9e598534045b7547c72d"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401909723",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741601,
+    "received": 1797457741606,
+    "finished": 1797457741606,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "d22146d9f929b7a43a1fe320e5f21fbf9229decbddb9240c67ed988042bb2c1a"
    }
   ],
   "snapshots": [
@@ -52978,6 +54586,24 @@
       "draw": null,
       "over": -109,
       "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SYR -33.5",
+      "spread": -33.5,
+      "total": 142.5,
+      "home": null,
+      "away": 6300,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -53001,19 +54627,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "SYR -31.5",
-     "spread": -31.5,
-     "total": 143.5,
+     "line": "SYR -33.5",
+     "spread": -33.5,
+     "total": 142.5,
      "home": null,
-     "away": null,
+     "away": 6300,
      "draw": null,
-     "over": -109,
-     "under": -111
+     "over": -112,
+     "under": -108
     }
    ]
   }
@@ -53056,6 +54682,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "066cdee468f2c15d921a05e50d2243bd38908dce7fe12c125b0cc85bc58d2d61"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401909702",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741601,
+    "received": 1797457741608,
+    "finished": 1797457741608,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4f5fa8f5cb21246669fdc0a4f1409a718431dffaedd57ec4373103894dc1212e"
    }
   ],
   "snapshots": [
@@ -53073,6 +54716,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "FSU -23.5",
+      "spread": -23.5,
+      "total": 155.5,
+      "home": -5800,
+      "away": 2300,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -53096,19 +54757,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "FSU -23.5",
      "spread": -23.5,
-     "total": 157.5,
+     "total": 155.5,
      "home": -5800,
      "away": 2300,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -53151,6 +54812,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "fa29018c8581472f67c3bda9b2ed57ddc68b1aaeefda014729205d724b464787"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401906766",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741602,
+    "received": 1797457741620,
+    "finished": 1797457741620,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5eff1de44fbca5a6270920cc75d74c34ba8323bc0b0a1140b11ba55d69276735"
    }
   ],
   "snapshots": [
@@ -53168,6 +54846,24 @@
       "draw": null,
       "over": -107,
       "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ALA -8.5",
+      "spread": 8.5,
+      "total": 176.5,
+      "home": 279,
+      "away": -351,
+      "draw": null,
+      "over": -110,
+      "under": -110
      }
     ],
     "sourceTimeVerified": false
@@ -53191,19 +54887,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ALA -7.5",
-     "spread": 7.5,
+     "line": "ALA -8.5",
+     "spread": 8.5,
      "total": 176.5,
-     "home": 257,
-     "away": -320,
+     "home": 279,
+     "away": -351,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -110,
+     "under": -110
     }
    ]
   }
@@ -53246,6 +54942,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6721eeecf0139f79796b4f4d1dda80cb2d8c4e189a78d629e011430e0262bf16"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401902285",
+    "t": 1797465600000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741603,
+    "received": 1797457741609,
+    "finished": 1797457741609,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f15e46203862e2dedb54a8b7ee419e1f69ac89e15366a4ca517cda0834c3dee9"
    }
   ],
   "snapshots": [
@@ -53263,6 +54976,24 @@
       "draw": null,
       "over": -111,
       "under": -109
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BTLR -22.5",
+      "spread": -22.5,
+      "total": 153.5,
+      "home": -5500,
+      "away": 2300,
+      "draw": null,
+      "over": -105,
+      "under": -115
      }
     ],
     "sourceTimeVerified": false
@@ -53286,19 +55017,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "BTLR -22.5",
      "spread": -22.5,
-     "total": 155.5,
+     "total": 153.5,
      "home": -5500,
      "away": 2300,
      "draw": null,
-     "over": -111,
-     "under": -109
+     "over": -105,
+     "under": -115
     }
    ]
   }
@@ -53341,6 +55072,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "001f1c2e3b699b7c08e0b2b02cb27c05e0d545b59a905cd84eb6bd009582f0f3"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401920981",
+    "t": 1797467400000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741604,
+    "received": 1797457741611,
+    "finished": 1797457741611,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "01791a2c45b7cf1005c45089a7b44f4cb540f22fa2c48151dfb03b050b4e0113"
    }
   ],
   "snapshots": [
@@ -53358,6 +55106,24 @@
       "draw": null,
       "over": -105,
       "under": -116
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UTC -12.5",
+      "spread": -12.5,
+      "total": 145.5,
+      "home": -880,
+      "away": 630,
+      "draw": null,
+      "over": -105,
+      "under": -115
      }
     ],
     "sourceTimeVerified": false
@@ -53381,19 +55147,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "UTC -13.5",
-     "spread": -13.5,
-     "total": 147.5,
-     "home": -940,
-     "away": 670,
+     "line": "UTC -12.5",
+     "spread": -12.5,
+     "total": 145.5,
+     "home": -880,
+     "away": 630,
      "draw": null,
      "over": -105,
-     "under": -116
+     "under": -115
     }
    ]
   }
@@ -53436,6 +55202,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "487f040a803fe1a97e89cff4ca097d0dc6bd512bb5e11afe5b6b6a2807036b32"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401920713",
+    "t": 1797467400000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741606,
+    "received": 1797457741611,
+    "finished": 1797457741611,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f147afcae34071841f98838c6002b9a832c3e7f7d20f066158c95ae7abc23bcc"
    }
   ],
   "snapshots": [
@@ -53453,6 +55236,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "WKU -15.5",
+      "spread": -15.5,
+      "total": 161.5,
+      "home": -1340,
+      "away": 890,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -53476,19 +55277,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "WKU -14.5",
-     "spread": -14.5,
+     "line": "WKU -15.5",
+     "spread": -15.5,
      "total": 161.5,
-     "home": -1220,
-     "away": 830,
+     "home": -1340,
+     "away": 890,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -53531,6 +55332,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "134f143a3b389884c66b9aca20a4ea4b44be94dbbb73d849027c53ca97289618"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401906857",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741608,
+    "received": 1797457741616,
+    "finished": 1797457741616,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3fca4c663b1fdf22a98b7dc3831502403a7667082790df1285ed813150a22c49"
    }
   ],
   "snapshots": [
@@ -53548,6 +55366,24 @@
       "draw": null,
       "over": -113,
       "under": -107
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TENN -31.5",
+      "spread": -31.5,
+      "total": 143.5,
+      "home": null,
+      "away": 7700,
+      "draw": null,
+      "over": -106,
+      "under": -114
      }
     ],
     "sourceTimeVerified": false
@@ -53571,19 +55407,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "TENN -31.5",
      "spread": -31.5,
-     "total": 142.5,
+     "total": 143.5,
      "home": null,
-     "away": null,
+     "away": 7700,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -106,
+     "under": -114
     }
    ]
   }
@@ -53626,6 +55462,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "a2882315a113e494bb8d53b1de23ae311e4e633a4757e32d5218ae2dece4b3bb"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401925834",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741609,
+    "received": 1797457741617,
+    "finished": 1797457741617,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "63f7c99725aa866a5cd00947afef7ab393994dc29068eda36bf29729314406a0"
    }
   ],
   "snapshots": [
@@ -53643,6 +55496,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNT -13.5",
+      "spread": -13.5,
+      "total": 157.5,
+      "home": -1120,
+      "away": 770,
+      "draw": null,
+      "over": -115,
+      "under": -105
      }
     ],
     "sourceTimeVerified": false
@@ -53666,19 +55537,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "UNT -14.5",
-     "spread": -14.5,
-     "total": 158.5,
-     "home": -1240,
-     "away": 830,
+     "line": "UNT -13.5",
+     "spread": -13.5,
+     "total": 157.5,
+     "home": -1120,
+     "away": 770,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -115,
+     "under": -105
     }
    ]
   }
@@ -53721,6 +55592,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "1cf741791d3acf8d8ac5ac888422ca58fb018e370e9cae4e17e80906a8733f2c"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921111",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741611,
+    "received": 1797457741617,
+    "finished": 1797457741617,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "2b4e7f94e4ffabb4622a980f26e543d1175247cdf2baa8b6745eb1e397b2bed7"
    }
   ],
   "snapshots": [
@@ -53738,6 +55626,24 @@
       "draw": null,
       "over": -107,
       "under": -113
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BELL -2.5",
+      "spread": 2.5,
+      "total": 137.5,
+      "home": 116,
+      "away": -140,
+      "draw": null,
+      "over": -106,
+      "under": -114
      }
     ],
     "sourceTimeVerified": false
@@ -53761,19 +55667,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "BELL -2.5",
      "spread": 2.5,
-     "total": 138.5,
-     "home": 121,
-     "away": -146,
+     "total": 137.5,
+     "home": 116,
+     "away": -140,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -106,
+     "under": -114
     }
    ]
   }
@@ -53816,8 +55722,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "50d590cb39e2959a84bd21db5cd55cde6a6e8b1f3384d4ccf9a96f231632b0c4"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401919834",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741611,
+    "received": 1797457741618,
+    "finished": 1797457741618,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "85a12f4f8f128db83312b71326f235b3f4bc353bd635320b66e81a4c75708b67"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "NU -15.5",
+      "spread": -15.5,
+      "total": 134.5,
+      "home": -1420,
+      "away": 930,
+      "draw": null,
+      "over": -107,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NU -15.5",
+     "spread": -15.5,
+     "total": 134.5,
+     "home": -1420,
+     "away": 930,
+     "draw": null,
+     "over": -107,
+     "under": -114
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "NU -15.5",
+     "spread": -15.5,
+     "total": 134.5,
+     "home": -1420,
+     "away": 930,
+     "draw": null,
+     "over": -107,
+     "under": -114
+    }
+   ]
+  }
  },
  "NCAAM-401919044": {
   "date": "20261216",
@@ -53857,6 +55834,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "411e4a4c6906d6bfd4179539a36349d6d35269aeca89f8f4156cf3ce5d272922"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401919044",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741616,
+    "received": 1797457741623,
+    "finished": 1797457741623,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0be6e9c0cf4a6085814578c177e1ab6572c16d7811a132ca6b9e68d65c1a79eb"
    }
   ],
   "snapshots": [
@@ -53874,6 +55868,24 @@
       "draw": null,
       "over": -109,
       "under": -111
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "OKST -24.5",
+      "spread": -24.5,
+      "total": 157.5,
+      "home": -5400,
+      "away": 2200,
+      "draw": null,
+      "over": -105,
+      "under": -116
      }
     ],
     "sourceTimeVerified": false
@@ -53897,19 +55909,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "OKST -24.5",
      "spread": -24.5,
-     "total": 154.5,
-     "home": -7000,
-     "away": 2600,
+     "total": 157.5,
+     "home": -5400,
+     "away": 2200,
      "draw": null,
-     "over": -109,
-     "under": -111
+     "over": -105,
+     "under": -116
     }
    ]
   }
@@ -53952,6 +55964,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6a50e31f5cd0b677131c768a098ea2d4db6c378f4c841d78e62de41084f41c0b"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911949",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741617,
+    "received": 1797457741623,
+    "finished": 1797457741623,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c4405cec1c4d1c4c5b7b4c4f8c0f001a80404820a7df21c0d16b748f77d69c8a"
    }
   ],
   "snapshots": [
@@ -54047,6 +56076,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "fc1a282627a4f0aba0fbf22ce94fbe98c6342d679670875b722f03884e04e649"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911948",
+    "t": 1797469200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741617,
+    "received": 1797457741623,
+    "finished": 1797457741623,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f18435c4f83bfaa862fd866077c6d38af0ed6e253a0dd46bcf177054c165bc32"
    }
   ],
   "snapshots": [
@@ -54064,6 +56110,24 @@
       "draw": null,
       "over": -105,
       "under": -115
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ARST -7.5",
+      "spread": -7.5,
+      "total": 160.5,
+      "home": -328,
+      "away": 262,
+      "draw": null,
+      "over": -107,
+      "under": -113
      }
     ],
     "sourceTimeVerified": false
@@ -54087,19 +56151,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ARST -6.5",
-     "spread": -6.5,
-     "total": 159.5,
-     "home": -280,
-     "away": 226,
+     "line": "ARST -7.5",
+     "spread": -7.5,
+     "total": 160.5,
+     "home": -328,
+     "away": 262,
      "draw": null,
-     "over": -105,
-     "under": -115
+     "over": -107,
+     "under": -113
     }
    ]
   }
@@ -54142,6 +56206,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6a2e873dcbecae3fa922693aed945a20c1918e5a8ebcb928be9dd5fd5a4e2efb"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921069",
+    "t": 1797471000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1c5936f0d643b4844f4e73df4e6454f0c36048373b3346657cbbad5c7e63e2a7"
    }
   ],
   "snapshots": [
@@ -54159,6 +56240,24 @@
       "draw": null,
       "over": -112,
       "under": -108
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TXST -8.5",
+      "spread": -8.5,
+      "total": 137.5,
+      "home": -424,
+      "away": 333,
+      "draw": null,
+      "over": 100,
+      "under": -121
      }
     ],
     "sourceTimeVerified": false
@@ -54182,19 +56281,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "TXST -8.5",
      "spread": -8.5,
      "total": 137.5,
-     "home": -408,
-     "away": 321,
+     "home": -424,
+     "away": 333,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": 100,
+     "under": -121
     }
    ]
   }
@@ -54237,6 +56336,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e60d2da0b93760bb20b9b3b260644d2ea94b144687729a4366abe994476ea8d7"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401916310",
+    "t": 1797471000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "680490913402a32378b687c7f029110b4c13b4d93c3ade25539eb87074109a1b"
    }
   ],
   "snapshots": [
@@ -54254,6 +56370,24 @@
       "draw": null,
       "over": -116,
       "under": -105
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "MINN -29.5",
+      "spread": -29.5,
+      "total": 144.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -113,
+      "under": -107
      }
     ],
     "sourceTimeVerified": false
@@ -54277,19 +56411,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "MINN -30.5",
-     "spread": -30.5,
-     "total": 148.5,
+     "line": "MINN -29.5",
+     "spread": -29.5,
+     "total": 144.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": -116,
-     "under": -105
+     "over": -113,
+     "under": -107
     }
    ]
   }
@@ -54332,6 +56466,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "5006e9fdf30b6f391cd252b444b206630e6a0907298b96e9fabb3ec553994a37"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401911950",
+    "t": 1797471000000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "2ab8653a7b96b580c381947e357e385591f59d14ed1b5ced164939bd1efca1a0"
    }
   ],
   "snapshots": [
@@ -54349,6 +56500,24 @@
       "draw": null,
       "over": -104,
       "under": -116
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "LT -3.5",
+      "spread": 3.5,
+      "total": 133.5,
+      "home": 128,
+      "away": -155,
+      "draw": null,
+      "over": -111,
+      "under": -109
      }
     ],
     "sourceTimeVerified": false
@@ -54372,19 +56541,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "LT -2.5",
-     "spread": 2.5,
-     "total": 135.5,
-     "home": 112,
-     "away": -136,
+     "line": "LT -3.5",
+     "spread": 3.5,
+     "total": 133.5,
+     "home": 128,
+     "away": -155,
      "draw": null,
-     "over": -104,
-     "under": -116
+     "over": -111,
+     "under": -109
     }
    ]
   }
@@ -54427,6 +56596,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "afa18175d7661d087728b65aa15f8ecf86d6d635ff3f684c26e74e1e3629bf9a"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401906873",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f6d4f7371b7d452877468274865f949fc0a2a94b4ff0f3e6e9bd27013ccb5d2a"
    }
   ],
   "snapshots": [
@@ -54444,6 +56630,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "TEX -15.5",
+      "spread": -15.5,
+      "total": 160.5,
+      "home": -1400,
+      "away": 920,
+      "draw": null,
+      "over": -113,
+      "under": -107
      }
     ],
     "sourceTimeVerified": false
@@ -54467,19 +56671,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "TEX -15.5",
      "spread": -15.5,
-     "total": 161.5,
-     "home": -1260,
-     "away": 840,
+     "total": 160.5,
+     "home": -1400,
+     "away": 920,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -113,
+     "under": -107
     }
    ]
   }
@@ -54522,6 +56726,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e889fbe30fc1c463547aba88403ee7084f45884825ac8f31bb9f417ec43a52a1"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401930159",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e79791da4e24599a665e7de2ab1ca80eb0be70a0d586ee6d7d9e432345f1ebbe"
    }
   ]
  },
@@ -54563,6 +56784,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "bf630b11c5eb3761c25a34adb3151317ab053528a050d1a1bcaf691fc1536827"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926232",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "b43de1ae45a6193a9f95f2702f9d807891e2028f34f33b3337c8957dcac76d13"
    }
   ]
  },
@@ -54604,6 +56842,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "54be1ebb153c00b10ca4d5db6633c2fb464dd4dd1212947dacb0f3b4420ec3bb"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401920437",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a11f814d0838e860d553e81d8dcf0c5f689c284432c5868a8922129fc2e25ba4"
    }
   ],
   "snapshots": [
@@ -54621,6 +56876,24 @@
       "draw": null,
       "over": -108,
       "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "BOIS -16.5",
+      "spread": -16.5,
+      "total": 161.5,
+      "home": -1520,
+      "away": 980,
+      "draw": null,
+      "over": -112,
+      "under": -108
      }
     ],
     "sourceTimeVerified": false
@@ -54644,19 +56917,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "BOIS -16.5",
      "spread": -16.5,
      "total": 161.5,
-     "home": -1620,
-     "away": 1020,
+     "home": -1520,
+     "away": 980,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -112,
+     "under": -108
     }
    ]
   }
@@ -54699,6 +56972,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "f00495e5103ba864a6face1bd822ac332cc8f72bb75518211393c854a9384988"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401918953",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f1d14cb382331381c3c11ce63e77739b94a507279272e088760d681a4a9ebd22"
    }
   ],
   "snapshots": [
@@ -54716,6 +57006,24 @@
       "draw": null,
       "over": -114,
       "under": -106
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "LOU -34.5",
+      "spread": -34.5,
+      "total": 148.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -106,
+      "under": -114
      }
     ],
     "sourceTimeVerified": false
@@ -54739,19 +57047,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "LOU -32.5",
-     "spread": -32.5,
-     "total": 151.5,
+     "line": "LOU -34.5",
+     "spread": -34.5,
+     "total": 148.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": -114,
-     "under": -106
+     "over": -106,
+     "under": -114
     }
    ]
   }
@@ -54794,6 +57102,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6eb2ef919ee13686769b832b778f45c2459bac716b941e759835031de0ceca09"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401917576",
+    "t": 1797472800000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9c33debd2002771e383c7ec2b1b746a2b63a99c968af8c1bd861c36fd049af0c"
    }
   ],
   "snapshots": [
@@ -54811,6 +57136,24 @@
       "draw": null,
       "over": -110,
       "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UTAH -11.5",
+      "spread": -11.5,
+      "total": 150.5,
+      "home": -650,
+      "away": 486,
+      "draw": null,
+      "over": -114,
+      "under": -106
      }
     ],
     "sourceTimeVerified": false
@@ -54834,19 +57177,19 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
      "line": "UTAH -11.5",
      "spread": -11.5,
-     "total": 149.5,
+     "total": 150.5,
      "home": -650,
-     "away": 485,
+     "away": 486,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -114,
+     "under": -106
     }
    ]
   }
@@ -54889,6 +57232,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "17fda2ed12232f1beb0f1ecc4a7c6ed4a9ad23074a1c9fb5a1e435e9520d0926"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401926075",
+    "t": 1797478200000,
+    "boardReceived": 1797457741681,
+    "generated": 1797457741311,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8021dbce1da4fd6be264f648e37466a472d970a40c75118fc3ff459ffefc6c7f"
    }
   ],
   "snapshots": [
@@ -54903,6 +57263,24 @@
       "total": 155.5,
       "home": -10000,
       "away": 3900,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457756238,
+    "boardReceived": 1797457741681,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ORE -26.5",
+      "spread": -26.5,
+      "total": 153.5,
+      "home": -10000,
+      "away": 3200,
       "draw": null,
       "over": -108,
       "under": -112
@@ -54929,16 +57307,16 @@
    ]
   },
   "latest": {
-   "now": 1797403144852,
-   "boardReceived": 1797403130892,
+   "now": 1797457756238,
+   "boardReceived": 1797457741681,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ORE -28.5",
-     "spread": -28.5,
-     "total": 155.5,
+     "line": "ORE -26.5",
+     "spread": -26.5,
+     "total": 153.5,
      "home": -10000,
-     "away": 3900,
+     "away": 3200,
      "draw": null,
      "over": -108,
      "under": -112
@@ -54985,6 +57363,21 @@
     "sourceTime": null,
     "hash": "065ce31c4cbc63b998682850249057d16134bc2e5f73dd19551aeb7646d4be05"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     56,
+     67
+    ]
+   }
+  ],
+  "final": [
+   56,
+   67
   ]
  },
  "NCAAW-401912071": {
@@ -55026,6 +57419,21 @@
     "sourceTime": null,
     "hash": "48be8ed49098f2847f13980540dddcdce8c365143cb9c2b613512325ac2b09db"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     70
+    ]
+   }
+  ],
+  "final": [
+   59,
+   70
   ]
  },
  "NCAAW-401911499": {
@@ -55067,6 +57475,21 @@
     "sourceTime": null,
     "hash": "cdd7be0e06d2f7ad48daac948297d732868b0a8250b4e4328de2140c58a29d81"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     69,
+     34
+    ]
+   }
+  ],
+  "final": [
+   69,
+   34
   ]
  },
  "NCAAW-401909678": {
@@ -55108,6 +57531,21 @@
     "sourceTime": null,
     "hash": "cfb314fbb25427208a65856d5716c3eed2acec91b4eb8473621ce07406c361d5"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     34,
+     63
+    ]
+   }
+  ],
+  "final": [
+   34,
+   63
   ]
  },
  "NCAAW-401918848": {
@@ -55149,6 +57587,21 @@
     "sourceTime": null,
     "hash": "1dfff80f64c25de2f25f19600ed3615114dae04c7978db66ca1bb5d2eecc2b04"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     49,
+     99
+    ]
+   }
+  ],
+  "final": [
+   49,
+   99
   ]
  },
  "NCAAW-401932956": {
@@ -55190,6 +57643,21 @@
     "sourceTime": null,
     "hash": "5e1c135dd3bba9f0878b83e114f42ac070e4c859b3d930c834bbcedf460760d9"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     48,
+     83
+    ]
+   }
+  ],
+  "final": [
+   48,
+   83
   ]
  },
  "NCAAW-401911763": {
@@ -55231,6 +57699,21 @@
     "sourceTime": null,
     "hash": "960b65efaeb64a093722abec456d439d13c1edd55d55fc210d91c2ac34c5a1f4"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     61,
+     48
+    ]
+   }
+  ],
+  "final": [
+   61,
+   48
   ]
  },
  "NCAAW-401918946": {
@@ -55272,6 +57755,21 @@
     "sourceTime": null,
     "hash": "eed2434ebac7c2ee83dbf61079e6ff8725925a07d476349b07313dd3bb0cfc2b"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     87
+    ]
+   }
+  ],
+  "final": [
+   62,
+   87
   ]
  },
  "NCAAW-401938019": {
@@ -55313,6 +57811,21 @@
     "sourceTime": null,
     "hash": "8df1d7c784df4bd070ff15ab9ba5ab96574667193505d191ebe3055669da90dc"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797457755848,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     44,
+     102
+    ]
+   }
+  ],
+  "final": [
+   44,
+   102
   ]
  },
  "NCAAW-401911514": {
@@ -55353,6 +57866,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "3712f62f3d7b3167140f2b54e25c55a2e785c1e93da674962e9317fb3843b404"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401911514",
+    "t": 1797458400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741331,
+    "received": 1797457741342,
+    "finished": 1797457741342,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "97cd2270f610863c3cd78d9b315d696cf46d53f206054fe100712f45ea2d2f93"
    }
   ]
  },
@@ -55394,6 +57924,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "87bad3624396f1e6d3823c3539c7072ac75044f141da984084c68b8164f6a325"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401927923",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741332,
+    "received": 1797457741342,
+    "finished": 1797457741342,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "92694418d8bf4bf74dae127915c164512ef8df44c6fbba7ea8c42cf990a4466f"
    }
   ]
  },
@@ -55435,6 +57982,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "0613378a83d70e6e22d3c80db1424108181c5505dde5331283fcb6841857fa1d"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401927043",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741333,
+    "received": 1797457741348,
+    "finished": 1797457741348,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "7a80f1f6e3362edd8e9a5b96fabb9e2731de08008b65e5f6a664243f8cdd9aa2"
    }
   ]
  },
@@ -55476,6 +58040,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "542340e9eb838bd9642717ebfdf13a7e31c7471f535ad68467c987f41be31475"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401926949",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741333,
+    "received": 1797457741343,
+    "finished": 1797457741343,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "7d5f7be5aa52e3f80ba09999fe78567c764bfad479f312fb1c7647e279ce3827"
    }
   ]
  },
@@ -55517,6 +58098,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "a44a1226493adc4f3ab64d779dd084dd5a7f5f198990df969976103a3986f7b2"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401925627",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741333,
+    "received": 1797457741343,
+    "finished": 1797457741343,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "5fc2cfbfa2d1f85fb9583ae65442be0a4eedfd62ebdcb556c3364f91d43e0a67"
    }
   ]
  },
@@ -55558,8 +58156,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "72580036220ff73da4be8219eb45ee3792571a66f9442ce309d72245a4e4b332"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401921308",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741342,
+    "received": 1797457741355,
+    "finished": 1797457741355,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "13fa9a67734a76aeebf126a14f3f1392b2a6b23e9df15e972261f59acb27f3e0"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SJU -30.5",
+      "spread": -30.5,
+      "total": 118.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SJU -30.5",
+     "spread": -30.5,
+     "total": 118.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SJU -30.5",
+     "spread": -30.5,
+     "total": 118.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401920145": {
   "date": "20261216",
@@ -55599,6 +58268,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d0c460aa6b352fdeed86e9f557b8e42194ceb553eb46c9a35ef40399361ab3c4"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401920145",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741342,
+    "received": 1797457741357,
+    "finished": 1797457741357,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "62a743bfa332bf977fb09155647474110942f7efc2e284031bb41ad43a069477"
    }
   ]
  },
@@ -55640,8 +58326,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "f1950f03fbcc933e5dcadb574bfe3fa9daee6ad481eacce158e1e00dca14c00b"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401919919",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741343,
+    "received": 1797457741356,
+    "finished": 1797457741356,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "ee7c419b68b5f07c4afede496fce145c7f37b83be63e64ab01d74c23fa723ade"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SYR -35.5",
+      "spread": 35.5,
+      "total": 135.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SYR -35.5",
+     "spread": 35.5,
+     "total": 135.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SYR -35.5",
+     "spread": 35.5,
+     "total": 135.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401917756": {
   "date": "20261216",
@@ -55681,6 +58438,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "db2638535cdded538100159ee58d7205907a91f5fa7dfd0c9ee72af3873b5911"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401917756",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741343,
+    "received": 1797457741356,
+    "finished": 1797457741356,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e3267ecf406a56912032e5da0df4c4a1bbe3f7b21a453110503e81601124ccf0"
    }
   ]
  },
@@ -55722,6 +58496,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "4b2fc2827360bbe38352d3dfe159e0654de6dcc95d75b5f75929af697999640d"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913820",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741348,
+    "received": 1797457741358,
+    "finished": 1797457741358,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "5900e82a4097cb602e05158f42e15121b9f82fb78624363cfcfcf8285659c274"
    }
   ]
  },
@@ -55763,6 +58554,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c816f118ceefe0a8dfc1215a4e78ecffb0d2ecca19b91a5c0bfe72b367daa76f"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401912073",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741355,
+    "received": 1797457741377,
+    "finished": 1797457741377,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "d0c83106a0c01f9c09f5db921d90c4bf61f3a3e19e5841bcf4a5695e4ac85d2e"
    }
   ]
  },
@@ -55804,8 +58612,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d80e641e9fb79b5e73dfda6b57511d6a5af2204415e2a63a2ae90b840db449d8"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401906113",
+    "t": 1797462000000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741356,
+    "received": 1797457741378,
+    "finished": 1797457741378,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "858910867a8992047ea9df98d511e74acae897c834c746fbbd7500f818757919"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "WAKE -30.5",
+      "spread": -30.5,
+      "total": 133.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "WAKE -30.5",
+     "spread": -30.5,
+     "total": 133.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "WAKE -30.5",
+     "spread": -30.5,
+     "total": 133.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
  },
  "NCAAW-401912074": {
   "date": "20261216",
@@ -55845,6 +58724,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "42fa604ea92e6f8e94250d844c34ce0bf84f76c01752a163caf85fdb9dc87c7e"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401912074",
+    "t": 1797462900000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741356,
+    "received": 1797457741383,
+    "finished": 1797457741383,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "1adf29d52975c9f6bad63518bb93a0617599e81f1d6b184a42fa2a0b947d8816"
    }
   ]
  },
@@ -55886,8 +58782,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "80495bf156d3686fd53f4de23ef4c8e342e03434d4bf3f8143a603f3616acefb"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401927085",
+    "t": 1797463800000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741357,
+    "received": 1797457741384,
+    "finished": 1797457741384,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "924184d69c6e664729fd945f9d952574ff23e702ad0ef13eed0a0bb8faa22e51"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "OSU -22.5",
+      "spread": -22.5,
+      "total": 133.5,
+      "home": -4500,
+      "away": 1700,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "OSU -22.5",
+     "spread": -22.5,
+     "total": 133.5,
+     "home": -4500,
+     "away": 1700,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "OSU -22.5",
+     "spread": -22.5,
+     "total": 133.5,
+     "home": -4500,
+     "away": 1700,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401913808": {
   "date": "20261216",
@@ -55927,8 +58894,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8fbf5ab2ff49b5161c0bf2b85d6233422956f63f9780106bb2403055be1c4178"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913808",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741358,
+    "received": 1797457741383,
+    "finished": 1797457741383,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "8d405bbbdf524a66fcafa7c55a0406d80bf8a1554d33428faed5166639fc532e"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "SC -55.5",
+      "spread": -55.5,
+      "total": 147.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SC -55.5",
+     "spread": -55.5,
+     "total": 147.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "SC -55.5",
+     "spread": -55.5,
+     "total": 147.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401915912": {
   "date": "20261216",
@@ -55968,8 +59006,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1720e17c3a5e42f6d012f67d6c6a1cad479661768c2bd3c32500c00163c86df0"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401915912",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741377,
+    "received": 1797457741399,
+    "finished": 1797457741399,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "bf8690e97f1df3af55650e407f7eafad1252c9a22c39d3d8599491d436c1cc5d"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UCLA -2.5",
+      "spread": -2.5,
+      "total": 125.5,
+      "home": -142,
+      "away": 120,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UCLA -2.5",
+     "spread": -2.5,
+     "total": 125.5,
+     "home": -142,
+     "away": 120,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UCLA -2.5",
+     "spread": -2.5,
+     "total": 125.5,
+     "home": -142,
+     "away": 120,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ]
+  }
  },
  "NCAAW-401923017": {
   "date": "20261216",
@@ -56009,8 +59118,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "adeca4df950b00fb638e4b6b691f8226765d63f4387a28f61128ee1641f505c4"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401923017",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741378,
+    "received": 1797457741400,
+    "finished": 1797457741400,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "433a645d424c2e996f5b87d37dd634d2a3b549c086c1cd163507faabb8919bac"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755631,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "CONN -36.5",
+      "spread": -36.5,
+      "total": 134.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CONN -36.5",
+     "spread": -36.5,
+     "total": 134.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755631,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "CONN -36.5",
+     "spread": -36.5,
+     "total": 134.5,
+     "home": null,
+     "away": null,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401929118": {
   "date": "20261216",
@@ -56050,6 +59230,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "306d4444adfa645eb2e361a43a014c1e7fc8374d8df62ff1539f29518a6a91fe"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401929118",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741383,
+    "received": 1797457741400,
+    "finished": 1797457741400,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "4c48504939924bc16402d6ebf7f7bf0769828967f876859b7badd75569d236f7"
    }
   ]
  },
@@ -56091,6 +59288,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "b367a616662f7b146384cf1213800f34b07097347b41a3e698baeb57aed9e725"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401927033",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741384,
+    "received": 1797457741401,
+    "finished": 1797457741401,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "d783035549d125a85c0b64440ac6efc2b8a52b850352404948422647285484d9"
    }
   ]
  },
@@ -56132,6 +59346,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8795ce1f6799dd1db3912f0df59f75f1d8b5f818e39a68c8fe55f5bf142173f2"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401923421",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741384,
+    "received": 1797457741401,
+    "finished": 1797457741401,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "cbcbbfaf6a4c8bc98c0fa09399e0b8909b6802d592ae210a3ca18f91d45ae135"
    }
   ]
  },
@@ -56173,6 +59404,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "89dd4eab275217feaa06e2d89c283fb7f870fa8ad5785a86700dc3efb4f121c9"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401921083",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741399,
+    "received": 1797457741405,
+    "finished": 1797457741405,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3aa80e625c285a88a36b4c203952795b777b5298fabcd970536e2ab78797eaba"
    }
   ]
  },
@@ -56214,6 +59462,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6e9e503f4b8d97ed2e0f9db15d4fa8d050f1f4e8cace09fa2367eb034806ac37"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401920342",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741400,
+    "received": 1797457741408,
+    "finished": 1797457741408,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "afb5f165c09451f748bdbcdf7e33cabf61b5f6fc8068f2d68950541e3b788bab"
    }
   ]
  },
@@ -56255,6 +59520,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8a0397d8afd24d4bd06fd458e29bb935831cfc6bf50ea46a01da675d1a46f54a"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401919329",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741400,
+    "received": 1797457741418,
+    "finished": 1797457741418,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "437c62d9e63d9f0da31f108b03195a47c94fd2400ff697e144a61af514f44e1f"
    }
   ]
  },
@@ -56296,6 +59578,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "69200fc3673e6cc32b7b872eaf98157290706c55d824b6aa851637e6ab9b0bca"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401918548",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741401,
+    "received": 1797457741409,
+    "finished": 1797457741409,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "bbe2f47a74f9cf08c7fd73f9533db8151d46a7194ab4a9713bddd2caf78d6f0c"
    }
   ]
  },
@@ -56337,6 +59636,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "646cca6361c6612b87f4a36108ed2baf4b3dfe5be1fa93bb1b694e4165919cf7"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401916076",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741401,
+    "received": 1797457741409,
+    "finished": 1797457741409,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "12ffb2c32b53be3e23e7513d01d03b3a155c9a1ee97537be680e7c94befd82ee"
    }
   ]
  },
@@ -56378,6 +59694,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1f654c3f104d58236a44f0a19d16d8e1998fd59f0d827be424f42c0855f890ea"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913000",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741405,
+    "received": 1797457741417,
+    "finished": 1797457741417,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "b564eec5e4198c30e14ccf2a1ed63a0a6f58f61e705552659d1443ebe9da46a4"
    }
   ]
  },
@@ -56419,6 +59752,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "4191a503f03da1d418b8fc50172d04039fe65e8b3ba5b832acdc48e9add285e5"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401912514",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741408,
+    "received": 1797457741419,
+    "finished": 1797457741419,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "d4c50c7f88ce202c03e7c098ec2cb3fbe4121a24b1f4d00d4fe1573403e6a1d2"
    }
   ]
  },
@@ -56460,6 +59810,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1adfeb01606c84b679809652d1da7c131310d15720de94ac817b5cb9b26e43f3"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401912072",
+    "t": 1797465600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741409,
+    "received": 1797457741418,
+    "finished": 1797457741418,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "4b0f51dd60c47a3c9150f77b061f78201f5a147ee8bdbdd863725ac7e4988b9c"
    }
   ]
  },
@@ -56501,6 +59868,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c8b19de5ab425614fc30f113c779cfccce059f952b7ab2129cdfd74433e7c40e"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401929025",
+    "t": 1797467400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741409,
+    "received": 1797457741420,
+    "finished": 1797457741420,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "6e86be3fe243ddd05c610cfc5e8bddb906091ab3940400cda51b823ccc385887"
    }
   ]
  },
@@ -56542,6 +59926,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d3db54e6013c49c15996f16276461568651c8284a21a5e2bdcb38be7298fd2f0"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401923336",
+    "t": 1797467400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741417,
+    "received": 1797457741426,
+    "finished": 1797457741426,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "cd1896d08e7d8460662811f8242f2c4350548e9303fe50dcbbbfe74b92d9eb56"
    }
   ]
  },
@@ -56583,6 +59984,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "4316992a9e2164752f0c2b725b924c4558f5dd99b3e35433009851a444917f61"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401918862",
+    "t": 1797467400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741418,
+    "received": 1797457741427,
+    "finished": 1797457741427,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0bdb48bf78110560a232c885b96fea4b76c31f660d252e6152ea95fe2f2753dc"
    }
   ]
  },
@@ -56624,6 +60042,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "3062973d33b818371a5103d88b6319f57f59c28087262546dbbe8d8ef44c3d89"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401912070",
+    "t": 1797467400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741418,
+    "received": 1797457741425,
+    "finished": 1797457741425,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3e96d5da071ba0d662f17f19a35685e6d29f47f9798a66877e00f636bb599548"
    }
   ]
  },
@@ -56665,6 +60100,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "faeacdb820ccd78a723c470073d80e80ab6d9a36190684370820762c941a8518"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401906972",
+    "t": 1797467400000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741419,
+    "received": 1797457741426,
+    "finished": 1797457741426,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "77b790dc4e1a245842b6dbc2101b7c45f779470bbeafdd6892c7f79bd2510918"
    }
   ]
  },
@@ -56706,6 +60158,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c91fbb74e0d67417c4d8e3c2322263e4a4b687838cc6edcea52b680d0112a156"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401930342",
+    "t": 1797469200000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741420,
+    "received": 1797457741430,
+    "finished": 1797457741430,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "aeb2f30cec636117d3a687c5105def9de9d90552a74229437b59ae31d30f25c0"
    }
   ]
  },
@@ -56747,6 +60216,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c474a8e642416d050109d63d5c7606a28ceb331a387437ee10e480697c8accaa"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401921239",
+    "t": 1797469200000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741425,
+    "received": 1797457741433,
+    "finished": 1797457741433,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c5ebd086339821ac32cc64eb0957ae37a979fbb4e2a2d97499180a08137c336b"
    }
   ]
  },
@@ -56788,6 +60274,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "362f83e94310a5cc7b55a6ce9b42ae04b19e1f1f7eeb365a89a1d90600552741"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913065",
+    "t": 1797469200000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741426,
+    "received": 1797457741438,
+    "finished": 1797457741438,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "61b0a58fbd6191edb11b5a88f14e93afc3a15c2b12dccdb3faf10868665c267a"
    }
   ]
  },
@@ -56829,6 +60332,23 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "08ccc9afe3dfec889a1c49a4fb5d6547f2d0746653d5ebb9e8fc36df0ea6e1c1"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401926982",
+    "t": 1797472800000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "empty",
+    "requested": 1797457741426,
+    "received": 1797457741433,
+    "finished": 1797457741433,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "6edefece9c37695c634cd2fae285ea2ce2079c739b368356ac65945de33da1d8"
    }
   ]
  },
@@ -56870,8 +60390,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "176cc62ee112182239d4bd2d388d4ffeb17fa39d5bf1bfccd1ac210bd59ee7f4"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401903565",
+    "t": 1797472800000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741427,
+    "received": 1797457741433,
+    "finished": 1797457741433,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "2e6fa5d92887f7d035e0bdd64a611d64f7f04d7b5c249f72a5fec63cf6f0b676"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755632,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "UNLV -6.5",
+      "spread": 6.5,
+      "total": 133.5,
+      "home": 215,
+      "away": -265,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755632,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNLV -6.5",
+     "spread": 6.5,
+     "total": 133.5,
+     "home": 215,
+     "away": -265,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755632,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "UNLV -6.5",
+     "spread": 6.5,
+     "total": 133.5,
+     "home": 215,
+     "away": -265,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NCAAW-401913732": {
   "date": "20261216",
@@ -56911,8 +60502,79 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "356954c3cfa737a9ec569d28d0df518cfb2d597fe1bd95796f1b2abff0fa4aaf"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913732",
+    "t": 1797474600000,
+    "boardReceived": 1797457741491,
+    "generated": 1797457741229,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457741430,
+    "received": 1797457741436,
+    "finished": 1797457741436,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "949ccc956dac4058406b80aa0e66ea038275fc755e5188059574e783e8845e97"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797457755632,
+    "boardReceived": 1797457741491,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "USC -19.5",
+      "spread": -19.5,
+      "total": 135.5,
+      "home": -2100,
+      "away": 1100,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false
+   }
+  ],
+  "first": {
+   "now": 1797457755632,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "USC -19.5",
+     "spread": -19.5,
+     "total": 135.5,
+     "home": -2100,
+     "away": 1100,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  },
+  "latest": {
+   "now": 1797457755632,
+   "boardReceived": 1797457741491,
+   "books": [
+    {
+     "book": "DraftKings",
+     "line": "USC -19.5",
+     "spread": -19.5,
+     "total": 135.5,
+     "home": -2100,
+     "away": 1100,
+     "draw": null,
+     "over": -110,
+     "under": -110
+    }
+   ]
+  }
  },
  "NHL-401892942": {
   "date": "20261216",
@@ -56952,6 +60614,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ed3947480618b4441b46d4b42d1a130e094a9467d36475ae6b4bc5532c31b90f"
+   },
+   {
+    "k": "NHL",
+    "id": "401892942",
+    "t": 1797467400000,
+    "boardReceived": 1797457751003,
+    "generated": 1797457750655,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457750942,
+    "received": 1797457750951,
+    "finished": 1797457750951,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "47b2c142eeec12ef5f4f855d1b56ebe0ca5d2959a12c5a42737170faea700aab"
    }
   ],
   "snapshots": [
@@ -56966,6 +60645,24 @@
       "total": 5.5,
       "home": -148,
       "away": 124,
+      "draw": null,
+      "over": -135,
+      "under": 114
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457758365,
+    "boardReceived": 1797457751003,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "PHI -155",
+      "spread": -1.5,
+      "total": 5.5,
+      "home": -155,
+      "away": 130,
       "draw": null,
       "over": -135,
       "under": 114
@@ -56992,16 +60689,16 @@
    ]
   },
   "latest": {
-   "now": 1797403148383,
-   "boardReceived": 1797403145046,
+   "now": 1797457758365,
+   "boardReceived": 1797457751003,
    "books": [
     {
      "book": "DraftKings",
-     "line": "PHI -148",
+     "line": "PHI -155",
      "spread": -1.5,
      "total": 5.5,
-     "home": -148,
-     "away": 124,
+     "home": -155,
+     "away": 130,
      "draw": null,
      "over": -135,
      "under": 114
@@ -57023,6 +60720,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797344640000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760013,
+    "away": {
+     "out": 9,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796926680000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797444960000
     }
    }
   ]
@@ -57065,6 +60778,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "e0af51bbf8cb1faec15f52fcd75002a9edde918031b9aa6da4d2106edaa8a327"
+   },
+   {
+    "k": "NHL",
+    "id": "401892943",
+    "t": 1797472800000,
+    "boardReceived": 1797457751003,
+    "generated": 1797457750655,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457750943,
+    "received": 1797457750952,
+    "finished": 1797457750952,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0dbb7e8eef6e3a0e56a172492aa8fd36fa6696ec39703487d817c25c36344425"
    }
   ],
   "snapshots": [
@@ -57082,6 +60812,24 @@
       "draw": null,
       "over": -102,
       "under": -118
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457758365,
+    "boardReceived": 1797457751003,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "COL -265",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -265,
+      "away": 215,
+      "draw": null,
+      "over": 105,
+      "under": -125
      }
     ],
     "sourceTimeVerified": false
@@ -57105,8 +60853,8 @@
    ]
   },
   "latest": {
-   "now": 1797403148383,
-   "boardReceived": 1797403145046,
+   "now": 1797457758365,
+   "boardReceived": 1797457751003,
    "books": [
     {
      "book": "DraftKings",
@@ -57116,8 +60864,8 @@
      "home": -265,
      "away": 215,
      "draw": null,
-     "over": -102,
-     "under": -118
+     "over": 105,
+     "under": -125
     }
    ]
   },
@@ -57136,6 +60884,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797366300000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760013,
+    "away": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797183900000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797446160000
     }
    }
   ]
@@ -57178,6 +60942,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "7472da3bbcca015765b674ba0dc18d5816c4440e4284f0bd3ecb54780802c695"
+   },
+   {
+    "k": "NHL",
+    "id": "401892944",
+    "t": 1797472800000,
+    "boardReceived": 1797457751003,
+    "generated": 1797457750655,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457750944,
+    "received": 1797457750951,
+    "finished": 1797457750951,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a26a6b2f52a52dfad09bd130583af417f4c818573c3d775cdb47d94d5b24268a"
    }
   ],
   "snapshots": [
@@ -57192,6 +60973,24 @@
       "total": 6.5,
       "home": -265,
       "away": 215,
+      "draw": null,
+      "over": -148,
+      "under": 124
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457758365,
+    "boardReceived": 1797457751003,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "ANA -278",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -278,
+      "away": 225,
       "draw": null,
       "over": -148,
       "under": 124
@@ -57218,16 +61017,16 @@
    ]
   },
   "latest": {
-   "now": 1797403148383,
-   "boardReceived": 1797403145046,
+   "now": 1797457758365,
+   "boardReceived": 1797457751003,
    "books": [
     {
      "book": "DraftKings",
-     "line": "ANA -265",
+     "line": "ANA -278",
      "spread": -1.5,
      "total": 6.5,
-     "home": -265,
-     "away": 215,
+     "home": -278,
+     "away": 225,
      "draw": null,
      "over": -148,
      "under": 124
@@ -57238,6 +61037,22 @@
    {
     "source": "ESPN",
     "received": 1797403148916,
+    "away": {
+     "out": 6,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797107880000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796930280000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760013,
     "away": {
      "out": 6,
      "uncertain": 0,
@@ -57291,6 +61106,23 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "17bc3499e2b68ddc4ad6d70013d79f953b1a58c2145b9aa2d96eb5bca7d8eecb"
+   },
+   {
+    "k": "NHL",
+    "id": "401892945",
+    "t": 1797476400000,
+    "boardReceived": 1797457751003,
+    "generated": 1797457750655,
+    "revision": "a12a05d294c65e3b4b0c39dd336b83a0a1f62ef6",
+    "duplicate": false,
+    "status": "entries",
+    "requested": 1797457750944,
+    "received": 1797457750951,
+    "finished": 1797457750951,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "2a2961fe0e8ece600d1ab24a55e65204db44a5452121145cdfec7b587a73baea"
    }
   ],
   "snapshots": [
@@ -57308,6 +61140,24 @@
       "draw": null,
       "over": -122,
       "under": 102
+     }
+    ],
+    "sourceTimeVerified": false
+   },
+   {
+    "now": 1797457758365,
+    "boardReceived": 1797457751003,
+    "books": [
+     {
+      "book": "DraftKings",
+      "line": "VGK -238",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -238,
+      "away": 195,
+      "draw": null,
+      "over": -135,
+      "under": 114
      }
     ],
     "sourceTimeVerified": false
@@ -57331,19 +61181,19 @@
    ]
   },
   "latest": {
-   "now": 1797403148383,
-   "boardReceived": 1797403145046,
+   "now": 1797457758365,
+   "boardReceived": 1797457751003,
    "books": [
     {
      "book": "DraftKings",
-     "line": "VGK -230",
+     "line": "VGK -238",
      "spread": -1.5,
      "total": 6.5,
-     "home": -230,
-     "away": 190,
+     "home": -238,
+     "away": 195,
      "draw": null,
-     "over": -122,
-     "under": 102
+     "over": -135,
+     "under": 114
     }
    ]
   },
@@ -57351,6 +61201,22 @@
    {
     "source": "ESPN",
     "received": 1797403148916,
+    "away": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797278100000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797366120000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797457760013,
     "away": {
      "out": 2,
      "uncertain": 0,
