@@ -9,7 +9,7 @@ from scipy.special import expit, logit
 from scipy.optimize import minimize
 from movement import epoch
 
-def inputs(z):
+def inputs(z, *, with_prices=False):
     def read(name):
         with z.open(name+'.csv') as f:
             yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig'))
@@ -36,14 +36,16 @@ def inputs(z):
         for cutoff,d in zip((60,15),quotes[i]):
             if stamp+60>games[i]['t']/1000-cutoff*60:continue
             key=stamp,seq
-            if book not in d or key>d[book][0]:d[book]=(key,a/(a+h))
-            elif key==d[book][0] and d[book][1]!=a/(a+h):raise ValueError('ambiguous update')
+            if book not in d or key>d[book][0]:d[book]=(key,a/(a+h),h,a)
+            elif key==d[book][0] and d[book][2:]!=(h,a):raise ValueError('ambiguous update')
     rows=[]
     for i,g in games.items():
         x,y=quotes[i]
         names=sorted(x.keys()&y.keys())
         if len(names)>=3 and g['x']!=g['y']:
             rows.append((g['t'],i,*(np.median([d[b][1] for b in names]) for d in (x,y)),int(g['y']>g['x'])))
+            if with_prices:
+                rows[-1]+=tuple(np.median([y[b][j] for b in names]) for j in (2,3))
     return games,sorted(rows)
 
 def slate(games):

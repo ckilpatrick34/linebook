@@ -10,12 +10,15 @@ class ReplayTest(unittest.TestCase):
             lines+=f'1,{b},1,2021-01-01T22:59:00Z,prematch,2,2\n'
             lines+=f'1,{b},2,2021-01-01T23:44:00Z,prematch,3,2\n'
             lines+=f'1,{b},3,2021-01-01T23:45:00Z,prematch,1.5,2\n'
-        def replay(g,q):
+        def replay(g,q,prices=False):
             with zipfile.ZipFile(io.BytesIO(),'w') as z:
                 z.writestr('matches.csv',games+g)
                 z.writestr('odds_moneyline.csv',q)
-                return inputs(z)[1]
+                return inputs(z, with_prices=prices)[1]
         self.assertEqual(replay(game,lines)[0][2:4],(.5,.4))
+        self.assertEqual(replay(game,lines,True)[0][-2:],(3,2))
+        conflict="1,A,2,2021-01-01T18:44:00-05:00,prematch,6,4\n"
+        with self.assertRaises(ValueError):replay(game,lines+conflict,True)
         self.assertFalse(replay(game,lines.replace(',c,',',A,')))
         self.assertFalse(replay(game,lines.replace('prematch','inplay')))
         self.assertFalse(replay(game,lines.replace(',2,2',',,2')))
