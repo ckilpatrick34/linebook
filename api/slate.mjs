@@ -18,15 +18,36 @@ async function feed(key,dates){
  return json.events
 }
 const number=x=>x==null||x===''||!Number.isFinite(+x)?null:+x
+// Snapshot diagnostics only. Never substitute a closing field for a missing
+// price. Explicit current and flat values must agree when both are present.
 function quote(o){
- const read=(a,b)=>number(a??b)
- return {book:o.provider?.name||'Unspecified',line:o.details||null,spread:read(o.pointSpread?.home?.close?.line,o.spread),total:read(o.overUnder,o.total?.over?.close?.line?.replace?.(/^o/i,'')),home:read(o.moneyline?.home?.close?.odds,o.homeTeamOdds?.moneyLine),away:read(o.moneyline?.away?.close?.odds,o.awayTeamOdds?.moneyLine),draw:read(o.moneyline?.draw?.close?.odds,o.drawOdds?.moneyLine),over:read(o.total?.over?.close?.odds,o.overOdds),under:read(o.total?.under?.close?.odds,o.underOdds)}
+ const read=(current,flat)=>{
+  const values=[current,flat].filter(v=>v!=null)
+  if(!values.length||values.some(v=>typeof v!=='number'&&(typeof v!=='string'||!v.trim())))return null
+  const n=number(values[0])
+  return n!=null&&values.every(v=>number(v)===n)?n:null
+ }
+ const price=(current,flat)=>{
+  const n=read(current,flat)
+  return Math.abs(n)>=100?n:null
+ }
+ const winner=side=>price(side?.current?.moneyLine?.american,side?.moneyLine)
+ const total=read(o.current?.total?.american,o.overUnder)
+ return {book:o.provider?.name||'Unspecified',line:o.details||null,
+  spread:read(o.homeTeamOdds?.current?.pointSpread?.american,o.spread),
+  total:total>0?total:null,
+  home:winner(o.homeTeamOdds),away:winner(o.awayTeamOdds),draw:winner(o.drawOdds),
+  over:total>0?price(o.current?.over?.american,o.overOdds):null,
+  under:total>0?price(o.current?.under?.american,o.underOdds):null}
+}
+function hasMarket(q){
+ return q.spread!=null||q.total!=null||q.home!=null||q.away!=null||q.draw!=null
 }
 function parse(e){
  const c=e.competitions?.[0],a=c?.competitors?.find(x=>x.homeAway==='away'),h=c?.competitors?.find(x=>x.homeAway==='home')
  if(!a?.team||!h?.team||!a.id||!h.id)return null
  const status=c.status?.type||e.status?.type||{}
- return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote)}
+ return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote).filter(hasMarket)}
 }
 const sum=a=>a.reduce((s,x)=>s+x,0)
 function train(games,at,soccer,ridge=6,k=2.13){
@@ -113,7 +134,7 @@ export default async function handler(req,res){
   const sides=catalog[key].startsWith('soccer/')?['home','away','draw']:['home','away']
   g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
  }
- cache(180);return res.json({date,now,games,source,limited:events.length>=400})
+ cache(180);return res.json({date,now,games,source,quotePolicy:'exclude-close-v1',limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0

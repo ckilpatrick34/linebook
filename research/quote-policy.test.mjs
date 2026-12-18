@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import slate from '../api/slate.mjs'
+
+const clock=Date.now,fetcher=global.fetch
+try{
+ const now=Date.parse('2026-12-17T23:00Z')
+ Date.now=()=>now
+ const side={close:{line:'99',odds:555}}
+ const close={moneyline:{home:side,away:side,draw:side},pointSpread:{home:side},
+  total:{over:{close:{line:'o99',odds:555}},under:side}}
+ const team=n=>({moneyLine:n,current:{moneyLine:{american:String(n)}}})
+ const current={homeTeamOdds:team(-140),awayTeamOdds:team(120),drawOdds:team(300),
+  spread:-2.5,overUnder:100,overOdds:-110,underOdds:-115}
+ for(const board of [true,false]){
+  async function read(fields){
+   const items=[{provider:{name:'test'},...fields}]
+   const events=[{id:'1',competitions:[{id:'1',date:new Date(now+900000).toISOString(),
+    status:{type:{state:'pre'}},odds:board?items:[],
+    competitors:['home','away'].map(homeAway=>({homeAway,id:homeAway,team:{}}))}]}]
+   global.fetch=async url=>({ok:true,json:async()=>url.includes('/scoreboard')?{events}:{items:board?[]:items}})
+   let result
+   await slate({query:{league:'EPL'}},{setHeader(){},json(x){result=x}})
+   assert.equal(result.quotePolicy,'exclude-close-v1')
+   return result.games[0]
+  }
+  const base=await read(current)
+  assert.equal(base.oddsRequest.complete,1)
+  assert.deepEqual((await read({...current,...close})).books,base.books)
+  assert.deepEqual((await read(close)).books,[])
+  const conflict=await read({...current,...close,homeTeamOdds:{...team(115),moneyLine:110},
+   current:{total:{american:'101'}}})
+  assert.equal(conflict.oddsRequest.complete,0)
+  for(const key of ['home','total','over','under'])assert.equal(conflict.books[0][key],null)
+  const partial=await read({...current,...close,awayTeamOdds:null})
+  assert.equal(partial.books[0].away,null)
+  assert.equal(partial.oddsRequest.complete,0)
+ }
+}finally{Date.now=clock;global.fetch=fetcher}
