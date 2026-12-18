@@ -9,7 +9,7 @@ from scipy.special import expit, logit
 from scipy.optimize import minimize
 from movement import epoch
 
-def inputs(z, *, with_prices=False):
+def inputs(z, *, with_prices=False, with_book_probs=False):
     def read(name):
         with z.open(name+'.csv') as f:
             yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig'))
@@ -46,6 +46,8 @@ def inputs(z, *, with_prices=False):
             rows.append((g['t'],i,*(np.median([d[b][1] for b in names]) for d in (x,y)),int(g['y']>g['x'])))
             if with_prices:
                 rows[-1]+=tuple(np.median([y[b][j] for b in names]) for j in (2,3))
+            if with_book_probs:
+                rows[-1]+=(tuple(y[b][1] for b in names),)
     return games,sorted(rows)
 
 def slate(games):
