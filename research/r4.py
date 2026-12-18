@@ -50,7 +50,7 @@ def inputs(z, *, with_prices=False):
 
 def slate(games):
     src=Path('api/slate.mjs').read_text()
-    assert hashlib.sha256(src.encode()).hexdigest() in ('2f7a1440602258803bb85f0a22b340f9c7ea93c6f9924a1a39fb53ea20e99309', '5185582c0bcc0e87fff3d1a3e15fa911e72963f2fefbb787cad35a9f96989ee4', '2d67c38c7b313f6e92a4e09e1d5f25ae29b6278266caed5c358f22c7b6c41d56', '0dda9913dac6354cb194399d9f24cff1296a76dab4ba2168537a6c6a19419daf', 'ed4d7c43897d793766ae107602630d28e7c638737176d0e20767b70249f6fcd8')
+    assert hashlib.sha256(src.encode()).hexdigest() in ('079456d042612623631c314effc45d8e9cb10f7593d7ef1ddce33a90793ee772', '2f7a1440602258803bb85f0a22b340f9c7ea93c6f9924a1a39fb53ea20e99309', '5185582c0bcc0e87fff3d1a3e15fa911e72963f2fefbb787cad35a9f96989ee4', '2d67c38c7b313f6e92a4e09e1d5f25ae29b6278266caed5c358f22c7b6c41d56', '0dda9913dac6354cb194399d9f24cff1296a76dab4ba2168537a6c6a19419daf', 'ed4d7c43897d793766ae107602630d28e7c638737176d0e20767b70249f6fcd8')
     js="""const D=86400000,sum=a=>a.reduce((s,x)=>s+x,0),day=t=>new Date(t).toISOString().slice(0,10)
     """+src[src.index('function train('):src.index('async function supplement')]+"""
     function fit(games,anchor,soccer=false){

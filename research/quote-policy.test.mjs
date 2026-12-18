@@ -12,19 +12,25 @@ try{
  const current={homeTeamOdds:team(-140),awayTeamOdds:team(120),drawOdds:team(300),
   spread:-2.5,overUnder:100,overOdds:-110,underOdds:-115}
  for(const board of [true,false]){
-  async function read(fields){
+  async function read(fields,summary=[]){
    const items=[{provider:{name:'test'},...fields}]
    const events=[{id:'1',competitions:[{id:'1',date:new Date(now+900000).toISOString(),
-    status:{type:{state:'pre'}},odds:board?items:[],
+    status:{type:{state:'pre'}},odds:board?items:summary,
     competitors:['home','away'].map(homeAway=>({homeAway,id:homeAway,team:{}}))}]}]
    global.fetch=async url=>({ok:true,json:async()=>url.includes('/scoreboard')?{events}:{items:board?[]:items}})
    let result
    await slate({query:{league:'EPL'}},{setHeader(){},json(x){result=x}})
-   assert.equal(result.quotePolicy,'exclude-close-v1')
+   assert.equal(result.quotePolicy,'exclude-close-v1.1')
    return result.games[0]
   }
   const base=await read(current)
   assert.equal(base.oddsRequest.complete,1)
+  if(!board){
+   const summary={provider:{name:'Test'},spread:-2.5,overUnder:100,...close}
+   assert.deepEqual((await read(current,[summary])).books,base.books)
+   assert.deepEqual((await read(current,[{...summary,spread:3}])).books,[])
+   assert.deepEqual((await read(current,[{...summary,homeTeamOdds:team(115)}])).books,[])
+  }
   assert.deepEqual((await read({...current,...close})).books,base.books)
   assert.deepEqual((await read(close)).books,[])
   const conflict=await read({...current,...close,homeTeamOdds:{...team(115),moneyLine:110},

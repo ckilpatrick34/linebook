@@ -128,13 +128,18 @@ export default async function handler(req,res){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
  for(const g of games){
-  g.books=pregame(g.books)
+  // A line-only scoreboard summary is redundant when one priced row
+  // independently carries every line it reports. Never combine sides.
+  const priced=q=>[q.home,q.away,q.draw,q.over,q.under].some(v=>v!=null)
+  g.books=pregame(g.books.filter(q=>priced(q)||!g.books.some(other=>
+   priced(other)&&brand(q.book)===brand(other.book)&&
+   ['spread','total'].every(k=>q[k]==null||q[k]===other[k]))))
   if(!g.oddsRequest)continue
   // Combined board and supplement coverage, never proof of execution.
   const sides=catalog[key].startsWith('soccer/')?['home','away','draw']:['home','away']
   g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
  }
- cache(180);return res.json({date,now,games,source,quotePolicy:'exclude-close-v1',limited:events.length>=400})
+ cache(180);return res.json({date,now,games,source,quotePolicy:'exclude-close-v1.1',limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
