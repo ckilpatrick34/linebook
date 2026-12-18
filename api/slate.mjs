@@ -20,7 +20,7 @@ async function feed(key,dates){
 const number=x=>x==null||x===''||!Number.isFinite(+x)?null:+x
 // Snapshot diagnostics only. Never substitute a closing field for a missing
 // price. Explicit current and flat values must agree when both are present.
-function quote(o){
+function quote(o,feed){
  const read=(current,flat)=>{
   const values=[current,flat].filter(v=>v!=null)
   if(!values.length||values.some(v=>typeof v!=='number'&&(typeof v!=='string'||!v.trim())))return null
@@ -32,8 +32,15 @@ function quote(o){
   return Math.abs(n)>=100?n:null
  }
  const winner=side=>price(side?.current?.moneyLine?.american,side?.moneyLine)
+ // Field attribution describes the parsed row, never price freshness.
+ const origin=side=>{
+  if(winner(side)==null)return null
+  if(side.current?.moneyLine?.american==null)return 'flat'
+  return side.moneyLine==null?'current':'both'
+ }
+ const winnerSource={feed,home:origin(o.homeTeamOdds),away:origin(o.awayTeamOdds),draw:origin(o.drawOdds)}
  const total=read(o.current?.total?.american,o.overUnder)
- return {book:o.provider?.name||'Unspecified',line:o.details||null,
+ return {winnerSource,book:o.provider?.name||'Unspecified',line:o.details||null,
   spread:read(o.homeTeamOdds?.current?.pointSpread?.american,o.spread),
   total:total>0?total:null,
   home:winner(o.homeTeamOdds),away:winner(o.awayTeamOdds),draw:winner(o.drawOdds),
@@ -47,7 +54,7 @@ function parse(e){
  const c=e.competitions?.[0],a=c?.competitors?.find(x=>x.homeAway==='away'),h=c?.competitors?.find(x=>x.homeAway==='home')
  if(!a?.team||!h?.team||!a.id||!h.id)return null
  const status=c.status?.type||e.status?.type||{}
- return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(quote).filter(hasMarket)}
+ return {id:e.id,cid:c.id,t:Date.parse(c.date||e.date),aa:a.team.abbreviation,hh:h.team.abbreviation,a:a.id,h:h.id,A:a.team.displayName,H:h.team.displayName,x:number(a.score),y:number(h.score),neutral:!!c.neutralSite,state:status.state,done:!!status.completed,label:status.shortDetail||status.description,books:(c.odds||[]).filter(Boolean).map(o=>quote(o,'scoreboard')).filter(hasMarket)}
 }
 const sum=a=>a.reduce((s,x)=>s+x,0)
 function train(games,at,soccer,ridge=6,k=2.13){
@@ -100,7 +107,7 @@ async function supplement(key,date,games){
  audit.status=audit.items?'entries':'empty'
  ok++
  for(const item of json.items){if(!item?.provider?.name)continue
- const q=quote(item)
+ const q=quote(item,'eventOdds')
  if(!brand(q.book))continue
  if(!q.spread&&!q.total&&!(Math.abs(q.home)>=100&&Math.abs(q.away)>=100))continue
  if(q.spread===0&&!q.line)q.spread=null

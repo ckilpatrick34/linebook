@@ -25,6 +25,10 @@ try{
   }
   const base=await read(current)
   assert.equal(base.oddsRequest.complete,1)
+  const feed=board?'scoreboard':'eventOdds'
+  assert.deepEqual(base.books[0].winnerSource,{feed,home:'both',away:'both',draw:'both'})
+  const mix=await read({...current,homeTeamOdds:{moneyLine:-140},awayTeamOdds:{current:team(120).current}})
+  assert.deepEqual(mix.books[0].winnerSource,{feed,home:'flat',away:'current',draw:'both'})
   if(!board){
    const summary={provider:{name:'Test'},spread:-2.5,overUnder:100,...close}
    assert.deepEqual((await read(current,[summary])).books,base.books)
@@ -36,6 +40,7 @@ try{
   const conflict=await read({...current,...close,homeTeamOdds:{...team(115),moneyLine:110},
    current:{total:{american:'101'}}})
   assert.equal(conflict.oddsRequest.complete,0)
+  assert.equal(conflict.books[0].winnerSource.home,null)
   for(const key of ['home','total','over','under'])assert.equal(conflict.books[0][key],null)
   const partial=await read({...current,...close,awayTeamOdds:null})
   assert.equal(partial.books[0].away,null)

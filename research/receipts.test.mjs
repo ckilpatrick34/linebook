@@ -42,8 +42,19 @@ try{
   assert.equal(accepted,archive===next)
   return rows[0]
  }
+ const tagged=await replay({...b,quotePolicy:'exclude-close-v1.1'},50000)
+ const stamp=tagged.receipts[0],row=tagged.archive['TEST-1']
+ assert.equal(stamp.hashVersion,2)
+ for(const sample of [row.first,row.latest,...row.snapshots]){
+  assert.equal(sample.quotePolicy,'exclude-close-v1.1')
+  assert.equal(sample.receiptHash,stamp.hash)
+  assert.equal(sample.sourceTimeVerified,false)
+ }
+ assert.equal((await screen(tagged.archive)).screens[1].verified,false)
  const {archive,receipts}=await replay(b,50000)
  assert.equal(receipts[0].status,'unknown')
+ assert.equal(receipts[0].quotePolicy,null)
+ assert.notEqual(stamp.hash,receipts[0].hash)
  assert.deepEqual(archive['TEST-1'].receipts,receipts)
  const r=await screen(archive)
  assert.equal(r.observed,cut-10000)

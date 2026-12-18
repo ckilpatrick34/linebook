@@ -19,11 +19,13 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  }
  for(const g of active){
   const q=g.oddsRequest||{}
-  const receipt={k,id:g.id,t:g.t,boardReceived,generated:board.now??null,
+  // Use the returned policy even when a cached board predates this collector.
+  const quotePolicy=typeof board.quotePolicy==='string'&&board.quotePolicy.trim()?board.quotePolicy:null
+  const receipt={quotePolicy,hashVersion:2,k,id:g.id,t:g.t,boardReceived,generated:board.now??null,
    revision:process.env.GITHUB_SHA??null,duplicate:duplicates.has(String(g.id)),
    status:q.status??'unknown',requested:q.requested??null,received:q.received??null,
    finished:q.finished??null,http:q.http??null,complete:q.complete??null,sourceTime:null,
-   hash:createHash('sha256').update(JSON.stringify([k,board.date,board.now,g])).digest('hex')}
+   hash:createHash('sha256').update(JSON.stringify([k,board.date,board.now,quotePolicy,g])).digest('hex')}
   console.log('LB_RECEIPT '+JSON.stringify(receipt))
   receipts.set(g,receipt)
  }
@@ -38,8 +40,10 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  attempts.push(receipt)
  if(books.length){
  const snapshots=row.snapshots??=[]
- if(!snapshots.some(s=>s.now===now))snapshots.push({now,boardReceived,books,sourceTimeVerified:false})
- row.first??={now,boardReceived,books};row.latest={now,boardReceived,books}}
+ const sample={now,boardReceived,books,sourceTimeVerified:false,
+  quotePolicy:receipt.quotePolicy,receiptHash:receipt.hash}
+ if(!snapshots.some(s=>s.now===now))snapshots.push(sample)
+ row.first??=sample;row.latest=sample}
  }}
  }catch(e){errors.push(k+' collection '+e.message)}
  // Prior dates must settle even when today's projections fail.
