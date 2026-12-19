@@ -52,11 +52,16 @@ def inputs(z, *, with_prices=False, with_book_probs=False):
 
 def slate(games):
     src=Path('api/slate.mjs').read_text()
-    assert hashlib.sha256(src.encode()).hexdigest() in ('b21b946154c2b567bc19a5ed118d1540eefb69b4038fb4a88c4940e486d18788', '079456d042612623631c314effc45d8e9cb10f7593d7ef1ddce33a90793ee772', '2f7a1440602258803bb85f0a22b340f9c7ea93c6f9924a1a39fb53ea20e99309', '5185582c0bcc0e87fff3d1a3e15fa911e72963f2fefbb787cad35a9f96989ee4', '2d67c38c7b313f6e92a4e09e1d5f25ae29b6278266caed5c358f22c7b6c41d56', '0dda9913dac6354cb194399d9f24cff1296a76dab4ba2168537a6c6a19419daf', 'ed4d7c43897d793766ae107602630d28e7c638737176d0e20767b70249f6fcd8')
+    # Pin only the exact extracted forecasting code. Quote adapters change separately.
+    start=src.index('function train(')
+    train=src[start:src.index('\n}\n',start)+3]
+    tune=src[src.index('const cutoff='):src.index(' for(const g of today)models')]
+    if hashlib.sha256(train.encode()).hexdigest()!='f1be2565dd07514b1e6bef99a2e959b8bc1b463effb8f129fb5b990a316378a8' or hashlib.sha256((tune+' for(const g of today)models').encode()).hexdigest()!='ecc1369dc7b574dbde04d48a88d4f8471f63774d70dca6aeca23e849fe703c52':
+        raise ValueError('forecast code changed')
     js="""const D=86400000,sum=a=>a.reduce((s,x)=>s+x,0),day=t=>new Date(t).toISOString().slice(0,10)
-    """+src[src.index('function train('):src.index('async function supplement')]+"""
+    """+train+"""
     function fit(games,anchor,soccer=false){
-    """+src[src.index('const cutoff='):src.index(' for(const g of today)models')]+"""
+    """+tune+"""
     return model}
     const games=JSON.parse(require('fs').readFileSync(0,'utf8')),out={}
     const all=Object.values(games).sort((a,b)=>a.t-b.t)
