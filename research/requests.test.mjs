@@ -23,7 +23,8 @@ try{
   await slate({query:{league}},{setHeader(){},json(x){games=x.games}})
   assert.equal(calls,40)
   const a=games.map(g=>g.oddsRequest)
-  assert.deepEqual(a.slice(0,7).map(x=>x.status),['timeout','httpError','failed','malformed','entries','entries','empty'])
+  const status=league==='EPL'?'identityMissing':'entries'
+  assert.deepEqual(a.slice(0,7).map(x=>x.status),['timeout','httpError','failed','malformed',status,status,'empty'])
   assert.equal(a[4].complete,league==='EPL'?0:1)
   assert.equal(a[5].complete,0)
   assert.equal(a[1].http,503)

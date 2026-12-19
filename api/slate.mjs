@@ -89,6 +89,22 @@ function train(games,at,soccer,ridge=6,k=2.13){
   return {x,y,n,p,draw,sd,baseMargin:g.neutral?0:home,baseTotal:base*2}
  }
 }
+// A successful request does not establish that its payload belongs to this fixture.
+function soccerIdentity(item,league,g){
+ const refs=[item?.$ref,item?.homeTeamOdds?.team?.$ref,item?.awayTeamOdds?.team?.$ref]
+ if(refs.some(ref=>typeof ref!=='string'||!ref.trim())||
+    [g.id,g.cid,g.h,g.a].some(id=>typeof id!=='string'||!id))return 'identityMissing'
+ const root='/v2/sports/soccer/leagues/'+league+'/'
+ const paths=refs.map(ref=>{
+  const match=ref.match(/^https?:\/\/sports\.core\.api\.espn\.com(\/[^?#]*)(?:\?[^#]*)?$/)
+  return match?.[1].startsWith(root)?match[1].slice(root.length):''
+ })
+ const event='events/'+g.id+'/competitions/'+g.cid+'/odds/'
+ const team=path=>path.match(/^(?:seasons\/\d+\/)?teams\/([^/]+)$/)?.[1]
+ if(!paths[0].startsWith(event)||!/^\d+$/.test(paths[0].slice(event.length))||
+    g.h===g.a||team(paths[1])!==g.h||team(paths[2])!==g.a)return 'identityMismatch'
+}
+
 async function supplement(key,date,games){
  const [sport,league]=catalog[key].split('/')
  const queue=games.filter(g=>g.state==='pre'&&g.t>Date.now()).sort((a,b)=>a.t-b.t)
@@ -108,6 +124,11 @@ async function supplement(key,date,games){
  const json=body
  if(!Array.isArray(json?.items))continue
  audit.items=json.items.length
+ // Reject the entire supplement on mixed identities. Keep scoreboard data separate.
+ if(sport==='soccer'){
+  const reason=json.items.map(item=>soccerIdentity(item,league,g)).find(Boolean)
+  if(reason){audit.status=reason;continue}
+ }
  audit.status=audit.items?'entries':'empty'
  ok++
  for(const item of json.items){if(!item?.provider?.name)continue
@@ -159,7 +180,7 @@ export default async function handler(req,res){
   const sides=soccer?['home','away','draw']:['home','away']
   g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
  }
- cache(180);return res.json({date,now,games,source,quotePolicy:soccer?'exclude-close-v1.2':'exclude-close-v1.1',limited:events.length>=400})
+ cache(180);return res.json({date,now,games,source,quotePolicy:soccer?'exclude-close-v1.3':'exclude-close-v1.1',limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
