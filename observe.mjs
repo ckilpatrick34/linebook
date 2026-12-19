@@ -1,3 +1,6 @@
+import {recover} from './recovery.mjs'
+const capped=[]
+let winners=0
 import {collegeSchedule} from './college-schedule.mjs'
 // Immutable first-observed pregame projections, latest pregame line and later finals.
 import {createHash} from 'node:crypto'
@@ -33,11 +36,12 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(receipt.duplicate||!m||now<boardReceived||g.t<=now+300000)continue
  assert.ok(m.x>=0&&m.y>=0&&m.p>=0&&m.p+m.draw<=1.00001)
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
- projected++;if(books.length)priced++
+ projected++;if(books.length)priced++;if(receipt.complete>0)winners++
  log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
  const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
  const attempts=row.receipts??=[]
  attempts.push(receipt)
+ if(['NCAAM','NCAAW'].includes(k)&&receipt.status==='capped'&&receipt.complete===0&&!row.review&&!row.final)capped.push(row)
  if(books.length){
  const snapshots=row.snapshots??=[]
  const sample={now,boardReceived,books,sourceTimeVerified:false,
@@ -130,10 +134,15 @@ await Promise.all(['NBA','WNBA','NFL','NHL','MLB'].map(async k=>{
  availability.push(k+' availability: '+map.size+' team summaries, '+saved.length+' / '+batch.length+' events, '+saved.filter(r=>map.has(String(r.h))&&map.has(String(r.a))).length+' paired')
  }catch{availability.push(k+' availability unavailable')}
 }))
+await recover(capped,async(k,t,ms)=>{
+ const res=await fetch(base+'?league='+k+'&quoteStart='+t,{signal:AbortSignal.timeout(ms)})
+ if(!res.ok)throw Error('HTTP '+res.status)
+ return res.json()
+})
 fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
  metrics.push([Math.abs(y-x-r.m.y+r.m.x),Math.abs(y-x+b.spread),Math.abs(x+y-r.m.x-r.m.y),Math.abs(x+y-b.total)])}
-const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
+const text=['# Forward test · '+date,games+' events / '+projected+' pregame models / '+priced+' priced (any market) / '+winners+' complete winners',metrics.length+' final games with paired market lines',...(metrics.length?['Margin MAE, market MAE, total MAE, market total MAE',metrics[0].map((_,i)=>(metrics.reduce((s,v)=>s+v[i],0)/metrics.length).toFixed(3)).join(' / ')]:['Awaiting paired finals']),'Saved finals '+Object.values(log).filter(r=>r.final&&!r.review).length+' / '+Object.keys(log).length,'Overdue '+Object.values(log).filter(r=>!r.final&&Date.now()-r.t>72*3600000).length,...availability,...errors].join('\n\n')
 console.log(text);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text)
 if(errors.length)process.exitCode=1

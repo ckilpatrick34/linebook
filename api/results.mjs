@@ -13,6 +13,7 @@ function validArchive(old,next){
   if(r.settlements!=null&&!Array.isArray(r.settlements))return false
   if(r.teamReports!=null&&(!Array.isArray(r.teamReports)||!r.teamReports.every(x=>Number.isFinite(x?.received)&&x.received>=r.observed&&x.received<=r.t-900000&&[x.away,x.home].every(side=>side===null||Number.isFinite(side?.lastReport)&&side.lastReport<=x.received&&[side.out,side.uncertain,side.other].every(n=>Number.isInteger(n)&&n>=0)))))return false
   if(r.receipts!=null&&(!Array.isArray(r.receipts)||!r.receipts.every(x=>x?.k===r.k&&x.id===r.id&&x.t===r.t&&Number.isSafeInteger(x.boardReceived)&&x.boardReceived>0&&x.boardReceived<r.t&&x.sourceTime===null&&/^[a-f0-9]{64}$/.test(x.hash))))return false
+  if(r.recovery!=null&&!Array.isArray(r.recovery))return false
   if(r.snapshots!=null&&!Array.isArray(r.snapshots))return false
   for(const s of [r.first,r.latest,...(r.snapshots||[])]){
    if(s==null)continue
@@ -24,7 +25,7 @@ function validArchive(old,next){
   const b=next[key]
   if(!b||!['k','id','t','h','a','date','observed','revision','m'].every(k=>equal(a[k],b[k])))return false
   if(a.first&&!equal(a.first,b.first))return false
-  for(const field of ['settlements','snapshots','teamReports','receipts']){
+  for(const field of ['settlements','snapshots','teamReports','receipts','recovery']){
    if(!(a[field]||[]).every((v,i)=>equal(v,b[field]?.[i])))return false
   }
   let score=a.final??null

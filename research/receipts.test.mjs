@@ -64,6 +64,10 @@ try{
  const changed=structuredClone(archive)
  changed['TEST-1'].receipts=[]
  await screen(archive,changed)
+ const recovered=structuredClone(archive)
+ recovered['TEST-1'].recovery=[{status:'empty'}]
+ fs.writeFileSync('observations.json',JSON.stringify(recovered))
+ await screen(recovered,archive)
  for(const [now,delay] of [[b.now-1,50000],[b.now,60001]]){
   const a=await replay({...b,now},delay)
   assert.equal((await screen(a.archive)).screens[1].received,null)
