@@ -154,12 +154,20 @@ export default async function handler(req,res){
  if(!Object.hasOwn(catalog,key))return res.status(400).json({error:'Unsupported league'})
  try{
  const anchor=Date.parse(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6)+'T18:00Z')
+ // Research requests select one exact start from the current Central slate.
+ const slot=req.query.quoteStart
+ if(slot!==undefined){
+  res.setHeader('Cache-Control','private, no-store')
+  if(!['NCAAM','NCAAW'].includes(key)||req.query.history!==undefined||
+     typeof slot!=='string'||!/^\d{13}$/.test(slot)||day(Number(slot))!==date||
+     Number(slot)<=now)return res.status(400).json({error:'Invalid college quote start'})
+ }
  const football=key==='NCAAF'
  const history=req.query.history==='1'
  const college=football?await collegeSchedule(history?day(anchor-365*D):date,date,readScoreboard):null
  async function slate(){if(football)return college;const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
  if(req.query.history!=='1'){
- const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
+ const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date&&(slot===undefined||g.t===Number(slot)))
  const source=await supplement(key,date,games)
  const soccer=catalog[key].startsWith('soccer/')
  for(const g of games){
@@ -182,7 +190,8 @@ export default async function handler(req,res){
   const sides=soccer?['home','away','draw']:['home','away']
   g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
  }
- cache(180);return res.json({date,now,games,source,quotePolicy:soccer?'exclude-close-v1.3':'exclude-close-v1.1',limited:events.length>=400})
+ if(slot===undefined)cache(180)
+ return res.json({date,now,games,source,...(slot===undefined?{}:{quoteStart:Number(slot)}),quotePolicy:soccer?'exclude-close-v1.3':'exclude-close-v1.1',limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
