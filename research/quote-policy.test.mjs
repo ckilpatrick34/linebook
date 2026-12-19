@@ -20,7 +20,7 @@ try{
    global.fetch=async url=>({ok:true,json:async()=>url.includes('/scoreboard')?{events}:{items:board?[]:items}})
    let result
    await slate({query:{league:'EPL'}},{setHeader(){},json(x){result=x}})
-   assert.equal(result.quotePolicy,'exclude-close-v1.1')
+   assert.equal(result.quotePolicy,'exclude-close-v1.2')
    return result.games[0]
   }
   const base=await read(current)
@@ -31,6 +31,13 @@ try{
   assert.deepEqual(mix.books[0].winnerSource,{feed,home:'flat',away:'current',draw:'both'})
   if(!board){
    const summary={provider:{name:'Test'},spread:-2.5,overUnder:100,...close}
+   const drawOnly={...summary,drawOdds:team(300)}
+   assert.deepEqual((await read(current,[drawOnly])).books,base.books)
+   for(const bad of [{drawOdds:team(310)},{spread:1},{overUnder:99},{homeTeamOdds:team(130)},{overOdds:120},{homeTeamOdds:{...team(135),moneyLine:145}}]){
+    assert.deepEqual((await read(current,[{...drawOnly,...bad}])).books,[])
+   }
+   assert.deepEqual((await read({...current,awayTeamOdds:null},[drawOnly])).books,[])
+   assert.deepEqual((await read(current,[drawOnly,{...drawOnly,drawOdds:team(320)}])).books,[])
    assert.deepEqual((await read(current,[summary])).books,base.books)
    assert.deepEqual((await read(current,[{...summary,spread:3}])).books,[])
    assert.deepEqual((await read(current,[{...summary,homeTeamOdds:team(115)}])).books,[])

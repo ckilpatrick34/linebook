@@ -20,6 +20,7 @@ async function feed(key,dates){
 const number=x=>x==null||x===''||!Number.isFinite(+x)?null:+x
 // Snapshot diagnostics only. Never substitute a closing field for a missing
 // price. Explicit current and flat values must agree when both are present.
+const drawSummaries=new WeakSet()
 function quote(o,feed){
  const read=(current,flat)=>{
   const values=[current,flat].filter(v=>v!=null)
@@ -40,12 +41,15 @@ function quote(o,feed){
  }
  const winnerSource={feed,home:origin(o.homeTeamOdds),away:origin(o.awayTeamOdds),draw:origin(o.drawOdds)}
  const total=read(o.current?.total?.american,o.overUnder)
- return {winnerSource,book:o.provider?.name||'Unspecified',line:o.details||null,
+ const row={winnerSource,book:o.provider?.name||'Unspecified',line:o.details||null,
   spread:read(o.homeTeamOdds?.current?.pointSpread?.american,o.spread),
   total:total>0?total:null,
   home:winner(o.homeTeamOdds),away:winner(o.awayTeamOdds),draw:winner(o.drawOdds),
   over:total>0?price(o.current?.over?.american,o.overOdds):null,
   under:total>0?price(o.current?.under?.american,o.underOdds):null}
+ if(feed==='scoreboard'&&row.draw!=null&&o.homeTeamOdds==null&&o.awayTeamOdds==null&&
+  o.overOdds==null&&o.underOdds==null&&row.over==null&&row.under==null)drawSummaries.add(row)
+ return row
 }
 function hasMarket(q){
  return q.spread!=null||q.total!=null||q.home!=null||q.away!=null||q.draw!=null
@@ -134,19 +138,28 @@ export default async function handler(req,res){
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date)
  const source=await supplement(key,date,games)
+ const soccer=catalog[key].startsWith('soccer/')
  for(const g of games){
   // A line-only scoreboard summary is redundant when one priced row
   // independently carries every line it reports. Never combine sides.
   const priced=q=>[q.home,q.away,q.draw,q.over,q.under].some(v=>v!=null)
-  g.books=pregame(g.books.filter(q=>priced(q)||!g.books.some(other=>
-   priced(other)&&brand(q.book)===brand(other.book)&&
-   ['spread','total'].every(k=>q[k]==null||q[k]===other[k]))))
+  // A soccer summary can also repeat just the draw price. Drop it only
+  // when one event row independently supplies the entire matching market.
+  const redundant=q=>{
+   const drawOnly=soccer&&drawSummaries.has(q)
+   if(priced(q)&&!drawOnly)return false
+   return g.books.some(other=>priced(other)&&brand(q.book)===brand(other.book)&&
+    (!drawOnly||(other.winnerSource.feed==='eventOdds'&&other.draw===q.draw&&
+     other.home!=null&&other.away!=null))&&
+    ['spread','total'].every(k=>q[k]==null||q[k]===other[k]))
+  }
+  g.books=pregame(g.books.filter(q=>!redundant(q)))
   if(!g.oddsRequest)continue
   // Combined board and supplement coverage, never proof of execution.
-  const sides=catalog[key].startsWith('soccer/')?['home','away','draw']:['home','away']
+  const sides=soccer?['home','away','draw']:['home','away']
   g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
  }
- cache(180);return res.json({date,now,games,source,quotePolicy:'exclude-close-v1.1',limited:events.length>=400})
+ cache(180);return res.json({date,now,games,source,quotePolicy:soccer?'exclude-close-v1.2':'exclude-close-v1.1',limited:events.length>=400})
  }
  const soccer=catalog[key].startsWith('soccer')
  const ids=Array.from({length:365},(_,i)=>i+1),pool=new Map();let missed=0
