@@ -1,3 +1,4 @@
+import {fullTimeAudit} from '../soccer-audit.mjs'
 import {collegeSchedule} from '../college-schedule.mjs'
 import {brand,pregame} from '../pregame.mjs'
 // Public scoreboard adapter. All training rows end before the requested Central day.
@@ -128,6 +129,7 @@ async function supplement(key,date,games){
  if(sport==='soccer'){
   const reason=json.items.map(item=>soccerIdentity(item,league,g)).find(Boolean)
   if(reason){audit.status=reason;continue}
+  audit.bet365FullTime=fullTimeAudit(json.items)
  }
  audit.status=audit.items?'entries':'empty'
  ok++
