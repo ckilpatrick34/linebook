@@ -19,6 +19,10 @@ try{
    provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('home')},
    awayTeamOdds:{moneyLine:-140,team:team('away')}}
   const items=[item]
+  if(fault==='conflict')items.push({...item,spread:-3})
+  if(fault==='repeat')items.push({...item})
+  if(fault==='partial'||fault==='none')delete item.homeTeamOdds.moneyLine
+  if(fault==='partial')item.spread=-3
   if(fault==='missing')delete item.awayTeamOdds.team
   if(fault==='swap')item.homeTeamOdds.team=team('away')
   if(fault==='league')item.$ref=item.$ref.replace('/nba/','/wnba/')
@@ -58,6 +62,15 @@ try{
     const [g]=(await read({league,quoteStart:String(start)})).data.games
     assert.equal(g.oddsRequest.status,fault==='missing'?'identityMissing':'identityMismatch')
     assert.deepEqual(g.books,[])
+   }
+   for(const [scenario,reason] of Object.entries({conflict:'conflictingBrand',repeat:'complete',
+    partial:'incompleteSides',none:'noNormalizedRows',swap:'identityMismatch'})){
+    fault=scenario
+    const [g,outage]=(await read({league,quoteStart:String(start)})).data.games
+    assert.equal(g.oddsRequest.winnerReason,reason)
+    assert.equal(g.oddsRequest.complete,scenario==='repeat'?1:0)
+    assert.equal(outage.oddsRequest.winnerReason,'timeout')
+    if(scenario==='conflict')assert.deepEqual(g.books,[])
    }
    fault=''
   }

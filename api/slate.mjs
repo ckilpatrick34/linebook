@@ -184,11 +184,21 @@ export default async function handler(req,res){
      other.home!=null&&other.away!=null))&&
     ['spread','total'].every(k=>q[k]==null||q[k]===other[k]))
   }
-  g.books=pregame(g.books.filter(q=>!redundant(q)))
+  const candidates=g.books.filter(q=>!redundant(q))
+  g.books=pregame(candidates)
   if(!g.oddsRequest)continue
   // Combined board and supplement coverage, never proof of execution.
   const sides=soccer?['home','away','draw']:['home','away']
-  g.oddsRequest.complete=g.books.filter(q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)).length
+  const complete=q=>sides.every(k=>Number.isFinite(q[k])&&Math.abs(q[k])>=100)
+  const audit=g.oddsRequest
+  audit.complete=g.books.filter(complete).length
+  // Describe the combined normalized board. The supplement status is independent.
+  // A valid complete brand can disappear in pregame only on a conflicting duplicate.
+  audit.winnerReason=audit.complete?'complete':
+   candidates.some(q=>complete(q)&&brand(q.book))?'conflictingBrand':
+   candidates.some(complete)?'excludedBrand':
+   audit.status!=='entries'?audit.status:
+   candidates.length?'incompleteSides':'noNormalizedRows'
  }
  if(slot===undefined)cache(180)
  return res.json({date,now,games,source,...(slot===undefined?{}:{quoteStart:Number(slot)}),quotePolicy:soccer?'exclude-close-v1.3':'exclude-close-v1.1',limited:events.length>=400})

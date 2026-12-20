@@ -26,6 +26,7 @@ async function worker(){while(queue.length){const k=queue.shift();try{
   const quotePolicy=typeof board.quotePolicy==='string'&&board.quotePolicy.trim()?board.quotePolicy:null
   const receipt={quotePolicy,hashVersion:2,k,id:g.id,t:g.t,boardReceived,generated:board.now??null,
    revision:process.env.GITHUB_SHA??null,duplicate:duplicates.has(String(g.id)),
+   winnerReason:q.winnerReason??null,
    status:q.status??'unknown',requested:q.requested??null,received:q.received??null,
    finished:q.finished??null,http:q.http??null,complete:q.complete??null,sourceTime:null,
    hash:createHash('sha256').update(JSON.stringify([k,board.date,board.now,quotePolicy,g])).digest('hex')}
