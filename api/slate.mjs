@@ -91,11 +91,11 @@ function train(games,at,soccer,ridge=6,k=2.13){
  }
 }
 // A successful request does not establish that its payload belongs to this fixture.
-function soccerIdentity(item,league,g){
+function eventIdentity(item,sport,league,g){
  const refs=[item?.$ref,item?.homeTeamOdds?.team?.$ref,item?.awayTeamOdds?.team?.$ref]
  if(refs.some(ref=>typeof ref!=='string'||!ref.trim())||
     [g.id,g.cid,g.h,g.a].some(id=>typeof id!=='string'||!id))return 'identityMissing'
- const root='/v2/sports/soccer/leagues/'+league+'/'
+ const root='/v2/sports/'+sport+'/leagues/'+league+'/'
  const paths=refs.map(ref=>{
   const match=ref.match(/^https?:\/\/sports\.core\.api\.espn\.com(\/[^?#]*)(?:\?[^#]*)?$/)
   return match?.[1].startsWith(root)?match[1].slice(root.length):''
@@ -126,10 +126,10 @@ async function supplement(key,date,games){
  if(!Array.isArray(json?.items))continue
  audit.items=json.items.length
  // Reject the entire supplement on mixed identities. Keep scoreboard data separate.
- if(sport==='soccer'){
-  const reason=json.items.map(item=>soccerIdentity(item,league,g)).find(Boolean)
+ if(sport==='soccer'||key==='NBA'){
+  const reason=json.items.map(item=>eventIdentity(item,sport,league,g)).find(Boolean)
   if(reason){audit.status=reason;continue}
-  audit.bet365FullTime=fullTimeAudit(json.items)
+  if(sport==='soccer')audit.bet365FullTime=fullTimeAudit(json.items)
  }
  audit.status=audit.items?'entries':'empty'
  ok++

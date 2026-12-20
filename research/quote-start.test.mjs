@@ -7,13 +7,24 @@ try{
  const events=Array.from({length:42},(_,i)=>({id:String(i),competitions:[{id:String(i),
   date:new Date(i<40?start-3600000:start).toISOString(),status:{type:{state:'pre'}},
   competitors:['home','away'].map(homeAway=>({id:homeAway,homeAway,team:{}}))}]}))
- let calls=[]
+ let calls=[],fault=''
  global.fetch=async url=>{
   if(url.includes('/scoreboard'))return {ok:true,json:async()=>({events})}
   const id=url.split('/').at(-2)
   calls.push(id)
   if(id==='41')throw new DOMException('timeout','TimeoutError')
-  return {ok:true,json:async()=>({items:[{provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120},awayTeamOdds:{moneyLine:-140}}]})}
+  const root='https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/'
+  const team=side=>({$ref:root+'seasons/2027/teams/'+side})
+  const item={$ref:root+'events/'+id+'/competitions/'+id+'/odds/100',
+   provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('home')},
+   awayTeamOdds:{moneyLine:-140,team:team('away')}}
+  const items=[item]
+  if(fault==='missing')delete item.awayTeamOdds.team
+  if(fault==='swap')item.homeTeamOdds.team=team('away')
+  if(fault==='league')item.$ref=item.$ref.replace('/nba/','/wnba/')
+  if(fault==='mixed')items.push({...item,$ref:item.$ref.replace('/events/'+id,'/events/9')})
+  if(fault==='competition')item.$ref=item.$ref.replace('/competitions/'+id,'/competitions/9')
+  return {ok:true,json:async()=>({items})}
  }
  async function read(query){
   calls=[]
@@ -42,6 +53,14 @@ try{
   assert.equal(retry.data.games[0].oddsRequest.sourceTime,null)
   Date.now=()=>now
   assert.deepEqual((await read({league,quoteStart:String(start+1)})).data.games,[])
+  if(league==='NBA'){
+   for(fault of ['missing','swap','league','mixed','competition']){
+    const [g]=(await read({league,quoteStart:String(start)})).data.games
+    assert.equal(g.oddsRequest.status,fault==='missing'?'identityMissing':'identityMismatch')
+    assert.deepEqual(g.books,[])
+   }
+   fault=''
+  }
   for(const bad of [{league:'NFL'},{history:'1'},...['',String(now),String(start+14400000),[String(start)]].map(quoteStart=>({quoteStart}))]){
    assert.equal((await read({league,quoteStart:String(start),...bad})).code,400)
    assert.equal(calls.length,0)
