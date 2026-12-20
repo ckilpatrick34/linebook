@@ -60,22 +60,45 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  const batch=due.filter(r=>r.date===d)
  try{
  const extra={NCAAM:50,NCAAW:50,NCAABaseball:50}[k]
- const events=new Map()
+ const events=new Map(),conflicts=new Set()
+ // Overlapping date feeds may repeat a game. Never let arrival order choose its grade.
+ function remember(event){
+  const id=String(event.id),c=event.competitions?.[0]
+  const sides=c?.competitors
+  if(event.competitions?.length!==1||String(c?.id)!==id||
+     !Array.isArray(sides)||sides.length!==2||
+     !['away','home'].every(side=>sides.some(team=>team?.homeAway===side))){
+   conflicts.add(id)
+   return
+  }
+  const signature=JSON.stringify([Date.parse(c.date),c.status?.type?.completed,c.status?.type?.name,
+   ...['away','home'].map(side=>{
+    const team=sides.find(team=>team.homeAway===side)
+    return [team.id,team.score]
+   })])
+  if(events.has(id)&&events.get(id).signature!==signature)conflicts.add(id)
+  events.set(id,{c,signature})
+ }
  const utcDates=new Set([d,...batch.map(r=>new Date(r.t).toISOString().slice(0,10).replaceAll('-',''))])
  if(k==='NCAAF'){
- for(const event of await collegeSchedule(d,d,read))events.set(String(event.id),event)
+ for(const event of await collegeSchedule(d,d,read))remember(event)
  }else for(const dt of utcDates){
  const result=await read('https://site.api.espn.com/apis/site/v2/sports/'+catalog[k]+'/scoreboard?limit=400&dates='+dt+(extra?'&groups='+extra:''))
- for(const event of result.events||[])events.set(String(event.id),event)
+ for(const event of result.events||[])remember(event)
  }
  for(const row of batch){
- const c=events.get(String(row.id))?.competitions?.[0]
+ if(conflicts.has(String(row.id))){row.review=true;row.pending='ambiguous settlement event';continue}
+ const c=events.get(String(row.id))?.c
  if(!c){if(!row.final)row.pending='event missing';continue}
  const pair=['away','home'].map(side=>c.competitors?.find(t=>t.homeAway===side))
  if(String(pair[0]?.id)!==String(row.a)||String(pair[1]?.id)!==String(row.h)||Date.parse(c.date)!==row.t){row.review=true;row.pending='identity or time changed';continue}
- if(!c.status?.type?.completed){if(!row.final)row.pending=c.status?.type?.name||'not final';continue}
+ if(/cancel|void|postpon|abandon|suspend|no.contest/i.test(c.status?.type?.name)){
+  if(row.final||c.status.type.completed===true)row.review=true
+  row.pending='settlement status requires review';continue
+ }
+ if(c.status?.type?.completed!==true){if(!row.final)row.pending=c.status?.type?.name||'not final';continue}
  const values=pair.map(t=>t.score)
- if(!values.every(v=>v!=null&&String(v).trim()!==''&&Number.isInteger(+v)&&+v>=0)){row.pending='invalid score';continue}
+ if(!values.every(v=>(typeof v==='number'||(typeof v==='string'&&/^\d+$/.test(v)))&&Number.isSafeInteger(+v)&&+v>=0)){if(row.final)row.review=true;row.pending='invalid score';continue}
  const final=values.map(Number)
  if(!row.final||String(row.final)!==String(final)){
  const audit=row.settlements??=[]
