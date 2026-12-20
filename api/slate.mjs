@@ -158,7 +158,7 @@ export default async function handler(req,res){
  const slot=req.query.quoteStart
  if(slot!==undefined){
   res.setHeader('Cache-Control','private, no-store')
-  if(!['NCAAM','NCAAW','NBA','NHL'].includes(key)||req.query.history!==undefined||
+  if(!['NCAAM','NCAAW','NBA','NHL','LaLiga'].includes(key)||req.query.history!==undefined||
      typeof slot!=='string'||!/^\d{13}$/.test(slot)||day(Number(slot))!==date||
      Number(slot)<=now)return res.status(400).json({error:'Invalid quote start'})
  }

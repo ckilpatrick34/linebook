@@ -13,11 +13,12 @@ try{
   const id=url.split('/').at(-2)
   calls.push(id)
   if(id==='41')throw new DOMException('timeout','TimeoutError')
-  const root='https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/'
+  const root=url.includes('/soccer/')?'https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/':'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/'
   const team=side=>({$ref:root+'seasons/2027/teams/'+side})
   const item={$ref:root+'events/'+id+'/competitions/'+id+'/odds/100',
    provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('home')},
    awayTeamOdds:{moneyLine:-140,team:team('away')}}
+  if(url.includes('/soccer/')&&fault!=='noDraw')item.drawOdds={moneyLine:250}
   const items=[item]
   if(fault==='conflict')items.push({...item,spread:-3})
   if(fault==='repeat')items.push({...item})
@@ -36,7 +37,7 @@ try{
   await slate({query},{setHeader(k,v){if(k==='Cache-Control')cache=v},status(c){code=c;return this},json(x){data=x}})
   return {code,cache,data}
  }
- for(const league of ['NCAAM','NCAAW','NBA','NHL']){
+ for(const league of ['NCAAM','NCAAW','NBA','NHL','LaLiga']){
   const all=await read({league})
   assert.equal(all.data.games.length,42)
   assert.equal(all.data.games[40].oddsRequest.status,'capped')
@@ -57,6 +58,15 @@ try{
   assert.equal(retry.data.games[0].oddsRequest.sourceTime,null)
   Date.now=()=>now
   assert.deepEqual((await read({league,quoteStart:String(start+1)})).data.games,[])
+  if(league==='LaLiga'){
+   assert.equal(q.data.games[0].books[0].draw,250)
+   assert.equal(q.data.quotePolicy,'exclude-close-v1.3')
+   fault='noDraw'
+   assert.equal((await read({league,quoteStart:String(start)})).data.games[0].oddsRequest.complete,0)
+   fault='swap'
+   assert.equal((await read({league,quoteStart:String(start)})).data.games[0].oddsRequest.status,'identityMismatch')
+   fault=''
+  }
   if(league==='NBA'){
    for(fault of ['missing','swap','league','mixed','competition']){
     const [g]=(await read({league,quoteStart:String(start)})).data.games
