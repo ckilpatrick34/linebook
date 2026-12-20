@@ -21,7 +21,7 @@ try{
   await slate({query},{setHeader(k,v){if(k==='Cache-Control')cache=v},status(c){code=c;return this},json(x){data=x}})
   return {code,cache,data}
  }
- for(const league of ['NCAAM','NCAAW']){
+ for(const league of ['NCAAM','NCAAW','NBA','NHL']){
   const all=await read({league})
   assert.equal(all.data.games.length,42)
   assert.equal(all.data.games[40].oddsRequest.status,'capped')
@@ -33,8 +33,16 @@ try{
   assert.deepEqual(q.data.games.map(g=>g.oddsRequest.status),['entries','timeout'])
   assert.equal(q.data.games[0].oddsRequest.complete,1)
   assert.equal(q.data.games[0].oddsRequest.sourceTime,null)
+  // An independent invocation must request the same event again.
+  Date.now=()=>now+30000
+  const retry=await read({league,quoteStart:String(start)})
+  assert.deepEqual(calls,['40','41'])
+  assert.equal(retry.cache,'private, no-store')
+  assert.equal(retry.data.now,now+30000)
+  assert.equal(retry.data.games[0].oddsRequest.sourceTime,null)
+  Date.now=()=>now
   assert.deepEqual((await read({league,quoteStart:String(start+1)})).data.games,[])
-  for(const bad of [{league:'NBA'},{history:'1'},...['',String(now),String(start+14400000),[String(start)]].map(quoteStart=>({quoteStart}))]){
+  for(const bad of [{league:'NFL'},{history:'1'},...['',String(now),String(start+14400000),[String(start)]].map(quoteStart=>({quoteStart}))]){
    assert.equal((await read({league,quoteStart:String(start),...bad})).code,400)
    assert.equal(calls.length,0)
   }

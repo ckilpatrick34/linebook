@@ -158,9 +158,9 @@ export default async function handler(req,res){
  const slot=req.query.quoteStart
  if(slot!==undefined){
   res.setHeader('Cache-Control','private, no-store')
-  if(!['NCAAM','NCAAW'].includes(key)||req.query.history!==undefined||
+  if(!['NCAAM','NCAAW','NBA','NHL'].includes(key)||req.query.history!==undefined||
      typeof slot!=='string'||!/^\d{13}$/.test(slot)||day(Number(slot))!==date||
-     Number(slot)<=now)return res.status(400).json({error:'Invalid college quote start'})
+     Number(slot)<=now)return res.status(400).json({error:'Invalid quote start'})
  }
  const football=key==='NCAAF'
  const history=req.query.history==='1'
