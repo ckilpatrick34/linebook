@@ -1,5 +1,6 @@
 import {recover} from './recovery.mjs'
-const capped=[]
+import {recheck} from './recheck.mjs'
+const capped=[],checks=[]
 let winners=0
 import {collegeSchedule} from './college-schedule.mjs'
 // Immutable first-observed pregame projections, latest pregame line and later finals.
@@ -42,6 +43,7 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
  const attempts=row.receipts??=[]
  attempts.push(receipt)
+ checks.push(row)
  if(['NCAAM','NCAAW'].includes(k)&&receipt.status==='capped'&&receipt.complete===0&&!row.review&&!row.final)capped.push(row)
  if(books.length){
  const snapshots=row.snapshots??=[]
@@ -135,11 +137,12 @@ await Promise.all(['NBA','WNBA','NFL','NHL','MLB'].map(async k=>{
  availability.push(k+' availability: '+map.size+' team summaries, '+saved.length+' / '+batch.length+' events, '+saved.filter(r=>map.has(String(r.h))&&map.has(String(r.a))).length+' paired')
  }catch{availability.push(k+' availability unavailable')}
 }))
-await recover(capped,async(k,t,ms)=>{
+async function exact(k,t,ms){
  const res=await fetch(base+'?league='+k+'&quoteStart='+t,{signal:AbortSignal.timeout(ms)})
  if(!res.ok)throw Error('HTTP '+res.status)
  return res.json()
-})
+}
+await Promise.all([recover(capped,exact),recheck(checks,exact)])
 fs.writeFileSync(file,JSON.stringify(log,null,1)+'\n')
 const rows=Object.values(log).filter(r=>r.final&&!r.review&&r.first?.now<r.t),metrics=[]
 for(const r of rows){const [x,y]=r.final,b=r.first.books.find(o=>Number.isFinite(o.spread)&&Number.isFinite(o.total)&&o.total>0);if(!b)continue
