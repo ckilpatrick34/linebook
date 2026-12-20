@@ -9,7 +9,8 @@ from scipy.special import expit, logit
 from scipy.optimize import minimize
 from movement import epoch
 
-def inputs(z, *, with_prices=False, with_book_probs=False):
+def inputs(z, *, with_prices=False, with_book_probs=False, with_updates=False, lag=60):
+    if lag < 60 or not np.isfinite(lag):raise ValueError("unsafe publication lag")
     def read(name):
         with z.open(name+'.csv') as f:
             yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig'))
@@ -34,7 +35,7 @@ def inputs(z, *, with_prices=False, with_book_probs=False):
         except ValueError:continue
         if not book or not (1<h<float('inf') and 1<a<float('inf')):continue
         for cutoff,d in zip((60,15),quotes[i]):
-            if stamp+60>games[i]['t']/1000-cutoff*60:continue
+            if stamp+lag>games[i]['t']/1000-cutoff*60:continue
             key=stamp,seq
             if book not in d or key>d[book][0]:d[book]=(key,a/(a+h),h,a)
             elif key==d[book][0] and d[book][2:]!=(h,a):raise ValueError('ambiguous update')
@@ -48,6 +49,8 @@ def inputs(z, *, with_prices=False, with_book_probs=False):
                 rows[-1]+=tuple(np.median([y[b][j] for b in names]) for j in (2,3))
             if with_book_probs:
                 rows[-1]+=(tuple(y[b][1] for b in names),)
+            if with_updates:
+                rows[-1]+=(tuple((y[b][0][0],y[b][1]) for b in names),)
     return games,sorted(rows)
 
 def slate(games):
