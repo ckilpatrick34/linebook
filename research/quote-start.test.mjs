@@ -74,7 +74,7 @@ try{
    assert.equal((await read({league,quoteStart:String(start)})).data.games[0].oddsRequest.status,'identityMismatch')
    fault=''
   }
-  if(['NBA','NHL','NCAAM'].includes(league)){
+  if(['NBA','NHL','NCAAM','NCAAW'].includes(league)){
    fault='fallback'
    const [fallback]=(await read({league,quoteStart:String(start)})).data.games
    assert.equal(fallback.oddsRequest.status,'identityMismatch')

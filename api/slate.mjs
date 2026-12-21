@@ -126,7 +126,7 @@ async function supplement(key,date,games){
  if(!Array.isArray(json?.items))continue
  audit.items=json.items.length
  // Reject the entire supplement on mixed identities. Keep scoreboard data separate.
- if(sport==='soccer'||['NBA','NHL','NCAAM'].includes(key)){
+ if(sport==='soccer'||['NBA','NHL','NCAAM','NCAAW'].includes(key)){
   const reason=json.items.map(item=>eventIdentity(item,sport,league,g)).find(Boolean)
   if(reason){audit.status=reason;continue}
   if(sport==='soccer')audit.bet365FullTime=fullTimeAudit(json.items)
