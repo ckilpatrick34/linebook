@@ -3,7 +3,7 @@ import {setTimeout as wait} from 'node:timers/promises'
 import {brand} from './pregame.mjs'
 
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
-const supported=['NBA','NHL','LaLiga','NCAAM','NCAAW','NCAAF']
+const supported=['NFL','NBA','NHL','LaLiga','NCAAM','NCAAW','NCAAF']
 export function inspect(r,b,start,end,phase){
  const fail=status=>({status,books:[]})
  if(![start,end,r.t].every(Number.isSafeInteger)||end<start||end>=r.t||

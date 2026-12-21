@@ -17,15 +17,15 @@ try{
   if(id===3)return {ok:true,json:async()=>({items:null})}
   return {ok:true,json:async()=>({items:id===4?[pair,pair]:id===5?[{...pair,awayTeamOdds:null,spread:3}]:[]})}
  }
- for(const league of ['NFL','NCAAW','EPL','NHL','NCAAM']){
+ for(const league of ['MLB','NCAAW','EPL','NFL','NHL','NCAAM']){
   calls=0
   let games
   await slate({query:{league}},{setHeader(){},json(x){games=x.games}})
   assert.equal(calls,40)
   const a=games.map(g=>g.oddsRequest)
-  const status=league!=='NFL'?'identityMissing':'entries'
+  const status=league!=='MLB'?'identityMissing':'entries'
   assert.deepEqual(a.slice(0,7).map(x=>x.status),['timeout','httpError','failed','malformed',status,status,'empty'])
-  assert.equal(a[4].complete,league!=='NFL'?0:1)
+  assert.equal(a[4].complete,league!=='MLB'?0:1)
   assert.equal(a[5].complete,0)
   assert.equal(a[1].http,503)
   assert.equal(a[6].received,now)
