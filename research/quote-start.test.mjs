@@ -9,11 +9,15 @@ try{
   competitors:['home','away'].map(homeAway=>({id:homeAway,homeAway,team:{}}))}]}))
  let calls=[],fault=''
  global.fetch=async url=>{
-  if(url.includes('/scoreboard'))return {ok:true,json:async()=>({events})}
+  if(url.includes('/scoreboard')){
+   const rows=structuredClone(events)
+   if(fault==='fallback')rows[40].competitions[0].odds=[{provider:{name:'Other'},homeTeamOdds:{moneyLine:150},awayTeamOdds:{moneyLine:-170}}]
+   return {ok:true,json:async()=>({events:rows})}
+  }
   const id=url.split('/').at(-2)
   calls.push(id)
   if(id==='41')throw new DOMException('timeout','TimeoutError')
-  const root=url.includes('/soccer/')?'https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/':'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/'
+  const root=url.split('/events/')[0]+'/'
   const team=side=>({$ref:root+'seasons/2027/teams/'+side})
   const item={$ref:root+'events/'+id+'/competitions/'+id+'/odds/100',
    provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('home')},
@@ -24,9 +28,12 @@ try{
   if(fault==='repeat')items.push({...item})
   if(fault==='partial'||fault==='none')delete item.homeTeamOdds.moneyLine
   if(fault==='partial')item.spread=-3
+  if(fault==='fallback'){
+   item.homeTeamOdds.team=team('away')
+  }
   if(fault==='missing')delete item.awayTeamOdds.team
   if(fault==='swap')item.homeTeamOdds.team=team('away')
-  if(fault==='league')item.$ref=item.$ref.replace('/nba/','/wnba/')
+  if(fault==='league')item.$ref=item.$ref.replace('/leagues/','/leagues/wrong/')
   if(fault==='mixed')items.push({...item,$ref:item.$ref.replace('/events/'+id,'/events/9')})
   if(fault==='competition')item.$ref=item.$ref.replace('/competitions/'+id,'/competitions/9')
   return {ok:true,json:async()=>({items})}
@@ -67,7 +74,11 @@ try{
    assert.equal((await read({league,quoteStart:String(start)})).data.games[0].oddsRequest.status,'identityMismatch')
    fault=''
   }
-  if(league==='NBA'){
+  if(['NBA','NHL','NCAAM'].includes(league)){
+   fault='fallback'
+   const [fallback]=(await read({league,quoteStart:String(start)})).data.games
+   assert.equal(fallback.oddsRequest.status,'identityMismatch')
+   assert.deepEqual(fallback.books.map(b=>[b.book,b.home,b.away]),[['Other',150,-170]])
    for(fault of ['missing','swap','league','mixed','competition']){
     const [g]=(await read({league,quoteStart:String(start)})).data.games
     assert.equal(g.oddsRequest.status,fault==='missing'?'identityMissing':'identityMismatch')
