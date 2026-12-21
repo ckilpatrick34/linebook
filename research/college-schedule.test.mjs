@@ -41,4 +41,28 @@ try{
  await slate({query:{league:'NCAAF',history:'1'}},{setHeader(){},json(x){result=x}})
  assert.equal(result.n,20)
  assert.deepEqual(Object.keys(result.models),['b'])
+ const t=Date.parse(bowl.competitions[0].date)
+ const root='https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/'
+ const team=id=>({team:{$ref:root+'teams/'+id},moneyLine:-110})
+ const item={$ref:root+'events/b/competitions/b/odds/1',provider:{name:'Example'},homeTeamOdds:team('2'),awayTeamOdds:team('1')}
+ bowl.competitions[0].status.type={state:'pre',completed:false}
+ for(const bad of [null,{$ref:root+'events/b/competitions/c/odds/1'},{homeTeamOdds:team('1')},{awayTeamOdds:{moneyLine:120}}]){
+  let calls=0,cache
+  global.fetch=async url=>{
+   if(url.includes('/scoreboard'))return Response.json(await read(url))
+   calls++
+   assert.equal(url,root+'events/b/competitions/b/odds?limit=100')
+   return Response.json({items:bad?[item,{...item,...bad}]:[item]})
+  }
+  const query={league:'NCAAF',quoteStart:String(t)}
+  await slate({query},{setHeader(k,v){cache=v},json(x){result=x}})
+  assert.equal(cache,'private, no-store')
+  assert.equal(result.quoteStart,t)
+  assert.equal(result.games.length,1)
+  assert.equal(result.games[0].oddsRequest.complete,bad?0:1)
+  if(bad)assert.match(result.games[0].oddsRequest.status,/^identity/)
+  await slate({query:{...query,quoteStart:String(t+60000)}},{setHeader(){},json(x){result=x}})
+  assert.deepEqual(result.games,[])
+  assert.equal(calls,1)
+ }
 }finally{Date.now=now;global.fetch=fetcher}

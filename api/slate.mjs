@@ -134,7 +134,7 @@ async function supplement(key,date,games){
  if(!Array.isArray(json?.items))continue
  audit.items=json.items.length
  // Reject the entire supplement on mixed identities. Keep scoreboard data separate.
- if(sport==='soccer'||['NBA','NHL','NCAAM','NCAAW'].includes(key)){
+ if(sport==='soccer'||['NBA','NHL','NCAAM','NCAAW','NCAAF'].includes(key)){
   const reason=json.items.map(item=>eventIdentity(item,sport,league,g)).find(Boolean)
   if(reason){audit.status=reason;continue}
   if(sport==='soccer')audit.bet365FullTime=fullTimeAudit(json.items)
@@ -166,7 +166,7 @@ export default async function handler(req,res){
  const slot=req.query.quoteStart
  if(slot!==undefined){
   res.setHeader('Cache-Control','private, no-store')
-  if(!['NCAAM','NCAAW','NBA','NHL','LaLiga'].includes(key)||req.query.history!==undefined||
+  if(!['NCAAM','NCAAW','NCAAF','NBA','NHL','LaLiga'].includes(key)||req.query.history!==undefined||
      typeof slot!=='string'||!/^\d{13}$/.test(slot)||day(Number(slot))!==date||
      Number(slot)<=now)return res.status(400).json({error:'Invalid quote start'})
  }
