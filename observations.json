@@ -139711,6 +139711,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "ef8f17956fc200eadbe327bc739de623d28ca0669a5367e4857d246e30da2408"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910159",
+    "t": 1797897600000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397601,
+    "received": 1797889397621,
+    "finished": 1797889397622,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "dc4565f37724cfc1c5b18d34fe3831442ebad2fc39ea4d4c5e7e68a83d262e5e"
    }
   ],
   "snapshots": [
@@ -139739,6 +139759,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "ef8f17956fc200eadbe327bc739de623d28ca0669a5367e4857d246e30da2408"
+   },
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "PHI -1.5",
+      "spread": 1.5,
+      "total": 213.5,
+      "home": 104,
+      "away": -124,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "dc4565f37724cfc1c5b18d34fe3831442ebad2fc39ea4d4c5e7e68a83d262e5e"
    }
   ],
   "first": {
@@ -139768,8 +139814,8 @@
    "receiptHash": "ef8f17956fc200eadbe327bc739de623d28ca0669a5367e4857d246e30da2408"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -139782,8 +139828,8 @@
      "line": "PHI -1.5",
      "spread": 1.5,
      "total": 213.5,
-     "home": 105,
-     "away": -125,
+     "home": 104,
+     "away": -124,
      "draw": null,
      "over": -105,
      "under": -115
@@ -139791,7 +139837,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "ef8f17956fc200eadbe327bc739de623d28ca0669a5367e4857d246e30da2408"
+   "receiptHash": "dc4565f37724cfc1c5b18d34fe3831442ebad2fc39ea4d4c5e7e68a83d262e5e"
   },
   "teamReports": [
    {
@@ -139809,6 +139855,78 @@
      "other": 0,
      "lastReport": 1797804480000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 3,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797875400000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797804480000
+    }
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NBA",
+    "id": "401910159",
+    "t": 1797897600000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889417361,
+    "input": "9fa2006e690ba96863ab5f466e2986e0066ba393245876a410aaae28b902775c",
+    "generated": 1797889416962,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       104,
+       -124
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "b29b2bb42bdb58b38e14de597c3941e3b06fbad4dbbdf6701d9d05c3ebc2ec54"
+   },
+   {
+    "k": "NBA",
+    "id": "401910159",
+    "t": 1797897600000,
+    "phase": "recheck",
+    "start": 1797889447362,
+    "end": 1797889447552,
+    "input": "2f7710f2078f93d0222a693b6b952c579e0556a519477a658616c580d1c242e9",
+    "generated": 1797889447423,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "b29b2bb42bdb58b38e14de597c3941e3b06fbad4dbbdf6701d9d05c3ebc2ec54",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       104,
+       -124
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "454b65296d0b9b58428041864d6c83bf0bd4a8640b8f6a0706d7fda340cd7e16"
    }
   ]
  },
@@ -139855,6 +139973,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "50f2c01ca9bcc9fa9b8f8960859bd49d7b7814efe2897f4d6df3c5b6245cc642"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910160",
+    "t": 1797897600000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397602,
+    "received": 1797889397623,
+    "finished": 1797889397623,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0d1d416e314929d6d39ef7fb25dc7eea6490ce6c3b23d2c2a5adce2d31fdf64f"
    }
   ],
   "snapshots": [
@@ -139883,6 +140021,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "50f2c01ca9bcc9fa9b8f8960859bd49d7b7814efe2897f4d6df3c5b6245cc642"
+   },
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "CLE -1.5",
+      "spread": -1.5,
+      "total": 218.5,
+      "home": -121,
+      "away": 102,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "0d1d416e314929d6d39ef7fb25dc7eea6490ce6c3b23d2c2a5adce2d31fdf64f"
    }
   ],
   "first": {
@@ -139912,8 +140076,8 @@
    "receiptHash": "50f2c01ca9bcc9fa9b8f8960859bd49d7b7814efe2897f4d6df3c5b6245cc642"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -139923,19 +140087,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "CLE -2.5",
-     "spread": -2.5,
-     "total": 219.5,
-     "home": -130,
-     "away": 110,
+     "line": "CLE -1.5",
+     "spread": -1.5,
+     "total": 218.5,
+     "home": -121,
+     "away": 102,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -115,
+     "under": -105
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "50f2c01ca9bcc9fa9b8f8960859bd49d7b7814efe2897f4d6df3c5b6245cc642"
+   "receiptHash": "0d1d416e314929d6d39ef7fb25dc7eea6490ce6c3b23d2c2a5adce2d31fdf64f"
   },
   "teamReports": [
    {
@@ -139953,6 +140117,78 @@
      "other": 0,
      "lastReport": 1797285900000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797807060000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797874500000
+    }
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NBA",
+    "id": "401910160",
+    "t": 1797897600000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889417361,
+    "input": "9fa2006e690ba96863ab5f466e2986e0066ba393245876a410aaae28b902775c",
+    "generated": 1797889416962,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -121,
+       102
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "aa1692412f4bb97ea332b90c7455454d91e73a5d9b25b64b044cf48290764fdc"
+   },
+   {
+    "k": "NBA",
+    "id": "401910160",
+    "t": 1797897600000,
+    "phase": "recheck",
+    "start": 1797889447362,
+    "end": 1797889447552,
+    "input": "2f7710f2078f93d0222a693b6b952c579e0556a519477a658616c580d1c242e9",
+    "generated": 1797889447423,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "aa1692412f4bb97ea332b90c7455454d91e73a5d9b25b64b044cf48290764fdc",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -121,
+       102
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "3fee8c4d09937cdcecf8150668131d0b8183d4a4afe99cff7a1b5c8074c33002"
    }
   ]
  },
@@ -139999,6 +140235,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "9dd38ba0531650d94c4509bdf6efcabab3242738bbc8d4a5f48afc364ba619f4"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910161",
+    "t": 1797897600000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397603,
+    "received": 1797889397626,
+    "finished": 1797889397626,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "5bf69ce4ae12e9b98a69528e625b0149fc441659bf30d2d94de80564f8803d1b"
    }
   ],
   "teamReports": [
@@ -140017,6 +140273,158 @@
      "other": 0,
      "lastReport": 1797796860000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797875460000
+    },
+    "home": {
+     "out": 6,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797870000000
+    }
+   }
+  ],
+  "snapshots": [
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "ORL -11.5",
+      "spread": -11.5,
+      "total": 216.5,
+      "home": -537,
+      "away": 406,
+      "draw": null,
+      "over": -113,
+      "under": -107
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "5bf69ce4ae12e9b98a69528e625b0149fc441659bf30d2d94de80564f8803d1b"
+   }
+  ],
+  "first": {
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "ORL -11.5",
+     "spread": -11.5,
+     "total": 216.5,
+     "home": -537,
+     "away": 406,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "5bf69ce4ae12e9b98a69528e625b0149fc441659bf30d2d94de80564f8803d1b"
+  },
+  "latest": {
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "ORL -11.5",
+     "spread": -11.5,
+     "total": 216.5,
+     "home": -537,
+     "away": 406,
+     "draw": null,
+     "over": -113,
+     "under": -107
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "5bf69ce4ae12e9b98a69528e625b0149fc441659bf30d2d94de80564f8803d1b"
+  },
+  "quoteChecks": [
+   {
+    "k": "NBA",
+    "id": "401910161",
+    "t": 1797897600000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889417361,
+    "input": "9fa2006e690ba96863ab5f466e2986e0066ba393245876a410aaae28b902775c",
+    "generated": 1797889416962,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -537,
+       406
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "5212e04f54a2e204cdaf856aea88a696920bc871befeee853998bd4119c75c9d"
+   },
+   {
+    "k": "NBA",
+    "id": "401910161",
+    "t": 1797897600000,
+    "phase": "recheck",
+    "start": 1797889447362,
+    "end": 1797889447552,
+    "input": "2f7710f2078f93d0222a693b6b952c579e0556a519477a658616c580d1c242e9",
+    "generated": 1797889447423,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "5212e04f54a2e204cdaf856aea88a696920bc871befeee853998bd4119c75c9d",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -537,
+       406
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "296d105be111e773c02578f3f7051f0981488d46bb313d3c4383e2e6c708d424"
    }
   ]
  },
@@ -140063,6 +140471,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "935f7ca5c97439267ddf647011bcb157f59157e6d0d35327d041c2fe185b9626"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910162",
+    "t": 1797899400000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397604,
+    "received": 1797889397625,
+    "finished": 1797889397625,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "42a534fa08dc78c8b0d285b7f72cc920ddccaf87c6a9973f21b89918ec22dbca"
    }
   ],
   "snapshots": [
@@ -140091,6 +140519,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "935f7ca5c97439267ddf647011bcb157f59157e6d0d35327d041c2fe185b9626"
+   },
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "POR -9.5",
+      "spread": 9.5,
+      "total": 221.5,
+      "home": 278,
+      "away": -348,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "42a534fa08dc78c8b0d285b7f72cc920ddccaf87c6a9973f21b89918ec22dbca"
    }
   ],
   "first": {
@@ -140120,8 +140574,8 @@
    "receiptHash": "935f7ca5c97439267ddf647011bcb157f59157e6d0d35327d041c2fe185b9626"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -140131,19 +140585,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "POR -6.5",
-     "spread": 6.5,
+     "line": "POR -9.5",
+     "spread": 9.5,
      "total": 221.5,
-     "home": 214,
-     "away": -261,
+     "home": 278,
+     "away": -348,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -106,
+     "under": -114
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "935f7ca5c97439267ddf647011bcb157f59157e6d0d35327d041c2fe185b9626"
+   "receiptHash": "42a534fa08dc78c8b0d285b7f72cc920ddccaf87c6a9973f21b89918ec22dbca"
   },
   "teamReports": [
    {
@@ -140160,6 +140614,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1795447320000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 3,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797816840000
+    },
+    "home": {
+     "out": 3,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797877920000
     }
    }
   ]
@@ -140207,6 +140677,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "30edbdd44717a7033cc164e3191cc94d1c6d6ed1feb2d2c8ad0cf93bb8426101"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910163",
+    "t": 1797899400000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397604,
+    "received": 1797889397627,
+    "finished": 1797889397627,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "7e7437b93533315c4eb49ead998a758fc8e71373adfc72d10be9b06d783ca2d6"
    }
   ],
   "snapshots": [
@@ -140235,6 +140725,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "30edbdd44717a7033cc164e3191cc94d1c6d6ed1feb2d2c8ad0cf93bb8426101"
+   },
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "MIA -7.5",
+      "spread": -7.5,
+      "total": 235.5,
+      "home": -281,
+      "away": 230,
+      "draw": null,
+      "over": -114,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "7e7437b93533315c4eb49ead998a758fc8e71373adfc72d10be9b06d783ca2d6"
    }
   ],
   "first": {
@@ -140264,8 +140780,8 @@
    "receiptHash": "30edbdd44717a7033cc164e3191cc94d1c6d6ed1feb2d2c8ad0cf93bb8426101"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -140277,17 +140793,17 @@
      "book": "DraftKings",
      "line": "MIA -7.5",
      "spread": -7.5,
-     "total": 234.5,
-     "home": -303,
-     "away": 246,
+     "total": 235.5,
+     "home": -281,
+     "away": 230,
      "draw": null,
-     "over": -112,
-     "under": -108
+     "over": -114,
+     "under": -106
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "30edbdd44717a7033cc164e3191cc94d1c6d6ed1feb2d2c8ad0cf93bb8426101"
+   "receiptHash": "7e7437b93533315c4eb49ead998a758fc8e71373adfc72d10be9b06d783ca2d6"
   },
   "teamReports": [
    {
@@ -140304,6 +140820,22 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797805080000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 2,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797805380000
+    },
+    "home": {
+     "out": 0,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797876240000
     }
    }
   ]
@@ -140351,6 +140883,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "5d2030eb99974600519358ee97e42b4b5005a69ddc4775ed410b9e37be124d71"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910164",
+    "t": 1797901200000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397622,
+    "received": 1797889397630,
+    "finished": 1797889397630,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "d3d46925b89f683f56059b1a7fac7b2a5484ed658466cdb8bb31d8fe6a7981cb"
    }
   ],
   "snapshots": [
@@ -140379,6 +140931,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "5d2030eb99974600519358ee97e42b4b5005a69ddc4775ed410b9e37be124d71"
+   },
+   {
+    "now": 1797889404913,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "MIN -8.5",
+      "spread": -8.5,
+      "total": 220.5,
+      "home": -338,
+      "away": 272,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "d3d46925b89f683f56059b1a7fac7b2a5484ed658466cdb8bb31d8fe6a7981cb"
    }
   ],
   "first": {
@@ -140408,8 +140986,8 @@
    "receiptHash": "5d2030eb99974600519358ee97e42b4b5005a69ddc4775ed410b9e37be124d71"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404913,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -140419,11 +140997,11 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "MIN -9.5",
-     "spread": -9.5,
-     "total": 221.5,
-     "home": -351,
-     "away": 280,
+     "line": "MIN -8.5",
+     "spread": -8.5,
+     "total": 220.5,
+     "home": -338,
+     "away": 272,
      "draw": null,
      "over": -110,
      "under": -110
@@ -140431,7 +141009,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "5d2030eb99974600519358ee97e42b4b5005a69ddc4775ed410b9e37be124d71"
+   "receiptHash": "d3d46925b89f683f56059b1a7fac7b2a5484ed658466cdb8bb31d8fe6a7981cb"
   },
   "teamReports": [
    {
@@ -140448,6 +141026,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797807660000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797881820000
+    },
+    "home": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797877800000
     }
    }
   ]
@@ -140495,6 +141089,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "a52b9b4321d2a929a28def9566b6ddd316b04d946713530b66f3ea1f875553f3"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910165",
+    "t": 1797901200000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397623,
+    "received": 1797889397631,
+    "finished": 1797889397631,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "27fcb049ad79cdd0d00666aae66858346473337d806f6160a7efc932551281ab"
    }
   ],
   "snapshots": [
@@ -140523,6 +141137,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "a52b9b4321d2a929a28def9566b6ddd316b04d946713530b66f3ea1f875553f3"
+   },
+   {
+    "now": 1797889404914,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "MEM -4.5",
+      "spread": 4.5,
+      "total": 228.5,
+      "home": 156,
+      "away": -186,
+      "draw": null,
+      "over": -113,
+      "under": -107
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "27fcb049ad79cdd0d00666aae66858346473337d806f6160a7efc932551281ab"
    }
   ],
   "first": {
@@ -140552,8 +141192,8 @@
    "receiptHash": "a52b9b4321d2a929a28def9566b6ddd316b04d946713530b66f3ea1f875553f3"
   },
   "latest": {
-   "now": 1797833147242,
-   "boardReceived": 1797833141057,
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
    "books": [
     {
      "winnerSource": {
@@ -140563,19 +141203,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "MEM -3.5",
-     "spread": 3.5,
-     "total": 227.5,
-     "home": 149,
-     "away": -177,
+     "line": "MEM -4.5",
+     "spread": 4.5,
+     "total": 228.5,
+     "home": 156,
+     "away": -186,
      "draw": null,
-     "over": -114,
-     "under": -106
+     "over": -113,
+     "under": -107
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "a52b9b4321d2a929a28def9566b6ddd316b04d946713530b66f3ea1f875553f3"
+   "receiptHash": "27fcb049ad79cdd0d00666aae66858346473337d806f6160a7efc932551281ab"
   },
   "teamReports": [
    {
@@ -140592,6 +141232,22 @@
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797805860000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 6,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797880680000
+    },
+    "home": {
+     "out": 2,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797877500000
     }
    }
   ]
@@ -140639,6 +141295,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "a2644d0339bbf8371c5bafbe9198e86eeb17e750113ce85a24730e454bafd6f2"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910166",
+    "t": 1797901200000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397625,
+    "received": 1797889397635,
+    "finished": 1797889397635,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8e53077cdbd1f49d6e6c572acd9725eedf6146fb45db90956aa63df045ef1ebb"
    }
   ],
   "teamReports": [
@@ -140657,8 +141333,104 @@
      "other": 0,
      "lastReport": 1797287220000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797881580000
+    },
+    "home": {
+     "out": 5,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797876120000
+    }
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797889404914,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "SA -11.5",
+      "spread": -11.5,
+      "total": 223.5,
+      "home": -520,
+      "away": 395,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "8e53077cdbd1f49d6e6c572acd9725eedf6146fb45db90956aa63df045ef1ebb"
+   }
+  ],
+  "first": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "SA -11.5",
+     "spread": -11.5,
+     "total": 223.5,
+     "home": -520,
+     "away": 395,
+     "draw": null,
+     "over": -107,
+     "under": -113
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "8e53077cdbd1f49d6e6c572acd9725eedf6146fb45db90956aa63df045ef1ebb"
+  },
+  "latest": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "SA -11.5",
+     "spread": -11.5,
+     "total": 223.5,
+     "home": -520,
+     "away": 395,
+     "draw": null,
+     "over": -107,
+     "under": -113
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "8e53077cdbd1f49d6e6c572acd9725eedf6146fb45db90956aa63df045ef1ebb"
+  }
  },
  "NBA-401910167": {
   "date": "20261221",
@@ -140703,6 +141475,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e82ff648a92f24dc49307cb8227f358919f627aa7dc6247a76ff207ed23b03b7"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910167",
+    "t": 1797908400000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397626,
+    "received": 1797889397635,
+    "finished": 1797889397636,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "1a63d4d5ae5a0b5b09faa33a1b4c177c722f2aad4a08a22b962752cbd76f6f04"
    }
   ],
   "teamReports": [
@@ -140721,8 +141513,104 @@
      "other": 0,
      "lastReport": 1797816000000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 4,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797887460000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797887580000
+    }
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797889404914,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "LAL -10.5",
+      "spread": -10.5,
+      "total": 230.5,
+      "home": -406,
+      "away": 319,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "1a63d4d5ae5a0b5b09faa33a1b4c177c722f2aad4a08a22b962752cbd76f6f04"
+   }
+  ],
+  "first": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "LAL -10.5",
+     "spread": -10.5,
+     "total": 230.5,
+     "home": -406,
+     "away": 319,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "1a63d4d5ae5a0b5b09faa33a1b4c177c722f2aad4a08a22b962752cbd76f6f04"
+  },
+  "latest": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "LAL -10.5",
+     "spread": -10.5,
+     "total": 230.5,
+     "home": -406,
+     "away": 319,
+     "draw": null,
+     "over": -112,
+     "under": -108
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "1a63d4d5ae5a0b5b09faa33a1b4c177c722f2aad4a08a22b962752cbd76f6f04"
+  }
  },
  "NBA-401910168": {
   "date": "20261221",
@@ -140767,6 +141655,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "329244acf3a21798360e9f1a87abd1c31d0299b3bd73079282a7f7c0a36d890e"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910168",
+    "t": 1797910200000,
+    "boardReceived": 1797889397684,
+    "generated": 1797889397388,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397627,
+    "received": 1797889397635,
+    "finished": 1797889397635,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "dd4908d0ceef925f8e2baacca667c27272f04d4065b7ca9cdaf0725beffde576"
    }
   ],
   "teamReports": [
@@ -140785,8 +141693,104 @@
      "other": 0,
      "lastReport": 1797827580000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416436,
+    "away": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797815400000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797885480000
+    }
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797889404914,
+    "boardReceived": 1797889397684,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "DEN -11.5",
+      "spread": 11.5,
+      "total": 232.5,
+      "home": 372,
+      "away": -484,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "dd4908d0ceef925f8e2baacca667c27272f04d4065b7ca9cdaf0725beffde576"
+   }
+  ],
+  "first": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "DEN -11.5",
+     "spread": 11.5,
+     "total": 232.5,
+     "home": 372,
+     "away": -484,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "dd4908d0ceef925f8e2baacca667c27272f04d4065b7ca9cdaf0725beffde576"
+  },
+  "latest": {
+   "now": 1797889404914,
+   "boardReceived": 1797889397684,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "DEN -11.5",
+     "spread": 11.5,
+     "total": 232.5,
+     "home": 372,
+     "away": -484,
+     "draw": null,
+     "over": -105,
+     "under": -115
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "dd4908d0ceef925f8e2baacca667c27272f04d4065b7ca9cdaf0725beffde576"
+  }
  },
  "NFL-401873139": {
   "date": "20261221",
@@ -140831,6 +141835,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "19e1d17490a085dffcec00a7b69e9c36e686b3459006fdda9118cc16acfd6c6c"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NFL",
+    "id": "401873139",
+    "t": 1797902100000,
+    "boardReceived": 1797889405576,
+    "generated": 1797889405445,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889405521,
+    "received": 1797889405533,
+    "finished": 1797889405533,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "fb743fae6e2758c21a95487d6f8338fc73c5f9a0bbe1ead06575542c582e3579"
    }
   ],
   "snapshots": [
@@ -140859,6 +141883,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "19e1d17490a085dffcec00a7b69e9c36e686b3459006fdda9118cc16acfd6c6c"
+   },
+   {
+    "now": 1797889409584,
+    "boardReceived": 1797889405576,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "KC -10.5",
+      "spread": -10.5,
+      "total": 36.5,
+      "home": -620,
+      "away": 457,
+      "draw": null,
+      "over": -113,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "fb743fae6e2758c21a95487d6f8338fc73c5f9a0bbe1ead06575542c582e3579"
    }
   ],
   "first": {
@@ -140888,8 +141938,8 @@
    "receiptHash": "19e1d17490a085dffcec00a7b69e9c36e686b3459006fdda9118cc16acfd6c6c"
   },
   "latest": {
-   "now": 1797833151545,
-   "boardReceived": 1797833149230,
+   "now": 1797889409584,
+   "boardReceived": 1797889405576,
    "books": [
     {
      "winnerSource": {
@@ -140901,17 +141951,17 @@
      "book": "DraftKings",
      "line": "KC -10.5",
      "spread": -10.5,
-     "total": 37.5,
+     "total": 36.5,
      "home": -620,
-     "away": 455,
+     "away": 457,
      "draw": null,
-     "over": -101,
-     "under": -119
+     "over": -113,
+     "under": -106
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "19e1d17490a085dffcec00a7b69e9c36e686b3459006fdda9118cc16acfd6c6c"
+   "receiptHash": "fb743fae6e2758c21a95487d6f8338fc73c5f9a0bbe1ead06575542c582e3579"
   },
   "teamReports": [
    {
@@ -140928,6 +141978,22 @@
      "uncertain": 4,
      "other": 19,
      "lastReport": 1797730560000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416505,
+    "away": {
+     "out": 5,
+     "uncertain": 2,
+     "other": 18,
+     "lastReport": 1797887100000
+    },
+    "home": {
+     "out": 1,
+     "uncertain": 5,
+     "other": 19,
+     "lastReport": 1797887160000
     }
    }
   ]
@@ -140977,6 +142043,21 @@
     "sourceTime": null,
     "hash": "b990368e66001365c7d73b705e3994dfa7740faf73adddd0c1a685f0d2e6543e"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     52,
+     79
+    ]
+   }
+  ],
+  "final": [
+   52,
+   79
   ]
  },
  "NCAAW-401925999": {
@@ -141024,6 +142105,21 @@
     "sourceTime": null,
     "hash": "ab642006cbb8935152af05befd2ee1c534314ac60cd2c80d31b4b3d439e516e5"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     90,
+     19
+    ]
+   }
+  ],
+  "final": [
+   90,
+   19
   ]
  },
  "NCAAW-401916217": {
@@ -141071,6 +142167,21 @@
     "sourceTime": null,
     "hash": "a082ba215200f0db56c2aed4a8ab68703b6fce9199d4b3a923516dfa21cf8082"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     88,
+     61
+    ]
+   }
+  ],
+  "final": [
+   88,
+   61
   ]
  },
  "NCAAW-401915898": {
@@ -141118,7 +142229,33 @@
     "sourceTime": null,
     "hash": "b989273fb97d82782126bcc39ed49dbf2cdd89ec08b077055faa1c81956ecb7c"
    }
-  ]
+  ],
+  "review": true,
+  "identityChanges": [
+   {
+    "k": "NCAAW",
+    "id": "401915898",
+    "phase": "settlement",
+    "received": 1797889411240,
+    "teams": "reversed",
+    "deltaMs": 0,
+    "sourceTime": null,
+    "forecastKeyChanged": null,
+    "previous": [
+     "2449",
+     "218",
+     1797868800000
+    ],
+    "current": [
+     "218",
+     "2449",
+     1797868800000
+    ],
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "hash": "f554876e5dfc263c16c90cae6c3b7a4b2cd1e367b0a8ff7cef0dad312ab338a2"
+   }
+  ],
+  "pending": "identity or time changed"
  },
  "NCAAW-401927092": {
   "date": "20261221",
@@ -141165,6 +142302,21 @@
     "sourceTime": null,
     "hash": "20a62e281089ecd8f4a4cfd33d5bb1b3549674d759396eb701c3f3a883361e20"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     69,
+     61
+    ]
+   }
+  ],
+  "final": [
+   69,
+   61
   ]
  },
  "NCAAW-401919443": {
@@ -141212,6 +142364,21 @@
     "sourceTime": null,
     "hash": "a4bf6bcb085a73b8c2ed42ab09882b5fb5e31cc2fc22bcacd0617e325140705b"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     40,
+     47
+    ]
+   }
+  ],
+  "final": [
+   40,
+   47
   ]
  },
  "NCAAW-401927074": {
@@ -141259,6 +142426,21 @@
     "sourceTime": null,
     "hash": "fd0399d981c61441af3cd6c74e21c99d74f99ea6a0f6d0b587223de67a5feab8"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     44,
+     81
+    ]
+   }
+  ],
+  "final": [
+   44,
+   81
   ]
  },
  "NCAAW-401911516": {
@@ -141306,6 +142488,21 @@
     "sourceTime": null,
     "hash": "8ff3bc5e51a473f9410e19daf2842d235c8fddbfb82562299ce6fc3a871f654c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     46,
+     89
+    ]
+   }
+  ],
+  "final": [
+   46,
+   89
   ]
  },
  "NCAAW-401929158": {
@@ -141353,6 +142550,21 @@
     "sourceTime": null,
     "hash": "77fba74a289cd18c9fc78c24fb26d4a6f3329513b5dac613877815ac93204976"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     37,
+     86
+    ]
+   }
+  ],
+  "final": [
+   37,
+   86
   ]
  },
  "NCAAW-401916043": {
@@ -141400,6 +142612,21 @@
     "sourceTime": null,
     "hash": "5820529d85475db85a6d3799872de89fab5b1e87cf03a35276dbb319a5449732"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     66
+    ]
+   }
+  ],
+  "final": [
+   57,
+   66
   ]
  },
  "NCAAW-401918838": {
@@ -141447,6 +142674,21 @@
     "sourceTime": null,
     "hash": "2f7ed87ded7820b16a4ed957df3547f41a960fd4c8c1902a5fda7432bf6282db"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     51,
+     117
+    ]
+   }
+  ],
+  "final": [
+   51,
+   117
   ]
  },
  "NCAAW-401927924": {
@@ -141494,6 +142736,21 @@
     "sourceTime": null,
     "hash": "e704979a24b7cfef6d611a4547b4028fb25c9cb48993435219fec652763ed30a"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     42,
+     63
+    ]
+   }
+  ],
+  "final": [
+   42,
+   63
   ]
  },
  "NCAAW-401918549": {
@@ -141541,6 +142798,21 @@
     "sourceTime": null,
     "hash": "de98bc61fce3b65268ef7b3d0764a8b92dcf2920d30c3fa3f5a34d4e2ce27518"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     79
+    ]
+   }
+  ],
+  "final": [
+   62,
+   79
   ]
  },
  "NCAAW-401915790": {
@@ -141588,6 +142860,21 @@
     "sourceTime": null,
     "hash": "e135d8879bc3d3fca3699fbdacf3ffe561370ab03ea5b3cdab3d51444c77e68c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     58,
+     63
+    ]
+   }
+  ],
+  "final": [
+   58,
+   63
   ]
  },
  "NCAAW-401915603": {
@@ -141635,6 +142922,21 @@
     "sourceTime": null,
     "hash": "f99faa89397f56de7e2bc3666b1921c793d4f8ba6e202c7e3afe3502680aecd9"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     49
+    ]
+   }
+  ],
+  "final": [
+   62,
+   49
   ]
  },
  "NCAAW-401913722": {
@@ -141682,6 +142984,21 @@
     "sourceTime": null,
     "hash": "20e20e7e609461ce265eb238e930c36a926d6373073e8461d97da57bb51d8c3d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     60,
+     75
+    ]
+   }
+  ],
+  "final": [
+   60,
+   75
   ]
  },
  "NCAAW-401913674": {
@@ -141729,6 +143046,21 @@
     "sourceTime": null,
     "hash": "08c5e3d150f6bd6e62eaa16dffb4f7b7696c752a7f257b336da141d2dc2d0e0c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     54,
+     74
+    ]
+   }
+  ],
+  "final": [
+   54,
+   74
   ]
  },
  "NCAAW-401911775": {
@@ -141776,6 +143108,21 @@
     "sourceTime": null,
     "hash": "f7af2751e258cd1e0491ffa6823c811c6eb3ac0484f68d729baa349c52ef5bb5"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     55,
+     63
+    ]
+   }
+  ],
+  "final": [
+   55,
+   63
   ]
  },
  "NCAAW-401909680": {
@@ -141823,6 +143170,21 @@
     "sourceTime": null,
     "hash": "3cba67a806b56ca89a8707e2a98bae1f64031a9ddde49bbdc9024d3b539553cd"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     74
+    ]
+   }
+  ],
+  "final": [
+   59,
+   74
   ]
  },
  "NCAAW-401929335": {
@@ -141870,7 +143232,33 @@
     "sourceTime": null,
     "hash": "c2e70ab989940be44c0dd8791082ce77f14f1b04de0d962257c4c94afecd57f0"
    }
-  ]
+  ],
+  "review": true,
+  "identityChanges": [
+   {
+    "k": "NCAAW",
+    "id": "401929335",
+    "phase": "settlement",
+    "received": 1797889411240,
+    "teams": "reversed",
+    "deltaMs": 0,
+    "sourceTime": null,
+    "forecastKeyChanged": null,
+    "previous": [
+     "145",
+     "2571",
+     1797876900000
+    ],
+    "current": [
+     "2571",
+     "145",
+     1797876900000
+    ],
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "hash": "a5235a57e4a5a937ee428fea8b3ae513dcd98609697c83febc2cc4b1c948fc3f"
+   }
+  ],
+  "pending": "identity or time changed"
  },
  "NCAAW-401913809": {
   "date": "20261221",
@@ -141917,6 +143305,21 @@
     "sourceTime": null,
     "hash": "154219eb7879b6c500f6e22dfb589815659bab3d9fde95c4f152e79632bcadce"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     64,
+     72
+    ]
+   }
+  ],
+  "final": [
+   64,
+   72
   ]
  },
  "NCAAW-401918653": {
@@ -141964,6 +143367,21 @@
     "sourceTime": null,
     "hash": "432b6149465f29752912be7b9c1a613e298f3995d6de4a9cbcee6930d4ed8ceb"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     49,
+     96
+    ]
+   }
+  ],
+  "final": [
+   49,
+   96
   ]
  },
  "NCAAW-401919539": {
@@ -142011,6 +143429,21 @@
     "sourceTime": null,
     "hash": "e3a6823c3a1f1bf5b15b1b1a4dea8e19eed565c4f288ab2dfb6780af1aa55e13"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     55,
+     46
+    ]
+   }
+  ],
+  "final": [
+   55,
+   46
   ]
  },
  "NCAAW-401918591": {
@@ -142058,6 +143491,21 @@
     "sourceTime": null,
     "hash": "3722e1b7a047b4d904d89f4114d2df33574da5ba8355f14f1c285fa1eddd6cb5"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     65
+    ]
+   }
+  ],
+  "final": [
+   59,
+   65
   ]
  },
  "NCAAW-401918525": {
@@ -142105,6 +143553,21 @@
     "sourceTime": null,
     "hash": "4bd68b9579e1304255aaece8cdb1e826aa2f59c6605a12e56bdae157dd19ef82"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     52,
+     68
+    ]
+   }
+  ],
+  "final": [
+   52,
+   68
   ]
  },
  "NCAAW-401917766": {
@@ -142152,6 +143615,21 @@
     "sourceTime": null,
     "hash": "c9eb76361273ce926c9ba3495e432c1dca07732d83a5813283006c4a63bc2fc4"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     96,
+     83
+    ]
+   }
+  ],
+  "final": [
+   96,
+   83
   ]
  },
  "NCAAW-401912986": {
@@ -142199,6 +143677,21 @@
     "sourceTime": null,
     "hash": "2d555d515269d89eb6edec39f977e3939543c183b7f4d355c3fd66e6d9de49f5"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     28,
+     54
+    ]
+   }
+  ],
+  "final": [
+   28,
+   54
   ]
  },
  "NCAAW-401912963": {
@@ -142246,6 +143739,21 @@
     "sourceTime": null,
     "hash": "cd38157fd4c71df46f22834ff0ee929e34172bf8adab80577c0843a337c2a29d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889411240,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     55,
+     127
+    ]
+   }
+  ],
+  "final": [
+   55,
+   127
   ]
  },
  "NCAAW-401922863": {
@@ -142293,7 +143801,8 @@
     "sourceTime": null,
     "hash": "d2ca076a174dd749ea0ae1510989ae29a38e4fcadf8673024f17e278d9dcf28b"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401927016": {
   "date": "20261221",
@@ -142340,7 +143849,8 @@
     "sourceTime": null,
     "hash": "10bd5f83502036a4b58657f7b9a1d3ee4763453939c1ccbf7acbb97f80733273"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401913002": {
   "date": "20261221",
@@ -142387,7 +143897,8 @@
     "sourceTime": null,
     "hash": "21a21544a829f52f94f730ea9b57afd4194a10fb53864be66bbf2416617813dc"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401915900": {
   "date": "20261221",
@@ -142434,7 +143945,8 @@
     "sourceTime": null,
     "hash": "e26c600aaef50055628b770bfb7bf9dad6f70c34efb4cb3dfc81146a2f976fa4"
    }
-  ]
+  ],
+  "pending": "STATUS_HALFTIME"
  },
  "NCAAW-401923741": {
   "date": "20261221",
@@ -142481,7 +143993,8 @@
     "sourceTime": null,
     "hash": "07a133329b84278128b140d7edb2e99d3fb5e1d5ead54d938d401923d9d0bd5e"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401917768": {
   "date": "20261221",
@@ -142528,7 +144041,8 @@
     "sourceTime": null,
     "hash": "07a02ea41ba4b6ab3550ddda3ce5c091eed3202ebf7840a2d8f7782a8a8faa51"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401917767": {
   "date": "20261221",
@@ -142575,7 +144089,8 @@
     "sourceTime": null,
     "hash": "1912d5770c37f22236cae570cf20fde196b35e2ed5ec38e8c5a334e75d990088"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401916200": {
   "date": "20261221",
@@ -142622,7 +144137,8 @@
     "sourceTime": null,
     "hash": "833165f5afe32246afbe98b76ef1f36767d84b30352fec9ed0a54b62d4c2a8d6"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401906100": {
   "date": "20261221",
@@ -142669,7 +144185,8 @@
     "sourceTime": null,
     "hash": "856a8f02d2eca99fc67b0d2e4d955681cecfe6f8a1141950159c9871be167148"
    }
-  ]
+  ],
+  "pending": "STATUS_HALFTIME"
  },
  "NCAAW-401927842": {
   "date": "20261221",
@@ -142715,6 +144232,64 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8a41fe0aa95f9f9c6840b694fe49354db2bfc02bc331ac328a93a05a00c56036"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401927842",
+    "t": 1797890400000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397965,
+    "received": 1797889397979,
+    "finished": 1797889397979,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "20abccb4dbd0ba241545628b883c3ee2a5576a0fcbe0a203e387cf3b4cea5ac1"
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NCAAW",
+    "id": "401927842",
+    "t": 1797890400000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416746,
+    "input": "cdf59268c7d21452c06a8f7ee5ef3d3f2cef75a7a6bcab26c2fab7b4ed9656db",
+    "generated": 1797889416629,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "status": "feed-empty",
+    "books": [],
+    "hash": "d0242f68edb3770df1f9ec16e7a143d1852bc066889db88ab714c39fef0d7f0a"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401927842",
+    "t": 1797890400000,
+    "phase": "recheck",
+    "start": 1797889446761,
+    "end": 1797889447268,
+    "input": "4bbb1843122ced94056c0f601491f72cbbaea843fbef6e75426f0a923a066ecb",
+    "generated": 1797889447055,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "d0242f68edb3770df1f9ec16e7a143d1852bc066889db88ab714c39fef0d7f0a",
+    "status": "feed-empty",
+    "books": [],
+    "hash": "5c0a6aab5a1efa468847df7c75e53f356df1c9b408d64964cfd5c132ed97b080"
    }
   ]
  },
@@ -142762,6 +144337,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "9e58b7df0cfac0899860f23347f89d4bc88a4d90ba4b5b0221e5846eed12f8b0"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401917765",
+    "t": 1797890400000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397966,
+    "received": 1797889397980,
+    "finished": 1797889397980,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0af75709fb6774942153f009bbafb6e929bf61b02127c307d8b628255f3f0b0d"
    }
   ],
   "recovery": [
@@ -142778,6 +144373,44 @@
     "status": "empty",
     "pairs": [],
     "hash": "cf8e7b5c08df64c9cf3774e38e656d83485d05136f37206344557134bad4185b"
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NCAAW",
+    "id": "401917765",
+    "t": 1797890400000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416746,
+    "input": "cdf59268c7d21452c06a8f7ee5ef3d3f2cef75a7a6bcab26c2fab7b4ed9656db",
+    "generated": 1797889416629,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "status": "feed-empty",
+    "books": [],
+    "hash": "2a1485e70c7ea88045a2f18b61cd99ca561755f8dfcdd45a51dde6a9d6b301dd"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401917765",
+    "t": 1797890400000,
+    "phase": "recheck",
+    "start": 1797889446761,
+    "end": 1797889447268,
+    "input": "4bbb1843122ced94056c0f601491f72cbbaea843fbef6e75426f0a923a066ecb",
+    "generated": 1797889447055,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "2a1485e70c7ea88045a2f18b61cd99ca561755f8dfcdd45a51dde6a9d6b301dd",
+    "status": "feed-empty",
+    "books": [],
+    "hash": "10c588f784ea67b1ceea3bec4e21241a81ef86506d0fec041320d0c3eccd9b28"
    }
   ]
  },
@@ -142825,6 +144458,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "5bfca1c0cd4784911f2b2aacfa451781cd6fb92ff86d154138a1b321549a1486"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401911667",
+    "t": 1797894000000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397966,
+    "received": 1797889397981,
+    "finished": 1797889397981,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "ca496d1934d03408518a47a480f93b9268ea6ec3c58fa40f1543b1a2e747361d"
    }
   ],
   "recovery": [
@@ -142888,6 +144541,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "0df0ec0afacb2a619e33c56289fb3eadfbf791490ac0c605aeff780fcea93957"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401918516",
+    "t": 1797895800000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397967,
+    "received": 1797889397980,
+    "finished": 1797889397980,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "ed47886f5950d5035320498878f36b6033a4135d88f5b5e688d1735a75533796"
    }
   ],
   "recovery": [
@@ -142951,6 +144624,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "740cf2416ad5e730376f561f708281a2f65658c9f94054132c922831e2e5eaa8"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401913872",
+    "t": 1797895800000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397967,
+    "received": 1797889397981,
+    "finished": 1797889397981,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "c1955ff9d88e45cb0caa075ff1e9e27a7c42449f084d3b715d88db2133757814"
    }
   ],
   "recovery": [
@@ -143014,6 +144707,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "ba063b5f6e2cf57546e95147fae1602507804bea8b74a3a86cbf88c244b7d8ff"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401929106",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397979,
+    "received": 1797889397989,
+    "finished": 1797889397989,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "b5e2dff0798334294f88782c4649d0e7f3897fce42547de12e1817688b9ef094"
    }
   ],
   "recovery": [
@@ -143077,6 +144790,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8c425728684c3caaaf25bb9d4e51c4053908fbd0f79f1e6cf8a7ac2ddbf24d60"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401921445",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397980,
+    "received": 1797889397989,
+    "finished": 1797889397989,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "892899c7c5ca575d05e472e910658a5ea80cc60109cf5498cc0d4c96a5e4abeb"
    }
   ],
   "recovery": [
@@ -143140,6 +144873,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1002b70a2e8f0b1d4a569f553e9f2ad4090e64f6547e5e431e1edc47ea1d410e"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401919933",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397980,
+    "received": 1797889397988,
+    "finished": 1797889397988,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "1a06a9a076cd1956441d157fd722c83854388e46b01690b21aea91e6d703433d"
    }
   ],
   "recovery": [
@@ -143203,6 +144956,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "4f081927c5547da03bafcc45580b6e46c7767d5db9e8eebac0f7a7c9420436ec"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401915675",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397981,
+    "received": 1797889397990,
+    "finished": 1797889397990,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0a234eee6d2a2e90564de65d43a18b59b55919e586d72f5ecf0e256af3d5e22a"
    }
   ],
   "recovery": [
@@ -143266,6 +145039,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d77c6d76410be158c67de0a933c79a2649cb4859e239d4c7ca12c06f1b7e632e"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401915647",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397981,
+    "received": 1797889397990,
+    "finished": 1797889397990,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "3323e8d7682bf848038e21ad085354b4154630647a461ae72d5723ac682a1fdb"
    }
   ],
   "recovery": [
@@ -143329,6 +145122,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "61a4b9ec5304f58252b6c67c452051a620561742deb22d5f6e3a7011428ccff7"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401913909",
+    "t": 1797897600000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397988,
+    "received": 1797889397999,
+    "finished": 1797889397999,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "65899f645d055ba8a4f05af1e80b1962a05de1340bc7bfb13aa919cea32e7ceb"
    }
   ],
   "recovery": [
@@ -143392,6 +145205,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "183b5495bee843098e2b0a89a849894c3d72ac663baf0398377f850599682951"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401928007",
+    "t": 1797899400000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397989,
+    "received": 1797889397999,
+    "finished": 1797889397999,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f6ad3e40e9ac3a7d605efb9530aa9f2d7dc44c78f556487c26d09aa8c2d5caf4"
    }
   ],
   "recovery": [
@@ -143455,6 +145288,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "92b22c0a1ecb80ac1c9d9d1c28cd99cb1fb1eba071afe70990901135c2f69838"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401920094",
+    "t": 1797899400000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397989,
+    "received": 1797889397999,
+    "finished": 1797889397999,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "7980d8f39c4a318364d5b5fe7e9e385f4071b06510645d9e47c3f7049c2646e7"
    }
   ],
   "recovery": [
@@ -143518,6 +145371,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "748458ef4be0d0e82cca8ebbc6f5d7a0aba2d4370d012dcb809ec6ef83bf0836"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401922862",
+    "t": 1797901200000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397990,
+    "received": 1797889397999,
+    "finished": 1797889397999,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "51b68e76a3af863f3b4c95c98ab22e9a6fadaa45550ff18d5b72953e2c17952b"
    }
   ],
   "recovery": [
@@ -143535,7 +145408,87 @@
     "pairs": [],
     "hash": "2a77cf10404f4f68437c00cd0568bc1f46a6cc56129eda04057a4fb66313d5a3"
    }
-  ]
+  ],
+  "snapshots": [
+   {
+    "now": 1797889411203,
+    "boardReceived": 1797889398064,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "BAY -16.5",
+      "spread": 16.5,
+      "total": 153.5,
+      "home": 850,
+      "away": -1450,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "51b68e76a3af863f3b4c95c98ab22e9a6fadaa45550ff18d5b72953e2c17952b"
+   }
+  ],
+  "first": {
+   "now": 1797889411203,
+   "boardReceived": 1797889398064,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "BAY -16.5",
+     "spread": 16.5,
+     "total": 153.5,
+     "home": 850,
+     "away": -1450,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "51b68e76a3af863f3b4c95c98ab22e9a6fadaa45550ff18d5b72953e2c17952b"
+  },
+  "latest": {
+   "now": 1797889411203,
+   "boardReceived": 1797889398064,
+   "books": [
+    {
+     "winnerSource": {
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
+      "draw": null
+     },
+     "book": "DraftKings",
+     "line": "BAY -16.5",
+     "spread": 16.5,
+     "total": 153.5,
+     "home": 850,
+     "away": -1450,
+     "draw": null,
+     "over": -108,
+     "under": -112
+    }
+   ],
+   "sourceTimeVerified": false,
+   "quotePolicy": "exclude-close-v1.1",
+   "receiptHash": "51b68e76a3af863f3b4c95c98ab22e9a6fadaa45550ff18d5b72953e2c17952b"
+  }
  },
  "NCAAW-401927468": {
   "date": "20261221",
@@ -143581,6 +145534,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e474c3aae67acfbf1b3aa712660368ea98b85a875de4dd4645d2de8a4b54085f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401927468",
+    "t": 1797901200000,
+    "boardReceived": 1797889398064,
+    "generated": 1797889397786,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397990,
+    "received": 1797889397999,
+    "finished": 1797889397999,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "f1056064a4a818a055a114a7cd477449bda8ce2536aeccae1954a6cb17f90d5e"
    }
   ],
   "recovery": [
@@ -143725,7 +145698,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "05aca6ddd75e2b65f31f4b1be50ead308f422b37e32a9cc2ff8b896aa109b202"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410546,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     45,
+     10
+    ]
+   }
+  ],
+  "final": [
+   45,
+   10
+  ]
  },
  "NCAAF-401874408": {
   "date": "20261221",
@@ -143852,7 +145840,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "7137701e4acd95af21c9a5c524579fe5a8335ae248af66021efe804a4e99f11f"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NHL-401892978": {
   "date": "20261221",
@@ -143996,6 +145985,21 @@
      "lastReport": 1797693420000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889415939,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     3,
+     0
+    ]
+   }
+  ],
+  "final": [
+   3,
+   0
   ]
  },
  "NHL-401892979": {
@@ -144041,6 +146045,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "a8425c68393d9fdbabfd7da77ada6c527cb1531f08a9d6ca5d7cd3bfc41da101"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NHL",
+    "id": "401892979",
+    "t": 1797897600000,
+    "boardReceived": 1797889410915,
+    "generated": 1797889410752,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889410855,
+    "received": 1797889410870,
+    "finished": 1797889410870,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "6141bef74263561c805cc8bf6bfa0daf80804170f263861047dc467753a01d4a"
    }
   ],
   "snapshots": [
@@ -144069,6 +146093,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "a8425c68393d9fdbabfd7da77ada6c527cb1531f08a9d6ca5d7cd3bfc41da101"
+   },
+   {
+    "now": 1797889415850,
+    "boardReceived": 1797889410915,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "FLA -218",
+      "spread": -1.5,
+      "total": 6.5,
+      "home": -218,
+      "away": 180,
+      "draw": null,
+      "over": -118,
+      "under": -102
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "6141bef74263561c805cc8bf6bfa0daf80804170f263861047dc467753a01d4a"
    }
   ],
   "first": {
@@ -144098,8 +146148,8 @@
    "receiptHash": "a8425c68393d9fdbabfd7da77ada6c527cb1531f08a9d6ca5d7cd3bfc41da101"
   },
   "latest": {
-   "now": 1797833157519,
-   "boardReceived": 1797833153655,
+   "now": 1797889415850,
+   "boardReceived": 1797889410915,
    "books": [
     {
      "winnerSource": {
@@ -144109,19 +146159,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "FLA -205",
+     "line": "FLA -218",
      "spread": -1.5,
      "total": 6.5,
-     "home": -205,
-     "away": 170,
+     "home": -218,
+     "away": 180,
      "draw": null,
-     "over": 100,
-     "under": -120
+     "over": -118,
+     "under": -102
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "a8425c68393d9fdbabfd7da77ada6c527cb1531f08a9d6ca5d7cd3bfc41da101"
+   "receiptHash": "6141bef74263561c805cc8bf6bfa0daf80804170f263861047dc467753a01d4a"
   },
   "teamReports": [
    {
@@ -144139,6 +146189,73 @@
      "other": 0,
      "lastReport": 1795105200000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416444,
+    "away": {
+     "out": 1,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1796666700000
+    },
+    "home": null
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NHL",
+    "id": "401892979",
+    "t": 1797897600000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416751,
+    "input": "9b1b31968f5b1cb2d9a26aa2bd34dedb4dc7ddfd4dc54d2295caab99c62d3ce7",
+    "generated": 1797889416578,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -218,
+       180
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "161a1a1125a3ad84c942a1142a4ef3ddf9fdcc2f329f31b6972e5b1145fa6972"
+   },
+   {
+    "k": "NHL",
+    "id": "401892979",
+    "t": 1797897600000,
+    "phase": "recheck",
+    "start": 1797889446762,
+    "end": 1797889447166,
+    "input": "b54206708b01bd94e5927b01260ec6a000847e393d0194be70cfaffb8747ab66",
+    "generated": 1797889446956,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "161a1a1125a3ad84c942a1142a4ef3ddf9fdcc2f329f31b6972e5b1145fa6972",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -218,
+       180
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "9f97944861bf1c6052c45db2b64e4920a6867cef506d9370185ea7d917230506"
    }
   ]
  },
@@ -144185,6 +146302,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "7616943fc5816f439bd555ad95abe0aa76d8c6438de85daddd539d422f93ac3f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NHL",
+    "id": "401892980",
+    "t": 1797897600000,
+    "boardReceived": 1797889410915,
+    "generated": 1797889410752,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889410857,
+    "received": 1797889410870,
+    "finished": 1797889410870,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "ac3dea8a21b6df2d8a9a2a944478697f422341523101a132944ef1f05e073abf"
    }
   ],
   "snapshots": [
@@ -144213,6 +146350,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "7616943fc5816f439bd555ad95abe0aa76d8c6438de85daddd539d422f93ac3f"
+   },
+   {
+    "now": 1797889415850,
+    "boardReceived": 1797889410915,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "CBJ -112",
+      "spread": 1.5,
+      "total": 5.5,
+      "home": -108,
+      "away": -112,
+      "draw": null,
+      "over": -130,
+      "under": 110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "ac3dea8a21b6df2d8a9a2a944478697f422341523101a132944ef1f05e073abf"
    }
   ],
   "first": {
@@ -144242,8 +146405,8 @@
    "receiptHash": "7616943fc5816f439bd555ad95abe0aa76d8c6438de85daddd539d422f93ac3f"
   },
   "latest": {
-   "now": 1797833157519,
-   "boardReceived": 1797833153655,
+   "now": 1797889415850,
+   "boardReceived": 1797889410915,
    "books": [
     {
      "winnerSource": {
@@ -144253,11 +146416,11 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "CBJ -115",
+     "line": "CBJ -112",
      "spread": 1.5,
      "total": 5.5,
-     "home": -105,
-     "away": -115,
+     "home": -108,
+     "away": -112,
      "draw": null,
      "over": -130,
      "under": 110
@@ -144265,7 +146428,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "7616943fc5816f439bd555ad95abe0aa76d8c6438de85daddd539d422f93ac3f"
+   "receiptHash": "ac3dea8a21b6df2d8a9a2a944478697f422341523101a132944ef1f05e073abf"
   },
   "teamReports": [
    {
@@ -144278,6 +146441,73 @@
      "other": 0,
      "lastReport": 1797783120000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416444,
+    "away": null,
+    "home": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797783120000
+    }
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NHL",
+    "id": "401892980",
+    "t": 1797897600000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416751,
+    "input": "9b1b31968f5b1cb2d9a26aa2bd34dedb4dc7ddfd4dc54d2295caab99c62d3ce7",
+    "generated": 1797889416578,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -108,
+       -112
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "07c3958d67aea9e1bce6630000f02acee541463bc2caca92a03904873b6e9c74"
+   },
+   {
+    "k": "NHL",
+    "id": "401892980",
+    "t": 1797897600000,
+    "phase": "recheck",
+    "start": 1797889446762,
+    "end": 1797889447166,
+    "input": "b54206708b01bd94e5927b01260ec6a000847e393d0194be70cfaffb8747ab66",
+    "generated": 1797889446956,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "07c3958d67aea9e1bce6630000f02acee541463bc2caca92a03904873b6e9c74",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -108,
+       -112
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "7618d5b6ff27f89fa2f54142c5524a3a2985c2f6f8677a39117bd4629700e72b"
    }
   ]
  },
@@ -144324,6 +146554,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "9397e13ceeeb0ddd25bf12f0aa4741b945a8fa19d7c83e60fcb5da705b5d8de8"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NHL",
+    "id": "401892981",
+    "t": 1797904800000,
+    "boardReceived": 1797889410915,
+    "generated": 1797889410752,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889410857,
+    "received": 1797889410870,
+    "finished": 1797889410870,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "22a2160e8c3492f08551c24a872dda544f54c095f33b83c1fb5cfeba97b6a2b8"
    }
   ],
   "snapshots": [
@@ -144352,6 +146602,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "9397e13ceeeb0ddd25bf12f0aa4741b945a8fa19d7c83e60fcb5da705b5d8de8"
+   },
+   {
+    "now": 1797889415850,
+    "boardReceived": 1797889410915,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UTAH -290",
+      "spread": 1.5,
+      "total": 6.5,
+      "home": 235,
+      "away": -290,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "22a2160e8c3492f08551c24a872dda544f54c095f33b83c1fb5cfeba97b6a2b8"
    }
   ],
   "first": {
@@ -144381,8 +146657,8 @@
    "receiptHash": "9397e13ceeeb0ddd25bf12f0aa4741b945a8fa19d7c83e60fcb5da705b5d8de8"
   },
   "latest": {
-   "now": 1797833157519,
-   "boardReceived": 1797833153655,
+   "now": 1797889415850,
+   "boardReceived": 1797889410915,
    "books": [
     {
      "winnerSource": {
@@ -144392,11 +146668,11 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "UTAH -278",
+     "line": "UTAH -290",
      "spread": 1.5,
      "total": 6.5,
-     "home": 225,
-     "away": -278,
+     "home": 235,
+     "away": -290,
      "draw": null,
      "over": -105,
      "under": -115
@@ -144404,7 +146680,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "9397e13ceeeb0ddd25bf12f0aa4741b945a8fa19d7c83e60fcb5da705b5d8de8"
+   "receiptHash": "22a2160e8c3492f08551c24a872dda544f54c095f33b83c1fb5cfeba97b6a2b8"
   },
   "teamReports": [
    {
@@ -144418,6 +146694,22 @@
     },
     "home": {
      "out": 6,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797771060000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416444,
+    "away": {
+     "out": 2,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797771060000
+    },
+    "home": {
+     "out": 5,
      "uncertain": 1,
      "other": 0,
      "lastReport": 1797771060000
@@ -144468,6 +146760,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "7ab36b0dac7677b45ff04e94ba5d2767031438017db1afc31750c06bdff357e8"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NHL",
+    "id": "401892982",
+    "t": 1797908400000,
+    "boardReceived": 1797889410915,
+    "generated": 1797889410752,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889410857,
+    "received": 1797889410870,
+    "finished": 1797889410870,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a4093c0d10c5df6a524e8d83ea03f0e8bd311bb6e244ed89eccf03bea76cde1b"
    }
   ],
   "snapshots": [
@@ -144496,6 +146808,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "7ab36b0dac7677b45ff04e94ba5d2767031438017db1afc31750c06bdff357e8"
+   },
+   {
+    "now": 1797889415850,
+    "boardReceived": 1797889410915,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "CAR -162",
+      "spread": 1.5,
+      "total": 6.5,
+      "home": 136,
+      "away": -162,
+      "draw": null,
+      "over": 102,
+      "under": -122
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "a4093c0d10c5df6a524e8d83ea03f0e8bd311bb6e244ed89eccf03bea76cde1b"
    }
   ],
   "first": {
@@ -144525,8 +146863,8 @@
    "receiptHash": "7ab36b0dac7677b45ff04e94ba5d2767031438017db1afc31750c06bdff357e8"
   },
   "latest": {
-   "now": 1797833157519,
-   "boardReceived": 1797833153655,
+   "now": 1797889415850,
+   "boardReceived": 1797889410915,
    "books": [
     {
      "winnerSource": {
@@ -144542,13 +146880,13 @@
      "home": 136,
      "away": -162,
      "draw": null,
-     "over": -102,
-     "under": -118
+     "over": 102,
+     "under": -122
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "7ab36b0dac7677b45ff04e94ba5d2767031438017db1afc31750c06bdff357e8"
+   "receiptHash": "a4093c0d10c5df6a524e8d83ea03f0e8bd311bb6e244ed89eccf03bea76cde1b"
   },
   "teamReports": [
    {
@@ -144560,6 +146898,17 @@
      "uncertain": 0,
      "other": 0,
      "lastReport": 1797361560000
+    }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797889416444,
+    "away": null,
+    "home": {
+     "out": 2,
+     "uncertain": 0,
+     "other": 0,
+     "lastReport": 1797888420000
     }
    }
   ]
@@ -144688,7 +147037,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "644e29b9f00607d2064e6a502c8d53254ff59458a915e9ea5febb3014e65016d"
-  }
+  },
+  "pending": "STATUS_SECOND_HALF"
  },
  "NCAAM-401911060": {
   "date": "20261221",
@@ -144735,6 +147085,21 @@
     "sourceTime": null,
     "hash": "84681611eb9be04ae3223fe7be2d874552160d23606abf518066015b1063af69"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     51,
+     105
+    ]
+   }
+  ],
+  "final": [
+   51,
+   105
   ]
  },
  "NCAAM-401926185": {
@@ -144782,6 +147147,21 @@
     "sourceTime": null,
     "hash": "78bedaee042cf21e5713c627abdee57ec03c308787577472270737a1f06128fe"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     61,
+     97
+    ]
+   }
+  ],
+  "final": [
+   61,
+   97
   ]
  },
  "NCAAM-401925715": {
@@ -144829,6 +147209,21 @@
     "sourceTime": null,
     "hash": "36cf717146b9ee62cf519b31af82f4d39dd28b69ffd0917b5b78308042a9d62e"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     58,
+     105
+    ]
+   }
+  ],
+  "final": [
+   58,
+   105
   ]
  },
  "NCAAM-401924996": {
@@ -144956,7 +147351,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "cf718cec419acc0cf015fe66262728817b884b2dc9c17bcc86b93855bbab0466"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     68
+    ]
+   }
+  ],
+  "final": [
+   62,
+   68
+  ]
  },
  "NCAAM-401921726": {
   "date": "20261221",
@@ -145083,7 +147493,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "aaf7d5506f30b3d6f24b9204dcada8da1d657c1c31368c3a019c0f5e988f06a8"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     69,
+     97
+    ]
+   }
+  ],
+  "final": [
+   69,
+   97
+  ]
  },
  "NCAAM-401929439": {
   "date": "20261221",
@@ -145130,6 +147555,21 @@
     "sourceTime": null,
     "hash": "6febef42c0b2c56b80ad8323f6dfe41c24094be4a60e00d931b75d3b7075a32c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     67,
+     81
+    ]
+   }
+  ],
+  "final": [
+   67,
+   81
   ]
  },
  "NCAAM-401929363": {
@@ -145177,6 +147617,21 @@
     "sourceTime": null,
     "hash": "eb551f56cf4fc35a549a396451e119f6915b6c70b7459cdd97826d5a8220d97d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     91
+    ]
+   }
+  ],
+  "final": [
+   63,
+   91
   ]
  },
  "NCAAM-401920970": {
@@ -145224,6 +147679,21 @@
     "sourceTime": null,
     "hash": "87e129277c85273ee797fb9f858843c11b6d8c83cf247e0feed14c5e962af91c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     56,
+     119
+    ]
+   }
+  ],
+  "final": [
+   56,
+   119
   ]
  },
  "NCAAM-401920814": {
@@ -145351,7 +147821,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "754b7c98305052d7269e706e2a40cbc1ea9fa494eca3981bdf798035e8cf3565"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     73,
+     95
+    ]
+   }
+  ],
+  "final": [
+   73,
+   95
+  ]
  },
  "NCAAM-401932195": {
   "date": "20261221",
@@ -145398,6 +147883,21 @@
     "sourceTime": null,
     "hash": "e298a4157761dfa880f8a510b9ba4c16d9031ab7deb916f25c6fb357ec097c98"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     48,
+     123
+    ]
+   }
+  ],
+  "final": [
+   48,
+   123
   ]
  },
  "NCAAM-401928392": {
@@ -145525,7 +148025,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "ef42959dfaa3178559fff8a4afc992cef3327eb7f58b97c2c9328a4406ee0b5b"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     68
+    ]
+   }
+  ],
+  "final": [
+   62,
+   68
+  ]
  },
  "NCAAM-401923310": {
   "date": "20261221",
@@ -145652,7 +148167,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "cc37ea189941923fa790b4daa440d68f6acf266010708b131430b3bdc5f720c8"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     72,
+     56
+    ]
+   }
+  ],
+  "final": [
+   72,
+   56
+  ]
  },
  "NCAAM-401921112": {
   "date": "20261221",
@@ -145699,6 +148229,21 @@
     "sourceTime": null,
     "hash": "1205bdcc98dce60ba048fd813da7f1b00927e5f64c39dcadff8a74a3f0248e63"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     49,
+     100
+    ]
+   }
+  ],
+  "final": [
+   49,
+   100
   ]
  },
  "NCAAM-401919791": {
@@ -145826,7 +148371,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "5106482c53b1333507c41171de38e1cd6ca598cfe2696c28d590bd69e02fd4c4"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889410791,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     66,
+     81
+    ]
+   }
+  ],
+  "final": [
+   66,
+   81
+  ]
  },
  "NCAAM-401928628": {
   "date": "20261221",
@@ -145953,7 +148513,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "7f1d90928157e27d088d73a046a11ca8de60107a464131a2297ec7e541d4953a"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401921016": {
   "date": "20261221",
@@ -146080,7 +148641,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "34c05feca75c5dce50a9145514d79e982fcca08c4c0d6f2d131d491792be43be"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401919027": {
   "date": "20261221",
@@ -146207,7 +148769,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "94b40b7790987912b80aeb0b1a64fcb3e3132e5eb2e3ce442185024831081a3e"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401911343": {
   "date": "20261221",
@@ -146334,7 +148897,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "d730df5cbcfc039ac9b1179bc50e472e526163fdaa275448fe40575d806a7fc9"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401909757": {
   "date": "20261221",
@@ -146381,7 +148945,8 @@
     "sourceTime": null,
     "hash": "bd6dc149767c353ede1627336ce077f8b31101711f5d1026466b1e5637373863"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401925735": {
   "date": "20261221",
@@ -146508,7 +149073,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "f246094c01f0adcffe8b00106ff34defbeeb3a6c1b16da27396b0dfc0cc34199"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401917677": {
   "date": "20261221",
@@ -146635,7 +149201,33 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "52694b4bf883655fb662e2432822d47703d4d02178bed3ad83a11037795087f2"
-  }
+  },
+  "review": true,
+  "identityChanges": [
+   {
+    "k": "NCAAM",
+    "id": "401917677",
+    "phase": "settlement",
+    "received": 1797889410791,
+    "teams": "reversed",
+    "deltaMs": 0,
+    "sourceTime": null,
+    "forecastKeyChanged": null,
+    "previous": [
+     "202",
+     "2539",
+     1797886800000
+    ],
+    "current": [
+     "2539",
+     "202",
+     1797886800000
+    ],
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "hash": "5989e3e84df77b317e3026402d02a2897873f296f3c8599d93a5690c349abb1c"
+   }
+  ],
+  "pending": "identity or time changed"
  },
  "NCAAM-401921829": {
   "date": "20261221",
@@ -146681,6 +149273,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "48cfb477ee0360e36d8d1c07a4909bce0d9a11bf99837b60cfe8317276b00798"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401921829",
+    "t": 1797890400000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397158,
+    "received": 1797889397187,
+    "finished": 1797889397191,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "49a9d5811f2bb81338ac2bc1be85aaee55254ba4ddc14b12a603fb53fd733b67"
    }
   ],
   "snapshots": [
@@ -146709,6 +149321,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "48cfb477ee0360e36d8d1c07a4909bce0d9a11bf99837b60cfe8317276b00798"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "VAN -31.5",
+      "spread": -31.5,
+      "total": 153.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "49a9d5811f2bb81338ac2bc1be85aaee55254ba4ddc14b12a603fb53fd733b67"
    }
   ],
   "first": {
@@ -146738,8 +149376,8 @@
    "receiptHash": "48cfb477ee0360e36d8d1c07a4909bce0d9a11bf99837b60cfe8317276b00798"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -146749,20 +149387,60 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "VAN -32.5",
-     "spread": -32.5,
-     "total": 156.5,
+     "line": "VAN -31.5",
+     "spread": -31.5,
+     "total": 153.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "48cfb477ee0360e36d8d1c07a4909bce0d9a11bf99837b60cfe8317276b00798"
-  }
+   "receiptHash": "49a9d5811f2bb81338ac2bc1be85aaee55254ba4ddc14b12a603fb53fd733b67"
+  },
+  "quoteChecks": [
+   {
+    "k": "NCAAM",
+    "id": "401921829",
+    "t": 1797890400000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416915,
+    "input": "193415ad35494d0a7ebacff6fed4d4bc0ba4cda693ce44a038163f56b02b7ea0",
+    "generated": 1797889416580,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [],
+    "status": "incomplete",
+    "reason": "incompleteSides",
+    "hash": "30de79a77da1c1cf3aa5a840c17d58dbb8f4328bd8b4d4081beac1d4ad4a6da8"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401921829",
+    "t": 1797890400000,
+    "phase": "recheck",
+    "start": 1797889446916,
+    "end": 1797889447231,
+    "input": "b366eb4a62996616c2a537ecab20d3064b6f7e2d983c0018a0b5f6cf4f0a56e1",
+    "generated": 1797889447020,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "30de79a77da1c1cf3aa5a840c17d58dbb8f4328bd8b4d4081beac1d4ad4a6da8",
+    "books": [],
+    "status": "incomplete",
+    "reason": "incompleteSides",
+    "hash": "38b4fb59f7e7ca04cbfb08b563cc480d4354dc584bba3e36c65e7702f12f49af"
+   }
+  ]
  },
  "NCAAM-401929051": {
   "date": "20261221",
@@ -146808,6 +149486,64 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c51855cfdffa7ee56c5c5ee135212917c7d083a5f00230f86070ba2216738675"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401929051",
+    "t": 1797890400000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397160,
+    "received": 1797889397211,
+    "finished": 1797889397211,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "aea86135aa737f0bea0e131432d51278a7835c861d4d6ebac7dc5b29086708c4"
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NCAAM",
+    "id": "401929051",
+    "t": 1797890400000,
+    "phase": "initial",
+    "start": 1797889416507,
+    "end": 1797889416915,
+    "input": "193415ad35494d0a7ebacff6fed4d4bc0ba4cda693ce44a038163f56b02b7ea0",
+    "generated": 1797889416580,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "status": "feed-empty",
+    "books": [],
+    "hash": "b79e24181c3e63c4fee7fa28c3ece91609e9542c364430520d586ec8bd738abe"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401929051",
+    "t": 1797890400000,
+    "phase": "recheck",
+    "start": 1797889446916,
+    "end": 1797889447231,
+    "input": "b366eb4a62996616c2a537ecab20d3064b6f7e2d983c0018a0b5f6cf4f0a56e1",
+    "generated": 1797889447020,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "b79e24181c3e63c4fee7fa28c3ece91609e9542c364430520d586ec8bd738abe",
+    "status": "feed-empty",
+    "books": [],
+    "hash": "ac738aec0bea2f9f35610df5d37fff9fd4b4b44c9861fb76500b5579897fe1ab"
    }
   ]
  },
@@ -146855,6 +149591,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "4a63313348cf7c475ed9e3da3efc02d51e42b8fcc063d88d64710c10bc28f203"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401917583",
+    "t": 1797892200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397160,
+    "received": 1797889397192,
+    "finished": 1797889397192,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "8d79b53608b0a728bec0eb7d70c33f2fbd4eafbc827802caf9fcfb5228e90df5"
    }
   ],
   "snapshots": [
@@ -146883,6 +149639,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "4a63313348cf7c475ed9e3da3efc02d51e42b8fcc063d88d64710c10bc28f203"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "BOIS -3.5",
+      "spread": -3.5,
+      "total": 167.5,
+      "home": -187,
+      "away": 154,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "8d79b53608b0a728bec0eb7d70c33f2fbd4eafbc827802caf9fcfb5228e90df5"
    }
   ],
   "first": {
@@ -146912,8 +149694,8 @@
    "receiptHash": "4a63313348cf7c475ed9e3da3efc02d51e42b8fcc063d88d64710c10bc28f203"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -146923,19 +149705,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "BOIS -4.5",
-     "spread": -4.5,
-     "total": 168.5,
-     "home": -205,
-     "away": 168,
+     "line": "BOIS -3.5",
+     "spread": -3.5,
+     "total": 167.5,
+     "home": -187,
+     "away": 154,
      "draw": null,
-     "over": -105,
-     "under": -115
+     "over": -107,
+     "under": -113
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "4a63313348cf7c475ed9e3da3efc02d51e42b8fcc063d88d64710c10bc28f203"
+   "receiptHash": "8d79b53608b0a728bec0eb7d70c33f2fbd4eafbc827802caf9fcfb5228e90df5"
   }
  },
  "NCAAM-401920408": {
@@ -146982,6 +149764,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "720f1b8d61f61747ebdcfd1424d75c5c30c1772948341cd8a53fe60992f613d0"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920408",
+    "t": 1797894000000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397161,
+    "received": 1797889397212,
+    "finished": 1797889397212,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4c8b9a7d21dc6633880051c69cfe497edb9de39fd72983ad841aaec6104aa43b"
    }
   ],
   "snapshots": [
@@ -147010,6 +149812,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "720f1b8d61f61747ebdcfd1424d75c5c30c1772948341cd8a53fe60992f613d0"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "VT -27.5",
+      "spread": -27.5,
+      "total": 148.5,
+      "home": -9100,
+      "away": 2900,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "4c8b9a7d21dc6633880051c69cfe497edb9de39fd72983ad841aaec6104aa43b"
    }
   ],
   "first": {
@@ -147039,8 +149867,8 @@
    "receiptHash": "720f1b8d61f61747ebdcfd1424d75c5c30c1772948341cd8a53fe60992f613d0"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147050,19 +149878,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "VT -26.5",
-     "spread": -26.5,
-     "total": 147.5,
-     "home": -10000,
-     "away": 3500,
+     "line": "VT -27.5",
+     "spread": -27.5,
+     "total": 148.5,
+     "home": -9100,
+     "away": 2900,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -108,
+     "under": -112
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "720f1b8d61f61747ebdcfd1424d75c5c30c1772948341cd8a53fe60992f613d0"
+   "receiptHash": "4c8b9a7d21dc6633880051c69cfe497edb9de39fd72983ad841aaec6104aa43b"
   }
  },
  "NCAAM-401920347": {
@@ -147109,6 +149937,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "9d5c7d3d5bb1181c235768aeee641df51afdee1ecd8b88aa55c48e081b005b96"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920347",
+    "t": 1797894000000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397162,
+    "received": 1797889397222,
+    "finished": 1797889397222,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a05ccce84f13eb33c787517792a58953d45ca84c0732afb3289ea656caef5dd3"
    }
   ],
   "snapshots": [
@@ -147137,6 +149985,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "9d5c7d3d5bb1181c235768aeee641df51afdee1ecd8b88aa55c48e081b005b96"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "PUR -22.5",
+      "spread": -22.5,
+      "total": 137.5,
+      "home": -9000,
+      "away": 2700,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "a05ccce84f13eb33c787517792a58953d45ca84c0732afb3289ea656caef5dd3"
    }
   ],
   "first": {
@@ -147166,8 +150040,8 @@
    "receiptHash": "9d5c7d3d5bb1181c235768aeee641df51afdee1ecd8b88aa55c48e081b005b96"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147177,11 +150051,11 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "PUR -23.5",
-     "spread": -23.5,
-     "total": 138.5,
-     "home": -6300,
-     "away": 2400,
+     "line": "PUR -22.5",
+     "spread": -22.5,
+     "total": 137.5,
+     "home": -9000,
+     "away": 2700,
      "draw": null,
      "over": -108,
      "under": -112
@@ -147189,7 +150063,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "9d5c7d3d5bb1181c235768aeee641df51afdee1ecd8b88aa55c48e081b005b96"
+   "receiptHash": "a05ccce84f13eb33c787517792a58953d45ca84c0732afb3289ea656caef5dd3"
   }
  },
  "NCAAM-401909781": {
@@ -147236,6 +150110,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6deb58167fe12c58fdf8d55e10738ba972465b35d134d0d484a39519b7c9d92f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401909781",
+    "t": 1797894000000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397191,
+    "received": 1797889397235,
+    "finished": 1797889397235,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "954dcb392dd9506def0b9ad79e4c4e99e67af7110a85430047beb166b1b17702"
    }
   ],
   "snapshots": [
@@ -147264,6 +150158,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "6deb58167fe12c58fdf8d55e10738ba972465b35d134d0d484a39519b7c9d92f"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "ISU -27.5",
+      "spread": -27.5,
+      "total": 137.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "954dcb392dd9506def0b9ad79e4c4e99e67af7110a85430047beb166b1b17702"
    }
   ],
   "first": {
@@ -147293,8 +150213,8 @@
    "receiptHash": "6deb58167fe12c58fdf8d55e10738ba972465b35d134d0d484a39519b7c9d92f"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147304,19 +150224,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "ISU -28.5",
-     "spread": -28.5,
+     "line": "ISU -27.5",
+     "spread": -27.5,
      "total": 137.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": -111,
-     "under": -109
+     "over": -108,
+     "under": -112
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "6deb58167fe12c58fdf8d55e10738ba972465b35d134d0d484a39519b7c9d92f"
+   "receiptHash": "954dcb392dd9506def0b9ad79e4c4e99e67af7110a85430047beb166b1b17702"
   }
  },
  "NCAAM-401911216": {
@@ -147363,6 +150283,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "c687fad26a11c08198bd515b36ffe9c00eb7fea314a084ccdde3e06a00355541"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401911216",
+    "t": 1797895800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397192,
+    "received": 1797889397244,
+    "finished": 1797889397244,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "630e52e0afd66d7a57d77fe3ecb4374ba565c6e87b1ad591fe9857fedb175e52"
    }
   ],
   "snapshots": [
@@ -147391,6 +150331,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "c687fad26a11c08198bd515b36ffe9c00eb7fea314a084ccdde3e06a00355541"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "USU -9.5",
+      "spread": 9.5,
+      "total": 154.5,
+      "home": 375,
+      "away": -483,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "630e52e0afd66d7a57d77fe3ecb4374ba565c6e87b1ad591fe9857fedb175e52"
    }
   ],
   "first": {
@@ -147420,8 +150386,8 @@
    "receiptHash": "c687fad26a11c08198bd515b36ffe9c00eb7fea314a084ccdde3e06a00355541"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147433,17 +150399,17 @@
      "book": "DraftKings",
      "line": "USU -9.5",
      "spread": 9.5,
-     "total": 157.5,
-     "home": 339,
-     "away": -433,
+     "total": 154.5,
+     "home": 375,
+     "away": -483,
      "draw": null,
-     "over": -106,
-     "under": -114
+     "over": -107,
+     "under": -113
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "c687fad26a11c08198bd515b36ffe9c00eb7fea314a084ccdde3e06a00355541"
+   "receiptHash": "630e52e0afd66d7a57d77fe3ecb4374ba565c6e87b1ad591fe9857fedb175e52"
   }
  },
  "NCAAM-401920950": {
@@ -147490,6 +150456,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "0989bdec02c4ff48c9a48c4d86f1487a3242afe5b0eaa3473001caa9036efe14"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920950",
+    "t": 1797895800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397211,
+    "received": 1797889397247,
+    "finished": 1797889397247,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "2583570cba47707aa65192f5ae3a084598542d41abb488b21e22acb197451d59"
    }
   ]
  },
@@ -147537,6 +150523,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "2fb1901dd2011760a6715045b55109c6146f56b2f49b3d1d6ba1df38b9305e6a"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401909692",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397212,
+    "received": 1797889397245,
+    "finished": 1797889397245,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "51e4a33c6d75d96059c454eac1e5711a32e933268292b963f3537337463bc4c4"
    }
   ],
   "snapshots": [
@@ -147565,6 +150571,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "2fb1901dd2011760a6715045b55109c6146f56b2f49b3d1d6ba1df38b9305e6a"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "DUKE -3.5",
+      "spread": -3.5,
+      "total": 140.5,
+      "home": -177,
+      "away": 146,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "51e4a33c6d75d96059c454eac1e5711a32e933268292b963f3537337463bc4c4"
    }
   ],
   "first": {
@@ -147594,8 +150626,8 @@
    "receiptHash": "2fb1901dd2011760a6715045b55109c6146f56b2f49b3d1d6ba1df38b9305e6a"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147607,17 +150639,17 @@
      "book": "DraftKings",
      "line": "DUKE -3.5",
      "spread": -3.5,
-     "total": 141.5,
+     "total": 140.5,
      "home": -177,
      "away": 146,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "2fb1901dd2011760a6715045b55109c6146f56b2f49b3d1d6ba1df38b9305e6a"
+   "receiptHash": "51e4a33c6d75d96059c454eac1e5711a32e933268292b963f3537337463bc4c4"
   }
  },
  "NCAAM-401906777": {
@@ -147664,6 +150696,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "2c35f8e5678363b86747ca3a7a8ed41254e3f8e683691c8964157efa6106599f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401906777",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397222,
+    "received": 1797889397246,
+    "finished": 1797889397246,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "2b452b7eb646a39352d7cea90cd0e4440899b3257fcbd17fb48735ff25317761"
    }
   ],
   "snapshots": [
@@ -147692,6 +150744,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "2c35f8e5678363b86747ca3a7a8ed41254e3f8e683691c8964157efa6106599f"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "FLA -47.5",
+      "spread": -47.5,
+      "total": 147.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "2b452b7eb646a39352d7cea90cd0e4440899b3257fcbd17fb48735ff25317761"
    }
   ],
   "first": {
@@ -147721,8 +150799,8 @@
    "receiptHash": "2c35f8e5678363b86747ca3a7a8ed41254e3f8e683691c8964157efa6106599f"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147732,8 +150810,8 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "FLA -48.5",
-     "spread": -48.5,
+     "line": "FLA -47.5",
+     "spread": -47.5,
      "total": 147.5,
      "home": null,
      "away": null,
@@ -147744,7 +150822,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "2c35f8e5678363b86747ca3a7a8ed41254e3f8e683691c8964157efa6106599f"
+   "receiptHash": "2b452b7eb646a39352d7cea90cd0e4440899b3257fcbd17fb48735ff25317761"
   }
  },
  "NCAAM-401921771": {
@@ -147791,6 +150869,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d18bd541d3c0178959e057b0160b28e310bee2cbecf485bd8e9d085abe5e006d"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401921771",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397235,
+    "received": 1797889397247,
+    "finished": 1797889397248,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "683acd3efc0b883ea1553fa354b077534a2c8322492b2e746c268ca6020e83c5"
    }
   ],
   "snapshots": [
@@ -147819,6 +150917,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "d18bd541d3c0178959e057b0160b28e310bee2cbecf485bd8e9d085abe5e006d"
+   },
+   {
+    "now": 1797889410760,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "WVU -34.5",
+      "spread": -34.5,
+      "total": 137.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -105,
+      "under": -116
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "683acd3efc0b883ea1553fa354b077534a2c8322492b2e746c268ca6020e83c5"
    }
   ],
   "first": {
@@ -147848,8 +150972,8 @@
    "receiptHash": "d18bd541d3c0178959e057b0160b28e310bee2cbecf485bd8e9d085abe5e006d"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410760,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -147859,19 +150983,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "WVU -36.5",
-     "spread": -36.5,
-     "total": 136.5,
+     "line": "WVU -34.5",
+     "spread": -34.5,
+     "total": 137.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -105,
+     "under": -116
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "d18bd541d3c0178959e057b0160b28e310bee2cbecf485bd8e9d085abe5e006d"
+   "receiptHash": "683acd3efc0b883ea1553fa354b077534a2c8322492b2e746c268ca6020e83c5"
   }
  },
  "NCAAM-401932058": {
@@ -147919,6 +151043,31 @@
     "sourceTime": null,
     "hash": "bae323e672605a786bb32de36b95c3c0dfe1168c66383e7fb059356adf0260f8"
    }
+  ],
+  "review": true,
+  "identityChanges": [
+   {
+    "k": "NCAAM",
+    "id": "401932058",
+    "phase": "board",
+    "received": 1797889397363,
+    "teams": "reversed",
+    "deltaMs": 0,
+    "sourceTime": null,
+    "forecastKeyChanged": true,
+    "previous": [
+     "47",
+     "2437",
+     1797897600000
+    ],
+    "current": [
+     "2437",
+     "47",
+     1797897600000
+    ],
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "hash": "acd741e30f0ad37109390668705cdf51c8a5f178d2f221d51027cda5ad4322b9"
+   }
   ]
  },
  "NCAAM-401926791": {
@@ -147965,6 +151114,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "b0de0d7d4f06d38f544dc70dbe74ce66b11f11928c180f62f165433816434112"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401926791",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397245,
+    "received": 1797889397255,
+    "finished": 1797889397255,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e0091e9df13f9e19f2a7d81360ce088f3940e624dcf42c72726d202e98c94fb5"
    }
   ]
  },
@@ -148012,6 +151181,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "fb2c18d7fdc4100be861f9f08a954d98998c602de2958b6ccf5a6af6b76e1e41"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401924943",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397246,
+    "received": 1797889397255,
+    "finished": 1797889397255,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "20c61f2fa8c15589eb6489f587219c3d1fa2f624a1b43eb0c0f6e3d6fa4f5913"
    }
   ],
   "snapshots": [
@@ -148040,6 +151229,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "fb2c18d7fdc4100be861f9f08a954d98998c602de2958b6ccf5a6af6b76e1e41"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "HOF -6.5",
+      "spread": -6.5,
+      "total": 130.5,
+      "home": -295,
+      "away": 238,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "20c61f2fa8c15589eb6489f587219c3d1fa2f624a1b43eb0c0f6e3d6fa4f5913"
    }
   ],
   "first": {
@@ -148069,30 +151284,30 @@
    "receiptHash": "fb2c18d7fdc4100be861f9f08a954d98998c602de2958b6ccf5a6af6b76e1e41"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
       "feed": "eventOdds",
-      "home": null,
-      "away": null,
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "HOF -6.5",
      "spread": -6.5,
-     "total": 131.5,
-     "home": null,
-     "away": null,
+     "total": 130.5,
+     "home": -295,
+     "away": 238,
      "draw": null,
-     "over": -109,
-     "under": -111
+     "over": -108,
+     "under": -112
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "fb2c18d7fdc4100be861f9f08a954d98998c602de2958b6ccf5a6af6b76e1e41"
+   "receiptHash": "20c61f2fa8c15589eb6489f587219c3d1fa2f624a1b43eb0c0f6e3d6fa4f5913"
   }
  },
  "NCAAM-401924863": {
@@ -148139,6 +151354,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "4fae24754f796961ef0b79f95bb3e6b523bfd86438134938dab4bd7729a8b70d"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401924863",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397247,
+    "received": 1797889397256,
+    "finished": 1797889397256,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "aede26fbc799afe39f6a1cffe786b2ee47f581a6b8a1daf8ca11adff75b44270"
    }
   ],
   "snapshots": [
@@ -148167,6 +151402,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "4fae24754f796961ef0b79f95bb3e6b523bfd86438134938dab4bd7729a8b70d"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "PEPP -14.5",
+      "spread": -14.5,
+      "total": 146.5,
+      "home": -1340,
+      "away": 890,
+      "draw": null,
+      "over": -114,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "aede26fbc799afe39f6a1cffe786b2ee47f581a6b8a1daf8ca11adff75b44270"
    }
   ],
   "first": {
@@ -148196,8 +151457,8 @@
    "receiptHash": "4fae24754f796961ef0b79f95bb3e6b523bfd86438134938dab4bd7729a8b70d"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -148207,19 +151468,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "PEPP -15.5",
-     "spread": -15.5,
-     "total": 145.5,
-     "home": -1400,
-     "away": 920,
+     "line": "PEPP -14.5",
+     "spread": -14.5,
+     "total": 146.5,
+     "home": -1340,
+     "away": 890,
      "draw": null,
-     "over": -110,
-     "under": -110
+     "over": -114,
+     "under": -106
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "4fae24754f796961ef0b79f95bb3e6b523bfd86438134938dab4bd7729a8b70d"
+   "receiptHash": "aede26fbc799afe39f6a1cffe786b2ee47f581a6b8a1daf8ca11adff75b44270"
   }
  },
  "NCAAM-401924725": {
@@ -148266,6 +151527,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "cb746516d9e7a26b247f38a6219ff8bae7cbb130de1c50488713ea274a065b48"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401924725",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397248,
+    "received": 1797889397257,
+    "finished": 1797889397257,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "a04793a07bd035b6a9627874a053ff2f0fe7207d9533700e342eb19e18241192"
    }
   ],
   "snapshots": [
@@ -148294,6 +151575,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "cb746516d9e7a26b247f38a6219ff8bae7cbb130de1c50488713ea274a065b48"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "MONM -1.5",
+      "spread": -1.5,
+      "total": 156.5,
+      "home": -115,
+      "away": -105,
+      "draw": null,
+      "over": -107,
+      "under": -113
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "a04793a07bd035b6a9627874a053ff2f0fe7207d9533700e342eb19e18241192"
    }
   ],
   "first": {
@@ -148323,8 +151630,8 @@
    "receiptHash": "cb746516d9e7a26b247f38a6219ff8bae7cbb130de1c50488713ea274a065b48"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -148334,19 +151641,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "COR -1.5",
-     "spread": 1.5,
+     "line": "MONM -1.5",
+     "spread": -1.5,
      "total": 156.5,
-     "home": -105,
-     "away": -115,
+     "home": -115,
+     "away": -105,
      "draw": null,
-     "over": -111,
-     "under": -109
+     "over": -107,
+     "under": -113
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "cb746516d9e7a26b247f38a6219ff8bae7cbb130de1c50488713ea274a065b48"
+   "receiptHash": "a04793a07bd035b6a9627874a053ff2f0fe7207d9533700e342eb19e18241192"
   }
  },
  "NCAAM-401922518": {
@@ -148393,6 +151700,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "19306c2153c3dc17b569b7336b1cf42a1fa3e0ef50a1908fa38491d7bade3374"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401922518",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397255,
+    "received": 1797889397265,
+    "finished": 1797889397265,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "538f729ea0fa52812484a2eb56d1dbc97de12adf7a3e13468c143ee4e10d3f57"
    }
   ],
   "snapshots": [
@@ -148421,6 +151748,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "19306c2153c3dc17b569b7336b1cf42a1fa3e0ef50a1908fa38491d7bade3374"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UNI -4.5",
+      "spread": -4.5,
+      "total": 138.5,
+      "home": -201,
+      "away": 165,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "538f729ea0fa52812484a2eb56d1dbc97de12adf7a3e13468c143ee4e10d3f57"
    }
   ],
   "first": {
@@ -148450,8 +151803,8 @@
    "receiptHash": "19306c2153c3dc17b569b7336b1cf42a1fa3e0ef50a1908fa38491d7bade3374"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -148463,17 +151816,17 @@
      "book": "DraftKings",
      "line": "UNI -4.5",
      "spread": -4.5,
-     "total": 137.5,
-     "home": -213,
-     "away": 174,
+     "total": 138.5,
+     "home": -201,
+     "away": 165,
      "draw": null,
-     "over": -107,
-     "under": -113
+     "over": -112,
+     "under": -108
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "19306c2153c3dc17b569b7336b1cf42a1fa3e0ef50a1908fa38491d7bade3374"
+   "receiptHash": "538f729ea0fa52812484a2eb56d1dbc97de12adf7a3e13468c143ee4e10d3f57"
   }
  },
  "NCAAM-401922257": {
@@ -148520,6 +151873,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6c17be52e3ffca1eccd7909c03a9abf3c6e82c686e3e9db668f3ea12a9d58954"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401922257",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397255,
+    "received": 1797889397268,
+    "finished": 1797889397268,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "c94f5a6007ed768118aa23d1fa1ec695dd8e43c9085de0539ca76043f8bc3fd8"
    }
   ],
   "snapshots": [
@@ -148548,6 +151921,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "6c17be52e3ffca1eccd7909c03a9abf3c6e82c686e3e9db668f3ea12a9d58954"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UNA -3.5",
+      "spread": -3.5,
+      "total": 144.5,
+      "home": -159,
+      "away": 132,
+      "draw": null,
+      "over": -113,
+      "under": -107
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "c94f5a6007ed768118aa23d1fa1ec695dd8e43c9085de0539ca76043f8bc3fd8"
    }
   ],
   "first": {
@@ -148577,30 +151976,30 @@
    "receiptHash": "6c17be52e3ffca1eccd7909c03a9abf3c6e82c686e3e9db668f3ea12a9d58954"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
       "feed": "eventOdds",
-      "home": null,
-      "away": null,
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "UNA -4.5",
-     "spread": -4.5,
-     "total": 145.5,
-     "home": null,
-     "away": null,
+     "line": "UNA -3.5",
+     "spread": -3.5,
+     "total": 144.5,
+     "home": -159,
+     "away": 132,
      "draw": null,
-     "over": -108,
-     "under": -112
+     "over": -113,
+     "under": -107
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "6c17be52e3ffca1eccd7909c03a9abf3c6e82c686e3e9db668f3ea12a9d58954"
+   "receiptHash": "c94f5a6007ed768118aa23d1fa1ec695dd8e43c9085de0539ca76043f8bc3fd8"
   }
  },
  "NCAAM-401922244": {
@@ -148647,6 +152046,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "6c102069b45b6477704823567033cb96eb12253ceea16dfeb000319a79514369"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401922244",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "conflictingBrand",
+    "status": "entries",
+    "requested": 1797889397256,
+    "received": 1797889397266,
+    "finished": 1797889397266,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "229f8a1fbae74ce68162a6bfdbb158993bfc7b5fdc36e2d24dbd6e0e20ffaafd"
    }
   ],
   "snapshots": [
@@ -148774,6 +152193,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "2dc91305976e3316c21e3c8c2254768f4395d3666a1272304a123e1897b53250"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920420",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397256,
+    "received": 1797889397266,
+    "finished": 1797889397266,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "20101033ee457e02b489cd1416fe31ef25af34bf560b53550d672600037aa05f"
    }
   ],
   "snapshots": [
@@ -148802,6 +152241,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "2dc91305976e3316c21e3c8c2254768f4395d3666a1272304a123e1897b53250"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "HPU -30.5",
+      "spread": -30.5,
+      "total": 148.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "20101033ee457e02b489cd1416fe31ef25af34bf560b53550d672600037aa05f"
    }
   ],
   "first": {
@@ -148831,30 +152296,30 @@
    "receiptHash": "2dc91305976e3316c21e3c8c2254768f4395d3666a1272304a123e1897b53250"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
+      "feed": "eventOdds",
       "home": null,
       "away": null,
       "draw": null
      },
      "book": "DraftKings",
-     "line": "HPU -31.5",
-     "spread": -31.5,
-     "total": 149.5,
+     "line": "HPU -30.5",
+     "spread": -30.5,
+     "total": 148.5,
      "home": null,
      "away": null,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "2dc91305976e3316c21e3c8c2254768f4395d3666a1272304a123e1897b53250"
+   "receiptHash": "20101033ee457e02b489cd1416fe31ef25af34bf560b53550d672600037aa05f"
   },
   "recovery": [
    {
@@ -148917,6 +152382,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "937a6495a320027b525222f1c0b62e8d560efe7e92e7a811ab4031b49e172c7f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401919038",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397257,
+    "received": 1797889397267,
+    "finished": 1797889397267,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "428f77ff6f3d3cae6b1ee8e341ebd87d6177c0bae0f406ec2e2902486a216b59"
    }
   ],
   "snapshots": [
@@ -148945,6 +152430,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "937a6495a320027b525222f1c0b62e8d560efe7e92e7a811ab4031b49e172c7f"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "WICH -15.5",
+      "spread": -15.5,
+      "total": 144.5,
+      "home": -1520,
+      "away": 980,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "428f77ff6f3d3cae6b1ee8e341ebd87d6177c0bae0f406ec2e2902486a216b59"
    }
   ],
   "first": {
@@ -148974,30 +152485,30 @@
    "receiptHash": "937a6495a320027b525222f1c0b62e8d560efe7e92e7a811ab4031b49e172c7f"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "WICH -16.5",
-     "spread": -16.5,
+     "line": "WICH -15.5",
+     "spread": -15.5,
      "total": 144.5,
-     "home": null,
-     "away": null,
+     "home": -1520,
+     "away": 980,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "937a6495a320027b525222f1c0b62e8d560efe7e92e7a811ab4031b49e172c7f"
+   "receiptHash": "428f77ff6f3d3cae6b1ee8e341ebd87d6177c0bae0f406ec2e2902486a216b59"
   },
   "recovery": [
    {
@@ -149086,6 +152597,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "0dc2bb7c3a1e67ab9289da53347f89634da697dad4e2ed94c1792151414ca77e"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401917974",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397265,
+    "received": 1797889397277,
+    "finished": 1797889397277,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "142a240659eed0d29abd95c7cb444252c4a6585f2619658b0e34a121fa87489b"
    }
   ],
   "snapshots": [
@@ -149114,6 +152645,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "0dc2bb7c3a1e67ab9289da53347f89634da697dad4e2ed94c1792151414ca77e"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "FGCU -4.5",
+      "spread": -4.5,
+      "total": 149.5,
+      "home": -199,
+      "away": 164,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "142a240659eed0d29abd95c7cb444252c4a6585f2619658b0e34a121fa87489b"
    }
   ],
   "first": {
@@ -149143,30 +152700,30 @@
    "receiptHash": "0dc2bb7c3a1e67ab9289da53347f89634da697dad4e2ed94c1792151414ca77e"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "FGCU -4.5",
      "spread": -4.5,
-     "total": 150.5,
-     "home": null,
-     "away": null,
+     "total": 149.5,
+     "home": -199,
+     "away": 164,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -111,
+     "under": -109
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "0dc2bb7c3a1e67ab9289da53347f89634da697dad4e2ed94c1792151414ca77e"
+   "receiptHash": "142a240659eed0d29abd95c7cb444252c4a6585f2619658b0e34a121fa87489b"
   },
   "recovery": [
    {
@@ -149255,6 +152812,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "87f8cb1a7da35a31af83e48f8ea6c9de39e059f04315320c9019a5a4de7e3621"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401917910",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397266,
+    "received": 1797889397276,
+    "finished": 1797889397276,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "6fdb413a5cf448aff3a4a28bb1a221ab372e37137109810a453af48030393433"
    }
   ],
   "snapshots": [
@@ -149283,6 +152860,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "87f8cb1a7da35a31af83e48f8ea6c9de39e059f04315320c9019a5a4de7e3621"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "QUC -6.5",
+      "spread": 6.5,
+      "total": 163.5,
+      "home": 217,
+      "away": -268,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "6fdb413a5cf448aff3a4a28bb1a221ab372e37137109810a453af48030393433"
    }
   ],
   "first": {
@@ -149312,30 +152915,30 @@
    "receiptHash": "87f8cb1a7da35a31af83e48f8ea6c9de39e059f04315320c9019a5a4de7e3621"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "QUC -6.5",
      "spread": 6.5,
-     "total": 164.5,
-     "home": null,
-     "away": null,
+     "total": 163.5,
+     "home": 217,
+     "away": -268,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -105,
+     "under": -115
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "87f8cb1a7da35a31af83e48f8ea6c9de39e059f04315320c9019a5a4de7e3621"
+   "receiptHash": "6fdb413a5cf448aff3a4a28bb1a221ab372e37137109810a453af48030393433"
   },
   "recovery": [
    {
@@ -149398,6 +153001,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "0891d7aab04166bc58716fe28ed09a058bff13e3501bb017a35c077a0469fe09"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401911247",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397266,
+    "received": 1797889397276,
+    "finished": 1797889397276,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "776936a1417413aeaad23595b617c303fe93e378969693c141a7dc21e27873e4"
    }
   ],
   "snapshots": [
@@ -149426,6 +153049,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "0891d7aab04166bc58716fe28ed09a058bff13e3501bb017a35c077a0469fe09"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "RICH -13.5",
+      "spread": -13.5,
+      "total": 146.5,
+      "home": -980,
+      "away": 690,
+      "draw": null,
+      "over": -114,
+      "under": -106
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "776936a1417413aeaad23595b617c303fe93e378969693c141a7dc21e27873e4"
    }
   ],
   "first": {
@@ -149455,30 +153104,30 @@
    "receiptHash": "0891d7aab04166bc58716fe28ed09a058bff13e3501bb017a35c077a0469fe09"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "RICH -13.5",
      "spread": -13.5,
-     "total": 147.5,
-     "home": null,
-     "away": null,
+     "total": 146.5,
+     "home": -980,
+     "away": 690,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -114,
+     "under": -106
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "0891d7aab04166bc58716fe28ed09a058bff13e3501bb017a35c077a0469fe09"
+   "receiptHash": "776936a1417413aeaad23595b617c303fe93e378969693c141a7dc21e27873e4"
   },
   "recovery": [
    {
@@ -149567,6 +153216,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "f1e919a8fa005936937443f1a5b9d8fd1dc23dd668b0059052fd89db47784170"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401909715",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397267,
+    "received": 1797889397275,
+    "finished": 1797889397275,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9cbe96c7cebef31dffa3c7966ec0ab178dd76f42ecab93219744c79fa46282ae"
    }
   ],
   "snapshots": [
@@ -149595,6 +153264,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "f1e919a8fa005936937443f1a5b9d8fd1dc23dd668b0059052fd89db47784170"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "PITT -25.5",
+      "spread": -25.5,
+      "total": 149.5,
+      "home": -7300,
+      "away": 2600,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "9cbe96c7cebef31dffa3c7966ec0ab178dd76f42ecab93219744c79fa46282ae"
    }
   ],
   "first": {
@@ -149624,30 +153319,30 @@
    "receiptHash": "f1e919a8fa005936937443f1a5b9d8fd1dc23dd668b0059052fd89db47784170"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "PITT -25.5",
      "spread": -25.5,
-     "total": 148.5,
-     "home": null,
-     "away": null,
+     "total": 149.5,
+     "home": -7300,
+     "away": 2600,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -108,
+     "under": -112
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "f1e919a8fa005936937443f1a5b9d8fd1dc23dd668b0059052fd89db47784170"
+   "receiptHash": "9cbe96c7cebef31dffa3c7966ec0ab178dd76f42ecab93219744c79fa46282ae"
   },
   "recovery": [
    {
@@ -149736,6 +153431,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "b9c4d0c7ef4905fcbe20ed33c39a427c6e64ac3338ea4d3350182f3e0909867b"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401906767",
+    "t": 1797897600000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397268,
+    "received": 1797889397277,
+    "finished": 1797889397277,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "54bffc1c736ea0417461bc0ea07a548bc8a0b76f4ac23648f88185857bd37dcf"
    }
   ],
   "snapshots": [
@@ -149764,6 +153479,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "b9c4d0c7ef4905fcbe20ed33c39a427c6e64ac3338ea4d3350182f3e0909867b"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "ALA -1.5",
+      "spread": 1.5,
+      "total": 154.5,
+      "home": 111,
+      "away": -134,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "54bffc1c736ea0417461bc0ea07a548bc8a0b76f4ac23648f88185857bd37dcf"
    }
   ],
   "first": {
@@ -149793,30 +153534,30 @@
    "receiptHash": "b9c4d0c7ef4905fcbe20ed33c39a427c6e64ac3338ea4d3350182f3e0909867b"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "ALA -1.5",
      "spread": 1.5,
-     "total": 155.5,
-     "home": null,
-     "away": null,
+     "total": 154.5,
+     "home": 111,
+     "away": -134,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "b9c4d0c7ef4905fcbe20ed33c39a427c6e64ac3338ea4d3350182f3e0909867b"
+   "receiptHash": "54bffc1c736ea0417461bc0ea07a548bc8a0b76f4ac23648f88185857bd37dcf"
   },
   "recovery": [
    {
@@ -149905,6 +153646,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "94f1e292cd28f1a333475cade08f58902b32f2429819a028694fa188b2852d94"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401925018",
+    "t": 1797899400000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397275,
+    "received": 1797889397289,
+    "finished": 1797889397289,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "fb16ff720b43d53be1e10379dc1c90ad876ed5e436f6f945ad8cfbf8ef48a6f4"
    }
   ],
   "snapshots": [
@@ -149933,6 +153694,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "94f1e292cd28f1a333475cade08f58902b32f2429819a028694fa188b2852d94"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "RGV -1.5",
+      "spread": -1.5,
+      "total": 154.5,
+      "home": -133,
+      "away": 110,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "fb16ff720b43d53be1e10379dc1c90ad876ed5e436f6f945ad8cfbf8ef48a6f4"
    }
   ],
   "first": {
@@ -149962,30 +153749,30 @@
    "receiptHash": "94f1e292cd28f1a333475cade08f58902b32f2429819a028694fa188b2852d94"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "RGV -2.5",
-     "spread": -2.5,
+     "line": "RGV -1.5",
+     "spread": -1.5,
      "total": 154.5,
-     "home": null,
-     "away": null,
+     "home": -133,
+     "away": 110,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "94f1e292cd28f1a333475cade08f58902b32f2429819a028694fa188b2852d94"
+   "receiptHash": "fb16ff720b43d53be1e10379dc1c90ad876ed5e436f6f945ad8cfbf8ef48a6f4"
   },
   "recovery": [
    {
@@ -150048,6 +153835,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1ebc909b1a49cb9184f50190d3326791ca28621e2ddcbf3029a40cb2ea7c2b70"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920987",
+    "t": 1797899400000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397276,
+    "received": 1797889397290,
+    "finished": 1797889397290,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "eb0c41b10353ce018b22791a6cd08ba5e9ce4fdcd4efbebac9b217ed1323b2a2"
    }
   ],
   "snapshots": [
@@ -150076,6 +153883,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "1ebc909b1a49cb9184f50190d3326791ca28621e2ddcbf3029a40cb2ea7c2b70"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "MCN -10.5",
+      "spread": 10.5,
+      "total": 149.5,
+      "home": 421,
+      "away": -550,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "eb0c41b10353ce018b22791a6cd08ba5e9ce4fdcd4efbebac9b217ed1323b2a2"
    }
   ],
   "first": {
@@ -150105,30 +153938,30 @@
    "receiptHash": "1ebc909b1a49cb9184f50190d3326791ca28621e2ddcbf3029a40cb2ea7c2b70"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "MCN -10.5",
      "spread": 10.5,
-     "total": 148.5,
-     "home": null,
-     "away": null,
+     "total": 149.5,
+     "home": 421,
+     "away": -550,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "1ebc909b1a49cb9184f50190d3326791ca28621e2ddcbf3029a40cb2ea7c2b70"
+   "receiptHash": "eb0c41b10353ce018b22791a6cd08ba5e9ce4fdcd4efbebac9b217ed1323b2a2"
   },
   "recovery": [
    {
@@ -150191,6 +154024,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "387ed13d6001aa83badf17b8bd0f4a067ac9f3e38457e63e38e8e0f2b390153b"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920823",
+    "t": 1797899400000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397276,
+    "received": 1797889397292,
+    "finished": 1797889397292,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "b3ddf72683e8bd37b8e104bc3d3262f29fc1ae139d8b104fb33468aa772aa5c7"
    }
   ],
   "snapshots": [
@@ -150219,6 +154072,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "387ed13d6001aa83badf17b8bd0f4a067ac9f3e38457e63e38e8e0f2b390153b"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "NWST -3.5",
+      "spread": -3.5,
+      "total": 133.5,
+      "home": -158,
+      "away": 130,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "b3ddf72683e8bd37b8e104bc3d3262f29fc1ae139d8b104fb33468aa772aa5c7"
    }
   ],
   "first": {
@@ -150248,30 +154127,30 @@
    "receiptHash": "387ed13d6001aa83badf17b8bd0f4a067ac9f3e38457e63e38e8e0f2b390153b"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "NWST -2.5",
-     "spread": -2.5,
+     "line": "NWST -3.5",
+     "spread": -3.5,
      "total": 133.5,
-     "home": null,
-     "away": null,
+     "home": -158,
+     "away": 130,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "387ed13d6001aa83badf17b8bd0f4a067ac9f3e38457e63e38e8e0f2b390153b"
+   "receiptHash": "b3ddf72683e8bd37b8e104bc3d3262f29fc1ae139d8b104fb33468aa772aa5c7"
   },
   "recovery": [
    {
@@ -150334,6 +154213,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e6ff9bd431175a9c34fc01f074c70904386d15359667cbaf85a348c15fc08bd2"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401906874",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397277,
+    "received": 1797889397291,
+    "finished": 1797889397291,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "bca55c14177d25bb8c1216ba27d9355c18d8f891424c737a867dc621f61c962f"
    }
   ],
   "snapshots": [
@@ -150362,6 +154261,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "e6ff9bd431175a9c34fc01f074c70904386d15359667cbaf85a348c15fc08bd2"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "TEX -38.5",
+      "spread": -38.5,
+      "total": 149.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -105,
+      "under": -115
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "bca55c14177d25bb8c1216ba27d9355c18d8f891424c737a867dc621f61c962f"
    }
   ],
   "first": {
@@ -150391,12 +154316,12 @@
    "receiptHash": "e6ff9bd431175a9c34fc01f074c70904386d15359667cbaf85a348c15fc08bd2"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
+      "feed": "eventOdds",
       "home": null,
       "away": null,
       "draw": null
@@ -150408,13 +154333,13 @@
      "home": null,
      "away": null,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -105,
+     "under": -115
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "e6ff9bd431175a9c34fc01f074c70904386d15359667cbaf85a348c15fc08bd2"
+   "receiptHash": "bca55c14177d25bb8c1216ba27d9355c18d8f891424c737a867dc621f61c962f"
   },
   "recovery": [
    {
@@ -150477,6 +154402,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "f9d288d42ad104478b67d7161e8ab4abf13da9d8ad3b6159c46ff2439fae197f"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401929291",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397277,
+    "received": 1797889397291,
+    "finished": 1797889397291,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "04d58fa57c69284eb34199dffaeb49b97aee9181f2a491568e0b2bce28b5351a"
    }
   ],
   "recovery": [
@@ -150540,6 +154485,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c576f03fa36a0dc6d19dfe2fb5e283f0aa31b437b9675df85cd3c780816282bb"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401929194",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397289,
+    "received": 1797889397297,
+    "finished": 1797889397297,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "f5c391a74119c0d222f979e0f8441e6c16df31b329b208ac6029f7746bb9d34e"
    }
   ],
   "snapshots": [
@@ -150568,6 +154533,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "c576f03fa36a0dc6d19dfe2fb5e283f0aa31b437b9675df85cd3c780816282bb"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UNM -1.5",
+      "spread": 1.5,
+      "total": 165.5,
+      "home": 105,
+      "away": -127,
+      "draw": null,
+      "over": -115,
+      "under": -105
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "f5c391a74119c0d222f979e0f8441e6c16df31b329b208ac6029f7746bb9d34e"
    }
   ],
   "first": {
@@ -150597,30 +154588,30 @@
    "receiptHash": "c576f03fa36a0dc6d19dfe2fb5e283f0aa31b437b9675df85cd3c780816282bb"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "UNM -1.5",
      "spread": 1.5,
-     "total": 166.5,
-     "home": null,
-     "away": null,
+     "total": 165.5,
+     "home": 105,
+     "away": -127,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -115,
+     "under": -105
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "c576f03fa36a0dc6d19dfe2fb5e283f0aa31b437b9675df85cd3c780816282bb"
+   "receiptHash": "f5c391a74119c0d222f979e0f8441e6c16df31b329b208ac6029f7746bb9d34e"
   },
   "recovery": [
    {
@@ -150683,6 +154674,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6a9e8fbd534f7f7e09d352c5bb229597211c1c211d42635ce77194f803e1734c"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401928810",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397290,
+    "received": 1797889397298,
+    "finished": 1797889397298,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "383d99483cb2cb423b6f5767945c1b38ad2b0ab99f7a0c52105398daba37ccdf"
    }
   ],
   "snapshots": [
@@ -150711,6 +154722,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "6a9e8fbd534f7f7e09d352c5bb229597211c1c211d42635ce77194f803e1734c"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "SDST -4.5",
+      "spread": -4.5,
+      "total": 144.5,
+      "home": -227,
+      "away": 185,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "383d99483cb2cb423b6f5767945c1b38ad2b0ab99f7a0c52105398daba37ccdf"
    }
   ],
   "first": {
@@ -150740,30 +154777,30 @@
    "receiptHash": "6a9e8fbd534f7f7e09d352c5bb229597211c1c211d42635ce77194f803e1734c"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "SDST -5.5",
-     "spread": -5.5,
+     "line": "SDST -4.5",
+     "spread": -4.5,
      "total": 144.5,
-     "home": null,
-     "away": null,
+     "home": -227,
+     "away": 185,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -111,
+     "under": -109
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "6a9e8fbd534f7f7e09d352c5bb229597211c1c211d42635ce77194f803e1734c"
+   "receiptHash": "383d99483cb2cb423b6f5767945c1b38ad2b0ab99f7a0c52105398daba37ccdf"
   },
   "recovery": [
    {
@@ -150826,6 +154863,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "3a208dc3c1b217c1d16025dc2d914fd041b7cebf4597bae086445044e2cd4cf2"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401925093",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797889397291,
+    "received": 1797889397300,
+    "finished": 1797889397300,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "e8f5f772dee8caa279a2a3f80a12324f85b36c97d529c4d1a953feed3e4aabeb"
    }
   ],
   "snapshots": [
@@ -150854,6 +154911,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "3a208dc3c1b217c1d16025dc2d914fd041b7cebf4597bae086445044e2cd4cf2"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "scoreboard",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "AMCC -1.5",
+      "spread": -1.5,
+      "total": 142.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": null,
+      "under": null
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "e8f5f772dee8caa279a2a3f80a12324f85b36c97d529c4d1a953feed3e4aabeb"
    }
   ],
   "first": {
@@ -150883,8 +154966,8 @@
    "receiptHash": "3a208dc3c1b217c1d16025dc2d914fd041b7cebf4597bae086445044e2cd4cf2"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -150894,9 +154977,9 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "SFA -1.5",
-     "spread": 1.5,
-     "total": 143.5,
+     "line": "AMCC -1.5",
+     "spread": -1.5,
+     "total": 142.5,
      "home": null,
      "away": null,
      "draw": null,
@@ -150906,7 +154989,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "3a208dc3c1b217c1d16025dc2d914fd041b7cebf4597bae086445044e2cd4cf2"
+   "receiptHash": "e8f5f772dee8caa279a2a3f80a12324f85b36c97d529c4d1a953feed3e4aabeb"
   },
   "recovery": [
    {
@@ -150969,6 +155052,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "78444e1327f6014e55e6ce9029a7a5961f2e320b62b40bbfb64ecb9f76d755d4"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401920438",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397291,
+    "received": 1797889397304,
+    "finished": 1797889397304,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0b79afd311540a210558cc45ff2a8fbd28b4b0d3674630a002266739dd6779c4"
    }
   ],
   "recovery": [
@@ -151032,6 +155135,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6609f0e0ef09dfe206a1bfd6cfbf5ffe7dfd82fe264e35a16a56a4aa133385a6"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401917958",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397292,
+    "received": 1797889397303,
+    "finished": 1797889397303,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "c0a1cf720d8bdab74ce33348dcdcccfbda9863721bb2ce06332a7cf85d6d4250"
    }
   ],
   "snapshots": [
@@ -151060,6 +155183,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "6609f0e0ef09dfe206a1bfd6cfbf5ffe7dfd82fe264e35a16a56a4aa133385a6"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "APSU -5.5",
+      "spread": -5.5,
+      "total": 160.5,
+      "home": -230,
+      "away": 188,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "c0a1cf720d8bdab74ce33348dcdcccfbda9863721bb2ce06332a7cf85d6d4250"
    }
   ],
   "first": {
@@ -151089,30 +155238,30 @@
    "receiptHash": "6609f0e0ef09dfe206a1bfd6cfbf5ffe7dfd82fe264e35a16a56a4aa133385a6"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "APSU -5.5",
      "spread": -5.5,
-     "total": 162.5,
-     "home": null,
-     "away": null,
+     "total": 160.5,
+     "home": -230,
+     "away": 188,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "6609f0e0ef09dfe206a1bfd6cfbf5ffe7dfd82fe264e35a16a56a4aa133385a6"
+   "receiptHash": "c0a1cf720d8bdab74ce33348dcdcccfbda9863721bb2ce06332a7cf85d6d4250"
   },
   "recovery": [
    {
@@ -151175,6 +155324,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "9b8c6ea573b3f425caed9eb84455fba8f4fb6a55941ee3db3eb99b6b7474ecbb"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401913103",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397297,
+    "received": 1797889397305,
+    "finished": 1797889397305,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "551e55f55f6726677beb8e7a9358bb33919169cffbd694d680b3e3cb5e0ae58f"
    }
   ],
   "snapshots": [
@@ -151203,6 +155372,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "9b8c6ea573b3f425caed9eb84455fba8f4fb6a55941ee3db3eb99b6b7474ecbb"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UNC -26.5",
+      "spread": -26.5,
+      "total": 151.5,
+      "home": -6800,
+      "away": 2500,
+      "draw": null,
+      "over": -109,
+      "under": -111
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "551e55f55f6726677beb8e7a9358bb33919169cffbd694d680b3e3cb5e0ae58f"
    }
   ],
   "first": {
@@ -151232,30 +155427,30 @@
    "receiptHash": "9b8c6ea573b3f425caed9eb84455fba8f4fb6a55941ee3db3eb99b6b7474ecbb"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "UNC -27.5",
-     "spread": -27.5,
-     "total": 150.5,
-     "home": null,
-     "away": null,
+     "line": "UNC -26.5",
+     "spread": -26.5,
+     "total": 151.5,
+     "home": -6800,
+     "away": 2500,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -109,
+     "under": -111
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "9b8c6ea573b3f425caed9eb84455fba8f4fb6a55941ee3db3eb99b6b7474ecbb"
+   "receiptHash": "551e55f55f6726677beb8e7a9358bb33919169cffbd694d680b3e3cb5e0ae58f"
   },
   "recovery": [
    {
@@ -151318,6 +155513,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "c8d57ea910021644ecef58862842a20920f3db1a88df8736116e6b768e141442"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401909805",
+    "t": 1797901200000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397298,
+    "received": 1797889397305,
+    "finished": 1797889397305,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "070f5769c5460464f1f9d356e0d8368d3d4d949a48e04ea82db47774a4c1a4b6"
    }
   ],
   "snapshots": [
@@ -151346,6 +155561,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "c8d57ea910021644ecef58862842a20920f3db1a88df8736116e6b768e141442"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "KSU -18.5",
+      "spread": -18.5,
+      "total": 152.5,
+      "home": -2200,
+      "away": 1300,
+      "draw": null,
+      "over": -108,
+      "under": -112
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "070f5769c5460464f1f9d356e0d8368d3d4d949a48e04ea82db47774a4c1a4b6"
    }
   ],
   "first": {
@@ -151375,30 +155616,30 @@
    "receiptHash": "c8d57ea910021644ecef58862842a20920f3db1a88df8736116e6b768e141442"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "KSU -17.5",
-     "spread": -17.5,
+     "line": "KSU -18.5",
+     "spread": -18.5,
      "total": 152.5,
-     "home": null,
-     "away": null,
+     "home": -2200,
+     "away": 1300,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -108,
+     "under": -112
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "c8d57ea910021644ecef58862842a20920f3db1a88df8736116e6b768e141442"
+   "receiptHash": "070f5769c5460464f1f9d356e0d8368d3d4d949a48e04ea82db47774a4c1a4b6"
   },
   "recovery": [
    {
@@ -151461,6 +155702,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "acdb875e9b9b2059c80b08b7b7d071b0f35e72a9f694185418759ffe59c7e9a6"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401942284",
+    "t": 1797903000000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797889397300,
+    "received": 1797889397306,
+    "finished": 1797889397306,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "cf3fd8a7fd7f142b9ac6693c786fd5209d862f85715170f31f3f266974958679"
    }
   ],
   "recovery": [
@@ -151524,6 +155785,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "130b6d8c437a611a047c02dc5ae2d350da6e66fda49e1530f6978065af0c8ab3"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401909748",
+    "t": 1797904800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797889397303,
+    "received": 1797889397308,
+    "finished": 1797889397308,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "d50a71f61fdb1747726b4279380f60a079f00471b6230c9f7de852f99e600290"
    }
   ],
   "snapshots": [
@@ -151552,6 +155833,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "130b6d8c437a611a047c02dc5ae2d350da6e66fda49e1530f6978065af0c8ab3"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "ARIZ -25.5",
+      "spread": -25.5,
+      "total": 152.5,
+      "home": -7300,
+      "away": 2600,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "d50a71f61fdb1747726b4279380f60a079f00471b6230c9f7de852f99e600290"
    }
   ],
   "first": {
@@ -151581,30 +155888,30 @@
    "receiptHash": "130b6d8c437a611a047c02dc5ae2d350da6e66fda49e1530f6978065af0c8ab3"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "ARIZ -26.5",
-     "spread": -26.5,
-     "total": 151.5,
-     "home": null,
-     "away": null,
+     "line": "ARIZ -25.5",
+     "spread": -25.5,
+     "total": 152.5,
+     "home": -7300,
+     "away": 2600,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "130b6d8c437a611a047c02dc5ae2d350da6e66fda49e1530f6978065af0c8ab3"
+   "receiptHash": "d50a71f61fdb1747726b4279380f60a079f00471b6230c9f7de852f99e600290"
   },
   "recovery": [
    {
@@ -151667,6 +155974,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "1b36ae6110719aee28d4c11b03cc2af890e602ae650904ca417facececebf965"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401932059",
+    "t": 1797904800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "capped",
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "64b3f97d13b3ea0350efe276a181ba7a45bedf9e6277dbe1bdaa8781b790a1e7"
    }
   ],
   "recovery": [
@@ -151683,6 +156010,20 @@
     "status": "slot-limit",
     "pairs": [],
     "hash": "61365a31ec0a83f6030e243ea91a692d9cb33fdd7c091968b9f48e2cebd681c7"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401932059",
+    "t": 1797904800000,
+    "phase": "initial",
+    "start": 1797889416506,
+    "end": 1797889416744,
+    "sourceTime": null,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "input": "787604b418616ca3e14edac6ab210144a37b5789e5fb15f9b93378f506a9ca10",
+    "status": "empty",
+    "pairs": [],
+    "hash": "7fc7b7e0349043e9966bf88921ca0918dc07307d7249e74f16a3cb9323f79d24"
    }
   ]
  },
@@ -151730,6 +156071,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "6c45458adff40d337618642bcf2686b91de50d4008bbb1d60b99f80ded89e7dd"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401922517",
+    "t": 1797904800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "capped",
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "1ab6094fe09a3397bc5725e91ea3d067b4d8857426453ed30736ea6d43d94f11"
    }
   ],
   "snapshots": [
@@ -151758,6 +156119,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "6c45458adff40d337618642bcf2686b91de50d4008bbb1d60b99f80ded89e7dd"
+   },
+   {
+    "now": 1797889410761,
+    "boardReceived": 1797889397363,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "scoreboard",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "ILST -7.5",
+      "spread": -7.5,
+      "total": 140.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": null,
+      "under": null
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "1ab6094fe09a3397bc5725e91ea3d067b4d8857426453ed30736ea6d43d94f11"
    }
   ],
   "first": {
@@ -151787,8 +156174,8 @@
    "receiptHash": "6c45458adff40d337618642bcf2686b91de50d4008bbb1d60b99f80ded89e7dd"
   },
   "latest": {
-   "now": 1797833160716,
-   "boardReceived": 1797833142609,
+   "now": 1797889410761,
+   "boardReceived": 1797889397363,
    "books": [
     {
      "winnerSource": {
@@ -151800,7 +156187,7 @@
      "book": "DraftKings",
      "line": "ILST -7.5",
      "spread": -7.5,
-     "total": 139.5,
+     "total": 140.5,
      "home": null,
      "away": null,
      "draw": null,
@@ -151810,7 +156197,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "6c45458adff40d337618642bcf2686b91de50d4008bbb1d60b99f80ded89e7dd"
+   "receiptHash": "1ab6094fe09a3397bc5725e91ea3d067b4d8857426453ed30736ea6d43d94f11"
   },
   "recovery": [
    {
@@ -151826,6 +156213,46 @@
     "status": "slot-limit",
     "pairs": [],
     "hash": "5a03bdf3a15a82c69fd67ab9055983be51089783a023a6dd2f15a3e0ab23c891"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401922517",
+    "t": 1797904800000,
+    "phase": "initial",
+    "start": 1797889416506,
+    "end": 1797889416744,
+    "sourceTime": null,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "input": "787604b418616ca3e14edac6ab210144a37b5789e5fb15f9b93378f506a9ca10",
+    "status": "paired",
+    "pairs": [
+     {
+      "brand": "draftkings",
+      "home": -352,
+      "away": 281
+     }
+    ],
+    "hash": "c66dfa122890eaa6de62a0f7b5310011c87418c7dce9b378585372a1f885a290"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401922517",
+    "t": 1797904800000,
+    "phase": "recheck",
+    "start": 1797889446760,
+    "end": 1797889447229,
+    "sourceTime": null,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "input": "9edcc3738f5c5644b985f4f3015cb286eea348a3dc4ab1d4e395444d43b3ac32",
+    "status": "paired",
+    "pairs": [
+     {
+      "brand": "draftkings",
+      "home": -352,
+      "away": 281
+     }
+    ],
+    "hash": "fd3484e42684d0d7d47994f0cc869a8956d45746794ea16b5ee7e61113f58794"
    }
   ]
  },
@@ -151873,6 +156300,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "d8bdbf85fdcfb252daf236804790ee3a66504b3e845a379dd214ce0f672f9ea4"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401922036",
+    "t": 1797904800000,
+    "boardReceived": 1797889397363,
+    "generated": 1797889396990,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "duplicate": false,
+    "winnerReason": "capped",
+    "status": "capped",
+    "requested": null,
+    "received": null,
+    "finished": null,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "00586901bc4e5b9ecdd007e753b64b5e907a11997e4c32c7c4f6f60510007ce4"
    }
   ],
   "recovery": [
@@ -151889,6 +156336,20 @@
     "status": "slot-limit",
     "pairs": [],
     "hash": "e4539f7f7df1e1a9e9d526e0ebc28ca4309964527f34bc737d587add84cac3a7"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401922036",
+    "t": 1797904800000,
+    "phase": "initial",
+    "start": 1797889416506,
+    "end": 1797889416744,
+    "sourceTime": null,
+    "revision": "1e3abdeda9f3d03c0ce656b78518c183e5398304",
+    "input": "787604b418616ca3e14edac6ab210144a37b5789e5fb15f9b93378f506a9ca10",
+    "status": "empty",
+    "pairs": [],
+    "hash": "62c3d20d25e86ce5d0ec9795ea2f76804fb8348c7b69ecc928aa60a9945b25a4"
    }
   ]
  },
@@ -152016,7 +156477,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "02131f770e8d1780ac2369f9ae689a6a1501d6f2a55284d19b2d82075ff85e6a"
-  }
+  },
+  "pending": "STATUS_SECOND_HALF"
  },
  "Portugal-401885360": {
   "date": "20261221",
@@ -152142,7 +156604,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "f8b3e80d61e4084d741129d474bc94540f7770c2a5b4791dd6771187bb88d5d6"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797889414264,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     5,
+     2
+    ]
+   }
+  ],
+  "final": [
+   5,
+   2
+  ]
  },
  "Portugal-401885362": {
   "date": "20261221",
@@ -152268,6 +156745,7 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "5961f0674c6ddeba003a058fe3fc4abf009a042fe442d842149e75c18330b8e5"
-  }
+  },
+  "pending": "STATUS_HALFTIME"
  }
 }
