@@ -11,17 +11,17 @@ const original={fetch,now:Date.now,log:console.log,code:process.exitCode}
 delete process.env.GITHUB_STEP_SUMMARY
 process.chdir(tmp)
 let run=0
-async function replay(board,delay,outage=false,league="TEST",forecastKey){
- const receipts=[],date=board.date
+async function replay(board,delay,outage=false,league="TEST",forecastKey,missing=false){
+ const dispositions=[],receipts=[],date=board.date
  let clock=board.now
  Date.now=()=>clock
- console.log=line=>{if(line.startsWith('LB_RECEIPT '))receipts.push(JSON.parse(line.slice(11)))}
+ console.log=line=>{if(line.startsWith('LB_DISPOSITION '))dispositions.push(JSON.parse(line.slice(15)));if(line.startsWith('LB_RECEIPT '))receipts.push(JSON.parse(line.slice(11)))}
  global.fetch=async url=>{
   if(url.includes('history')){
    assert.equal(receipts.length,board.games.filter(g=>g.state==='pre'&&g.t>clock+300000).length)
    clock+=delay
    if(outage)throw Error('offline')
-   return Response.json({date,models:{1:{forecastKey,x:1,y:2,p:.6,draw:0}}})
+   return Response.json({date,models:missing?{}:{1:{forecastKey,x:1,y:2,p:.6,draw:0}}})
   }
   return Response.json(url.includes('?')?board:{date,catalog:{[league]:'test'}})
  }
@@ -29,7 +29,14 @@ async function replay(board,delay,outage=false,league="TEST",forecastKey){
  await import('../observe.mjs?test='+run++)
  assert.equal(process.exitCode,outage&&receipts.length?1:original.code)
  process.exitCode=original.code
- return {receipts,archive:JSON.parse(fs.readFileSync('observations.json'))}
+ assert.equal(dispositions.length,receipts.length)
+ dispositions.forEach((d,i)=>{
+  assert.equal(d.index,i)
+  assert.equal(d.receiptHash,receipts[i].hash)
+  assert.equal(d.boardReceived,receipts[i].boardReceived)
+  if(outage)assert.equal(d.status,'historyUnavailable')
+ })
+ return {receipts,dispositions,archive:JSON.parse(fs.readFileSync('observations.json'))}
 }
 try{
  const t=1800000000000,cut=t-900000
@@ -44,6 +51,15 @@ try{
  }
  const tagged=await replay({...b,quotePolicy:'exclude-close-v1.1'},50000)
  const stamp=tagged.receipts[0],row=tagged.archive['TEST-1']
+ assert.equal(tagged.dispositions[0].status,'pricedReceipt')
+ assert.deepEqual(row.first.books,game.books)
+ assert.equal(row.historyReceived,b.now+50000)
+ assert.equal(row.historyHash,tagged.dispositions[0].historyHash)
+ assert.match(row.historyHash,/^[a-f0-9]{64}$/)
+ assert.equal((await replay(b,1,false,'TEST',undefined,true)).dispositions[0].status,'missingModel')
+ assert.equal((await replay(b,-1)).dispositions[0].status,'clockRegression')
+ assert.equal((await replay(b,700000)).dispositions[0].status,'expired')
+ assert.deepEqual((await replay({...b,games:[game,game]},1)).dispositions.map(x=>x.status),['duplicate','duplicate'])
  assert.equal(stamp.hashVersion,2)
  for(const sample of [row.first,row.latest,...row.snapshots]){
   assert.equal(sample.quotePolicy,'exclude-close-v1.1')
@@ -82,6 +98,7 @@ try{
    const result=await replay(tagged,1,false,k,key)
    assert.equal(Object.keys(result.archive).length,key==='new'?1:0)
    assert.equal(result.receipts.length,1)
+   assert.equal(result.dispositions[0].status,key==='new'?'pricedReceipt':'modelMismatch')
   }
  }
  let count=0

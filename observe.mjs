@@ -48,17 +48,29 @@ async function worker(){while(queue.length){const k=queue.shift();try{
   console.log('LB_RECEIPT '+JSON.stringify(receipt))
   receipts.set(g,receipt)
  }
- if(active.length){const hist=await read(url+'&history=1');assert.equal(hist.date,date)
- for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(receipt.duplicate||!m||now<boardReceived||g.t<=now+300000)continue
+ if(active.length){
+ const outcomes=new Map()
+ let historyReceived=null,historyHash=null,failure='historyUnavailable'
+ try{
+ const hist=await read(url+'&history=1')
+ historyReceived=Date.now()
+ historyHash=createHash('sha256').update(JSON.stringify(hist)).digest('hex')
+ failure='historyDateMismatch'
+ assert.equal(hist.date,date)
+ failure='processingInterrupted'
+ for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();
+ const skip=receipt.duplicate?'duplicate':!m?'missingModel':now<boardReceived?'clockRegression':g.t<=now+300000?'expired':null
+ if(skip){outcomes.set(g,skip);continue}
  if(['NCAAM','NCAAW','NCAAF'].includes(k)&&(!g.forecastKey||m.forecastKey!==g.forecastKey)){
+  outcomes.set(g,'modelMismatch')
   console.log('LB_MODEL_MISMATCH '+JSON.stringify({k,id:g.id,t:g.t}))
   continue
  }
  assert.ok(m.x>=0&&m.y>=0&&m.p>=0&&m.p+m.draw<=1.00001)
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
  projected++;if(books.length)priced++;if(receipt.complete>0)winners++
- log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
- const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a||(row.m?.forecastKey&&row.m.forecastKey!==g.forecastKey)){flagChange(row,'board',g,boardReceived);continue}
+ log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,historyReceived,historyHash,revision:process.env.GITHUB_SHA}
+ const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a||(row.m?.forecastKey&&row.m.forecastKey!==g.forecastKey)){flagChange(row,'board',g,boardReceived);outcomes.set(g,'archiveMismatch');continue}
  const attempts=row.receipts??=[]
  attempts.push(receipt)
  checks.push(row)
@@ -69,7 +81,17 @@ async function worker(){while(queue.length){const k=queue.shift();try{
   quotePolicy:receipt.quotePolicy,receiptHash:receipt.hash}
  if(!snapshots.some(s=>s.now===now))snapshots.push(sample)
  row.first??=sample;row.latest=sample}
- }}
+ outcomes.set(g,books.length?'pricedReceipt':'unpricedReceipt')
+ }
+ }finally{
+  // Emit even if history failed before any projection could be stored.
+  for(const [index,g] of active.entries()){
+   const receipt=receipts.get(g)
+   console.log('LB_DISPOSITION '+JSON.stringify({k,id:g.id,index,boardReceived,
+    receiptHash:receipt.hash,historyReceived,historyHash,status:outcomes.get(g)??failure}))
+  }
+ }
+ }
  }catch(e){errors.push(k+' collection '+e.message)}
  // Prior dates must settle even when today's projections fail.
  const due=Object.values(log).filter(r=>r.k===k&&!r.review&&r.t<Date.now()&&(!r.final||Date.now()-r.t<4*86400000))
