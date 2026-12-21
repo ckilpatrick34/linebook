@@ -1,0 +1,47 @@
+# The loop: retrain, reprice, lock, grade, publish. Twice an hour, plus whenever the code changes.
+name: Live lines
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["kilbook/**", "tests/**", "requirements.txt", ".github/workflows/live.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: live
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt pytest
+      - id: month # old seasons are downloaded once a month; the current one every run
+        run: echo "is=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: history-${{ steps.month.outputs.is }}
+      - run: python -m pytest -q
+      - run: python -m kilbook.live
+      - name: Check the ledger only grew
+        run: |
+          git show HEAD:data/ledger.jsonl > /tmp/before.jsonl
+          python -m kilbook.ledger /tmp/before.jsonl
+      - name: Publish
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

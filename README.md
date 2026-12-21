@@ -1,0 +1,42 @@
+# Kilbook
+
+Our own NFL and college football lines beside the Vegas line, with every pick locked before kickoff and graded in public.
+
+## What runs by itself
+
+`.github/workflows/live.yml` runs twice an hour:
+
+1. **Retrain.** Rebuild every rating from all finished games.
+2. **Price.** Set our spread and total for the next eight days and fetch the DraftKings line (via ESPN).
+3. **Lock.** Write each game that kicks off within six hours to `data/ledger.jsonl`. Nothing can be locked after kickoff.
+4. **Grade.** Settle finished picks at the locked line and price, and record closing line value.
+5. **Publish.** Commit `data/`, which redeploys the site.
+
+Rows in the ledger are chained by hash. `python -m kilbook.ledger` checks the chain, and every run checks that the ledger only grew.
+
+## Does it beat Vegas?
+
+Rules, models and flag sizes were fixed on older seasons ([protocol](docs/PROTOCOL.md)), then scored once on newer ones.
+
+| Flagged picks | Old seasons | New seasons | ROI, new | Verdict |
+|---|---|---|---|---|
+| NFL spreads, 3+ apart | 217-175-15 (55.4%) | 171-141-6 (54.8%) | +5.1% | Ahead twice, could still be luck (likely range 49-60%) |
+| NFL totals, 2+ apart | 394-343-1 (53.5%) | 342-338-7 (50.3%) | -3.4% | No edge |
+| College spreads, 6+ apart | 339-374-12 (47.5%) | 322-310-16 (50.9%) | -2.7% | No edge |
+| College totals, 5.5+ apart | 279-274-5 (50.5%) | 237-209-6 (53.1%) | +1.4% | No steady edge |
+
+Break-even is 52.4%. On average the closing line was closer than ours in every market. The tests used the quarterbacks who actually started; live lines use projected starters.
+
+The model is a Kalman filter that tracks hidden team and quarterback strength and learns from scores, efficiency and *past* closing lines. Boosted trees, ridge stacks, an online expert mix and the TabPFN foundation model were tested too. None beat it by more than 0.02 points on the old seasons, so the simplest one is used.
+
+## Run it
+
+```
+pip install -r requirements.txt pytest
+python -m pytest
+python -m kilbook.live      # one pass of the loop
+```
+
+Research scripts in `research/` also need scikit-learn, lightgbm and tabpfn.
+
+Data: [nflverse](https://github.com/nflverse), [SportsDataverse](https://github.com/sportsdataverse/cfbfastR-data), ESPN. The earlier Linebook project is on the `linebook-archive` branch.
