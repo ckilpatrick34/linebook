@@ -58,7 +58,7 @@ def slate(games):
     # Pin only the exact extracted forecasting code. Quote adapters change separately.
     start=src.index('function train(')
     train=src[start:src.index('\n}\n',start)+3]
-    tune=src[src.index('const cutoff='):src.index(' for(const g of today)models')]
+    tune=src[src.index('const cutoff='):src.index(' for(const g of today)')]
     if hashlib.sha256(train.encode()).hexdigest()!='f1be2565dd07514b1e6bef99a2e959b8bc1b463effb8f129fb5b990a316378a8' or hashlib.sha256((tune+' for(const g of today)models').encode()).hexdigest()!='ecc1369dc7b574dbde04d48a88d4f8471f63774d70dca6aeca23e849fe703c52':
         raise ValueError('forecast code changed')
     js="""const D=86400000,sum=a=>a.reduce((s,x)=>s+x,0),day=t=>new Date(t).toISOString().slice(0,10)
