@@ -36,11 +36,15 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  }
  if(active.length){const hist=await read(url+'&history=1');assert.equal(hist.date,date)
  for(const g of active){const receipt=receipts.get(g),m=hist.models[g.id],now=Date.now();if(receipt.duplicate||!m||now<boardReceived||g.t<=now+300000)continue
+ if(['NCAAM','NCAAW','NCAAF'].includes(k)&&(!g.forecastKey||m.forecastKey!==g.forecastKey)){
+  console.log('LB_MODEL_MISMATCH '+JSON.stringify({k,id:g.id,t:g.t}))
+  continue
+ }
  assert.ok(m.x>=0&&m.y>=0&&m.p>=0&&m.p+m.draw<=1.00001)
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
  projected++;if(books.length)priced++;if(receipt.complete>0)winners++
  log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
- const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a){row.review=true;continue}
+ const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a||(row.m?.forecastKey&&row.m.forecastKey!==g.forecastKey)){row.review=true;continue}
  const attempts=row.receipts??=[]
  attempts.push(receipt)
  checks.push(row)

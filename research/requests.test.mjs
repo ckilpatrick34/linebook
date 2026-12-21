@@ -4,7 +4,7 @@ const fetcher=global.fetch,clock=Date.now
 try{
  const now=Date.parse('2026-12-13T11:00Z')
  Date.now=()=>now
- const events=Array.from({length:42},(_,n)=>({id:String(n),competitions:[{id:String(n),date:new Date(now+3600000+n*1000).toISOString(),status:{type:{state:'pre'}},competitors:['home','away'].map(homeAway=>({id:homeAway,homeAway,team:{}}))}]}))
+ const events=Array.from({length:42},(_,n)=>({id:String(n),competitions:[{id:String(n),date:new Date(now+3600000+n*1000).toISOString(),status:{type:{state:'pre'}},competitors:['home','away'].map(homeAway=>({id:homeAway==='home'?'1':'2',homeAway,team:{}}))}]}))
  const pair={provider:{name:'test'},homeTeamOdds:{moneyLine:110},awayTeamOdds:{moneyLine:-120}}
  let calls=0
  global.fetch=async url=>{

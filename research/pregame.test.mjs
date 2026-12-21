@@ -18,7 +18,7 @@ try{
  Date.now=()=>now
  const quote=b=>({provider:{name:b.book},homeTeamOdds:{moneyLine:b.home},awayTeamOdds:{moneyLine:b.away}})
  const event={id:'1',competitions:[{id:'1',date:new Date(t).toISOString(),status:{type:{state:'pre'}},
-  competitors:['home','away'].map(homeAway=>({homeAway,id:homeAway,team:{}})),odds:books.map(quote)}]}
+  competitors:['home','away'].map(homeAway=>({homeAway,id:homeAway==='home'?'1':'2',team:{}})),odds:books.map(quote)}]}
  global.fetch=async url=>({ok:true,json:async()=>url.includes('/scoreboard')?{events:[event]}:{items:books.map(quote)}})
  let data
  const res={setHeader(){},json(x){data=x}}

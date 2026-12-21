@@ -151,7 +151,14 @@ async function load(){if(busy)return;busy=true;refreshArchive();$('#refresh').di
  const info=()=>{$('#info').textContent=date.slice(4,6)+'/'+date.slice(6)+'/'+date.slice(0,4)+' · ESPN scoreboards · '+Object.values(data).filter(d=>d.games).length+' of '+Object.keys(data).length+' schedules loaded · Checked '+time(Date.now())+' CT'};info();render()
  async function worker(){while(list.length){const k=list.shift(),d=data[k];try{const board=await get('?league='+k);if(board.date!==date)throw Error('Refresh needed');d.games=board.games.map(g=>({...g,key:k,soccer:c.catalog[k].startsWith('soccer'),books:g.books.filter(o=>o.spread!=null||o.total!=null||Math.abs(o.home)>=100)}));d.fetched=board.now;d.source=board.source;d.limited=board.limited;info();render();if(!d.games.length)continue
  const hist=await get('?league='+k+'&history=1');if(hist.date!==date)throw Error('Stale history');Object.assign(d,{n:hist.n,audit:hist.audit,limited:d.limited||hist.limited});if(hist.n<20)d.reason='Insufficient history'
- for(const g of d.games){g.f=hist.models[g.id];if(g.f&&g.t>Date.now()&&g.state==='pre')historyLog[g.id]??=g;if(g.done&&historyLog[g.id])Object.assign(historyLog[g.id],{done:true,x:g.x,y:g.y})}
+ const college=['NCAAM','NCAAW','NCAAF'].includes(k)
+ for(const g of d.games){
+  const m=hist.models[g.id]
+  g.f=college&&(!g.forecastKey||g.forecastKey!==m?.forecastKey)?undefined:m
+  if(g.f&&g.t>Date.now()&&g.state==='pre')historyLog[g.id]??=g
+  const saved=historyLog[g.id]
+  if(g.done&&saved&&(!college||(g.forecastKey&&saved.forecastKey===g.forecastKey)))Object.assign(saved,{done:true,x:g.x,y:g.y})
+ }
  try{localStorage.lbForecast=JSON.stringify(historyLog)}catch{}
  }catch(e){if(d.games)d.reason='History unavailable · '+e.message;else d.error=e.message}render()}}
  await Promise.all(Array.from({length:4},worker));info()

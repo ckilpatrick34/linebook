@@ -55,6 +55,14 @@ function quote(o,feed){
 function hasMarket(q){
  return q.spread!=null||q.total!=null||q.home!=null||q.away!=null||q.draw!=null
 }
+// A cached history response can predate a schedule correction.
+export function collegeIdentity(k,g){
+ if(!['NCAAM','NCAAW','NCAAF'].includes(k))return undefined
+ if(!g.id||g.cid!==g.id||!Number.isSafeInteger(g.t)||g.h===g.a||
+    ![g.h,g.a].every(id=>typeof id==='string'&&/^[1-9]\d*$/.test(id))||
+    [g.H,g.A].some(name=>/^TBD$/i.test(name?.trim())))return null
+ return JSON.stringify([k,g.id,g.cid,g.t,g.h,g.a,!!g.neutral])
+}
 function parse(e){
  const c=e.competitions?.[0],a=c?.competitors?.find(x=>x.homeAway==='away'),h=c?.competitors?.find(x=>x.homeAway==='home')
  if(!a?.team||!h?.team||!a.id||!h.id)return null
@@ -168,7 +176,14 @@ export default async function handler(req,res){
  async function slate(){if(football)return college;const today=await feed(key,date),next=await feed(key,day(anchor+D)).catch(()=>[]);return [...new Map([...today,...next].map(e=>[e.id,e])).values()]}
  if(req.query.history!=='1'){
  const events=await slate(),games=events.map(parse).filter(g=>g&&day(g.t)===date&&(slot===undefined||g.t===Number(slot)))
- const source=await supplement(key,date,games)
+ for(const g of games){
+  g.forecastKey=collegeIdentity(key,g)
+  if(g.forecastKey===null){
+   g.books=[]
+   g.oddsRequest={status:'unresolvedTeams',requested:null,received:null,sourceTime:null}
+  }
+ }
+ const source=await supplement(key,date,games.filter(g=>g.forecastKey!==null))
  const soccer=catalog[key].startsWith('soccer/')
  for(const g of games){
   // A line-only scoreboard summary is redundant when one priced row
@@ -210,7 +225,7 @@ export default async function handler(req,res){
   for(const e of college)pool.set(e.id,e)
  }else await Promise.all(Array.from({length:12},batch))
  const events=[...pool.values()];if(!events.length&&missed)throw Error('History feed unavailable')
- const games=events.map(parse).filter(g=>g&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
+ const games=events.map(parse).filter(g=>g&&collegeIdentity(key,g)!==null&&g.done&&g.x!==null&&g.y!==null&&day(g.t)<date).sort((a,b)=>a.t-b.t)
  const today=(await slate()).map(parse).filter(g=>g&&day(g.t)===date)
  cache(14400)
  if(games.length<20)return res.json({date,n:games.length,models:{}})
@@ -230,7 +245,10 @@ export default async function handler(req,res){
   }
  }
  const model=train(games,anchor,soccer,ridge,curve)
- for(const g of today)models[g.id]=model(g)
+ for(const g of today){
+  const forecastKey=collegeIdentity(key,g)
+  if(forecastKey!==null)models[g.id]={...model(g),forecastKey}
+ }
  if(prior.length>=20&&test.length){
  const fit=train(prior,cutoff,soccer,ridge,curve),errors=test.map(g=>{const f=fit(g),m=g.y-g.x,t=g.y+g.x;return [Math.abs(m-f.y+f.x),Math.abs(m-f.baseMargin),Math.abs(t-f.x-f.y),Math.abs(t-f.baseTotal),(f.p-Number(m>0))**2]})
  audit={ridge,curve,validation,n:test.length,metrics:errors[0].map((_,i)=>sum(errors.map(e=>e[i]))/test.length)}

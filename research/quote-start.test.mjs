@@ -6,7 +6,7 @@ try{
  Date.now=()=>now
  const events=Array.from({length:42},(_,i)=>({id:String(i),competitions:[{id:String(i),
   date:new Date(i<40?start-3600000:start).toISOString(),status:{type:{state:'pre'}},
-  competitors:['home','away'].map(homeAway=>({id:homeAway,homeAway,team:{}}))}]}))
+  competitors:['home','away'].map(homeAway=>({id:homeAway==='home'?'1':'2',homeAway,team:{}}))}]}))
  let calls=[],fault=''
  global.fetch=async url=>{
   if(url.includes('/scoreboard')){
@@ -20,8 +20,8 @@ try{
   const root=url.split('/events/')[0]+'/'
   const team=side=>({$ref:root+'seasons/2027/teams/'+side})
   const item={$ref:root+'events/'+id+'/competitions/'+id+'/odds/100',
-   provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('home')},
-   awayTeamOdds:{moneyLine:-140,team:team('away')}}
+   provider:{name:'DraftKings'},homeTeamOdds:{moneyLine:120,team:team('1')},
+   awayTeamOdds:{moneyLine:-140,team:team('2')}}
   if(url.includes('/soccer/')&&fault!=='noDraw')item.drawOdds={moneyLine:250}
   const items=[item]
   if(fault==='conflict')items.push({...item,spread:-3})
@@ -29,10 +29,10 @@ try{
   if(fault==='partial'||fault==='none')delete item.homeTeamOdds.moneyLine
   if(fault==='partial')item.spread=-3
   if(fault==='fallback'){
-   item.homeTeamOdds.team=team('away')
+   item.homeTeamOdds.team=team('2')
   }
   if(fault==='missing')delete item.awayTeamOdds.team
-  if(fault==='swap')item.homeTeamOdds.team=team('away')
+  if(fault==='swap')item.homeTeamOdds.team=team('2')
   if(fault==='league')item.$ref=item.$ref.replace('/leagues/','/leagues/wrong/')
   if(fault==='mixed')items.push({...item,$ref:item.$ref.replace('/events/'+id,'/events/9')})
   if(fault==='competition')item.$ref=item.$ref.replace('/competitions/'+id,'/competitions/9')

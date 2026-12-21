@@ -11,7 +11,7 @@ const original={fetch,now:Date.now,log:console.log,code:process.exitCode}
 delete process.env.GITHUB_STEP_SUMMARY
 process.chdir(tmp)
 let run=0
-async function replay(board,delay,outage=false){
+async function replay(board,delay,outage=false,league="TEST",forecastKey){
  const receipts=[],date=board.date
  let clock=board.now
  Date.now=()=>clock
@@ -21,9 +21,9 @@ async function replay(board,delay,outage=false){
    assert.equal(receipts.length,board.games.filter(g=>g.state==='pre'&&g.t>clock+300000).length)
    clock+=delay
    if(outage)throw Error('offline')
-   return Response.json({date,models:{1:{x:1,y:2,p:.6,draw:0}}})
+   return Response.json({date,models:{1:{forecastKey,x:1,y:2,p:.6,draw:0}}})
   }
-  return Response.json(url.includes('?')?board:{date,catalog:{TEST:'test'}})
+  return Response.json(url.includes('?')?board:{date,catalog:{[league]:'test'}})
  }
  fs.writeFileSync('observations.json','{}')
  await import('../observe.mjs?test='+run++)
@@ -76,6 +76,14 @@ try{
  assert.equal((await replay(b,1,true)).receipts.length,1)
  const empty=await replay({...b,games:[{...game,books:[],oddsRequest:{status:'capped'}}]},1)
  assert.equal(empty.archive['TEST-1'].receipts[0].status,'capped')
+ for(const k of ['NCAAM','NCAAW','NCAAF']){
+  const tagged={...b,now:t-10800000,games:[{...game,forecastKey:'new'}]}
+  for(const key of [undefined,'old','new']){
+   const result=await replay(tagged,1,false,k,key)
+   assert.equal(Object.keys(result.archive).length,key==='new'?1:0)
+   assert.equal(result.receipts.length,1)
+  }
+ }
  let count=0
  for(const board of boards){
   const a=await replay(board,1,true)
