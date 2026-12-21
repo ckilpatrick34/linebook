@@ -1,5 +1,7 @@
 """Load college (FBS) results and closing lines in the same shape as the NFL table."""
 import json
+import urllib.error
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +18,12 @@ LINES = Path(__file__).resolve().parent.parent / "data" / "cfb_lines.json"  # {g
 def _schedules(last, refresh):
     out = []
     for y in range(FIRST_SEASON, last + 1):
-        p = _get(f"{BASE}schedules/csv/cfb_schedules_{y}.csv", CACHE / f"cfb_{y}.csv", refresh and y == last)
+        try:
+            p = _get(f"{BASE}schedules/csv/cfb_schedules_{y}.csv", CACHE / f"cfb_{y}.csv", refresh and y == last)
+        except urllib.error.HTTPError as e:
+            if y == last and e.code == 404:  # new season not published yet
+                continue
+            raise
         d = pd.read_csv(p, low_memory=False)
         out.append(d[["game_id", "season", "week", "season_type", "start_date", "neutral_site", "home_id", "home_team",
                       "home_division", "home_points", "away_id", "away_team", "away_division", "away_points", "completed"]])
@@ -42,7 +49,8 @@ def _archive_lines(g):
     return s.groupby("game_id").home_line.median(), total
 
 
-def load(refresh=False, last=2026):
+def load(refresh=False):
+    last = date.today().year - (date.today().month < 8)  # a season runs August to January
     g = _schedules(last, refresh)
     g = g[(g.home_division == "fbs") | (g.away_division == "fbs")].drop_duplicates("game_id")
     g["game_id"] = g.game_id.astype("int64")
