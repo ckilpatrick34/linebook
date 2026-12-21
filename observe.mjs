@@ -11,6 +11,20 @@ const file='observations.json',log=fs.existsSync(file)?JSON.parse(fs.readFileSyn
 async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(35000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 const {catalog,date}=await read(base),queue=Object.keys(catalog),errors=[]
 let games=0,priced=0,projected=0
+// Keep the first conflicting observation separate from prices and grades.
+function flagChange(row,phase,{a,h,t,forecastKey},received){
+ if(row.review)return
+ row.review=true
+ const teams=!a||!h||a===h?'invalid':
+  a===row.a&&h===row.h?'same':a===row.h&&h===row.a?'reversed':'changed'
+ const deltaMs=Number.isSafeInteger(t)&&Number.isSafeInteger(row.t)?t-row.t:null
+ const event={k:row.k,id:row.id,phase,received,teams,deltaMs,sourceTime:null,
+  forecastKeyChanged:phase==='board'&&row.m?.forecastKey?row.m.forecastKey!==forecastKey:null,
+  previous:[row.a,row.h,row.t],current:[a,h,t],revision:process.env.GITHUB_SHA??null}
+ event.hash=createHash('sha256').update(JSON.stringify(event)).digest('hex')
+ ;(row.identityChanges??=[]).push(event)
+ console.log('LB_IDENTITY_CHANGE '+JSON.stringify(event))
+}
 async function worker(){while(queue.length){const k=queue.shift();try{
  const url=base+'?league='+encodeURIComponent(k),board=await read(url),boardReceived=Date.now();assert.equal(board.date,date)
  const active=board.games.filter(g=>g.state==='pre'&&g.t>boardReceived+300000)
@@ -44,7 +58,7 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  const id=k+'-'+g.id,books=g.books.filter(b=>b.total!=null||b.spread!=null||Math.abs(b.home)>=100)
  projected++;if(books.length)priced++;if(receipt.complete>0)winners++
  log[id]??={date,k,id:g.id,h:g.h,a:g.a,H:g.H,A:g.A,t:g.t,observed:now,m,revision:process.env.GITHUB_SHA}
- const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a||(row.m?.forecastKey&&row.m.forecastKey!==g.forecastKey)){row.review=true;continue}
+ const row=log[id];if(row.t!==g.t||row.h!==g.h||row.a!==g.a||(row.m?.forecastKey&&row.m.forecastKey!==g.forecastKey)){flagChange(row,'board',g,boardReceived);continue}
  const attempts=row.receipts??=[]
  attempts.push(receipt)
  checks.push(row)
@@ -66,7 +80,7 @@ async function worker(){while(queue.length){const k=queue.shift();try{
  const extra={NCAAM:50,NCAAW:50,NCAABaseball:50}[k]
  const events=new Map(),conflicts=new Set()
  // Overlapping date feeds may repeat a game. Never let arrival order choose its grade.
- function remember(event){
+ function remember(event,received){
   const id=String(event.id),c=event.competitions?.[0]
   const sides=c?.competitors
   if(event.competitions?.length!==1||String(c?.id)!==id||
@@ -81,21 +95,23 @@ async function worker(){while(queue.length){const k=queue.shift();try{
     return [team.id,team.score]
    })])
   if(events.has(id)&&events.get(id).signature!==signature)conflicts.add(id)
-  events.set(id,{c,signature})
+  events.set(id,{c,signature,received:events.get(id)?.received??received})
  }
  const utcDates=new Set([d,...batch.map(r=>new Date(r.t).toISOString().slice(0,10).replaceAll('-',''))])
  if(k==='NCAAF'){
- for(const event of await collegeSchedule(d,d,read))remember(event)
+ const schedule=await collegeSchedule(d,d,read),assembled=Date.now()
+ for(const event of schedule)remember(event,assembled)
  }else for(const dt of utcDates){
  const result=await read('https://site.api.espn.com/apis/site/v2/sports/'+catalog[k]+'/scoreboard?limit=400&dates='+dt+(extra?'&groups='+extra:''))
- for(const event of result.events||[])remember(event)
+ const received=Date.now()
+ for(const event of result.events||[])remember(event,received)
  }
  for(const row of batch){
  if(conflicts.has(String(row.id))){row.review=true;row.pending='ambiguous settlement event';continue}
  const c=events.get(String(row.id))?.c
  if(!c){if(!row.final)row.pending='event missing';continue}
  const pair=['away','home'].map(side=>c.competitors?.find(t=>t.homeAway===side))
- if(String(pair[0]?.id)!==String(row.a)||String(pair[1]?.id)!==String(row.h)||Date.parse(c.date)!==row.t){row.review=true;row.pending='identity or time changed';continue}
+ if(String(pair[0]?.id)!==String(row.a)||String(pair[1]?.id)!==String(row.h)||Date.parse(c.date)!==row.t){flagChange(row,'settlement',{a:pair[0]?.id,h:pair[1]?.id,t:Date.parse(c.date)},events.get(String(row.id)).received);row.pending='identity or time changed';continue}
  if(/cancel|void|postpon|abandon|suspend|no.contest/i.test(c.status?.type?.name)){
   if(row.final||c.status.type.completed===true)row.review=true
   row.pending='settlement status requires review';continue

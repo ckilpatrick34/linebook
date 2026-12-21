@@ -41,6 +41,17 @@ try{
  assert.equal(process.exitCode,1)
  process.exitCode=previous
  assert.equal((await one([])).pending,'event missing')
+ for(const [a,h,shift,teams] of [['20','10',0,'reversed'],['10','20',60000,'same'],['20','10',60000,'reversed'],['10','30',0,'changed'],['10','10',0,'invalid']]){
+  const changedEvent=event({...base,a,h,t:t+shift})
+  const row=await one([changedEvent,changedEvent],clean)
+  assert.ok(row.review)
+  assert.deepEqual(row.final,clean.final)
+  assert.deepEqual(row.settlements,clean.settlements)
+  const [change]=row.identityChanges
+  assert.deepEqual([change.teams,change.phase,change.deltaMs,change.received],[teams,'settlement',shift,Date.now()])
+  assert.match(change.hash,/^[a-f0-9]{64}$/)
+  assert.deepEqual((await one([valid],row)).identityChanges,row.identityChanges)
+ }
  assert.equal((await one([swap])).review,true)
  const reversed=structuredClone(valid)
  reversed.competitions[0].competitors.reverse()
