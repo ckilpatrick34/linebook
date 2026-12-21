@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import {inspect,recover} from '../recovery.mjs'
 const r={id:'1',h:'2',a:'3',date:'20261219',k:'NCAAM',t:Date.parse('2026-12-19T18:00:00-06:00')}
+r.m={forecastKey:JSON.stringify([r.k,r.id,r.id,r.t,r.h,r.a,false])}
 const now=r.t-1000000
-const g={...r,cid:'1',state:'pre',done:false,books:[{book:'Test',home:120,away:-140}],oddsRequest:{status:'entries',requested:now,received:now}}
+const g={...r,neutral:false,forecastKey:r.m.forecastKey,cid:'1',state:'pre',done:false,books:[{book:'Test',home:120,away:-140}],oddsRequest:{status:'entries',requested:now,received:now}}
 const b={games:[g],date:r.date,quoteStart:r.t,quotePolicy:'exclude-close-v1.1',now}
 const check=(patch,game={},end=now)=>inspect({...b,games:[{...g,...game}],...patch},r,now,end).status
 assert.equal(check({}),'paired')

@@ -1,3 +1,4 @@
+import {matchesForecast} from './forecast-match.mjs'
 import {createHash} from 'node:crypto'
 import {setTimeout as wait} from 'node:timers/promises'
 import {brand} from './pregame.mjs'
@@ -18,6 +19,7 @@ export function inspect(r,b,start,end,phase){
  const [g]=matches,q=g.oddsRequest
  if(!r.id||!r.h||!r.a||r.h===r.a||g.cid!==r.id||g.h!==r.h||g.a!==r.a||
     g.t!==r.t||g.state!=='pre'||g.done!==false)return fail('identity')
+ if(!matchesForecast(r,g))return fail('forecast-identity')
  if(q?.status!=='entries')return fail('feed-'+(q?.status??'unknown'))
  if(![q.requested,q.received].every(Number.isSafeInteger)||q.requested<b.now||
     q.received<q.requested||q.received>end)return fail('request-clock')

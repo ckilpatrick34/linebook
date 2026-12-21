@@ -13,19 +13,38 @@ for(const patch of [{h:null},{a:'4'},{cid:'2'},{done:true},{state:'post'},{books
 assert.equal(check({},{},1000001),'late')
 for(const league of ['NFL','NHL','NCAAF'])for(const fault of ['ok','outage','delayed']){
  let clock=990000
- const x={...r,k:league},later={...x,t:r.t+60000},skip=['review','corrected','void','final'].map(k=>({...x,[k]:true}))
+ const x={...r,k:league,m:{...r.m,forecastKey:JSON.stringify([league,r.id,r.id,r.t,r.h,r.a,false])}},later={...x,t:r.t+60000},skip=['review','corrected','void','final'].map(k=>({...x,[k]:true}))
+ const snapshot=structuredClone(x)
  await recheck([x,later,...skip],async()=>{
   if(fault==='outage')throw Error()
   const now=clock
   clock+=3
-  return {...b,now,games:[{...g,oddsRequest:{...q,requested:now+1,received:now+2}}]}
+  return {...b,now,games:[{...g,neutral:false,forecastKey:x.m.forecastKey,oddsRequest:{...q,requested:now+1,received:now+2}}]}
  },{now:()=>clock,sleep:async ms=>{clock+=ms+(fault==='delayed'?1100:0)}})
  const {quoteChecks,...rest}=x
- assert.deepEqual(rest,{...r,k:league})
+ assert.deepEqual(rest,snapshot)
  assert([later,...skip].every(y=>!y.quoteChecks))
  const [a,z]=quoteChecks
  assert.equal(z.initialHash,a.hash)
  assert.equal(z.status,{ok:'quoted',outage:'outage',delayed:'delayed'}[fault])
  assert.equal(z.verified,false)
  if(fault==='ok')assert.equal(z.start-a.end,30000)
+}
+
+import {inspect as recoverQuote} from '../recovery.mjs'
+for(const k of ['NCAAM','NCAAW','NCAAF']){
+ const key=neutral=>JSON.stringify([k,r.id,r.id,r.t,r.h,r.a,neutral])
+ const row={...r,k,m:{forecastKey:key(false)}}
+ const game={...g,neutral:false,forecastKey:key(false)}
+ const verify=(snapshot,quote,expected)=>{
+  const board={...b,games:[quote]}
+  for(const phase of ['initial','recheck'])
+   assert.equal(inspect(snapshot,board,b.now,b.now+3,phase).status,expected?'quoted':'forecast-identity')
+  if(k!=='NCAAF')
+   assert.equal(recoverQuote(board,snapshot,b.now,b.now+3).status,expected?'paired':'forecast-identity')
+ }
+ verify(row,game,true)
+ verify({...row,m:{}},game,false)
+ for(const patch of [{neutral:true},{neutral:undefined},{forecastKey:null},
+  {neutral:true,forecastKey:key(true)},{H:'TBD'}])verify(row,{...game,...patch},false)
 }
