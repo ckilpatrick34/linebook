@@ -99756,6 +99756,21 @@
     "reason": "complete",
     "hash": "880fd06b5f525822438f2b77e3ec7ac3f1240bca16ee7f3ae34a4b3324697bb7"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816026720,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     102,
+     105
+    ]
+   }
+  ],
+  "final": [
+   102,
+   105
   ]
  },
  "NBA-401910150": {
@@ -100084,6 +100099,21 @@
      "lastReport": 1797716160000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816026720,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     106,
+     108
+    ]
+   }
+  ],
+  "final": [
+   106,
+   108
   ]
  },
  "NBA-401910151": {
@@ -100412,6 +100442,21 @@
      "lastReport": 1797782580000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816026720,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     105,
+     96
+    ]
+   }
+  ],
+  "final": [
+   105,
+   96
   ]
  },
  "NBA-401910152": {
@@ -100740,7 +100785,8 @@
      "lastReport": 1797285900000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NBA-401910153": {
   "date": "20261220",
@@ -101068,7 +101114,8 @@
      "lastReport": 1797716760000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NBA-401910154": {
   "date": "20261220",
@@ -101396,7 +101443,8 @@
      "lastReport": 1797716580000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_HALFTIME"
  },
  "NBA-401910155": {
   "date": "20261220",
@@ -101724,7 +101772,8 @@
      "lastReport": 1797719460000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_HALFTIME"
  },
  "NBA-401910156": {
   "date": "20261220",
@@ -102052,7 +102101,8 @@
      "lastReport": 1797715260000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NBA-401910157": {
   "date": "20261220",
@@ -102354,7 +102404,8 @@
      "lastReport": 1797720480000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NBA-401910158": {
   "date": "20261220",
@@ -102457,6 +102508,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "2ccdb158be961f38b7fc8795920b6a35074933c6a9ddebcf3488f39c1315f936"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NBA",
+    "id": "401910158",
+    "t": 1797822000000,
+    "boardReceived": 1797816019302,
+    "generated": 1797816019140,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019238,
+    "received": 1797816019256,
+    "finished": 1797816019256,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "0a8a4eed0a45398d2de66d464f7e429bca50c11b0de830cb326a6014feb3dbaa"
    }
   ],
   "snapshots": [
@@ -102563,6 +102634,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "2ccdb158be961f38b7fc8795920b6a35074933c6a9ddebcf3488f39c1315f936"
+   },
+   {
+    "now": 1797816026603,
+    "boardReceived": 1797816019302,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "IND -4.5",
+      "spread": 4.5,
+      "total": 225.5,
+      "home": 155,
+      "away": -185,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "0a8a4eed0a45398d2de66d464f7e429bca50c11b0de830cb326a6014feb3dbaa"
    }
   ],
   "first": {
@@ -102592,8 +102689,8 @@
    "receiptHash": "cda6101179bf6358d518ee4441d1c8f14d0fd82f8a7f14280a1cb85cfb05501b"
   },
   "latest": {
-   "now": 1797789016429,
-   "boardReceived": 1797789008624,
+   "now": 1797816026603,
+   "boardReceived": 1797816019302,
    "books": [
     {
      "winnerSource": {
@@ -102603,19 +102700,19 @@
       "draw": null
      },
      "book": "DraftKings",
-     "line": "IND -5.5",
-     "spread": 5.5,
-     "total": 223.5,
-     "home": 168,
-     "away": -202,
+     "line": "IND -4.5",
+     "spread": 4.5,
+     "total": 225.5,
+     "home": 155,
+     "away": -185,
      "draw": null,
-     "over": -113,
-     "under": -107
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "2ccdb158be961f38b7fc8795920b6a35074933c6a9ddebcf3488f39c1315f936"
+   "receiptHash": "0a8a4eed0a45398d2de66d464f7e429bca50c11b0de830cb326a6014feb3dbaa"
   },
   "teamReports": [
    {
@@ -102681,6 +102778,78 @@
      "other": 0,
      "lastReport": 1797730980000
     }
+   },
+   {
+    "source": "ESPN",
+    "received": 1797816032627,
+    "away": {
+     "out": 4,
+     "uncertain": 1,
+     "other": 0,
+     "lastReport": 1797728880000
+    },
+    "home": {
+     "out": 4,
+     "uncertain": 2,
+     "other": 0,
+     "lastReport": 1797798780000
+    }
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NBA",
+    "id": "401910158",
+    "t": 1797822000000,
+    "phase": "initial",
+    "start": 1797816032628,
+    "end": 1797816032853,
+    "input": "45deaec6c8b1d277670578dc6d4b1f2f74bd4d36df0079ae5ef7be2145f42d51",
+    "generated": 1797816032684,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       155,
+       -185
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "4358abce8641ef1a6bf0cc911409cc2b30dbe0c68f475f344236d797da16e663"
+   },
+   {
+    "k": "NBA",
+    "id": "401910158",
+    "t": 1797822000000,
+    "phase": "recheck",
+    "start": 1797816062859,
+    "end": 1797816063261,
+    "input": "b0aaed84b8fc30d9ea22bb873aa88c7d0a866fbcd1ac89b5dfe1db87fe4a3e15",
+    "generated": 1797816062959,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "4358abce8641ef1a6bf0cc911409cc2b30dbe0c68f475f344236d797da16e663",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       155,
+       -185
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "2ca9a9c6beeed283c2b8932030afa637699a5a66b8f50ca748b38ba40c948607"
    }
   ]
  },
@@ -102994,6 +103163,21 @@
      "lastReport": 1797784740000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     7,
+     28
+    ]
+   }
+  ],
+  "final": [
+   7,
+   28
   ]
  },
  "NFL-401873131": {
@@ -103280,6 +103464,21 @@
      "lastReport": 1797784860000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     14,
+     20
+    ]
+   }
+  ],
+  "final": [
+   14,
+   20
   ]
  },
  "NFL-401873130": {
@@ -103592,6 +103791,21 @@
      "lastReport": 1797785520000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     13,
+     21
+    ]
+   }
+  ],
+  "final": [
+   13,
+   21
   ]
  },
  "NFL-401873128": {
@@ -103904,6 +104118,21 @@
      "lastReport": 1797784800000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     13,
+     13
+    ]
+   }
+  ],
+  "final": [
+   13,
+   13
   ]
  },
  "NFL-401873134": {
@@ -104216,6 +104445,21 @@
      "lastReport": 1797785040000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     32,
+     20
+    ]
+   }
+  ],
+  "final": [
+   32,
+   20
   ]
  },
  "NFL-401873127": {
@@ -104528,6 +104772,21 @@
      "lastReport": 1797784800000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     22,
+     21
+    ]
+   }
+  ],
+  "final": [
+   22,
+   21
   ]
  },
  "NFL-401873129": {
@@ -104840,6 +105099,21 @@
      "lastReport": 1797784920000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     20,
+     45
+    ]
+   }
+  ],
+  "final": [
+   20,
+   45
   ]
  },
  "NFL-401873132": {
@@ -105152,6 +105426,21 @@
      "lastReport": 1797784980000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     16,
+     10
+    ]
+   }
+  ],
+  "final": [
+   16,
+   10
   ]
  },
  "NFL-401873135": {
@@ -105480,6 +105769,21 @@
      "lastReport": 1797773160000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     35,
+     14
+    ]
+   }
+  ],
+  "final": [
+   35,
+   14
   ]
  },
  "NFL-401873137": {
@@ -105808,6 +106112,21 @@
      "lastReport": 1797740040000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     31,
+     30
+    ]
+   }
+  ],
+  "final": [
+   31,
+   30
   ]
  },
  "NFL-401873136": {
@@ -106136,6 +106455,21 @@
      "lastReport": 1797638340000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027350,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     23,
+     30
+    ]
+   }
+  ],
+  "final": [
+   23,
+   30
   ]
  },
  "NFL-401873138": {
@@ -106464,7 +106798,8 @@
      "lastReport": 1797769200000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_SCHEDULED"
  },
  "NCAAW-401926956": {
   "date": "20261220",
@@ -106870,7 +107205,21 @@
     "hash": "45823ba320b253483aae8032ee08a02f23a79444fab8d4b4a839406905dd6ab6"
    }
   ],
-  "pending": "STATUS_IN_PROGRESS"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     73,
+     58
+    ]
+   }
+  ],
+  "final": [
+   73,
+   58
+  ]
  },
  "NCAAW-401929639": {
   "date": "20261220",
@@ -107001,7 +107350,21 @@
     "hash": "e46cd9ec9f456bf41ef07d14964d40c307fb6f655a84f845739af6c6999cab57"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     67,
+     86
+    ]
+   }
+  ],
+  "final": [
+   67,
+   86
+  ]
  },
  "NCAAW-401927051": {
   "date": "20261220",
@@ -107132,7 +107495,21 @@
     "hash": "e9608c92e4146479836b1a8c2e2bba3bed124a4cb736244ca0d49bcc62b1f2b8"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     50,
+     62
+    ]
+   }
+  ],
+  "final": [
+   50,
+   62
+  ]
  },
  "NCAAW-401918792": {
   "date": "20261220",
@@ -107197,7 +107574,21 @@
     "hash": "88ffbbc73593437f21ec94af1f0078cde42cbc7da37a4197a327c1a126c4885b"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     38,
+     102
+    ]
+   }
+  ],
+  "final": [
+   38,
+   102
+  ]
  },
  "NCAAW-401913925": {
   "date": "20261220",
@@ -107262,7 +107653,21 @@
     "hash": "261c2d2e021a89ea9ed194673de2586d5e9eb589c144a9501f63ce7b3541bc9d"
    }
   ],
-  "pending": "STATUS_IN_PROGRESS"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     49,
+     59
+    ]
+   }
+  ],
+  "final": [
+   49,
+   59
+  ]
  },
  "NCAAW-401913753": {
   "date": "20261220",
@@ -107327,7 +107732,21 @@
     "hash": "d8e1ee299cbd392dd1dea74f3453ab11fe7fc60bcb4facf86914680666cf42f9"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     50,
+     86
+    ]
+   }
+  ],
+  "final": [
+   50,
+   86
+  ]
  },
  "NCAAW-401913743": {
   "date": "20261220",
@@ -107392,7 +107811,21 @@
     "hash": "f1a7d18d348fc56856ba21f9610f21d05512d8f0d8f699666fdb988051607856"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     96
+    ]
+   }
+  ],
+  "final": [
+   57,
+   96
+  ]
  },
  "NCAAW-401913703": {
   "date": "20261220",
@@ -107457,7 +107890,21 @@
     "hash": "f0cbbe8b68aa842f41db27c889b1aa2d597062275888700a9b5b3afee3825d32"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     52
+    ]
+   }
+  ],
+  "final": [
+   63,
+   52
+  ]
  },
  "NCAAW-401911752": {
   "date": "20261220",
@@ -107522,7 +107969,21 @@
     "hash": "aa5cedea61a28a5e8015bab14889e6cecd8a001a56798ef51fc01858e60151df"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     66,
+     68
+    ]
+   }
+  ],
+  "final": [
+   66,
+   68
+  ]
  },
  "NCAAW-401906900": {
   "date": "20261220",
@@ -107587,7 +108048,21 @@
     "hash": "b0eeec7ee980a2a808360e30e4709948293a415570f0637dafac9c2d604cdb62"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     47,
+     98
+    ]
+   }
+  ],
+  "final": [
+   47,
+   98
+  ]
  },
  "NCAAW-401911786": {
   "date": "20261220",
@@ -107853,6 +108328,21 @@
     "reason": "complete",
     "hash": "1ffd3a834d03deaeba6b981e848e5cbe7eb722b9f18609515098d6d9ef6f1690"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     73,
+     83
+    ]
+   }
+  ],
+  "final": [
+   73,
+   83
   ]
  },
  "NCAAW-401928206": {
@@ -107995,6 +108485,21 @@
     "books": [],
     "hash": "64d85b9b271e8698cdc0073249fbb8a08841572f27b3844ba358bbb5ae773a72"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     48,
+     102
+    ]
+   }
+  ],
+  "final": [
+   48,
+   102
   ]
  },
  "NCAAW-401927954": {
@@ -108137,6 +108642,21 @@
     "books": [],
     "hash": "d621f80322eaa270cc278a63eeb52552c36b70d48f1492526379662190bc7806"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     35,
+     62
+    ]
+   }
+  ],
+  "final": [
+   35,
+   62
   ]
  },
  "NCAAW-401927928": {
@@ -108279,6 +108799,21 @@
     "books": [],
     "hash": "0762ceda4a22becca43139a6f234308836508af32f9f6f534f5e847a607b537d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     76,
+     71
+    ]
+   }
+  ],
+  "final": [
+   76,
+   71
   ]
  },
  "NCAAW-401926019": {
@@ -108421,6 +108956,21 @@
     "books": [],
     "hash": "81970930ce103508a70e40a163be956292c2942a17c4507dee37e59b443a2428"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     64,
+     33
+    ]
+   }
+  ],
+  "final": [
+   64,
+   33
   ]
  },
  "NCAAW-401923020": {
@@ -108687,6 +109237,21 @@
     "reason": "complete",
     "hash": "c8574a19c2578279b7c820bc0b3aed79d952c1401ce6e638aff48eb5fe9d926b"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     50
+    ]
+   }
+  ],
+  "final": [
+   62,
+   50
   ]
  },
  "NCAAW-401922357": {
@@ -108829,6 +109394,21 @@
     "books": [],
     "hash": "3acfa2bb85655fbf17d583b014b57382418f6905ddd7e0bd6cbb966352de9d06"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     81
+    ]
+   }
+  ],
+  "final": [
+   71,
+   81
   ]
  },
  "NCAAW-401919631": {
@@ -108971,6 +109551,21 @@
     "books": [],
     "hash": "c2eb27a25ceae1cdce19ff8a9013b5d99795b97ca83ad155c42ba445dcc5e68a"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     37,
+     62
+    ]
+   }
+  ],
+  "final": [
+   37,
+   62
   ]
  },
  "NCAAW-401918863": {
@@ -109113,6 +109708,21 @@
     "books": [],
     "hash": "aba123550978cafcb07e34f7b92aebdd012846c45c279bc5205ce9acd3cde8b8"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     72,
+     60
+    ]
+   }
+  ],
+  "final": [
+   72,
+   60
   ]
  },
  "NCAAW-401915781": {
@@ -109255,6 +109865,21 @@
     "books": [],
     "hash": "d5843967ddd791b16dd6dd1751f40b6790465275c727148c1a73f36dd3cebc9f"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     42,
+     101
+    ]
+   }
+  ],
+  "final": [
+   42,
+   101
   ]
  },
  "NCAAW-401914498": {
@@ -109397,6 +110022,21 @@
     "books": [],
     "hash": "d73087bafd143b6ab73ec8199fab30834834472dca15df4c461b8f42de2dd1f9"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     54,
+     73
+    ]
+   }
+  ],
+  "final": [
+   54,
+   73
   ]
  },
  "NCAAW-401913883": {
@@ -109539,6 +110179,21 @@
     "books": [],
     "hash": "19d57de9d2a7695df37a57d7ec73e6f5c09f4b926d990586c79e7716ae652686"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     43,
+     63
+    ]
+   }
+  ],
+  "final": [
+   43,
+   63
   ]
  },
  "NCAAW-401913713": {
@@ -109805,6 +110460,21 @@
     "reason": "complete",
     "hash": "35d74118750e16360766adb35ffb07b496f8620377a4f5cf32d211bb6160644d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     52,
+     80
+    ]
+   }
+  ],
+  "final": [
+   52,
+   80
   ]
  },
  "NCAAW-401913001": {
@@ -109947,6 +110617,21 @@
     "books": [],
     "hash": "60aa098c4ba30032f8d0c939ad242760a6bc7b327871a4252d178986244a0e6e"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     70
+    ]
+   }
+  ],
+  "final": [
+   71,
+   70
   ]
  },
  "NCAAW-401915896": {
@@ -110171,6 +110856,21 @@
     "reason": "conflictingBrand",
     "hash": "a0a6f2bd6c9ff536aeed770f7c321ea76865a50d9a494b028ee60a7d066b0446"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     69
+    ]
+   }
+  ],
+  "final": [
+   59,
+   69
   ]
  },
  "NCAAW-401922861": {
@@ -110381,7 +111081,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "b26fcdeae6380460467006275ea6ad1aba02afbbf34ca3938985a6ec2f22f460"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     79,
+     68
+    ]
+   }
+  ],
+  "final": [
+   79,
+   68
+  ]
  },
  "NCAAW-401929633": {
   "date": "20261220",
@@ -110485,7 +111200,9 @@
     "sourceTime": null,
     "hash": "aa8d13359cdde40af6e96c8527e104496ae1944780bae76750b16592a469def5"
    }
-  ]
+  ],
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAW-401929169": {
   "date": "20261220",
@@ -110589,6 +111306,21 @@
     "sourceTime": null,
     "hash": "3026dbb2a8b226ba861bfaf74aed50060f4c5e05ab4dade3ebb711fc14309fc1"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     47,
+     95
+    ]
+   }
+  ],
+  "final": [
+   47,
+   95
   ]
  },
  "NCAAW-401927044": {
@@ -110693,6 +111425,21 @@
     "sourceTime": null,
     "hash": "9ac90511fe9934af2594ce155a730cc3e15a4cfd850fb215e0f8bd24c2e722a9"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     65,
+     82
+    ]
+   }
+  ],
+  "final": [
+   65,
+   82
   ]
  },
  "NCAAW-401926039": {
@@ -110797,7 +111544,9 @@
     "sourceTime": null,
     "hash": "b0e658b9c88a2ef4539761a8cd639d311fa4014b0266dd3933412b0c1f5ff5f1"
    }
-  ]
+  ],
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAW-401926028": {
   "date": "20261220",
@@ -110901,6 +111650,21 @@
     "sourceTime": null,
     "hash": "31dd8490ceac9add9645cecffef1e479b152e571de97f8a9e4e4fd2f19e02ed7"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     54,
+     64
+    ]
+   }
+  ],
+  "final": [
+   54,
+   64
   ]
  },
  "NCAAW-401923021": {
@@ -111005,6 +111769,21 @@
     "sourceTime": null,
     "hash": "2517a1343f905004c0ae2942a052eaf82defb4d6f5b45a68607c66a8e54a6230"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     65,
+     57
+    ]
+   }
+  ],
+  "final": [
+   65,
+   57
   ]
  },
  "NCAAW-401922859": {
@@ -111109,6 +111888,21 @@
     "sourceTime": null,
     "hash": "eed3c5a5d977b2b39d242f1e06050c46efbe63b07a8df86573d17e144b38e123"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     66,
+     78
+    ]
+   }
+  ],
+  "final": [
+   66,
+   78
   ]
  },
  "NCAAW-401922331": {
@@ -111213,6 +112007,21 @@
     "sourceTime": null,
     "hash": "d181bacab3d39ba27bd3046d5f7fe0add77c8282f5c212c9eafca1f459c2e11e"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     65,
+     42
+    ]
+   }
+  ],
+  "final": [
+   65,
+   42
   ]
  },
  "NCAAW-401920250": {
@@ -111347,6 +112156,21 @@
     "pairs": [],
     "hash": "a7ceff05ed4238e2c8b68305237512e17bb9995a64e05bccfef1019cdee31f40"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     51,
+     57
+    ]
+   }
+  ],
+  "final": [
+   51,
+   57
   ]
  },
  "NCAAW-401913733": {
@@ -111587,7 +112411,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "4ee7205a99977e0c949438cec340247a22b00c909c3c02dd7fe0e7ef87a8f848"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     45,
+     100
+    ]
+   }
+  ],
+  "final": [
+   45,
+   100
+  ]
  },
  "NCAAW-401911764": {
   "date": "20261220",
@@ -111721,6 +112560,21 @@
     "pairs": [],
     "hash": "f950c1799c6cff2d54972b7b7e9981bd908eb1358aef998e576616513d32da46"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     70,
+     83
+    ]
+   }
+  ],
+  "final": [
+   70,
+   83
   ]
  },
  "NCAAW-401903566": {
@@ -111855,7 +112709,9 @@
     "pairs": [],
     "hash": "8a138aa2e17d60e23e1985f247b6ff56911ec254341f96ae7a8ba93fd5db1fbc"
    }
-  ]
+  ],
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAW-401929640": {
   "date": "20261220",
@@ -111989,6 +112845,21 @@
     "pairs": [],
     "hash": "8d31f63f9cef914e25257061c009e08fb932b196ddf68ce73b7d925f82e88a45"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     65,
+     61
+    ]
+   }
+  ],
+  "final": [
+   65,
+   61
   ]
  },
  "NCAAW-401922858": {
@@ -112229,7 +113100,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "7e5e1e5779e09bc37519e3c832eb5e1088f1a3b718e732250db8c48cf43572b3"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     64,
+     71
+    ]
+   }
+  ],
+  "final": [
+   64,
+   71
+  ]
  },
  "NCAAW-401927066": {
   "date": "20261220",
@@ -112469,7 +113355,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "b99d9d1411615a83df2efc660b5f4a18854d199839fa8f347b6d3363fe86d711"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     51,
+     73
+    ]
+   }
+  ],
+  "final": [
+   51,
+   73
+  ]
  },
  "NCAAW-401929216": {
   "date": "20261220",
@@ -112603,6 +113504,21 @@
     "pairs": [],
     "hash": "ff06baab683609bc070b945970f53ee0413a8e342ae15add63d50081268d70b8"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     45,
+     116
+    ]
+   }
+  ],
+  "final": [
+   45,
+   116
   ]
  },
  "NCAAW-401929058": {
@@ -112737,6 +113653,21 @@
     "pairs": [],
     "hash": "61010f43fcd911af9f91d54e65a46ad99730a14fb184774e12def3ab7eef6cfa"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     55,
+     96
+    ]
+   }
+  ],
+  "final": [
+   55,
+   96
   ]
  },
  "NCAAW-401929029": {
@@ -112871,6 +113802,21 @@
     "pairs": [],
     "hash": "0503976f3306fa455b3fb44f3d3de65c1e268347f30b03274aaf21f99941ffd2"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     51,
+     66
+    ]
+   }
+  ],
+  "final": [
+   51,
+   66
   ]
  },
  "NCAAW-401926046": {
@@ -113005,6 +113951,21 @@
     "pairs": [],
     "hash": "6c5cc9bbaf9904f666991c10387d63119aef9a8a59eaf0fe114c3c2be01bc568"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     38,
+     88
+    ]
+   }
+  ],
+  "final": [
+   38,
+   88
   ]
  },
  "NCAAW-401923019": {
@@ -113139,6 +114100,21 @@
     "pairs": [],
     "hash": "79a157c8d1367d71ac1d46d12b64c0e41752245f0adb74b6c72d2428b2b661cf"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     61,
+     41
+    ]
+   }
+  ],
+  "final": [
+   61,
+   41
   ]
  },
  "NCAAW-401923018": {
@@ -113273,6 +114249,21 @@
     "pairs": [],
     "hash": "ee1ab6ed62266de428b6b4037bd9a86e94793e9a775c8bb6c0ae27704e878919"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     91,
+     71
+    ]
+   }
+  ],
+  "final": [
+   91,
+   71
   ]
  },
  "NCAAW-401922860": {
@@ -113407,6 +114398,21 @@
     "pairs": [],
     "hash": "6af493dfc6186a041743ad1ea00b9ab453b6211e3913af56a72b7d84d2b2ffac"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     83,
+     64
+    ]
+   }
+  ],
+  "final": [
+   83,
+   64
   ]
  },
  "NCAAW-401922356": {
@@ -113541,6 +114547,21 @@
     "pairs": [],
     "hash": "67d5c8dd332ce440cd388554c847d2cf59c867056d5d1404ef7313cd0471633c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     63
+    ]
+   }
+  ],
+  "final": [
+   71,
+   63
   ]
  },
  "NCAAW-401922355": {
@@ -113675,6 +114696,21 @@
     "pairs": [],
     "hash": "823722dd64fba9731ac5772cf222314e47b16089077527965002e63b67ab395b"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     62,
+     83
+    ]
+   }
+  ],
+  "final": [
+   62,
+   83
   ]
  },
  "NCAAW-401922354": {
@@ -113837,6 +114873,21 @@
     "pairs": [],
     "hash": "cca850fd89dc3963f194839fa62e7467ebadd71c0ef25bf6b28ece34a7036926"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     40,
+     85
+    ]
+   }
+  ],
+  "final": [
+   40,
+   85
   ]
  },
  "NCAAW-401922353": {
@@ -113999,6 +115050,21 @@
     "pairs": [],
     "hash": "05c188ac9b54d02a22e53cd3650191fa2ad0c02b9a96120744a720f0c2c52052"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     70,
+     97
+    ]
+   }
+  ],
+  "final": [
+   70,
+   97
   ]
  },
  "NCAAW-401913841": {
@@ -114161,6 +115227,21 @@
     "pairs": [],
     "hash": "6a9e0c843db1f5ff20b3f96533577c1071ddbe6c7e02aadd5cb6003c89e5428c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     47,
+     84
+    ]
+   }
+  ],
+  "final": [
+   47,
+   84
   ]
  },
  "NCAAW-401916012": {
@@ -114481,7 +115562,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "a3e3ae0e97359208266b79c47618fdcffc1d848c8aefa5708f17dbf0a82122d8"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     65,
+     76
+    ]
+   }
+  ],
+  "final": [
+   65,
+   76
+  ]
  },
  "NCAAW-401915897": {
   "date": "20261220",
@@ -114643,7 +115739,9 @@
     "pairs": [],
     "hash": "f913c00ea786e77adf2bdb6f4a3afa65351077eb9318e26f42bfd9edb7148a10"
    }
-  ]
+  ],
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAW-401928246": {
   "date": "20261220",
@@ -114805,6 +115903,21 @@
     "pairs": [],
     "hash": "dbfc8eed1c099c37688a4b72636f86925eb72a19eed0db747315c1f1e42c4a93"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     82
+    ]
+   }
+  ],
+  "final": [
+   57,
+   82
   ]
  },
  "NCAAW-401923192": {
@@ -114967,6 +116080,21 @@
     "pairs": [],
     "hash": "154aefdb8d632a3220ea3c376b2cbed3b4c1c07a344881c0c68f02a8da1e1b8d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     58,
+     63
+    ]
+   }
+  ],
+  "final": [
+   58,
+   63
   ]
  },
  "NCAAW-401921602": {
@@ -115129,6 +116257,21 @@
     "pairs": [],
     "hash": "b84f8dbcc28cfc274f858543e1007a9736744dba6f7ff8788706f71834325274"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     39,
+     100
+    ]
+   }
+  ],
+  "final": [
+   39,
+   100
   ]
  },
  "NCAAW-401920495": {
@@ -115291,6 +116434,21 @@
     "pairs": [],
     "hash": "30bb0a5a927e8d4bfc9f91eb4f434c7ce9c633f6e9e339d338429b6f251a8a59"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     68,
+     109
+    ]
+   }
+  ],
+  "final": [
+   68,
+   109
   ]
  },
  "NCAAW-401917764": {
@@ -115453,6 +116611,21 @@
     "pairs": [],
     "hash": "5f4093ad904548c9265ec2ac674962923a268419bcd81c1a846159dc502c34bd"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     66
+    ]
+   }
+  ],
+  "final": [
+   63,
+   66
   ]
  },
  "NCAAW-401915970": {
@@ -115773,7 +116946,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "69f084215d6a05df486eb77a74377e5ec3f875e26cc48a609ddac49e045a72ec"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     46,
+     36
+    ]
+   }
+  ],
+  "final": [
+   46,
+   36
+  ]
  },
  "NCAAW-401929634": {
   "date": "20261220",
@@ -115935,6 +117123,21 @@
     "pairs": [],
     "hash": "ef626a82809aed911582ad12543a40fc75c17abf6589d9ac1cb6f5027ece3108"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     52,
+     38
+    ]
+   }
+  ],
+  "final": [
+   52,
+   38
   ]
  },
  "NCAAW-401915938": {
@@ -116255,7 +117458,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "278cfa47b848a7e89c116b97007422bb6d3b57d286edd904f0bfed559de1fadc"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     52,
+     63
+    ]
+   }
+  ],
+  "final": [
+   52,
+   63
+  ]
  },
  "NCAAW-401927005": {
   "date": "20261220",
@@ -116523,7 +117741,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "5edf4f0c87d20c3881ed27a19c920c201f6e9a08cecba667e3aa3b429320bb54"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     36,
+     91
+    ]
+   }
+  ],
+  "final": [
+   36,
+   91
+  ]
  },
  "NCAAW-401920445": {
   "date": "20261220",
@@ -116685,6 +117918,21 @@
     "pairs": [],
     "hash": "19740f262e5c56a267d1ef876d22ddb3c760591ae52d33877b04e9b84f4ffe16"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     53,
+     78
+    ]
+   }
+  ],
+  "final": [
+   53,
+   78
   ]
  },
  "NCAAW-401913014": {
@@ -116847,6 +118095,21 @@
     "pairs": [],
     "hash": "b5f5752eb855ed9d54aaeb1bdee002f2b5f43c0c9fcfaef369339d02c9cd228c"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     118
+    ]
+   }
+  ],
+  "final": [
+   63,
+   118
   ]
  },
  "NCAAW-401918267": {
@@ -117167,7 +118430,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "e8032c9c05842e4c616fe47b01898af2740231b77a80a1fc370bf4f500b74e58"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     46,
+     69
+    ]
+   }
+  ],
+  "final": [
+   46,
+   69
+  ]
  },
  "NCAAW-401918537": {
   "date": "20261220",
@@ -117435,7 +118713,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "024587e7afc5fd1fb1df1e1af429ceecbfe72ef52af64b55d71b1250de008077"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     43,
+     64
+    ]
+   }
+  ],
+  "final": [
+   43,
+   64
+  ]
  },
  "NCAAW-401906071": {
   "date": "20261220",
@@ -117703,7 +118996,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "d97220d472fdb87f558dd7e57181b11f60912fac5ca0c70128b3670615c6b153"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816027880,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     77,
+     49
+    ]
+   }
+  ],
+  "final": [
+   77,
+   49
+  ]
  },
  "NCAAW-401923740": {
   "date": "20261220",
@@ -117865,7 +119173,8 @@
     "pairs": [],
     "hash": "4db21838bc3e79d50af75c8bb750a3e84f326aaec79c81eed62a317d83931654"
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAW-401915939": {
   "date": "20261220",
@@ -118133,7 +119442,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "62366d11250fa1f440f6fea425e6b3057406fb3a5a31c73da26699de8fb764d7"
-  }
+  },
+  "pending": "STATUS_HALFTIME"
  },
  "NCAAW-401919973": {
   "date": "20261220",
@@ -118236,6 +119546,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "fe0f0a4f7f5fe3dca9c9b0405c66a8a38151b43843e33f0836273ae039e40fd5"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401919973",
+    "t": 1797816600000,
+    "boardReceived": 1797816019885,
+    "generated": 1797816019500,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "incompleteSides",
+    "status": "entries",
+    "requested": 1797816019811,
+    "received": 1797816019844,
+    "finished": 1797816019844,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "0aa85c3a962076ac55a35c15409bf4c34a8043f45bb3f52b79eb979b7b945efb"
    }
   ],
   "recovery": [
@@ -118348,6 +119678,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "fe0f0a4f7f5fe3dca9c9b0405c66a8a38151b43843e33f0836273ae039e40fd5"
+   },
+   {
+    "now": 1797816027802,
+    "boardReceived": 1797816019885,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": null,
+       "away": null,
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "IOWA -50.5",
+      "spread": -50.5,
+      "total": 138.5,
+      "home": null,
+      "away": null,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "0aa85c3a962076ac55a35c15409bf4c34a8043f45bb3f52b79eb979b7b945efb"
    }
   ],
   "first": {
@@ -118377,12 +119733,12 @@
    "receiptHash": "e995070bb5fd0c383fb5230a0778370695c94146574d6d298a3363fd1f05cd68"
   },
   "latest": {
-   "now": 1797789017274,
-   "boardReceived": 1797789009052,
+   "now": 1797816027802,
+   "boardReceived": 1797816019885,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
+      "feed": "eventOdds",
       "home": null,
       "away": null,
       "draw": null
@@ -118394,13 +119750,13 @@
      "home": null,
      "away": null,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -112,
+     "under": -108
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "fe0f0a4f7f5fe3dca9c9b0405c66a8a38151b43843e33f0836273ae039e40fd5"
+   "receiptHash": "0aa85c3a962076ac55a35c15409bf4c34a8043f45bb3f52b79eb979b7b945efb"
   }
  },
  "NCAAW-401915989": {
@@ -118504,6 +119860,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "f6ef480643fee77307d506dbcfd5f79d28770e958bdc5e2a55bf303d2056ae51"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401915989",
+    "t": 1797816600000,
+    "boardReceived": 1797816019885,
+    "generated": 1797816019500,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019813,
+    "received": 1797816019844,
+    "finished": 1797816019844,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "4ae8db92d218c02cdc7ed87e8ccc0ff8e11ed065caeba3449510397871e80a37"
    }
   ],
   "recovery": [
@@ -118616,6 +119992,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "f6ef480643fee77307d506dbcfd5f79d28770e958bdc5e2a55bf303d2056ae51"
+   },
+   {
+    "now": 1797816027803,
+    "boardReceived": 1797816019885,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "OSU -21.5",
+      "spread": 21.5,
+      "total": 136.5,
+      "home": 1500,
+      "away": -3600,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "4ae8db92d218c02cdc7ed87e8ccc0ff8e11ed065caeba3449510397871e80a37"
    }
   ],
   "first": {
@@ -118645,30 +120047,30 @@
    "receiptHash": "deeaedd9fa9096c66ef2d44174f48ca4368c80aeb19ed4d9481e9cdb52aae73c"
   },
   "latest": {
-   "now": 1797789017274,
-   "boardReceived": 1797789009052,
+   "now": 1797816027803,
+   "boardReceived": 1797816019885,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
      "line": "OSU -21.5",
      "spread": 21.5,
-     "total": 135.5,
-     "home": null,
-     "away": null,
+     "total": 136.5,
+     "home": 1500,
+     "away": -3600,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "f6ef480643fee77307d506dbcfd5f79d28770e958bdc5e2a55bf303d2056ae51"
+   "receiptHash": "4ae8db92d218c02cdc7ed87e8ccc0ff8e11ed065caeba3449510397871e80a37"
   }
  },
  "NCAAW-401913871": {
@@ -118772,6 +120174,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "8a291106eca07e1535c1936424353b926955431a5725afbaeed4f90947b964dd"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401913871",
+    "t": 1797818400000,
+    "boardReceived": 1797816019885,
+    "generated": 1797816019500,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "empty",
+    "status": "empty",
+    "requested": 1797816019813,
+    "received": 1797816019843,
+    "finished": 1797816019843,
+    "http": null,
+    "complete": 0,
+    "sourceTime": null,
+    "hash": "658696518663de3abae5a04edb95836af1a8d08629a9e2bbe44d731a0bdd14f1"
    }
   ],
   "recovery": [
@@ -118830,6 +120252,44 @@
     "status": "slot-limit",
     "pairs": [],
     "hash": "3c5130f61bf5b60bb6f74adc91b44d9581afff45a31792e127698f9e9038f88b"
+   }
+  ],
+  "quoteChecks": [
+   {
+    "k": "NCAAW",
+    "id": "401913871",
+    "t": 1797818400000,
+    "phase": "initial",
+    "start": 1797816032628,
+    "end": 1797816032855,
+    "input": "a7800751801116cc98192c75ae80262fad855795fd80519a7660e27697d15612",
+    "generated": 1797816032692,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "status": "feed-empty",
+    "books": [],
+    "hash": "496d39ee61d545b06b6a013539e9bc0690ba2c9a27fb2200b7dbe8503713bfbb"
+   },
+   {
+    "k": "NCAAW",
+    "id": "401913871",
+    "t": 1797818400000,
+    "phase": "recheck",
+    "start": 1797816062861,
+    "end": 1797816063812,
+    "input": "4201a95d9be4bd66c963924e9f97ab55e491d2260fdfb98a90a3ce5208911e2e",
+    "generated": 1797816062974,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "496d39ee61d545b06b6a013539e9bc0690ba2c9a27fb2200b7dbe8503713bfbb",
+    "status": "feed-empty",
+    "books": [],
+    "hash": "13d877ee2648cbfd6f4db1ed0821edd752b0c8253ef376a4cfb2fc584b0d3492"
    }
   ]
  },
@@ -118934,6 +120394,26 @@
     "complete": 0,
     "sourceTime": null,
     "hash": "e804fa4ae856db3a9f7018fa35923ecf2ce54cb77f956c39fd84d27b66dc7a7b"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAW",
+    "id": "401915940",
+    "t": 1797822000000,
+    "boardReceived": 1797816019885,
+    "generated": 1797816019500,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019813,
+    "received": 1797816019844,
+    "finished": 1797816019844,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "ea1f3a6a1d415eec017e29e551a1826ae23c7dc75c83a1345a93fddc1015047c"
    }
   ],
   "recovery": [
@@ -119046,6 +120526,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "e804fa4ae856db3a9f7018fa35923ecf2ce54cb77f956c39fd84d27b66dc7a7b"
+   },
+   {
+    "now": 1797816027803,
+    "boardReceived": 1797816019885,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "USC -7.5",
+      "spread": -7.5,
+      "total": 139.5,
+      "home": -218,
+      "away": 180,
+      "draw": null,
+      "over": -110,
+      "under": -110
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "ea1f3a6a1d415eec017e29e551a1826ae23c7dc75c83a1345a93fddc1015047c"
    }
   ],
   "first": {
@@ -119075,30 +120581,30 @@
    "receiptHash": "ea1f7e6043bfc05718f5ed7c42dac622972f1c54db9bbb51f1c6840c5e5cd2ed"
   },
   "latest": {
-   "now": 1797789017274,
-   "boardReceived": 1797789009052,
+   "now": 1797816027803,
+   "boardReceived": 1797816019885,
    "books": [
     {
      "winnerSource": {
-      "feed": "scoreboard",
-      "home": null,
-      "away": null,
+      "feed": "eventOdds",
+      "home": "both",
+      "away": "both",
       "draw": null
      },
      "book": "DraftKings",
-     "line": "USC -5.5",
-     "spread": -5.5,
-     "total": 138.5,
-     "home": null,
-     "away": null,
+     "line": "USC -7.5",
+     "spread": -7.5,
+     "total": 139.5,
+     "home": -218,
+     "away": 180,
      "draw": null,
-     "over": null,
-     "under": null
+     "over": -110,
+     "under": -110
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "e804fa4ae856db3a9f7018fa35923ecf2ce54cb77f956c39fd84d27b66dc7a7b"
+   "receiptHash": "ea1f3a6a1d415eec017e29e551a1826ae23c7dc75c83a1345a93fddc1015047c"
   }
  },
  "NCAAW-401930118": {
@@ -119488,7 +120994,21 @@
     "hash": "343efb6459a9b3f85eac3929fb2084a0dfbb1ca00137971bc5b22185a89b24b1"
    }
   ],
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     37,
+     122
+    ]
+   }
+  ],
+  "final": [
+   37,
+   122
+  ]
  },
  "NCAAM-401920779": {
   "date": "20261220",
@@ -119659,7 +121179,21 @@
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "30b338870af90268b1c2906339b637f2bd1f230abfda0549e57cda1121690e2e"
   },
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     82,
+     102
+    ]
+   }
+  ],
+  "final": [
+   82,
+   102
+  ]
  },
  "NCAAM-401912237": {
   "date": "20261220",
@@ -119830,7 +121364,21 @@
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "ea653097def48656171ec99447cb38cfdcc30349d7435c9134376ccb9d4a51b2"
   },
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     54,
+     85
+    ]
+   }
+  ],
+  "final": [
+   54,
+   85
+  ]
  },
  "NCAAM-401909560": {
   "date": "20261220",
@@ -120001,7 +121549,21 @@
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "0e415824a202bce057a5326fdc044b540d5a3fc3722eb916b110d2d49c29d14f"
   },
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     46,
+     82
+    ]
+   }
+  ],
+  "final": [
+   46,
+   82
+  ]
  },
  "NCAAM-401909703": {
   "date": "20261220",
@@ -120319,6 +121881,21 @@
     "reason": "complete",
     "hash": "b5aad1f4772c4503beeafb726e72ff6a99660e99ce842c27510648bf7d44c441"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     81,
+     70
+    ]
+   }
+  ],
+  "final": [
+   81,
+   70
   ]
  },
  "NCAAM-401923404": {
@@ -120637,6 +122214,21 @@
     "reason": "complete",
     "hash": "e06a549c5232758792e3ae3130a29f1a34ee1a40a3d21da980e0dda6efc6de9a"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     84,
+     61
+    ]
+   }
+  ],
+  "final": [
+   84,
+   61
   ]
  },
  "NCAAM-401923313": {
@@ -120913,6 +122505,21 @@
     "reason": "conflictingBrand",
     "hash": "5d91668f46d37c800755d1ffa0406b8215852a29a06fda5373046bac8551e64d"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     64,
+     55
+    ]
+   }
+  ],
+  "final": [
+   64,
+   55
   ]
  },
  "NCAAM-401920910": {
@@ -121231,6 +122838,21 @@
     "reason": "complete",
     "hash": "141e3d56907b4677c6fef7b89704e919b996f8c3bae0731cb672bf1c525af410"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     94,
+     99
+    ]
+   }
+  ],
+  "final": [
+   94,
+   99
   ]
  },
  "NCAAM-401919045": {
@@ -121549,6 +123171,21 @@
     "reason": "complete",
     "hash": "6014ca85801cd5d8c5c6bd1434870c7686eba8efa6843a5e84cd492f97cbed77"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     96
+    ]
+   }
+  ],
+  "final": [
+   71,
+   96
   ]
  },
  "NCAAM-401926760": {
@@ -121867,6 +123504,21 @@
     "reason": "complete",
     "hash": "28870faa293aecee4c4fd105e0bcec859b1b1da7422aab8cd2afc7b17cc46066"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     93
+    ]
+   }
+  ],
+  "final": [
+   71,
+   93
   ]
  },
  "NCAAM-401924848": {
@@ -122159,6 +123811,21 @@
     "reason": "complete",
     "hash": "83ebd88d1c76dbf7824cc60aee265c2478b7b1c80f00e9c710b0594aa9e6c5ee"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029659,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     79,
+     76
+    ]
+   }
+  ],
+  "final": [
+   79,
+   76
   ]
  },
  "NCAAM-401922026": {
@@ -122477,6 +124144,21 @@
     "reason": "complete",
     "hash": "053fe25f8c63d99b218b012db87cf1236a2acbe484ed8e5bccab58b531fc9d9a"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     68,
+     89
+    ]
+   }
+  ],
+  "final": [
+   68,
+   89
   ]
  },
  "NCAAM-401920756": {
@@ -122619,6 +124301,21 @@
     "books": [],
     "hash": "16452451a00ece981f1445ab34a9d2b8e4912d8dee70e8a7fb8b00f2caad6286"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     71,
+     104
+    ]
+   }
+  ],
+  "final": [
+   71,
+   104
   ]
  },
  "NCAAM-401920699": {
@@ -122937,6 +124634,21 @@
     "reason": "complete",
     "hash": "3dc13eb27f40131ea16715e0e1f305fadc7e143ef747ed9aec153e0c6c585719"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     74,
+     43
+    ]
+   }
+  ],
+  "final": [
+   74,
+   43
   ]
  },
  "NCAAM-401920243": {
@@ -123255,6 +124967,21 @@
     "reason": "complete",
     "hash": "580e679b4dfec4f08d2214c8fd10b7f58d5b1e16b8923f00467a685bb6053fb6"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     89
+    ]
+   }
+  ],
+  "final": [
+   63,
+   89
   ]
  },
  "NCAAM-401916311": {
@@ -123557,6 +125284,21 @@
     "reason": "incompleteSides",
     "hash": "2079cc540067f2625572c20f04d54925c3624d5edd742d79a648b0c4fa3e9a64"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     113
+    ]
+   }
+  ],
+  "final": [
+   59,
+   113
   ]
  },
  "NCAAM-401911207": {
@@ -123849,6 +125591,21 @@
     "reason": "complete",
     "hash": "6d8c66f08d9614ef1b29887a0855d59466c9c5ab6b9b7772149dfeeff85a2998"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     75
+    ]
+   }
+  ],
+  "final": [
+   57,
+   75
   ]
  },
  "NCAAM-401906789": {
@@ -124167,6 +125924,21 @@
     "reason": "complete",
     "hash": "d88e4a200b61cfcc4f4f8958eacb854261e77d2be2a2941adb4e7586762a0553"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     50,
+     71
+    ]
+   }
+  ],
+  "final": [
+   50,
+   71
   ]
  },
  "NCAAM-401920433": {
@@ -124403,7 +126175,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "ce6f405216b5d4f89df22ae9c82ed4f177222922f58223e4c8e4a1ded5f6e26b"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     59,
+     70
+    ]
+   }
+  ],
+  "final": [
+   59,
+   70
+  ]
  },
  "NCAAM-401926014": {
   "date": "20261220",
@@ -124507,6 +126294,21 @@
     "sourceTime": null,
     "hash": "9b5ad3767827682e252b67b07b202d4d09d9abbceebd043a19faa9b55cfe1035"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     49,
+     97
+    ]
+   }
+  ],
+  "final": [
+   49,
+   97
   ]
  },
  "NCAAM-401918062": {
@@ -124769,7 +126571,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "1ba56936789c11604b45fc0dca0287b25af39c13de1bacb2d1098c7b5219992a"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     101
+    ]
+   }
+  ],
+  "final": [
+   57,
+   101
+  ]
  },
  "NCAAM-401911259": {
   "date": "20261220",
@@ -124979,7 +126796,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "e90aac1733fe5659c00e38a67df01df00739223b21265c84fb3e16022fb85a50"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     63,
+     79
+    ]
+   }
+  ],
+  "final": [
+   63,
+   79
+  ]
  },
  "NCAAM-401919766": {
   "date": "20261220",
@@ -125241,7 +127073,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "65dd51cd9edcd7e17b5a44658db39324554b874d91607bf3b6c33418a5acc21a"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     57,
+     99
+    ]
+   }
+  ],
+  "final": [
+   57,
+   99
+  ]
  },
  "NCAAM-401906858": {
   "date": "20261220",
@@ -125503,7 +127350,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "a619616c58d4dfaea311b1b762a052e52a3182ded89725e6753a3968699a21d7"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     33,
+     62
+    ]
+   }
+  ],
+  "final": [
+   33,
+   62
+  ]
  },
  "NCAAM-401925891": {
   "date": "20261220",
@@ -125607,6 +127469,21 @@
     "sourceTime": null,
     "hash": "f4e6ffa452ec6ae364452d3d6514137d607dc0e935a6dd802b709fd52f12cc2a"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     44,
+     92
+    ]
+   }
+  ],
+  "final": [
+   44,
+   92
   ]
  },
  "NCAAM-401925835": {
@@ -125843,7 +127720,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "8ba9d7e7270d42ced98b0d606cd5d4594382e5c9e84ef8fe5707a68e27f03fc7"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     66,
+     62
+    ]
+   }
+  ],
+  "final": [
+   66,
+   62
+  ]
  },
  "NCAAM-401920360": {
   "date": "20261220",
@@ -126105,7 +127997,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "0369fe19bb2235085d48e77058ad620df8e070f006e211c9eede000a09df460d"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     66,
+     58
+    ]
+   }
+  ],
+  "final": [
+   66,
+   58
+  ]
  },
  "NCAAM-401925920": {
   "date": "20261220",
@@ -126367,7 +128274,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "0978022a661693ee2c0a2b0f5435b34bb371ce523b7754432c520f7e60e60b95"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     76,
+     86
+    ]
+   }
+  ],
+  "final": [
+   76,
+   86
+  ]
  },
  "NCAAM-401920163": {
   "date": "20261220",
@@ -126629,7 +128551,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "786c609aaddf75d466e088459123b208c26c9f25a91e16cbadf10150c7cde935"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     74,
+     96
+    ]
+   }
+  ],
+  "final": [
+   74,
+   96
+  ]
  },
  "NCAAM-401925884": {
   "date": "20261220",
@@ -126891,7 +128828,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "4c3554f156f9be9b1d1a0ebb20db967c2a2d369e592dbcd069b825502b3179d7"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816029660,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     55,
+     82
+    ]
+   }
+  ],
+  "final": [
+   55,
+   82
+  ]
  },
  "NCAAM-401923266": {
   "date": "20261220",
@@ -127153,7 +129105,9 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "f7ad0555cf46888edc4f8a87a7393d0f1515006097910c794b3f3e1650d33f02"
-  }
+  },
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAM-401929397": {
   "date": "20261220",
@@ -127415,7 +129369,9 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "cc3132a935b9b2e5ca84ffe71b48e3727eaa5a1bb71ff73d619ded88f747ab3a"
-  }
+  },
+  "review": true,
+  "pending": "identity or time changed"
  },
  "NCAAM-401917582": {
   "date": "20261220",
@@ -127677,7 +129633,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "a75747ee20a2ccf08e70dcf753c282cd98b11aae5a4a5d53ec94abe86bd6c1e7"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401913533": {
   "date": "20261220",
@@ -127939,7 +129896,8 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
    "receiptHash": "5320e4313fe155bc928a9a543c29583da958a70a395e54899a57555bdfe1e5e5"
-  }
+  },
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NCAAM-401911236": {
   "date": "20261220",
@@ -128042,6 +130000,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "933163192d157f5324bfb8950459c1c83c2e8821ad7b47e0fcfb86e64eefaad6"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401911236",
+    "t": 1797816600000,
+    "boardReceived": 1797816019872,
+    "generated": 1797816019580,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019799,
+    "received": 1797816019820,
+    "finished": 1797816019821,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "9d26a488521686e5083988b240dc4e0fb47d76fae3e89fafc0958dc55a423508"
    }
   ],
   "snapshots": [
@@ -128122,6 +130100,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "933163192d157f5324bfb8950459c1c83c2e8821ad7b47e0fcfb86e64eefaad6"
+   },
+   {
+    "now": 1797816029263,
+    "boardReceived": 1797816019872,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "NEV -6.5",
+      "spread": 6.5,
+      "total": 141.5,
+      "home": 248,
+      "away": -309,
+      "draw": null,
+      "over": -111,
+      "under": -109
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "9d26a488521686e5083988b240dc4e0fb47d76fae3e89fafc0958dc55a423508"
    }
   ],
   "first": {
@@ -128151,8 +130155,8 @@
    "receiptHash": "a9e510ba2380013066453b816a196fda620bb253dc81d898ee40c9837c8ee985"
   },
   "latest": {
-   "now": 1797789016844,
-   "boardReceived": 1797789008608,
+   "now": 1797816029263,
+   "boardReceived": 1797816019872,
    "books": [
     {
      "winnerSource": {
@@ -128174,7 +130178,7 @@
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "933163192d157f5324bfb8950459c1c83c2e8821ad7b47e0fcfb86e64eefaad6"
+   "receiptHash": "9d26a488521686e5083988b240dc4e0fb47d76fae3e89fafc0958dc55a423508"
   }
  },
  "NCAAM-401930158": {
@@ -128278,6 +130282,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "5de583097ed46e175eae4b181127033a28f0d1657b8005ee5b9ea48c70e0eeea"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401930158",
+    "t": 1797818400000,
+    "boardReceived": 1797816019872,
+    "generated": 1797816019580,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019801,
+    "received": 1797816019825,
+    "finished": 1797816019825,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "bb668cc0a7bd913b6744602cd28650332febd77a6b4b1b1117450df839206d1a"
    }
   ],
   "snapshots": [
@@ -128384,6 +130408,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "5de583097ed46e175eae4b181127033a28f0d1657b8005ee5b9ea48c70e0eeea"
+   },
+   {
+    "now": 1797816029263,
+    "boardReceived": 1797816019872,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "UTEP -6.5",
+      "spread": -6.5,
+      "total": 141.5,
+      "home": -295,
+      "away": 238,
+      "draw": null,
+      "over": -106,
+      "under": -114
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "bb668cc0a7bd913b6744602cd28650332febd77a6b4b1b1117450df839206d1a"
    }
   ],
   "first": {
@@ -128413,8 +130463,8 @@
    "receiptHash": "86898c52ac323b51eeff08de2b21922b94607ac8df7a71c1f2bee90758405f8d"
   },
   "latest": {
-   "now": 1797789016844,
-   "boardReceived": 1797789008608,
+   "now": 1797816029263,
+   "boardReceived": 1797816019872,
    "books": [
     {
      "winnerSource": {
@@ -128426,18 +130476,74 @@
      "book": "DraftKings",
      "line": "UTEP -6.5",
      "spread": -6.5,
-     "total": 140.5,
-     "home": -310,
-     "away": 249,
+     "total": 141.5,
+     "home": -295,
+     "away": 238,
      "draw": null,
-     "over": -109,
-     "under": -111
+     "over": -106,
+     "under": -114
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "5de583097ed46e175eae4b181127033a28f0d1657b8005ee5b9ea48c70e0eeea"
-  }
+   "receiptHash": "bb668cc0a7bd913b6744602cd28650332febd77a6b4b1b1117450df839206d1a"
+  },
+  "quoteChecks": [
+   {
+    "k": "NCAAM",
+    "id": "401930158",
+    "t": 1797818400000,
+    "phase": "initial",
+    "start": 1797816032628,
+    "end": 1797816032923,
+    "input": "5858c34c8cacef6b1fa82ad003728fe13fe3cfcc425e8a3af0a3a9ce2c4d5cae",
+    "generated": 1797816032695,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": null,
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -295,
+       238
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "f67ce9ef0477e8a13cb58d2b8b79c240fa08e174e11304ef76e44ff512b4da37"
+   },
+   {
+    "k": "NCAAM",
+    "id": "401930158",
+    "t": 1797818400000,
+    "phase": "recheck",
+    "start": 1797816062924,
+    "end": 1797816063257,
+    "input": "31b1d0b459d06048dea93bb05975281296157a296bf67bfa9e933302f0b07762",
+    "generated": 1797816063007,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "sourceTime": null,
+    "verified": false,
+    "inWindow": false,
+    "initialHash": "f67ce9ef0477e8a13cb58d2b8b79c240fa08e174e11304ef76e44ff512b4da37",
+    "books": [
+     {
+      "brand": "draftkings",
+      "sides": [
+       -295,
+       238
+      ]
+     }
+    ],
+    "status": "quoted",
+    "reason": "complete",
+    "hash": "7bf15c73cd938213dbdb28d5bf6489e43ab1fc6e8a86cf7de052a6589a6c53bb"
+   }
+  ]
  },
  "NCAAM-401929008": {
   "date": "20261220",
@@ -128540,6 +130646,26 @@
     "complete": 1,
     "sourceTime": null,
     "hash": "44066841ee0fbdc1df67aca138a9bdab7603b1287e5e3a8203bb053549a60e87"
+   },
+   {
+    "quotePolicy": "exclude-close-v1.1",
+    "hashVersion": 2,
+    "k": "NCAAM",
+    "id": "401929008",
+    "t": 1797822000000,
+    "boardReceived": 1797816019872,
+    "generated": 1797816019580,
+    "revision": "2d76640c715d5713a8ff3fa0fe45c4c549b48adf",
+    "duplicate": false,
+    "winnerReason": "complete",
+    "status": "entries",
+    "requested": 1797816019801,
+    "received": 1797816019826,
+    "finished": 1797816019826,
+    "http": null,
+    "complete": 1,
+    "sourceTime": null,
+    "hash": "43d526fc20e1f966d24f56c89ffd5075c6c03b5200b59ce57e236ecd55008924"
    }
   ],
   "snapshots": [
@@ -128646,6 +130772,32 @@
     "sourceTimeVerified": false,
     "quotePolicy": "exclude-close-v1.1",
     "receiptHash": "44066841ee0fbdc1df67aca138a9bdab7603b1287e5e3a8203bb053549a60e87"
+   },
+   {
+    "now": 1797816029263,
+    "boardReceived": 1797816019872,
+    "books": [
+     {
+      "winnerSource": {
+       "feed": "eventOdds",
+       "home": "both",
+       "away": "both",
+       "draw": null
+      },
+      "book": "DraftKings",
+      "line": "HAW -1.5",
+      "spread": -1.5,
+      "total": 140.5,
+      "home": -130,
+      "away": 108,
+      "draw": null,
+      "over": -112,
+      "under": -108
+     }
+    ],
+    "sourceTimeVerified": false,
+    "quotePolicy": "exclude-close-v1.1",
+    "receiptHash": "43d526fc20e1f966d24f56c89ffd5075c6c03b5200b59ce57e236ecd55008924"
    }
   ],
   "first": {
@@ -128675,8 +130827,8 @@
    "receiptHash": "b3a01cbad6389bc22d004b76127cb30363e57635859a049d2299548684676cbc"
   },
   "latest": {
-   "now": 1797789016844,
-   "boardReceived": 1797789008608,
+   "now": 1797816029263,
+   "boardReceived": 1797816019872,
    "books": [
     {
      "winnerSource": {
@@ -128688,17 +130840,17 @@
      "book": "DraftKings",
      "line": "HAW -1.5",
      "spread": -1.5,
-     "total": 141.5,
-     "home": -120,
-     "away": -101,
+     "total": 140.5,
+     "home": -130,
+     "away": 108,
      "draw": null,
-     "over": -115,
-     "under": -105
+     "over": -112,
+     "under": -108
     }
    ],
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.1",
-   "receiptHash": "44066841ee0fbdc1df67aca138a9bdab7603b1287e5e3a8203bb053549a60e87"
+   "receiptHash": "43d526fc20e1f966d24f56c89ffd5075c6c03b5200b59ce57e236ecd55008924"
   }
  },
  "NHL-401891811": {
@@ -129211,6 +131363,21 @@
     "reason": "complete",
     "hash": "89093edb1164aad4ce0f0fedcf8cb7610eab7b75c260700eb351792fd770ffc3"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816028521,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     4,
+     1
+    ]
+   }
+  ],
+  "final": [
+   4,
+   1
   ]
  },
  "NHL-401892971": {
@@ -129539,6 +131706,21 @@
      "lastReport": 1797771360000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816028521,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     1,
+     4
+    ]
+   }
+  ],
+  "final": [
+   1,
+   4
   ]
  },
  "NHL-401892973": {
@@ -129867,6 +132049,21 @@
      "lastReport": 1797739860000
     }
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816028521,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     5,
+     3
+    ]
+   }
+  ],
+  "final": [
+   5,
+   3
   ]
  },
  "NHL-401892972": {
@@ -130195,7 +132392,8 @@
      "lastReport": 1797779160000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NHL-401892974": {
   "date": "20261220",
@@ -130503,7 +132701,8 @@
      "lastReport": 1797028200000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NHL-401892975": {
   "date": "20261220",
@@ -130831,7 +133030,8 @@
      "lastReport": 1797705300000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NHL-401892976": {
   "date": "20261220",
@@ -131159,7 +133359,8 @@
      "lastReport": 1797771060000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "NHL-401892977": {
   "date": "20261220",
@@ -131487,7 +133688,8 @@
      "lastReport": 1797619620000
     }
    }
-  ]
+  ],
+  "pending": "STATUS_IN_PROGRESS"
  },
  "EPL-401878739": {
   "date": "20261220",
@@ -132213,7 +134415,21 @@
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "6eaa691e73cd53d40b65cac1798006a39bd3d70476e40cd0592cf697b1e0a377"
   },
-  "pending": "STATUS_SECOND_HALF"
+  "settlements": [
+   {
+    "at": 1797816030189,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     2,
+     3
+    ]
+   }
+  ],
+  "final": [
+   2,
+   3
+  ]
  },
  "LaLiga-401882759": {
   "date": "20261220",
@@ -132844,7 +135060,21 @@
     "hash": "b96346e18870a6695733e986cbe4160cefad6da302b5b7752795a6138e874e53"
    }
   ],
-  "pending": "STATUS_FIRST_HALF"
+  "settlements": [
+   {
+    "at": 1797816030434,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     0,
+     2
+    ]
+   }
+  ],
+  "final": [
+   0,
+   2
+  ]
  },
  "LaLiga-401882761": {
   "date": "20261220",
@@ -133119,7 +135349,21 @@
     "hash": "6c26428f5ff6f219c5f1cd86c117b2bc3ec5e3a23cb05dfa33b4f18fbe120dbc"
    }
   ],
-  "pending": "STATUS_FIRST_HALF"
+  "settlements": [
+   {
+    "at": 1797816030434,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     0,
+     1
+    ]
+   }
+  ],
+  "final": [
+   0,
+   1
+  ]
  },
  "LaLiga-401882763": {
   "date": "20261220",
@@ -133439,6 +135683,21 @@
     "reason": "complete",
     "hash": "5697c596a0aa82bb6ec321a258e429a7264d3bf27896461bc3b3dc6a8c56f754"
    }
+  ],
+  "settlements": [
+   {
+    "at": 1797816030434,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     3,
+     0
+    ]
+   }
+  ],
+  "final": [
+   3,
+   0
   ]
  },
  "SerieA-401874836": {
@@ -134119,7 +136378,21 @@
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "3ef472d0ff380d34a248f7fa6a6c2e3af41e21c990420c68edf9cf54a215b50a"
   },
-  "pending": "STATUS_HALFTIME"
+  "settlements": [
+   {
+    "at": 1797816030413,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     2,
+     0
+    ]
+   }
+  ],
+  "final": [
+   2,
+   0
+  ]
  },
  "SerieA-401874777": {
   "date": "20261220",
@@ -134381,7 +136654,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "e51c4bef2ecafa8fa96a76bdc0ec56b79625331630a6868f09c08c1b8d40b2f4"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816030413,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     2,
+     2
+    ]
+   }
+  ],
+  "final": [
+   2,
+   2
+  ]
  },
  "Bundesliga-401884697": {
   "date": "20261220",
@@ -134737,7 +137025,21 @@
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "510841bd2a817fe052b27dff8faa96bcec7f76ab44900a66870af9e006f5e367"
   },
-  "pending": "STATUS_SECOND_HALF"
+  "settlements": [
+   {
+    "at": 1797816030680,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     5,
+     1
+    ]
+   }
+  ],
+  "final": [
+   5,
+   1
+  ]
  },
  "Bundesliga-401884693": {
   "date": "20261220",
@@ -134999,7 +137301,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "f75329c408396935ab1540600497d7543b485f234a53fa902e3984cad1359769"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816030681,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     1,
+     2
+    ]
+   }
+  ],
+  "final": [
+   1,
+   2
+  ]
  },
  "Portugal-401885361": {
   "date": "20261220",
@@ -135446,7 +137763,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "d997d385b212d5e9839ae5184676862bcee82e756c63bd94e487d0697d24c287"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816031737,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     1,
+     1
+    ]
+   }
+  ],
+  "final": [
+   1,
+   1
+  ]
  },
  "Portugal-401885359": {
   "date": "20261220",
@@ -135708,7 +138040,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "5f67b8670a294176826cbd760646f9ee8e86ab093fcd7b058d5312a4c681b3c2"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816031737,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     1,
+     1
+    ]
+   }
+  ],
+  "final": [
+   1,
+   1
+  ]
  },
  "Netherlands-401875506": {
   "date": "20261220",
@@ -136612,7 +138959,22 @@
    "sourceTimeVerified": false,
    "quotePolicy": "exclude-close-v1.3",
    "receiptHash": "9e95cd5a85964e04d678b96efc1f29554dceeec7d119762b70477b360b63fd13"
-  }
+  },
+  "settlements": [
+   {
+    "at": 1797816031706,
+    "source": "ESPN",
+    "prior": null,
+    "final": [
+     0,
+     1
+    ]
+   }
+  ],
+  "final": [
+   0,
+   1
+  ]
  },
  "Scotland-401878308": {
   "date": "20261220",
