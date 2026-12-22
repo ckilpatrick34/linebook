@@ -219,13 +219,14 @@ def main():
 
     path_last = ROOT / "data" / "shop.json"
     last = json.loads(path_last.read_text()) if path_last.exists() else {}
-    poster = post.Poster(ROOT / "data", shop.get)
+    learner = learn.Learner(ROOT / "data", cache=data.CACHE)
+    poster = post.Poster(ROOT / "data", shop.get, before=learner.before)
     try:
         poster.check(datetime.now(timezone.utc))
     except shop.DOWN as e:  # unknown fills: drop the orders rather than guess
         print(f"post: could not check {len(poster.open)} orders, {type(e).__name__}: {e}")
         poster.open = {}
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner := learn.Learner(ROOT / "data", cache=data.CACHE), None if poster.report()["stopped"] else poster)
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster)
     write(ROOT / "data" / "learning.json", learner.report() | {"posting": poster.report()})
     write(path_last, kept)
 

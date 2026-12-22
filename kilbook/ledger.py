@@ -1,6 +1,7 @@
 """Append-only pick ledger. Every row carries the hash of the row before it, so editing history breaks the chain.
 
 python -m kilbook.ledger            verify the chain
+python -m kilbook.ledger soon OLD_FILE    succeed if a lock added since OLD_FILE starts within 25 minutes, so it must be published now
 python -m kilbook.ledger OLD_FILE   also verify that the current ledger only adds to OLD_FILE
 """
 import hashlib
@@ -76,8 +77,14 @@ def settle(lock, home, away, close=None):
     return {"home": home, "away": away, "close": close, "result": "P" if d == 0 else "W" if d > 0 else "L", "units": units, "clv": clv}
 
 
+def soon(rows, old, now, within=timedelta(minutes=25)):
+    return any(r["type"] == "lock" and when(r["kickoff"]) - now <= within for r in rows[len(old):])
+
+
 if __name__ == "__main__":
     verify(read())
+    if sys.argv[1:2] == ["soon"]:
+        sys.exit(not soon(read(), read(sys.argv[2]), datetime.now(timezone.utc)))
     if len(sys.argv) > 1 and not PATH.read_text().startswith(Path(sys.argv[1]).read_text()):
         sys.exit("ledger history was rewritten")
     print(f"ledger ok: {len(read())} rows")

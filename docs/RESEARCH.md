@@ -227,3 +227,18 @@ Pinnacle's last price before the start later agrees with.
 - **Judge**: worth at Pinnacle's last price before the start, averaged by game. Checked at every 150th game with a fill: pass if above zero at one-sided error 0.01 / (j(j+1)) at
   check j. Stop if, at 150 or later, it is below zero with 95% confidence. A pass still needs positive results on the field over 300 games before it is called profitable.
 - Paper only: no picks on the front page and nothing in the ledger until it passes.
+
+### Correction to sections 9 and 11, 2026-12-22: prices graded against themselves
+- **Flaw**: a price first seen in the last look before the start was "graded" at that same look, so it was always worth exactly what we thought. That hit 9 of 68
+  finished prices in the learner and 5 of the first 9 fills in the posting test, whose +0.8% average became -4.1% on the 4 graded properly.
+- **Fix**: a grade needs a Pinnacle price seen after the bet. Old rows that fail this are blanked. Nothing new is watched or posted in the last 25 minutes, since it could not be graded.
+- **First clear live finding** (59 properly graded prices, 14 games): worth -2.1% on average (-3.1 to -1.2) against a promised +0.1%. When Pinnacle and Kalshi
+  disagree, Pinnacle has tended to move to Kalshi.
+
+## 12. A learner for posting (written 2026-12-22, before any of its data)
+- **Idea**: section 11 trusts Pinnacle's price alone. Let competing versions learn which posted offers turn out well *given that somebody took them*.
+- **Scouts**: beside section 11's offers, a paper offer on each side of each game and market, at the contract nearest an even chance, joining the best price, if worth
+  -5% to +10% by Pinnacle. Same fill rule, pulled every pass. They are only for learning and do not count in section 11's test.
+- **Learning**: exactly section 9's machinery: six versions with their own inputs, refitted every pass once 200 graded fills from 100 games are in, predictions frozen when the offer is
+  posted, one replaced about weekly, paper bets judged at every 150th at the same rising bar (its own 1% error budget). The rule to beat is posting at 1.5%+ by Pinnacle.
+- Paper only. A version that passes still needs 300 games of positive results before anything is called profitable.
