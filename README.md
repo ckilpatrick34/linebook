@@ -56,7 +56,7 @@ To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_spo
 freezes the result into `kilbook/state` and `kilbook/config.json`.
 
 **The learner** (`kilbook/learn.py`) watches every price near fair, learns which ones Pinnacle's last price agrees with, refits itself each pass, and
-keeps six versions competing, replacing the weakest about weekly. A version may only post picks while its practice bets pass the check in [RESEARCH.md](docs/RESEARCH.md), section 9.
+keeps six versions competing (and six more for posted offers), replacing the weakest about weekly. A version may only post picks while its practice bets pass the check in [RESEARCH.md](docs/RESEARCH.md), section 9.
 
 **Setting our own price** (`kilbook/post.py`) is a paper test of posting offers on Kalshi instead of taking them, using Pinnacle as the fair price. Rules in
 [RESEARCH.md](docs/RESEARCH.md), section 11.

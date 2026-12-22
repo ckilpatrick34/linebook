@@ -176,8 +176,8 @@ def kalshi(lg, games):
                 if 0 < bid < ask <= bid + .0401:
                     yield hit[0], kind, line, yes, (bid + ask) / 2, "middle"  # a chance, not a price for sale
                 if 0 < bid < ask < 1 and ask - bid <= .1001:  # joining the best posted price on either side (post.py)
-                    yield hit[0], kind, line, yes, (bid, m["ticker"], True), "post"
-                    yield hit[0], kind, line, no, (round(1 - ask, 4), m["ticker"], False), "post"
+                    yield hit[0], kind, line, yes, (bid, m["ticker"], True, (bid + ask) / 2), "post"
+                    yield hit[0], kind, line, no, (round(1 - ask, 4), m["ticker"], False, 1 - (bid + ask) / 2), "post"
                 for side, ask, size in ((yes, m.get("yes_ask_dollars"), m.get("yes_ask_size_fp")), (no, m.get("no_ask_dollars"), m.get("yes_bid_size_fp"))):
                     c = float(ask or 0)
                     if .05 <= c <= .95 and float(size or 0) * c >= 100:
@@ -206,7 +206,7 @@ def look(lg, games, posts=None):
         if book == "middle":
             mid[g, kind, line] = x if side in ("home", "over") else 1 - x
         elif book == "post" and posts is not None:
-            posts.append({"game": g, "market": kind, "line": line, "side": side, "price": x[0], "ticker": x[1], "yes": x[2]})
+            posts.append({"game": g, "market": kind, "line": line, "side": side, "price": x[0], "ticker": x[1], "yes": x[2], "mid": x[3]})
     for g, kind, line, side, d, book in (o for f in found for o in f if o[5] not in ("middle", "post")):
         if r := ref.get((g, kind, line)):
             p = r[0] if side in ("home", "over") else r[1]

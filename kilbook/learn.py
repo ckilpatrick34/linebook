@@ -10,7 +10,7 @@ import numpy as np
 
 LOW, HIGH, STEP = -.01, .10, .005  # edges watched, and how far a price must move to be written down again
 ROWS, GAMES, EVERY = 200, 100, 150  # finished prices and games needed before predicting; judge at every 150th finished paper bet
-FRESH, RECENT = timedelta(minutes=60), timedelta(minutes=45)
+FRESH, RECENT, LATE = timedelta(minutes=60), timedelta(minutes=45), timedelta(minutes=25)  # LATE: too close to the start to be graded on a later price
 INPUTS = ("edge", "kal", "drift", "hours", "main", "league", "market", "book")
 FOUNDERS = [  # penalty; days for an old price to lose half its weight (0: never); predicted worth that makes a paper bet
     {"id": 1, "inputs": ["edge", "kal", "hours", "main", "league", "market", "book"], "penalty": 25, "half": 0, "bet": 1.0},
@@ -19,6 +19,14 @@ FOUNDERS = [  # penalty; days for an old price to lose half its weight (0: never
     {"id": 4, "inputs": ["kal", "drift", "book"], "penalty": 25, "half": 0, "bet": .5},
     {"id": 5, "inputs": list(INPUTS), "penalty": 100, "half": 14, "bet": .5},
     {"id": 6, "inputs": ["edge", "kal", "drift", "hours"], "penalty": 10, "half": 30, "bet": 2.0},
+]
+POSTERS = [  # the same idea for offers we post ourselves (post.py)
+    {"id": 1, "inputs": ["edge", "kal", "drift", "hours", "league", "market"], "penalty": 25, "half": 0, "bet": 1.0},
+    {"id": 2, "inputs": ["edge", "kal"], "penalty": 25, "half": 0, "bet": 1.0},
+    {"id": 3, "inputs": ["kal", "drift", "hours"], "penalty": 25, "half": 0, "bet": .5},
+    {"id": 4, "inputs": ["edge", "drift"], "penalty": 25, "half": 0, "bet": .5},
+    {"id": 5, "inputs": ["edge", "kal", "drift", "hours", "league", "market"], "penalty": 100, "half": 14, "bet": .5},
+    {"id": 6, "inputs": ["edge", "kal", "hours", "market"], "penalty": 10, "half": 30, "bet": 2.0},
 ]
 WEEK, NEW, JUDGED, IDLE = timedelta(days=7), 300, 75, (timedelta(days=14), 20)
 stamp = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -145,17 +153,64 @@ def evolve(state, closed, now):
     return born
 
 
+def move(before, lg, o, now):
+    """How far Pinnacle's chance for this side moved since the last look, in points of chance; None without a recent one."""
+    old = before.get(f"{lg}|{o['game']}|{o['market']}|{o['line']}")
+    if not old or not timedelta(0) < now - when(old[1]) <= RECENT:
+        return None
+    return round(100 * (o["fair"] - (old[0] if o["side"] in ("home", "over") else 1 - old[0])), 2)
+
+
+def worth(r, pay):
+    """What a bet was worth at Pinnacle's last price, in percent. None unless that price was seen after the bet and close to the start."""
+    ok = when(r["seen"]) > when(r["at"]) and when(r["kickoff"]) - when(r["seen"]) <= FRESH
+    return round(100 * (r["last"] * pay - 1), 2) if ok else None
+
+
+def whole(r):
+    """Rows written before a field existed get its neutral value."""
+    return {"main": False, "book": "Kalshi", "hours": round((when(r["kickoff"]) - when(r["at"])).total_seconds() / 3600, 2), **r}
+
+
+def history(path):
+    """Finished rows. Early ones could be graded on the very price that picked them; those teach nothing and are blanked."""
+    rows = [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+    return [{**whole(r), "value": r["value"] if r["seen"] > r["at"] else None} for r in rows]
+
+
+class Herd:
+    """Competing versions over one set of finished rows."""
+    def __init__(self, path, founders, closed, now, name):
+        self.path, self.closed = path, closed
+        self.state = json.loads(path.read_text()) if path.exists() else {
+            "changed": stamp(now), "finished": 0, "last": len(founders), "versions": [{**v, "born": stamp(now)} for v in founders], "retired": []}
+        if born := evolve(self.state, closed, now):
+            print(f"{name}: version {born['id']} replaces version {self.state['retired'][-1]['id']}")
+        self.weights = {v["id"]: fit(closed, v) for v in self.state["versions"]}
+
+    def preds(self, r):
+        return {str(v["id"]): predict(w, r, v["inputs"]) for v in self.state["versions"] if (w := self.weights[v["id"]])}
+
+    def leader(self):
+        """The live version with the highest lower bound, or None."""
+        live = [j for v in self.state["versions"] if (j := judge(self.closed, v))["live"]]
+        return max(live, key=lambda j: j["low"])["id"] if live else None
+
+    def save(self):
+        self.path.write_text(json.dumps(self.state, indent=1) + "\n")
+
+    def report(self):
+        good = [r for r in self.closed if r["value"] is not None]
+        return {"watched": len(good), "games": len({(r["league"], r["game"]) for r in good}), "dropped": len(self.closed) - len(good), "ready": any(self.weights.values()),
+                "leader": self.leader(), "born": self.state["last"], "versions": [judge(self.closed, v) | {k: v[k] for k in ("inputs", "bet")} for v in self.state["versions"]]}
+
+
 class Learner:
     def __init__(self, folder, now=None, cache=None):
-        self.open_path, self.closed_path, self.state_path = folder / "watch.json", folder / "learned.jsonl", folder / "versions.json"
+        self.open_path, self.closed_path = folder / "watch.json", folder / "learned.jsonl"
         self.open = json.loads(self.open_path.read_text()) if self.open_path.exists() else {}
-        self.closed = [json.loads(l) for l in self.closed_path.read_text().splitlines()] if self.closed_path.exists() else []
-        now = now or datetime.now(timezone.utc)
-        self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {
-            "changed": stamp(now), "finished": 0, "last": len(FOUNDERS), "versions": [{**v, "born": stamp(now)} for v in FOUNDERS], "retired": []}
-        if born := evolve(self.state, self.closed, now):
-            print(f"learner: version {born['id']} replaces version {self.state['retired'][-1]['id']}")
-        self.weights = {v["id"]: fit(self.closed, v) for v in self.state["versions"]}
+        self.closed = history(self.closed_path)
+        self.herd = Herd(folder / "versions.json", FOUNDERS, self.closed, now or datetime.now(timezone.utc), "learner")
         self.cache_path = cache and cache / "last_look.json"  # Pinnacle's prices one look ago; scratch, not published
         self.before = json.loads(self.cache_path.read_text()) if cache and self.cache_path.exists() else {}
         self.after, self.fresh = {}, []
@@ -168,52 +223,36 @@ class Learner:
             if r["league"] == lg and r["game"] in games and (f := chance(ref, lg, r["game"], r["market"], r["line"])) is not None:
                 r["last"], r["seen"] = round(f if r["side"] in ("home", "over") else 1 - f, 4), stamp(now)
         for o in sorted(found, key=lambda o: -o["edge"]):
-            if not (LOW <= o["edge"] <= HIGH or (o.get("kal") or 0) >= .01 and -HIGH <= o["edge"] <= HIGH):
+            if not (LOW <= o["edge"] <= HIGH or (o.get("kal") or 0) >= .01 and -HIGH <= o["edge"] <= HIGH) or games[o["game"]]["start"] - now < LATE:
                 continue
             key = f"{lg}-{o['game']}-{o['market']}-{o['side']}-{o['book']}-{math.floor(o['edge'] / STEP + 1e-9)}"
             if key in self.open:
                 continue
-            old = self.before.get(f"{lg}|{o['game']}|{o['market']}|{o['line']}")
-            up = 1 if o["side"] in ("home", "over") else -1
-            drift = None
-            if old and timedelta(0) < now - when(old[1]) <= RECENT:
-                drift = round(100 * (o["fair"] - (old[0] if up == 1 else 1 - old[0])), 2)
-            hours = (games[o["game"]]["start"] - now).total_seconds() / 3600
-            r = {"league": lg, **o, "drift": drift, "at": stamp(now), "kickoff": stamp(games[o["game"]]["start"]), "hours": round(hours, 2), "last": o["fair"], "seen": stamp(now)}
-            r["preds"] = {str(v["id"]): predict(w, r, v["inputs"]) for v in self.state["versions"] if (w := self.weights[v["id"]])}
-            self.open[key] = r
+            start = games[o["game"]]["start"]
+            r = {"league": lg, **o, "drift": move(self.before, lg, o, now), "at": stamp(now), "kickoff": stamp(start), "hours": round((start - now).total_seconds() / 3600, 2), "last": o["fair"], "seen": stamp(now)}
+            self.open[key] = r = {**r, "preds": self.herd.preds(r)}
             self.fresh.append(r)
 
     def close(self, now, pays):
         """Settle prices whose game has started, and save."""
-        done = [k for k, r in self.open.items() if when(r["kickoff"]) <= now]
-        for k in done:
+        for k in [k for k, r in self.open.items() if when(r["kickoff"]) <= now]:
             r = self.open.pop(k)
-            ok = when(r["kickoff"]) - when(r["seen"]) <= FRESH
-            self.closed.append({**r, "value": round(100 * (r["last"] * pays(r["price"]) - 1), 2) if ok else None})
+            self.closed.append({**r, "value": worth(r, pays(r["price"]))})
         self.open_path.write_text(json.dumps(self.open, indent=0) + "\n")
         self.closed_path.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in self.closed))
-        self.state_path.write_text(json.dumps(self.state, indent=1) + "\n")
+        self.herd.save()
         if self.cache_path:
             self.cache_path.parent.mkdir(exist_ok=True)
             self.cache_path.write_text(json.dumps(self.after))
 
-    def leader(self):
-        """The live version with the highest lower bound, or None."""
-        live = [j for v in self.state["versions"] if (j := judge(self.closed, v))["live"]]
-        return max(live, key=lambda j: j["low"])["id"] if live else None
-
     def bets(self):
         """Prices from this look worth betting by the leading version, best first."""
-        lead = self.leader()
+        lead = self.herd.leader()
         if lead is None:
             return []
-        need = next(v["bet"] for v in self.state["versions"] if v["id"] == lead)
+        need = next(v["bet"] for v in self.herd.state["versions"] if v["id"] == lead)
         good = [{**r, "pred": p} for r in self.fresh if (p := r["preds"].get(str(lead))) is not None and p >= need]
         return sorted(good, key=lambda r: -r["pred"])
 
     def report(self):
-        good = [r for r in self.closed if r["value"] is not None]
-        return {"watched": len(good), "games": len({(r["league"], r["game"]) for r in good}), "dropped": len(self.closed) - len(good), "watching": len(self.open),
-                "ready": any(self.weights.values()), "leader": self.leader(), "born": self.state["last"],
-                "versions": [judge(self.closed, v) | {k: v[k] for k in ("inputs", "bet")} for v in self.state["versions"]]}
+        return self.herd.report() | {"watching": len(self.open)}

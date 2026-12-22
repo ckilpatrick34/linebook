@@ -307,7 +307,7 @@ def grown(n=400):
 
 
 def test_weakest_version_is_replaced_by_a_changed_copy_of_the_best(tmp_path):
-    state = learn.Learner(tmp_path, NOW).state
+    state = learn.Learner(tmp_path, NOW).herd.state
     rows = grown()
     assert learn.evolve(state, rows, NOW + timedelta(days=6)) is None and learn.evolve(state, rows[:299], NOW + timedelta(days=8)) is None
     born = learn.evolve(state, rows, NOW + timedelta(days=8))
@@ -317,7 +317,7 @@ def test_weakest_version_is_replaced_by_a_changed_copy_of_the_best(tmp_path):
 
 
 def test_live_version_is_never_retired(monkeypatch, tmp_path):
-    state = learn.Learner(tmp_path, NOW).state
+    state = learn.Learner(tmp_path, NOW).herd.state
     real = learn.judge
     monkeypatch.setattr(learn, "judge", lambda c, v: {**real(c, v), "live": v["id"] == 3})
     learn.evolve(state, grown(), NOW + timedelta(days=8))
@@ -344,7 +344,7 @@ def test_learner_writes_a_price_once_tracks_it_and_settles_it(monkeypatch, tmp_p
     shop.run([game()], [], NOW + timedelta(hours=4, minutes=30), {}, look := learn.Learner(tmp_path))
     assert {r["last"] for r in look.open.values()} == {.525}
     shop.run([], [], NOW + timedelta(hours=6), {}, look := learn.Learner(tmp_path))
-    assert not look.open and {r["value"] for r in look.closed} == {5.0} and learn.Learner(tmp_path).closed == look.closed
+    assert not look.open and {r["value"] for r in look.closed} == {5.0, None} and learn.Learner(tmp_path).closed == look.closed
 
 
 def test_stale_last_price_teaches_nothing(monkeypatch, tmp_path):
@@ -360,8 +360,8 @@ def test_only_the_leading_version_posts(monkeypatch, tmp_path):
     for k, (lead, rules) in enumerate(((None, ["shop"]), (3, ["shop", "learned"]))):
         (d := tmp_path / str(k)).mkdir()
         look = learn.Learner(d, NOW)
-        look.weights = {v["id"]: {"one": 1} for v in look.state["versions"]}
-        look.leader = lambda: lead
+        look.herd.weights = {v["id"]: {"one": 1} for v in look.herd.state["versions"]}
+        look.herd.leader = lambda: lead
         assert [r["rule"] for r in shop.run([game()], [], NOW, {}, look)[0]] == rules
 
 
@@ -415,7 +415,7 @@ def test_posted_price_is_filled_only_when_the_market_goes_through_it(yes, price,
 
 
 def test_posting_life_cycle(monkeypatch, tmp_path):
-    offers = [("1", "spread", -4.5, "home", (.48, "T1", True), "post"), ("1", "spread", -4.5, "away", (.50, "T1", False), "post")]
+    offers = [("1", "spread", -4.5, "home", (.48, "T1", True, .49), "post"), ("1", "spread", -4.5, "away", (.50, "T1", False, .51), "post")]
     feed(monkeypatch, -115, fair_home=.50)
     monkeypatch.setattr(shop, "kalshi", lambda lg, g: offers)
     calls = []
@@ -425,14 +425,16 @@ def test_posting_life_cycle(monkeypatch, tmp_path):
     p = post.Poster(tmp_path, get)
     p.check(NOW)
     shop.run([game()], [], NOW, {}, None, p)
-    assert calls == [] and [(o["side"], o["price"], o["edge"]) for o in p.open.values()] == [("home", .48, .0323)]  # the other side is not cheap
+    assert calls == [] and [(o["side"], o["price"], o["edge"]) for o in p.open.values() if not o.get("scout")] == [("home", .48, .0323)]  # the other side is not cheap
+    assert sorted((o["side"], o["edge"]) for o in p.open.values() if o.get("scout")) == [("away", -.0087), ("home", .0323)]
     later = NOW + timedelta(minutes=15)
     p = post.Poster(tmp_path, get)
     p.check(later)
     feed(monkeypatch, -115, fair_home=.46)
     monkeypatch.setattr(shop, "kalshi", lambda lg, g: offers)
     shop.run([game()], [], NOW + timedelta(hours=4, minutes=30), {}, None, p)
-    assert not p.open and len(p.filled) == 1  # taken once; nothing more on this game and market
+    assert [k for k in p.filled] == ["ncaab-1-spread", "ncaab-1-spread-home-scout"]  # taken once each
+    assert "ncaab-1-spread" not in p.open
     p = post.Poster(tmp_path, get)
     shop.run([], [], NOW + timedelta(hours=6), {}, None, p)
     r = p.report()
@@ -449,3 +451,22 @@ def test_posting_is_judged_only_at_a_check(tmp_path, n, worth, passed, stopped):
 
 def test_nhl_totals_have_no_posting_fee():
     assert post.cost(.5, "nhl", "total") == .5 and post.cost(.5, "nhl", "moneyline") == post.cost(.5, "nba", "total") == .5 + .0175 / 4
+
+
+def test_a_price_is_never_graded_against_itself(monkeypatch, tmp_path):
+    feed(monkeypatch, 100)
+    shop.run([game()], [], NOW, {}, learn.Learner(tmp_path))
+    r = json.loads((tmp_path / "watch.json").read_text()).popitem()[1]
+    assert learn.worth({**r, "seen": r["at"], "kickoff": learn.stamp(NOW + timedelta(minutes=30))}, 2.0) is None
+    assert learn.worth({**r, "seen": learn.stamp(NOW + timedelta(minutes=15)), "kickoff": learn.stamp(NOW + timedelta(minutes=30))}, 2.0) == 4.0
+    (tmp_path / "learned.jsonl").write_text(json.dumps({**r, "seen": r["at"], "value": 4.0}) + "\n")
+    assert learn.Learner(tmp_path).closed[0]["value"] is None
+    late = learn.Learner(tmp_path / "..", NOW)
+    late.open = {}
+    shop.run([game(hours=.4)], [], NOW, {}, late)
+    assert not late.open
+
+
+def test_unpublished_lock_goes_out_before_its_game(tmp_path):
+    lock = {"type": "lock", "id": "a", "kickoff": iso(NOW + timedelta(hours=1))}
+    assert not ledger.soon([lock], [], NOW) and ledger.soon([lock], [], NOW + timedelta(minutes=40)) and not ledger.soon([lock], [lock], NOW + timedelta(minutes=40))
