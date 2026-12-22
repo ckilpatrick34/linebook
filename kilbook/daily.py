@@ -113,6 +113,8 @@ class Daily:
         for k in ("margin", "total"):
             self.f[k], m = restore(Path(state or ROOT / "kilbook" / "state") / f"{name}_{k}.npz", k, config[k]["params"])
             self.at[k] = (m["season"], m["week"])
+        moves = Path(state or ROOT / "kilbook" / "state") / f"{name}_moves.json"
+        self.moves = json.loads(moves.read_text()) if moves.exists() else None
         self.names, self.start, self.games = m["names"], m["through"], m["games"]
         self.done = [json.loads(x) for x in self.log.read_text().splitlines()] if self.log.exists() else []
         for r in sorted(self.done, key=lambda r: (r["day"], r["id"])):
@@ -164,6 +166,41 @@ class Daily:
             out.setdefault("book", book)
             out.update({m: f(v), f"open_{m}": f(o[0]) if o else None, f"{up_name}_price": int(up), f"{down_name}_price": int(down)})
         return out or None
+
+    def move(self, g, line):
+        """How far each opening line should move by game time, and whether betting it now is worth it (research/moves.py)."""
+        v = self.moves
+        if not v or not line or any(line.get(k) is None for k in ("open_spread", "open_total", "home_price", "away_price", "over_price", "under_price")):
+            return {}
+        day = lambda d: (date.fromisoformat(d) - EPOCH).days
+        season, start, teams = v["season"], v["start"], {k: list(x) for k, x in v["teams"].items()}
+        for r in sorted(self.done, key=lambda r: r["day"]):
+            if r["season"] != season:
+                season, start, teams = r["season"], day(r["day"]), {}
+            if r["day"] > v["through"] and r["lines"]["margin"] is not None:
+                for t in (r["home_team"], r["away_team"]):
+                    teams[t] = [day(r["day"]), teams.get(t, [0, 0])[1] + 1]
+        r = game_row(g, self.name)
+        if r["season"] != season:
+            return {}
+        rest = [min(day(g["day"]) - teams[t][0], 7) if t in teams else 7 for t in (r["home_team"], r["away_team"])]
+        n = min(teams.get(t, [0, 0])[1] for t in (r["home_team"], r["away_team"]))
+        m, t = (float(self.f[k].predict(r, r["season"])[0]) for k in ("margin", "total"))
+        sp, tot = line["open_spread"], line["open_total"]
+        gm, gt = m - sp, t - tot
+        x = {"gm": gm, "gtot": gt, "sp": sp, "abs": abs(sp), "tot": tot, "pm": prob(line["home_price"]) - prob(line["away_price"]), "pt": prob(line["over_price"]) - prob(line["under_price"]),
+             "rh": rest[0], "ra": rest[1], "n": n, "neutral": g["neutral"], "doy": day(g["day"]) - start,
+             "gm_sp": gm * abs(sp), "gt_n": gt / (1 + n), "gm_n": gm / (1 + n), "fav": gm * ((sp > 0) - (sp < 0))}
+        out = {}
+        # An opener this far from our own number is more likely a typo than a gift.
+        real = {"margin": abs(gm) <= 5 and not (m * sp < 0 and min(abs(m), abs(sp)) >= 3), "total": abs(gt) <= 9}
+        for market, k, gap, up, down in (("spread", "margin", gm, "home", "away"), ("total", "total", gt, "over", "under")):
+            z = v["models"][k]
+            by = z["intercept"] + sum(c * (x[i] - a) / s for i, a, s, c in zip(v["inputs"], z["mean"], z["scale"], z["coef"]))
+            pay = 1 / prob(line[f"{up if by > 0 else down}_price"])
+            worth = N.cdf(abs(by) / z["sd"]) * pay - 1
+            out[market] = {"by": round(by, 2), "bet": bool(real[k] and worth > .01 and by * gap > 0)}
+        return out
 
     def close(self, books):
         """The closing line used for grading: the middle of every book."""
