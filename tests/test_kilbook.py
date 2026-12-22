@@ -18,7 +18,7 @@ def lock(i=1, **k):
 
 
 def board(hours=3, state="pre"):
-    m = {"spread": {"ours": 6.0, "vegas": 3.0, "open": 3.0, "gap": 3.0, "side": "home", "price": -110, "flag": True}}
+    m = {"spread": {"ours": 6.0, "vegas": 3.0, "open": 3.0, "gap": 3.0, "side": "home", "price": -110, "flag": True, "early": False}}
     return [{"league": "nfl", "id": "1", "kickoff": iso(NOW + timedelta(hours=hours)), "tbd": False, "state": state,
              "home": {"name": "A"}, "away": {"name": "B"}, "book": "X", "markets": m}]
 
@@ -109,3 +109,18 @@ def test_missing_line_is_not_compared():
 def test_published_ledger_and_record_agree():
     rows = ledger.verify(ledger.read())
     assert json.loads((live.ROOT / "data" / "record.json").read_text()) == json.loads(json.dumps(live.record(rows)))
+
+
+@pytest.mark.parametrize("before,vegas,ours,want", [
+    ({}, 50.0, 54.0, True),            # line just appeared, still at its opener
+    (None, 50.0, 54.0, False),         # game never seen before: the line may be old
+    ({"total": {}}, 50.0, 54.0, False),  # line was already there last time
+    ({}, 51.0, 54.0, False),           # already moved
+    ({}, 50.0, 52.0, False),           # gap too small
+])
+def test_college_total_locks_when_line_opens(before, vegas, ours, want):
+    line = {"spread": None, "total": vegas, "open_total": 50.0, "over_price": -110}
+    b = [{**board(100)[0], "league": "cfb", "markets": live.compare("cfb", {"spread": 0.0, "total": ours}, line)}]
+    live.mark_early(b, {"games": [] if before is None else [{"league": "cfb", "id": "1", "markets": before}]})
+    got = live.to_lock(b, set(), NOW)
+    assert [r["early"] for r in got] == ([True] if want else [])

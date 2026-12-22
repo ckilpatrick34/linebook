@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p dist/data && cp site/* dist/ && cp data/board.json data/record.json data/backtest.json data/ledger.jsonl dist/data/",
+  "buildCommand": "mkdir -p dist/data && cp site/* dist/ && cp data/board.json data/record.json data/backtest.json data/openers.json data/ledger.jsonl dist/data/",
   "outputDirectory": "dist",
   "installCommand": "",
   "headers": [
