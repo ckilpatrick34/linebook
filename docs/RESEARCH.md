@@ -23,3 +23,8 @@ Spreads: losing at every gap. The threshold rule was written after seeing the ne
 - Ten markets are being tried (two per sport), so one or two may look good by luck. Closing line value is the guard:
   lucky results do not move it.
 - Cleaning, fixed before scoring: opening spreads and totals priced outside -160 to +140 are alternate lines and are dropped.
+
+### Results
+- **NBA spreads: fail.** No gap made money on old seasons, so new seasons were not scored.
+- **NBA totals: fail.** Flag 2.52+. Old: 604-472-4, +6.6% ROI, CLV +2.20. New: 381-357, -1.5% ROI, CLV +1.51 (95% low +1.26).
+  The line moves toward us, but not by enough to have paid. Worth following live as an unproven market.
