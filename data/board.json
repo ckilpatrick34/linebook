@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:46:29Z",
+ "updated": "2026-12-22T04:08:40Z",
  "trained": {
   "nfl": {
    "games": 7499,
@@ -14,7 +14,7 @@
    "through": "2026-12-21"
   },
   "ncaab": {
-   "games": 25336,
+   "games": 25338,
    "through": "2026-12-21"
   },
   "nhl": {
@@ -113,14 +113,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "PIT",
-    "rating": -1.0,
-    "qb": "Mason Rudolph"
-   },
-   {
     "team": "BAL",
     "rating": -1.0,
     "qb": "Jacoby Brissett"
+   },
+   {
+    "team": "PIT",
+    "rating": -1.0,
+    "qb": "Mason Rudolph"
    },
    {
     "team": "NE",
@@ -420,11 +420,11 @@
   "ncaab": [
    {
     "team": "Illinois",
-    "rating": 30.7
+    "rating": 30.6
    },
    {
     "team": "Houston",
-    "rating": 26.1
+    "rating": 26.0
    },
    {
     "team": "Duke",
@@ -440,15 +440,15 @@
    },
    {
     "team": "UConn",
-    "rating": 23.0
-   },
-   {
-    "team": "Arizona",
-    "rating": 23.0
+    "rating": 22.9
    },
    {
     "team": "Miami",
-    "rating": 22.8
+    "rating": 22.7
+   },
+   {
+    "team": "Arizona",
+    "rating": 22.7
    },
    {
     "team": "Texas",
@@ -456,7 +456,7 @@
    },
    {
     "team": "Virginia",
-    "rating": 22.3
+    "rating": 22.2
    },
    {
     "team": "UCLA",
@@ -468,7 +468,7 @@
    },
    {
     "team": "St John's",
-    "rating": 20.9
+    "rating": 20.8
    },
    {
     "team": "Texas Tech",
@@ -476,7 +476,7 @@
    },
    {
     "team": "Iowa State",
-    "rating": 20.2
+    "rating": 20.1
    },
    {
     "team": "Nebraska",
@@ -487,11 +487,11 @@
     "rating": 19.9
    },
    {
-    "team": "Michigan St",
-    "rating": 19.6
+    "team": "Indiana",
+    "rating": 19.5
    },
    {
-    "team": "Indiana",
+    "team": "Michigan St",
     "rating": 19.5
    },
    {
@@ -512,11 +512,11 @@
    },
    {
     "team": "Louisville",
-    "rating": 18.8
+    "rating": 18.7
    },
    {
     "team": "Texas A&M",
-    "rating": 18.6
+    "rating": 18.5
    }
   ],
   "nhl": [
@@ -874,12 +874,12 @@
   "ncaab": {
    "spread": {
     "gap": null,
-    "early": 1.87,
+    "early": null,
     "edge": false
    },
    "total": {
     "gap": null,
-    "early": 5.1,
+    "early": null,
     "edge": false
    }
   },
@@ -922,6 +922,16 @@
  },
  "games": [
   {
+   "moves": {
+    "spread": {
+     "by": 0.67,
+     "bet": false
+    },
+    "total": {
+     "by": 0.17,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911387",
    "kickoff": "2026-12-22T17:00Z",
@@ -969,6 +979,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.3,
+     "bet": false
+    },
+    "total": {
+     "by": 0.2,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401918460",
    "kickoff": "2026-12-22T17:00Z",
@@ -1016,6 +1036,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.23,
+     "bet": false
+    },
+    "total": {
+     "by": 0.15,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401919013",
    "kickoff": "2026-12-22T17:00Z",
@@ -1089,6 +1119,16 @@
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.36,
+     "bet": false
+    },
+    "total": {
+     "by": 1.12,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401918965",
    "kickoff": "2026-12-22T18:00Z",
@@ -1136,6 +1176,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.86,
+     "bet": true
+    },
+    "total": {
+     "by": -0.34,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921759",
    "kickoff": "2026-12-22T18:00Z",
@@ -1183,6 +1233,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.27,
+     "bet": false
+    },
+    "total": {
+     "by": 1.46,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921807",
    "kickoff": "2026-12-22T18:00Z",
@@ -1230,6 +1290,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.59,
+     "bet": false
+    },
+    "total": {
+     "by": -0.82,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401923314",
    "kickoff": "2026-12-22T18:00Z",
@@ -1386,6 +1456,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.47,
+     "bet": false
+    },
+    "total": {
+     "by": 0.2,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401918082",
    "kickoff": "2026-12-22T19:00Z",
@@ -1405,16 +1485,16 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 13.9,
+    "spread": 13.8,
     "total": 135.5
    },
    "book": "DraftKings",
    "markets": {
     "spread": {
-     "ours": 13.9,
+     "ours": 13.8,
      "vegas": 13.5,
      "open": 13.5,
-     "gap": 0.4,
+     "gap": 0.3,
      "side": "home",
      "early": false,
      "price": -115,
@@ -1433,6 +1513,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.84,
+     "bet": true
+    },
+    "total": {
+     "by": 0.54,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921103",
    "kickoff": "2026-12-22T19:00Z",
@@ -1480,6 +1570,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.0,
+     "bet": false
+    },
+    "total": {
+     "by": -1.28,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401925778",
    "kickoff": "2026-12-22T19:00Z",
@@ -1527,6 +1627,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.56,
+     "bet": false
+    },
+    "total": {
+     "by": 0.28,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909769",
    "kickoff": "2026-12-22T20:00Z",
@@ -1574,6 +1684,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.53,
+     "bet": false
+    },
+    "total": {
+     "by": 0.3,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921040",
    "kickoff": "2026-12-22T20:00Z",
@@ -1621,6 +1741,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.32,
+     "bet": true
+    },
+    "total": {
+     "by": 0.87,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401925635",
    "kickoff": "2026-12-22T20:00Z",
@@ -1698,12 +1828,22 @@
    "qbs": null,
    "ours": {
     "spread": 13.2,
-    "total": 159.4
+    "total": 159.5
    },
    "book": null,
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.27,
+     "bet": false
+    },
+    "total": {
+     "by": -0.5,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909724",
    "kickoff": "2026-12-22T21:00Z",
@@ -1723,16 +1863,16 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 28.3,
+    "spread": 28.2,
     "total": 139.8
    },
    "book": "DraftKings",
    "markets": {
     "spread": {
-     "ours": 28.3,
+     "ours": 28.2,
      "vegas": 29.5,
      "open": 28.5,
-     "gap": -1.2,
+     "gap": -1.3,
      "side": "away",
      "early": false,
      "price": -115,
@@ -1751,6 +1891,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.49,
+     "bet": true
+    },
+    "total": {
+     "by": -0.32,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909736",
    "kickoff": "2026-12-22T21:00Z",
@@ -1777,12 +1927,12 @@
    "markets": {
     "spread": {
      "ours": 18.5,
-     "vegas": 17.5,
+     "vegas": 18.5,
      "open": 17.5,
-     "gap": 1.0,
-     "side": "home",
+     "gap": 0.0,
+     "side": null,
      "early": false,
-     "price": -109,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -1798,6 +1948,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.91,
+     "bet": false
+    },
+    "total": {
+     "by": -1.05,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401911317",
    "kickoff": "2026-12-22T21:00Z",
@@ -1845,6 +2005,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.3,
+     "bet": false
+    },
+    "total": {
+     "by": 0.15,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401916323",
    "kickoff": "2026-12-22T21:00Z",
@@ -1892,6 +2062,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.03,
+     "bet": false
+    },
+    "total": {
+     "by": -0.09,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401917584",
    "kickoff": "2026-12-22T21:00Z",
@@ -1939,6 +2119,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.37,
+     "bet": false
+    },
+    "total": {
+     "by": 0.27,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921823",
    "kickoff": "2026-12-22T21:00Z",
@@ -1986,6 +2176,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.29,
+     "bet": false
+    },
+    "total": {
+     "by": 0.17,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401925844",
    "kickoff": "2026-12-22T21:00Z",
@@ -2033,6 +2233,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.82,
+     "bet": true
+    },
+    "total": {
+     "by": -1.36,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401926139",
    "kickoff": "2026-12-22T21:00Z",
@@ -2080,6 +2290,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.4,
+     "bet": false
+    },
+    "total": {
+     "by": -1.32,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401929376",
    "kickoff": "2026-12-22T21:00Z",
@@ -2111,14 +2331,14 @@
      "gap": -2.1,
      "side": "away",
      "early": false,
-     "price": -107,
+     "price": -111,
      "flag": false
     },
     "total": {
      "ours": 148.1,
-     "vegas": 149.5,
+     "vegas": 148.5,
      "open": 149.5,
-     "gap": -1.4,
+     "gap": -0.4,
      "side": "under",
      "early": false,
      "price": -112,
@@ -2174,6 +2394,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.1,
+     "bet": false
+    },
+    "total": {
+     "by": -0.16,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401917587",
    "kickoff": "2026-12-22T22:00Z",
@@ -2221,6 +2451,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.37,
+     "bet": false
+    },
+    "total": {
+     "by": 0.4,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909704",
    "kickoff": "2026-12-22T23:00Z",
@@ -2278,6 +2518,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.07,
+     "bet": true
+    },
+    "total": {
+     "by": -0.18,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909794",
    "kickoff": "2026-12-22T23:00Z",
@@ -2325,6 +2575,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.81,
+     "bet": false
+    },
+    "total": {
+     "by": 0.29,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911062",
    "kickoff": "2026-12-22T23:00Z",
@@ -2372,6 +2632,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.75,
+     "bet": false
+    },
+    "total": {
+     "by": 1.35,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911833",
    "kickoff": "2026-12-22T23:00Z",
@@ -2419,6 +2689,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.51,
+     "bet": false
+    },
+    "total": {
+     "by": 0.45,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401912219",
    "kickoff": "2026-12-22T23:00Z",
@@ -2476,6 +2756,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.24,
+     "bet": false
+    },
+    "total": {
+     "by": 0.87,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401917588",
    "kickoff": "2026-12-22T23:00Z",
@@ -2523,6 +2813,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.54,
+     "bet": false
+    },
+    "total": {
+     "by": -0.02,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401918063",
    "kickoff": "2026-12-22T23:00Z",
@@ -2570,6 +2870,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.66,
+     "bet": false
+    },
+    "total": {
+     "by": 1.81,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401919814",
    "kickoff": "2026-12-22T23:00Z",
@@ -2596,12 +2906,12 @@
    "markets": {
     "spread": {
      "ours": 24.5,
-     "vegas": 27.5,
+     "vegas": 28.5,
      "open": 27.5,
-     "gap": -3.0,
+     "gap": -4.0,
      "side": "away",
      "early": false,
-     "price": -106,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-22T03:41:48Z",
@@ -2627,6 +2937,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.42,
+     "bet": false
+    },
+    "total": {
+     "by": 0.56,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921164",
    "kickoff": "2026-12-22T23:00Z",
@@ -2674,6 +2994,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.69,
+     "bet": false
+    },
+    "total": {
+     "by": 0.47,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921813",
    "kickoff": "2026-12-22T23:00Z",
@@ -2721,6 +3051,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.69,
+     "bet": true
+    },
+    "total": {
+     "by": 1.51,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401925759",
    "kickoff": "2026-12-22T23:00Z",
@@ -2768,6 +3108,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.31,
+     "bet": false
+    },
+    "total": {
+     "by": -0.05,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401925903",
    "kickoff": "2026-12-22T23:00Z",
@@ -2815,6 +3165,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.14,
+     "bet": false
+    },
+    "total": {
+     "by": 0.59,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920575",
    "kickoff": "2026-12-22T23:30Z",
@@ -2851,12 +3211,12 @@
     },
     "total": {
      "ours": 145.3,
-     "vegas": 146.5,
+     "vegas": 145.5,
      "open": 143.5,
-     "gap": -1.2,
+     "gap": -0.2,
      "side": "under",
      "early": false,
-     "price": -110,
+     "price": -108,
      "flag": false
     }
    }
@@ -3144,6 +3504,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.63,
+     "bet": false
+    },
+    "total": {
+     "by": -0.93,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909561",
    "kickoff": "2026-12-23T00:00Z",
@@ -3175,7 +3545,7 @@
      "gap": -2.3,
      "side": "away",
      "early": false,
-     "price": -108,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-22T03:41:48Z",
@@ -3190,12 +3560,12 @@
     },
     "total": {
      "ours": 132.8,
-     "vegas": 135.5,
+     "vegas": 134.5,
      "open": 135.5,
-     "gap": -2.7,
+     "gap": -1.7,
      "side": "under",
      "early": false,
-     "price": -111,
+     "price": -109,
      "flag": false
     }
    }
@@ -3227,6 +3597,16 @@
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.5,
+     "bet": true
+    },
+    "total": {
+     "by": 0.47,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911063",
    "kickoff": "2026-12-23T00:00Z",
@@ -3246,16 +3626,16 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 26.5,
+    "spread": 26.4,
     "total": 154.5
    },
    "book": "DraftKings",
    "markets": {
     "spread": {
-     "ours": 26.5,
+     "ours": 26.4,
      "vegas": 28.5,
      "open": 29.5,
-     "gap": -2.0,
+     "gap": -2.1,
      "side": "away",
      "early": false,
      "price": -104,
@@ -3263,17 +3643,27 @@
     },
     "total": {
      "ours": 154.5,
-     "vegas": 155.5,
+     "vegas": 154.5,
      "open": 155.5,
-     "gap": -1.0,
-     "side": "under",
+     "gap": 0.0,
+     "side": null,
      "early": false,
-     "price": -109,
+     "price": -110,
      "flag": false
     }
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.19,
+     "bet": false
+    },
+    "total": {
+     "by": 0.23,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911064",
    "kickoff": "2026-12-23T00:00Z",
@@ -3321,6 +3711,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.46,
+     "bet": false
+    },
+    "total": {
+     "by": -0.38,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911830",
    "kickoff": "2026-12-23T00:00Z",
@@ -3368,6 +3768,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.54,
+     "bet": false
+    },
+    "total": {
+     "by": 2.21,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401911832",
    "kickoff": "2026-12-23T00:00Z",
@@ -3441,6 +3851,16 @@
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.37,
+     "bet": false
+    },
+    "total": {
+     "by": -0.78,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401917179",
    "kickoff": "2026-12-23T00:00Z",
@@ -3488,6 +3908,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -1.01,
+     "bet": false
+    },
+    "total": {
+     "by": -1.49,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401919000",
    "kickoff": "2026-12-23T00:00Z",
@@ -3535,6 +3965,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.17,
+     "bet": true
+    },
+    "total": {
+     "by": 1.98,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401920082",
    "kickoff": "2026-12-23T00:00Z",
@@ -3555,7 +3995,7 @@
    "qbs": null,
    "ours": {
     "spread": 20.1,
-    "total": 136.0
+    "total": 135.9
    },
    "book": "DraftKings",
    "markets": {
@@ -3566,7 +4006,7 @@
      "gap": 2.6,
      "side": "home",
      "early": false,
-     "price": -109,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-22T03:41:48Z",
@@ -3580,13 +4020,13 @@
      }
     },
     "total": {
-     "ours": 136.0,
-     "vegas": 132.5,
+     "ours": 135.9,
+     "vegas": 133.5,
      "open": 130.5,
-     "gap": 3.5,
+     "gap": 2.4,
      "side": "over",
      "early": false,
-     "price": -107,
+     "price": -104,
      "flag": false,
      "locked": {
       "at": "2026-12-22T03:41:48Z",
@@ -3602,6 +4042,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.79,
+     "bet": false
+    },
+    "total": {
+     "by": -0.53,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920208",
    "kickoff": "2026-12-23T00:00Z",
@@ -3659,6 +4109,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.31,
+     "bet": false
+    },
+    "total": {
+     "by": -1.11,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920314",
    "kickoff": "2026-12-23T00:00Z",
@@ -3690,7 +4150,7 @@
      "gap": -0.4,
      "side": "away",
      "early": false,
-     "price": -117,
+     "price": -116,
      "flag": false
     },
     "total": {
@@ -3700,7 +4160,7 @@
      "gap": -1.8,
      "side": "under",
      "early": false,
-     "price": -108,
+     "price": -112,
      "flag": false
     }
    }
@@ -3732,6 +4192,16 @@
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.41,
+     "bet": false
+    },
+    "total": {
+     "by": -1.06,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921751",
    "kickoff": "2026-12-23T00:00Z",
@@ -3768,17 +4238,27 @@
     },
     "total": {
      "ours": 130.7,
-     "vegas": 131.5,
+     "vegas": 132.5,
      "open": 133.5,
-     "gap": -0.8,
+     "gap": -1.8,
      "side": "under",
      "early": false,
-     "price": -106,
+     "price": -112,
      "flag": false
     }
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.57,
+     "bet": true
+    },
+    "total": {
+     "by": 1.75,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401922519",
    "kickoff": "2026-12-23T00:00Z",
@@ -3826,6 +4306,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.03,
+     "bet": false
+    },
+    "total": {
+     "by": -0.45,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401924740",
    "kickoff": "2026-12-23T00:00Z",
@@ -3873,6 +4363,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.62,
+     "bet": false
+    },
+    "total": {
+     "by": 0.61,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401928355",
    "kickoff": "2026-12-23T00:00Z",
@@ -3920,6 +4420,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -1.45,
+     "bet": true
+    },
+    "total": {
+     "by": 1.46,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401911478",
    "kickoff": "2026-12-23T00:30Z",
@@ -3956,17 +4466,27 @@
     },
     "total": {
      "ours": 154.8,
-     "vegas": 150.5,
+     "vegas": 151.5,
      "open": 151.5,
-     "gap": 4.3,
+     "gap": 3.3,
      "side": "over",
      "early": false,
-     "price": -112,
+     "price": -108,
      "flag": false
     }
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.08,
+     "bet": false
+    },
+    "total": {
+     "by": -0.9,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911831",
    "kickoff": "2026-12-23T00:30Z",
@@ -4155,6 +4675,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.28,
+     "bet": false
+    },
+    "total": {
+     "by": -0.11,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401909511",
    "kickoff": "2026-12-23T01:00Z",
@@ -4228,6 +4758,16 @@
    "markets": {}
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.48,
+     "bet": false
+    },
+    "total": {
+     "by": 0.15,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911354",
    "kickoff": "2026-12-23T01:00Z",
@@ -4275,6 +4815,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.73,
+     "bet": true
+    },
+    "total": {
+     "by": 0.93,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401918990",
    "kickoff": "2026-12-23T01:00Z",
@@ -4322,6 +4872,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.16,
+     "bet": false
+    },
+    "total": {
+     "by": 0.81,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401919054",
    "kickoff": "2026-12-23T01:00Z",
@@ -4342,7 +4902,7 @@
    "qbs": null,
    "ours": {
     "spread": 22.8,
-    "total": 148.9
+    "total": 148.8
    },
    "book": "DraftKings",
    "markets": {
@@ -4357,10 +4917,10 @@
      "flag": false
     },
     "total": {
-     "ours": 148.9,
+     "ours": 148.8,
      "vegas": 148.5,
      "open": 147.5,
-     "gap": 0.4,
+     "gap": 0.3,
      "side": "over",
      "early": false,
      "price": -110,
@@ -4369,6 +4929,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 1.48,
+     "bet": true
+    },
+    "total": {
+     "by": 0.9,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401919742",
    "kickoff": "2026-12-23T01:00Z",
@@ -4395,12 +4965,12 @@
    "markets": {
     "spread": {
      "ours": 29.9,
-     "vegas": 28.5,
+     "vegas": 29.5,
      "open": 27.5,
-     "gap": 1.4,
+     "gap": 0.4,
      "side": "home",
      "early": false,
-     "price": -112,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-22T03:41:48Z",
@@ -4426,6 +4996,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.03,
+     "bet": false
+    },
+    "total": {
+     "by": 0.44,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920854",
    "kickoff": "2026-12-23T01:00Z",
@@ -4473,6 +5053,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.14,
+     "bet": false
+    },
+    "total": {
+     "by": 1.71,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401920898",
    "kickoff": "2026-12-23T01:00Z",
@@ -4499,12 +5089,12 @@
    "markets": {
     "spread": {
      "ours": 25.7,
-     "vegas": 25.5,
+     "vegas": 26.5,
      "open": 26.5,
-     "gap": 0.2,
-     "side": "home",
+     "gap": -0.8,
+     "side": "away",
      "early": false,
-     "price": -108,
+     "price": -114,
      "flag": false
     },
     "total": {
@@ -4514,7 +5104,7 @@
      "gap": 1.7,
      "side": "over",
      "early": false,
-     "price": -105,
+     "price": -111,
      "flag": false
     }
    }
@@ -4567,6 +5157,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.34,
+     "bet": false
+    },
+    "total": {
+     "by": 0.76,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401906813",
    "kickoff": "2026-12-23T01:30Z",
@@ -4614,6 +5214,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.33,
+     "bet": false
+    },
+    "total": {
+     "by": -0.36,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920574",
    "kickoff": "2026-12-23T01:30Z",
@@ -4661,6 +5271,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.21,
+     "bet": false
+    },
+    "total": {
+     "by": 1.02,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920804",
    "kickoff": "2026-12-23T01:30Z",
@@ -4712,12 +5332,22 @@
      "gap": 0.5,
      "side": "over",
      "early": false,
-     "price": -105,
+     "price": -111,
      "flag": false
     }
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.08,
+     "bet": false
+    },
+    "total": {
+     "by": -1.37,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401917585",
    "kickoff": "2026-12-23T02:00Z",
@@ -4765,6 +5395,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.08,
+     "bet": false
+    },
+    "total": {
+     "by": 0.27,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921745",
    "kickoff": "2026-12-23T02:00Z",
@@ -4812,6 +5452,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.79,
+     "bet": false
+    },
+    "total": {
+     "by": 0.02,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401921762",
    "kickoff": "2026-12-23T02:00Z",
@@ -4859,6 +5509,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.18,
+     "bet": false
+    },
+    "total": {
+     "by": -0.65,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401922520",
    "kickoff": "2026-12-23T02:00Z",
@@ -5000,6 +5660,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.1,
+     "bet": false
+    },
+    "total": {
+     "by": -0.08,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401911529",
    "kickoff": "2026-12-23T03:00Z",
@@ -5047,6 +5717,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.26,
+     "bet": false
+    },
+    "total": {
+     "by": 0.5,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401917586",
    "kickoff": "2026-12-23T03:00Z",
@@ -5094,6 +5774,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.46,
+     "bet": true
+    },
+    "total": {
+     "by": 1.62,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920127",
    "kickoff": "2026-12-23T03:00Z",
@@ -5141,6 +5831,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": -0.28,
+     "bet": false
+    },
+    "total": {
+     "by": -1.33,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401920303",
    "kickoff": "2026-12-23T03:00Z",
@@ -5188,6 +5888,16 @@
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.41,
+     "bet": false
+    },
+    "total": {
+     "by": -0.9,
+     "bet": true
+    }
+   },
    "league": "ncaab",
    "id": "401920725",
    "kickoff": "2026-12-23T03:00Z",
@@ -5224,17 +5934,27 @@
     },
     "total": {
      "ours": 152.0,
-     "vegas": 151.5,
+     "vegas": 150.5,
      "open": 152.5,
-     "gap": 0.5,
+     "gap": 1.5,
      "side": "over",
      "early": false,
-     "price": -107,
+     "price": -116,
      "flag": false
     }
    }
   },
   {
+   "moves": {
+    "spread": {
+     "by": 0.2,
+     "bet": false
+    },
+    "total": {
+     "by": 0.84,
+     "bet": false
+    }
+   },
    "league": "ncaab",
    "id": "401926775",
    "kickoff": "2026-12-23T03:00Z",
@@ -5963,7 +6683,7 @@
    "qbs": null,
    "ours": {
     "spread": -7.5,
-    "total": 140.5
+    "total": 140.6
    },
    "book": null,
    "markets": {}
@@ -7358,12 +8078,12 @@
     },
     "total": {
      "ours": 51.6,
-     "vegas": 49.5,
+     "vegas": 48.5,
      "open": 48.5,
-     "gap": 2.1,
+     "gap": 3.1,
      "side": "over",
      "early": false,
-     "price": -103,
+     "price": -116,
      "flag": true
     }
    }
