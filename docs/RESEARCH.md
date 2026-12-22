@@ -115,3 +115,15 @@ Ridge won on spreads and totals. Each season below was priced by a model trained
 - **2026-12-22, first night live**: the loop looked every 30 minutes. One total the model wanted (FDU at Indiana) opened at 155.5 and was 150.5
   when first seen, so it was not bet. The loop now looks every 10 minutes. Betting rules unchanged. Report the share of wanted bets missed this way:
   results measured at the true opener overstate what can be had.
+
+## 7. Line shopping: bet the book that is out of line (written 2026-12-22, before any scoring)
+- **Idea**: stop out-guessing the market. Take the middle of many books as the true chance and bet a single book whose price is better than
+  that by enough to cover its cut. Published evidence: Kaunitz, Zhong and Kreiner, "Beating the bookies with their own numbers" (arXiv 1710.02824).
+- **Data**: games with 7+ books listed (2022-23 and 2023-24; ESPN lists one book after that). NBA, college basketball, NHL, MLB, 13 soccer leagues.
+- **Fair chance**: each book's cut is removed by the power method; the fair chance is the median of all the *other* books. Spreads and totals
+  only compare books on the same number, with at least five others there.
+- **Bet**: the best price in the game and market if chance times price minus 1 is between the threshold and 10%. Above 10% is treated as a stale
+  or in-game quote, not a bet. Same book may not be in its own fair chance. One bet per game and market.
+- **Old**: games before 2023-07-01 choose the threshold from 1, 2, 3, 4 and 5% (most profit, 200+ bets, all sports pooled). **New**: 2023-07-01 on, scored once.
+- **Pass**: new ROI above zero with its 95% range above zero. ESPN does not time-stamp quotes, so a pass still needs the live version, where
+  every price is fetched at the same moment.
