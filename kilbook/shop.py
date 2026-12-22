@@ -157,11 +157,23 @@ def kalshi(lg, games):
                         yield hit[0], kind, line, side, 1 / (c + FEE * c * (1 - c)), "Kalshi"
 
 
+DOWN = (urllib.error.URLError, TimeoutError, KeyError, ValueError, TypeError)
+
+
+def offers(source, lg, games):
+    """One book's prices, or none if it is down: the other book still counts."""
+    try:
+        return list(source(lg, games))
+    except DOWN as e:
+        print(f"shop: {lg} without {source.__name__}, {type(e).__name__}: {e}")
+        return []
+
+
 def look(lg, games):
     """Every offer that can be checked against Pinnacle at the same number: game, market, line, side, book, price, edge."""
     games = [{**g, "when": utc(g["kickoff"])} for g in games]
     with ThreadPoolExecutor(3) as ex:
-        ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(lambda s=s: list(s(lg, games))) for s in (bovada, kalshi)]]
+        ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(offers, s, lg, games) for s in (bovada, kalshi)]]
     out = []
     for g, kind, line, side, d, book in (o for f in found for o in f):
         if r := ref.get((g, kind, line)):
@@ -171,10 +183,10 @@ def look(lg, games):
     return out, ref
 
 
-def best(offers):
+def best(found):
     """At most one bet per game: the largest believable edge."""
     top = {}
-    for o in offers:
+    for o in found:
         if LOW <= o["edge"] <= HIGH and o["edge"] > top.get(o["game"], {"edge": 0})["edge"]:
             top[o["game"]] = o
     return top
@@ -191,14 +203,14 @@ def run(games, rows, now, last):
         if not soon:
             continue
         try:
-            offers, ref = look(lg, soon.values())
-        except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:  # a book being down must not stop the rest of the pass
+            found, ref = look(lg, soon.values())
+        except DOWN as e:  # no Pinnacle, no comparison; the rest of the pass goes on
             print(f"shop: {lg} skipped, {type(e).__name__}: {e}")
             continue
         for pid, r in have.items():
             if r["league"] == lg and r["game"] in soon and (f := ref.get((r["game"], r["market"], r["line"]))):
                 keep[pid] = {"fair": round(f[0] if r["side"] in ("home", "over") else f[1], 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
-        for gid, o in best(offers).items():
+        for gid, o in best(found).items():
             g, pid = soon[gid], f"{lg}-{gid}-shop"
             if pid in have:
                 continue
@@ -215,4 +227,4 @@ def grade(r, home, away, last):
     pay = decimal(r["price"])
     f = last.get(r["id"])
     return {"home": home, "away": away, "close": f and f["fair"], "result": "P" if d == 0 else "W" if d > 0 else "L", "units": 0.0 if d == 0 else round(pay - 1, 4) if d > 0 else -1.0,
-            "clv": None, "value": round(100 * (f["fair"] * pay - 1), 2) if f else None}
+            "clv": None, "value": round(100 * (f["fair"] * pay - 1), 2) if f else None, "seen": f and f["at"]}

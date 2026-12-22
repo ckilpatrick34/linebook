@@ -256,3 +256,11 @@ def test_shop_pick_is_bought_once_tracked_and_graded_at_the_last_fair_price(monk
     assert (g[0]["result"], g[0]["units"], g[0]["value"]) == ("W", 1.0, 10.0)
     r = live.record(ledger.append(g, tmp_path / "l.jsonl", NOW + timedelta(hours=9)))
     assert r["shop"]["w"] == 1 and r["shop"]["value"] == 10.0 and r["flagged"]["w"] == 0
+
+
+def test_one_book_down_leaves_the_other(monkeypatch):
+    def down(lg, games):
+        raise TimeoutError("down")
+    feed(monkeypatch, 100)
+    monkeypatch.setattr(shop, "kalshi", down)
+    assert len(shop.run([game()], [], NOW, {})[0]) == 1

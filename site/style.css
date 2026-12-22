@@ -45,6 +45,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
 .tile b{display:block;font:600 2rem/1.1 Barlow,sans-serif}.tile span{color:var(--mute);font-size:.88rem}
 .scroll{overflow-x:auto;margin-top:1rem}
+#buys{margin-bottom:1.6rem}
+#buys small{display:inline-block;margin-top:.3rem;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--card);border:1px solid var(--line)}
 th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:500;font-size:.85rem}

@@ -8,12 +8,14 @@ last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-600} quiet=${LOOP_QUIET:-1600} f
 pass() {
   git fetch -q origin main && git reset -q --hard origin/main &&
     cp data/ledger.jsonl /tmp/before.jsonl &&
+    { [ ! -f /tmp/shop.json ] || cp /tmp/shop.json data/shop.json; } && # unpublished passes also saw Pinnacle prices; the reset above dropped them
     timeout 600 python -m kilbook.live &&
+    cp data/shop.json /tmp/shop.json &&
     python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
     git add data || return 1
   git diff --cached --quiet && return 0
-  # Nothing locked or graded: keep it for the next pass, which starts again from what is published.
-  git diff --cached --quiet -- data/ledger.jsonl && [ $((SECONDS - published)) -lt "$quiet" ] && return 0
+  # Nothing locked or graded: keep it for the next pass, unless this is the last one.
+  git diff --cached --quiet -- data/ledger.jsonl && [ $((SECONDS - published)) -lt "$quiet" ] && [ $((SECONDS + every)) -lt "$last" ] && return 0
   git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push -q origin HEAD:main && published=$SECONDS
 }
 
