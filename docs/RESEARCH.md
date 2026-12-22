@@ -171,7 +171,7 @@ Pinnacle's last price before the start later agrees with.
   "edge" with its own unpenalised weight, plus whether it was available. It also watches prices worth +1% or more by Kalshi's middle, even if Pinnacle puts them as low as -10%.
 - Everything else in section 9 is unchanged. The outcome is still Pinnacle's last price.
 
-### Amendment, 2026-12-22 18:10 UTC: the learner's design evolves too (2 finished prices, no predictions made)
+### Amendment, 2026-12-22 18:04 UTC: the learner's design evolves too (2 finished prices, no predictions made)
 - **Versions**: six at a time. Each has its own inputs, ridge penalty, memory (how fast old prices fade) and betting threshold. The first is section 9's model as written.
   Every version writes its own prediction beside each price when it is seen. Predictions are never revised.
 - **New input**: how far Pinnacle's price for that number moved since the last look (45 minutes or less ago), toward or away from the bet. The early look
@@ -183,7 +183,7 @@ Pinnacle's last price before the start later agrees with.
   trying versions forever still leaves at most a 1% chance that any useless one ever goes live. It must also beat section 8's rule over the same period.
 - **Posting**: one version at a time, the live one with the highest lower bound. A failed check switches it off.
 
-### Correction, 2026-12-22 18:25 UTC: prices Pinnacle stops listing (sections 8 and 9; no pick graded on it, no prediction made)
+### Correction, 2026-12-22 18:10 UTC: prices Pinnacle stops listing (sections 8 and 9; no pick graded on it, no prediction made)
 - **Flaw**: when a line moves far, Pinnacle drops the old number. Such prices were frozen at the last one seen or thrown out. Those are the biggest moves,
   so both tests looked better than they were.
 - **Fix**: read the chance off the numbers still listed (straight line on the bell-curve scale through the nearest nine). Checked by hiding listed
