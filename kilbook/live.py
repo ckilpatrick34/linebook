@@ -81,23 +81,36 @@ def compare(league, ours, line):
             up, down = ("home", "away") if m == "spread" else ("over", "under")
             side = up if gap > 0 else down if gap < 0 else None
             out[m] = {"ours": ours[m], "vegas": line[m], "open": line[f"open_{m}"], "gap": gap, "side": side,
-                      "price": (line.get(f"{side}_price") if side else None) or -110, "flag": abs(gap) >= CONFIG[league][k]["flag"]}
+                      "early": False, "price": (line.get(f"{side}_price") if side else None) or -110, "flag": abs(gap) >= CONFIG[league][k]["flag"]}
     return out
 
 
+def mark_early(board, old):
+    """Some markets are beatable only when the line first opens. Mark a flag to lock now if our last look at the
+    game had no line for that market and the line has not moved from its opener."""
+    seen = {(g["league"], g["id"]): g["markets"] for g in old.get("games", [])}
+    for g in board:
+        for m, x in g["markets"].items():
+            need = CONFIG[g["league"]][KIND[m]].get("early_flag")
+            before = seen.get((g["league"], g["id"]))
+            if need and before is not None and m not in before and x["vegas"] == x["open"] and abs(x["gap"]) >= need:
+                x["early"] = x["flag"] = True
+
+
 def to_lock(board, locked, now):
-    """Lock rows for games that kick off soon. Games that already started are never locked."""
+    """Lock rows for games that kick off soon, plus early flags. Games that already started are never locked."""
     out = []
     for g in board:
         left = ledger.when(g["kickoff"]) - now
-        if g["state"] != "pre" or g["tbd"] or not ledger.MARGIN < left <= LOCK_WINDOW:
+        if g["state"] != "pre" or left <= ledger.MARGIN:
             continue
         for m, x in g["markets"].items():
             pid = f"{g['league']}-{g['id']}-{m}"
-            if x["side"] and pid not in locked:
+            due = x["early"] or (left <= LOCK_WINDOW and not g["tbd"])
+            if due and x["side"] and pid not in locked:
                 out.append({"type": "lock", "id": pid, "league": g["league"], "game": g["id"], "kickoff": g["kickoff"],
                             "home": g["home"]["name"], "away": g["away"]["name"], "market": m, "side": x["side"],
-                            "ours": x["ours"], "vegas": x["vegas"], "gap": x["gap"], "price": x["price"], "flag": x["flag"], "book": g["book"]})
+                            "ours": x["ours"], "vegas": x["vegas"], "gap": x["gap"], "price": x["price"], "flag": x["flag"], "early": x["early"], "book": g["book"]})
     return out
 
 
@@ -130,8 +143,8 @@ def summary(picks):
 def record(rows):
     """Public record from the ledger alone."""
     g = {r["id"]: r for r in rows if r["type"] == "grade"}
-    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash")
-    picks = [{**{k: r[k] for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
+    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early")
+    picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
               **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv")}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
     groups = [("nfl", "spread"), ("nfl", "total"), ("cfb", "spread"), ("cfb", "total")]
     pick = lambda flag, lg=None, m=None: summary([p for p in picks if (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
@@ -171,6 +184,10 @@ def main():
                       "qbs": ours["qbs"], "ours": {m: ours[m] for m in KIND}, "book": line and line["book"], "markets": compare(g["league"], ours, line)})
     board.sort(key=lambda g: (g["kickoff"], g["id"]))
 
+    path = ROOT / "data" / "board.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    mark_early(board, old)
+
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.
     clock = datetime.now(timezone.utc)
     locks = to_lock(board, {r["id"] for r in rows if r["type"] == "lock"}, clock)
@@ -180,12 +197,10 @@ def main():
     for g in board:
         for m, x in g["markets"].items():
             if r := lock.get(f"{g['league']}-{g['id']}-{m}"):
-                x["locked"] = {k: r[k] for k in ("at", "side", "ours", "vegas", "gap", "price", "flag")}
+                x["locked"] = {k: r[k] for k in ("at", "side", "ours", "vegas", "gap", "price", "flag", "early") if k in r}
 
     out = {"trained": {k: v.trained for k, v in leagues.items()}, "ratings": {k: v.table() for k, v in leagues.items()},
            "flags": {lg: {m: {"gap": CONFIG[lg][k]["flag"], "edge": CONFIG[lg][k]["edge"]} for m, k in KIND.items()} for lg in leagues}, "games": board}
-    path = ROOT / "data" / "board.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
     at = old.pop("updated", None)
     if old != json.loads(json.dumps(out)) or now - ledger.when(at) > REPUBLISH:  # skip commits that change nothing
         write(path, {"updated": utc(now), **out})

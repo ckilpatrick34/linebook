@@ -49,10 +49,10 @@
     <div class="prose">
       <p><b>Our line.</b> A rating for every NFL team and quarterback, and every college team, that moves after each game. It learns from three things: the score, how efficiently each team played, and what the closing line said the market believed. We never feed it the Vegas line for the game it is pricing.</p>
       <p><b>Flags.</b> A game is flagged when our number and Vegas are far enough apart. How far was fixed on old seasons, before we checked it on newer ones.</p>
-      <p><b>Locks.</b> Picks lock at the first update inside six hours of kickoff. Nothing can be locked after kickoff. Each entry in <a href="data/ledger.jsonl">the ledger</a> carries a fingerprint of the one before it, so changing an old pick would break every entry after it.</p>
+      <p><b>Locks.</b> Picks lock at the first update inside six hours of kickoff. Flagged college totals lock as soon as the line is posted, because early numbers have been softer. Nothing can be locked after kickoff. Each entry in <a href="data/ledger.jsonl">the ledger</a> carries a fingerprint of the one before it, so changing an old pick would break every entry after it.</p>
       <p><b>Closing line value.</b> How many points better our locked number was than the final Vegas number. It is a quicker sign of skill than wins and losses.</p>
       <p><b>Blind spots.</b> Beyond quarterbacks, the model does not see injuries, weather, or bowl opt-outs. When Vegas has moved a lot and we have not, Vegas usually knows something.</p>
-      <p class="fine">Lines are from DraftKings via ESPN. NFL data is from nflverse and college data from SportsDataverse. <a href="https://github.com/ckilpatrick34/kilbook">Code and full history</a>.</p>
+      <p class="fine">Lines are from DraftKings via ESPN. NFL data is from nflverse and college data from SportsDataverse. <a href="https://github.com/ckilpatrick34/linebook">Code and full history</a>.</p>
     </div>
   </section>
 </main>

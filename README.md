@@ -40,3 +40,7 @@ python -m kilbook.live      # one pass of the loop
 Research scripts in `research/` also need scikit-learn, lightgbm and tabpfn.
 
 Data: [nflverse](https://github.com/nflverse), [SportsDataverse](https://github.com/sportsdataverse/cfbfastR-data), ESPN. The earlier Linebook project is on the `linebook-archive` branch.
+
+## Betting early
+
+College totals at the opening line, 4+ apart: 535-407-12 on 2013-2019, 341-284-6 (+4.1% ROI) on 2021-2025, each week priced before its first game (`research/openers.py`). The rule was written after the new seasons had been seen, so the live record is the real test. These picks lock as soon as a line is posted.

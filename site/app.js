@@ -25,8 +25,8 @@ function market(m, x, g, flags) {
   return `<div class="mk">
     <div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${say(x.ours)}</b></span><span>Vegas <b>${say(x.vegas)}</b></span></div>
     <div class="track" aria-hidden="true"><span style="left:${Math.min(u, v)}%;width:${Math.abs(u - v)}%"></span><i class="v" style="left:${v}%"></i><i class="u" style="left:${u}%"></i></div>
-    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))} apart` : "We agree"}${l ? " · locked" : ""}${
-      x.flag && !flags[g.league][m].works ? " · no proven edge" : ""}${moved >= 3 ? ` · opened ${say(x.open)}` : ""}</div></div>`;
+    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))} apart` : "We agree"}${l ? (l.early ? " · locked at open" : " · locked") : ""}${
+      x.flag && !x.early && !flags[g.league][m].works ? " · no proven edge" : ""}${moved >= 3 ? ` · opened ${say(x.open)}` : ""}</div></div>`;
 }
 
 function renderBoard(b, filter) {
@@ -77,24 +77,25 @@ function curve(p) {
 // A market only counts as promising if it cleared break-even on the old seasons and again on the new ones.
 const promising = (x) => x.edge && x.flagged.pct > BREAK_EVEN;
 const status = (x) => (x.flagged.pct <= BREAK_EVEN ? "Did not beat the vig" : !x.edge ? "Ahead now, behind on old seasons" : x.flagged.lo > BREAK_EVEN ? "Beat the vig" : "Ahead twice, could be luck");
-function renderTest(t) {
+function renderTest([t, early]) {
   const rows = Object.entries(t).flatMap(([lg, o]) => [["spread", o.margin], ["total", o.total]].map(([m, x]) => ({ lg, m, x, name: `${LEAGUE[lg]} ${NAME[m].toLowerCase()}s` })));
-  const W = Math.min(900, $("#verdict").clientWidth), left = W < 600 ? 112 : 190; // drawn at real size so text stays readable on phones
+  const e = early.total;
+  rows.push({ lg: "cfb", m: "early", name: "College totals at open", x: { flag: e.flag, edge: true, years: [2021, 2025], flagged: e.new, dev: { flagged: e.dev } } });
+  const W = Math.min(900, $("#verdict").clientWidth), left = W < 600 ? 150 : 190; // drawn at real size so text stays readable on phones
   const X = (v) => left + ((v - 40) / 25) * (W - left - 24), H = 50 + rows.length * 52;
   const mark = (r, y, solid) => `<g><title>${r.w}-${r.l}-${r.p}, ${r.pct}% (likely range ${r.lo}–${r.hi}%), ROI ${plus(r.roi)}%</title><rect x="${X(r.lo)}" y="${y - 9}" width="${X(r.hi) - X(r.lo)}" height="18" fill="transparent"/>
     <line x1="${X(r.lo)}" x2="${X(r.hi)}" y1="${y}" y2="${y}" stroke="${solid ? "var(--us)" : "var(--vegas)"}" stroke-width="2"/><circle cx="${X(r.pct)}" cy="${y}" r="5.5" fill="${solid ? "var(--us)" : "var(--card)"}" stroke="${solid ? "var(--us)" : "var(--vegas)"}" stroke-width="2"/></g>`;
-  const good = rows.filter((r) => promising(r.x)), sure = rows.filter((r) => r.x.flagged.lo > BREAK_EVEN), best = good[0];
-  $("#verdict").innerHTML = `<p class="lead">${best ? `One honest maybe: ${good.map((r) => r.name).join(" and ")}.` : "Not on the evidence so far."} We set the rules on older seasons, then tried them once on newer ones the model had never seen. ${
-    best ? `Flagged ${best.name} went <span class="nb">${wlp(best.x.flagged)}</span> (${best.x.flagged.pct}%, ${plus(best.x.flagged.roi)}% ROI) from ${best.x.years[0]} to ${best.x.years[1]}. You need ${BREAK_EVEN}% to break even.${sure.length ? "" : " That sample is too small to rule out luck."}` : `You need ${BREAK_EVEN}% to break even.`} ${
-    good.length < rows.length ? `${rows.filter((r) => !good.includes(r)).map((r) => r.name.replace("College", "college")).join(", ").replace(/, ([^,]*)$/, " and $1")} showed no steady edge, so treat those flags as talking points.` : ""}</p>
+  const good = rows.filter((r) => promising(r.x)), sure = good.filter((r) => r.x.flagged.lo > BREAK_EVEN);
+  const names = (l) => l.map((r) => r.name.replace("College", "college")).join(", ").replace(/, ([^,]*)$/, " and $1");
+  $("#verdict").innerHTML = `<p class="lead">${good.length ? `Two honest maybes so far: ${names(good)}.`.replace("Two", { 1: "One", 2: "Two", 3: "Three", 4: "Four" }[good.length] ?? good.length).replace("maybes", good.length === 1 ? "maybe" : "maybes") : "Not on the evidence so far."} We set the rules on older seasons, then tried them on newer ones. ${good.map((r) => `${r.name} went <span class="nb">${wlp(r.x.flagged)}</span> (${r.x.flagged.pct}%, ${plus(r.x.flagged.roi)}% ROI).`).join(" ")} You need ${BREAK_EVEN}% to break even.${good.length && !sure.length ? " Neither sample is big enough to rule out luck." : ""} ${names(rows.filter((r) => !good.includes(r)))} showed no steady edge, so treat those flags as talking points.</p>
   <p class="legend"><i class="dot us"></i>New seasons <i class="dot vegas"></i>Old seasons</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate of flagged picks by market, with likely range, against the ${BREAK_EVEN}% break-even mark. Values are in the table below.">
     ${(W < 600 ? [40, 50, 60] : [40, 45, 50, 55, 60, 65]).map((v) => `<line x1="${X(v)}" x2="${X(v)}" y1="30" y2="${H - 22}" stroke="var(--line)"/><text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}%</text>`).join("")}
     <line x1="${X(BREAK_EVEN)}" x2="${X(BREAK_EVEN)}" y1="24" y2="${H - 22}" stroke="var(--ink)" stroke-dasharray="4 3"/><text class="s" x="${X(BREAK_EVEN)}" y="17" text-anchor="middle">Break even</text>
     
     ${rows.map((r, i) => `<text class="s" x="16" y="${62 + i * 52}">${r.name}</text>${mark(r.x.flagged, 50 + i * 52, true)}${mark(r.x.dev.flagged, 68 + i * 52, false)}`).join("")}</svg>
-  <div class="scroll"><table><thead><tr><th>Flagged picks</th><th>Seasons</th><th class="n">W-L-P</th><th class="n">Win rate</th><th class="n">ROI</th><th class="n">Our miss</th><th class="n">Vegas miss</th><th>Verdict</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.name}, ${num(r.x.flag)}+ apart</td><td>${r.x.years.join("–")}</td><td class="n">${wlp(r.x.flagged)}</td><td class="n">${r.x.flagged.pct}%</td><td class="n">${plus(r.x.flagged.roi)}%</td><td class="n">${r.x.candidates.find((c) => c.id === r.x.model).holdout.toFixed(2)}</td><td class="n">${r.x.vegas.toFixed(2)}</td><td>${status(r.x)}</td></tr>`).join("")}</tbody></table></div>
-  <p class="fine">“Miss” is the average number of points a line was off by. Vegas is closer in every market. Tests are graded at closing lines${" "}and use the quarterbacks who actually started. College had no price history, so those bets use −110.</p>
-  <details><summary>Every model we tried</summary>${rows.map((r) => `<div class="scroll"><table><thead><tr><th>${r.name}</th><th class="n">Miss, old seasons</th><th class="n">Miss, new seasons</th><th class="n">Flagged, new seasons</th><th class="n">ROI</th></tr></thead><tbody>${r.x.candidates.map((c) => `<tr class="${c.id === r.x.model ? "pick" : ""}"><td>${c.name}${c.id === r.x.model ? " (used)" : ""}</td><td class="n">${c.dev.toFixed(3)}</td><td class="n">${c.holdout.toFixed(3)}</td><td class="n">${wlp(c.flagged)}</td><td class="n">${plus(c.flagged.roi)}%</td></tr>`).join("")}<tr><td>Vegas closing line</td><td class="n">${r.x.dev.vegas.toFixed(3)}</td><td class="n">${r.x.vegas.toFixed(3)}</td><td class="n">–</td><td class="n">–</td></tr></tbody></table></div>`).join("")}
+  <div class="scroll"><table><thead><tr><th>Flagged picks</th><th>Seasons</th><th class="n">W-L-P</th><th class="n">Win rate</th><th class="n">ROI</th><th class="n">Our miss</th><th class="n">Vegas miss</th><th>Verdict</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.name}, ${num(r.x.flag)}+ apart</td><td>${r.x.years.join("–")}</td><td class="n">${wlp(r.x.flagged)}</td><td class="n">${r.x.flagged.pct}%</td><td class="n">${plus(r.x.flagged.roi)}%</td><td class="n">${r.x.candidates?.find((c) => c.id === r.x.model).holdout.toFixed(2) ?? "–"}</td><td class="n">${r.x.vegas?.toFixed(2) ?? "–"}</td><td>${status(r.x)}</td></tr>`).join("")}</tbody></table></div>
+  <p class="fine">“Miss” is the average number of points a line was off by. Vegas is closer in every market. Tests are graded at closing lines, except “at open”, which uses the first line posted. NFL tests use the quarterbacks who actually started. The “at open” rule was found after we had looked at the new seasons, so trust its live record more than its test. College had no price history, so those bets use −110.</p>
+  <details><summary>Every model we tried</summary>${rows.filter((r) => r.x.candidates).map((r) => `<div class="scroll"><table><thead><tr><th>${r.name}</th><th class="n">Miss, old seasons</th><th class="n">Miss, new seasons</th><th class="n">Flagged, new seasons</th><th class="n">ROI</th></tr></thead><tbody>${r.x.candidates.map((c) => `<tr class="${c.id === r.x.model ? "pick" : ""}"><td>${c.name}${c.id === r.x.model ? " (used)" : ""}</td><td class="n">${c.dev.toFixed(3)}</td><td class="n">${c.holdout.toFixed(3)}</td><td class="n">${wlp(c.flagged)}</td><td class="n">${plus(c.flagged.roi)}%</td></tr>`).join("")}<tr><td>Vegas closing line</td><td class="n">${r.x.dev.vegas.toFixed(3)}</td><td class="n">${r.x.vegas.toFixed(3)}</td><td class="n">–</td><td class="n">–</td></tr></tbody></table></div>`).join("")}
   <p class="fine">Models within 0.02 points of each other count as tied, and ties go to the simplest.</p></details>`;
 }
 
@@ -104,7 +105,7 @@ function renderRatings(b) {
 
 const fail = (sel) => (e) => { console.error(e); $(sel).innerHTML = '<p class="empty">Could not load this part. Try refreshing.</p>'; };
 const test = get("backtest");
-test.then(renderTest).catch(fail("#verdict"));
+Promise.all([test, get("openers")]).then(renderTest).catch(fail("#verdict"));
 get("board").then(async (b) => {
   const t = await test.catch(() => null);
   for (const lg in b.flags) for (const m in b.flags[lg]) b.flags[lg][m].works = !!t && promising(t[lg][m === "spread" ? "margin" : m]);
