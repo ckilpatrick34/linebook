@@ -1,0 +1,867 @@
+{
+ "nfl": {
+  "margin": {
+   "model": "fused",
+   "flag": 3.0,
+   "edge": true,
+   "games": 1916,
+   "vegas": 9.715,
+   "dev": {
+    "mae": {
+     "fused": 10.328,
+     "market": 10.38,
+     "score": 10.399,
+     "ridge_score": 10.322,
+     "ridge_line": 10.325,
+     "mean": 10.322,
+     "hedge": 10.321,
+     "lgbm_score": 10.387,
+     "lgbm_line": 10.326,
+     "tabpfn": 10.33
+    },
+    "vegas": 10.237,
+    "flagged": {
+     "w": 217,
+     "l": 175,
+     "p": 15,
+     "pct": 55.4,
+     "lo": 50.4,
+     "hi": 60.3,
+     "units": 31.0,
+     "roi": 7.6
+    }
+   },
+   "candidates": [
+    {
+     "id": "fused",
+     "name": "Market-fused ratings",
+     "dev": 10.328,
+     "holdout": 9.885,
+     "flagged": {
+      "w": 171,
+      "l": 141,
+      "p": 6,
+      "pct": 54.8,
+      "lo": 49.3,
+      "hi": 60.3,
+      "units": 16.2,
+      "roi": 5.1
+     }
+    },
+    {
+     "id": "market",
+     "name": "Ratings from past lines only",
+     "dev": 10.38,
+     "holdout": 9.905,
+     "flagged": {
+      "w": 254,
+      "l": 227,
+      "p": 9,
+      "pct": 52.8,
+      "lo": 48.3,
+      "hi": 57.3,
+      "units": 7.3,
+      "roi": 1.5
+     }
+    },
+    {
+     "id": "score",
+     "name": "Ratings from scores only",
+     "dev": 10.399,
+     "holdout": 10.083,
+     "flagged": {
+      "w": 282,
+      "l": 267,
+      "p": 10,
+      "pct": 51.4,
+      "lo": 47.2,
+      "hi": 55.5,
+      "units": -7.7,
+      "roi": -1.4
+     }
+    },
+    {
+     "id": "ridge_score",
+     "name": "Ridge stack (scores)",
+     "dev": 10.322,
+     "holdout": 9.885,
+     "flagged": {
+      "w": 171,
+      "l": 132,
+      "p": 7,
+      "pct": 56.4,
+      "lo": 50.9,
+      "hi": 62.0,
+      "units": 24.9,
+      "roi": 8.0
+     }
+    },
+    {
+     "id": "ridge_line",
+     "name": "Ridge stack (lines)",
+     "dev": 10.325,
+     "holdout": 9.893,
+     "flagged": {
+      "w": 160,
+      "l": 125,
+      "p": 7,
+      "pct": 56.1,
+      "lo": 50.4,
+      "hi": 61.9,
+      "units": 21.9,
+      "roi": 7.5
+     }
+    },
+    {
+     "id": "mean",
+     "name": "Average of all",
+     "dev": 10.322,
+     "holdout": 9.892,
+     "flagged": {
+      "w": 164,
+      "l": 141,
+      "p": 6,
+      "pct": 53.8,
+      "lo": 48.2,
+      "hi": 59.4,
+      "units": 9.3,
+      "roi": 3.0
+     }
+    },
+    {
+     "id": "hedge",
+     "name": "Online expert mix",
+     "dev": 10.321,
+     "holdout": 9.884,
+     "flagged": {
+      "w": 163,
+      "l": 136,
+      "p": 6,
+      "pct": 54.5,
+      "lo": 48.9,
+      "hi": 60.2,
+      "units": 13.4,
+      "roi": 4.4
+     }
+    },
+    {
+     "id": "lgbm_score",
+     "name": "Boosted trees (scores)",
+     "dev": 10.387,
+     "holdout": 9.911,
+     "flagged": {
+      "w": 188,
+      "l": 166,
+      "p": 8,
+      "pct": 53.1,
+      "lo": 47.9,
+      "hi": 58.3,
+      "units": 7.2,
+      "roi": 2.0
+     }
+    },
+    {
+     "id": "lgbm_line",
+     "name": "Boosted trees (lines)",
+     "dev": 10.326,
+     "holdout": 9.902,
+     "flagged": {
+      "w": 166,
+      "l": 135,
+      "p": 6,
+      "pct": 55.1,
+      "lo": 49.5,
+      "hi": 60.8,
+      "units": 17.1,
+      "roi": 5.6
+     }
+    },
+    {
+     "id": "tabpfn",
+     "name": "TabPFN foundation model",
+     "dev": 10.33,
+     "holdout": 9.864,
+     "flagged": {
+      "w": 202,
+      "l": 168,
+      "p": 9,
+      "pct": 54.6,
+      "lo": 49.5,
+      "hi": 59.7,
+      "units": 17.8,
+      "roi": 4.7
+     }
+    }
+   ],
+   "flagged": {
+    "w": 171,
+    "l": 141,
+    "p": 6,
+    "pct": 54.8,
+    "lo": 49.3,
+    "hi": 60.3,
+    "units": 16.2,
+    "roi": 5.1
+   },
+   "seasons": {
+    "2020": {
+     "w": 30,
+     "l": 21,
+     "p": 0,
+     "pct": 58.8,
+     "lo": 45.3,
+     "hi": 72.3,
+     "units": 6.9,
+     "roi": 13.4
+    },
+    "2021": {
+     "w": 34,
+     "l": 22,
+     "p": 2,
+     "pct": 60.7,
+     "lo": 47.9,
+     "hi": 73.5,
+     "units": 9.5,
+     "roi": 16.5
+    },
+    "2022": {
+     "w": 24,
+     "l": 23,
+     "p": 2,
+     "pct": 51.1,
+     "lo": 36.8,
+     "hi": 65.4,
+     "units": -1.0,
+     "roi": -2.1
+    },
+    "2023": {
+     "w": 19,
+     "l": 19,
+     "p": 1,
+     "pct": 50.0,
+     "lo": 34.1,
+     "hi": 65.9,
+     "units": -1.8,
+     "roi": -4.6
+    },
+    "2024": {
+     "w": 27,
+     "l": 23,
+     "p": 0,
+     "pct": 54.0,
+     "lo": 40.2,
+     "hi": 67.8,
+     "units": 1.9,
+     "roi": 3.9
+    },
+    "2025": {
+     "w": 21,
+     "l": 16,
+     "p": 0,
+     "pct": 56.8,
+     "lo": 40.8,
+     "hi": 72.7,
+     "units": 2.9,
+     "roi": 7.9
+    },
+    "2026": {
+     "w": 16,
+     "l": 17,
+     "p": 1,
+     "pct": 48.5,
+     "lo": 31.4,
+     "hi": 65.5,
+     "units": -2.2,
+     "roi": -6.6
+    }
+   },
+   "years": [
+    2020,
+    2026
+   ],
+   "dev_years": [
+    2010,
+    2019
+   ]
+  },
+  "total": {
+   "model": "fused",
+   "flag": 2.0,
+   "edge": true,
+   "games": 1916,
+   "vegas": 10.322,
+   "dev": {
+    "mae": {
+     "fused": 10.639,
+     "market": 10.647,
+     "ridge_score": 10.635,
+     "ridge_line": 10.638,
+     "mean": 10.629,
+     "hedge": 10.63,
+     "lgbm_score": 10.684,
+     "lgbm_line": 10.644,
+     "tabpfn": 10.66
+    },
+    "vegas": 10.573,
+    "flagged": {
+     "w": 394,
+     "l": 343,
+     "p": 1,
+     "pct": 53.5,
+     "lo": 49.9,
+     "hi": 57.1,
+     "units": 34.8,
+     "roi": 4.7
+    }
+   },
+   "candidates": [
+    {
+     "id": "fused",
+     "name": "Market-fused ratings",
+     "dev": 10.639,
+     "holdout": 10.485,
+     "flagged": {
+      "w": 342,
+      "l": 338,
+      "p": 7,
+      "pct": 50.3,
+      "lo": 46.5,
+      "hi": 54.1,
+      "units": -23.4,
+      "roi": -3.4
+     }
+    },
+    {
+     "id": "market",
+     "name": "Ratings from past lines only",
+     "dev": 10.647,
+     "holdout": 10.522,
+     "flagged": {
+      "w": 377,
+      "l": 380,
+      "p": 8,
+      "pct": 49.8,
+      "lo": 46.2,
+      "hi": 53.4,
+      "units": -32.6,
+      "roi": -4.3
+     }
+    },
+    {
+     "id": "ridge_score",
+     "name": "Ridge stack (scores)",
+     "dev": 10.635,
+     "holdout": 10.489,
+     "flagged": {
+      "w": 326,
+      "l": 350,
+      "p": 7,
+      "pct": 48.2,
+      "lo": 44.5,
+      "hi": 52.0,
+      "units": -50.2,
+      "roi": -7.4
+     }
+    },
+    {
+     "id": "ridge_line",
+     "name": "Ridge stack (lines)",
+     "dev": 10.638,
+     "holdout": 10.488,
+     "flagged": {
+      "w": 308,
+      "l": 323,
+      "p": 8,
+      "pct": 48.8,
+      "lo": 44.9,
+      "hi": 52.7,
+      "units": -38.7,
+      "roi": -6.1
+     }
+    },
+    {
+     "id": "mean",
+     "name": "Average of all",
+     "dev": 10.629,
+     "holdout": 10.478,
+     "flagged": {
+      "w": 314,
+      "l": 311,
+      "p": 7,
+      "pct": 50.2,
+      "lo": 46.3,
+      "hi": 54.2,
+      "units": -22.0,
+      "roi": -3.5
+     }
+    },
+    {
+     "id": "hedge",
+     "name": "Online expert mix",
+     "dev": 10.63,
+     "holdout": 10.479,
+     "flagged": {
+      "w": 313,
+      "l": 314,
+      "p": 7,
+      "pct": 49.9,
+      "lo": 46.0,
+      "hi": 53.8,
+      "units": -26.0,
+      "roi": -4.1
+     }
+    },
+    {
+     "id": "lgbm_score",
+     "name": "Boosted trees (scores)",
+     "dev": 10.684,
+     "holdout": 10.487,
+     "flagged": {
+      "w": 327,
+      "l": 341,
+      "p": 7,
+      "pct": 49.0,
+      "lo": 45.2,
+      "hi": 52.7,
+      "units": -39.7,
+      "roi": -5.9
+     }
+    },
+    {
+     "id": "lgbm_line",
+     "name": "Boosted trees (lines)",
+     "dev": 10.644,
+     "holdout": 10.48,
+     "flagged": {
+      "w": 305,
+      "l": 307,
+      "p": 8,
+      "pct": 49.8,
+      "lo": 45.9,
+      "hi": 53.8,
+      "units": -26.2,
+      "roi": -4.2
+     }
+    },
+    {
+     "id": "tabpfn",
+     "name": "TabPFN foundation model",
+     "dev": 10.66,
+     "holdout": 10.529,
+     "flagged": {
+      "w": 382,
+      "l": 389,
+      "p": 6,
+      "pct": 49.5,
+      "lo": 46.0,
+      "hi": 53.1,
+      "units": -36.6,
+      "roi": -4.7
+     }
+    }
+   ],
+   "flagged": {
+    "w": 342,
+    "l": 338,
+    "p": 7,
+    "pct": 50.3,
+    "lo": 46.5,
+    "hi": 54.1,
+    "units": -23.4,
+    "roi": -3.4
+   },
+   "seasons": {
+    "2020": {
+     "w": 55,
+     "l": 50,
+     "p": 2,
+     "pct": 52.4,
+     "lo": 42.8,
+     "hi": 61.9,
+     "units": 1.9,
+     "roi": 1.8
+    },
+    "2021": {
+     "w": 49,
+     "l": 38,
+     "p": 2,
+     "pct": 56.3,
+     "lo": 45.9,
+     "hi": 66.7,
+     "units": 7.4,
+     "roi": 8.4
+    },
+    "2022": {
+     "w": 50,
+     "l": 56,
+     "p": 1,
+     "pct": 47.2,
+     "lo": 37.7,
+     "hi": 56.7,
+     "units": -9.9,
+     "roi": -9.2
+    },
+    "2023": {
+     "w": 51,
+     "l": 43,
+     "p": 1,
+     "pct": 54.3,
+     "lo": 44.2,
+     "hi": 64.3,
+     "units": 3.5,
+     "roi": 3.6
+    },
+    "2024": {
+     "w": 49,
+     "l": 46,
+     "p": 1,
+     "pct": 51.6,
+     "lo": 41.5,
+     "hi": 61.6,
+     "units": -1.4,
+     "roi": -1.4
+    },
+    "2025": {
+     "w": 49,
+     "l": 46,
+     "p": 0,
+     "pct": 51.6,
+     "lo": 41.5,
+     "hi": 61.6,
+     "units": -1.5,
+     "roi": -1.6
+    },
+    "2026": {
+     "w": 39,
+     "l": 59,
+     "p": 0,
+     "pct": 39.8,
+     "lo": 30.1,
+     "hi": 49.5,
+     "units": -23.4,
+     "roi": -23.9
+    }
+   },
+   "years": [
+    2020,
+    2026
+   ],
+   "dev_years": [
+    2010,
+    2019
+   ]
+  }
+ },
+ "cfb": {
+  "margin": {
+   "model": "fused",
+   "flag": 6.0,
+   "edge": false,
+   "games": 4372,
+   "vegas": 12.205,
+   "dev": {
+    "mae": {
+     "fused": 12.943,
+     "market": 13.062,
+     "score": 13.033
+    },
+    "vegas": 12.378,
+    "flagged": {
+     "w": 339,
+     "l": 374,
+     "p": 12,
+     "pct": 47.5,
+     "lo": 43.9,
+     "hi": 51.2,
+     "units": -65.8,
+     "roi": -9.1
+    }
+   },
+   "candidates": [
+    {
+     "id": "fused",
+     "name": "Market-fused ratings",
+     "dev": 12.943,
+     "holdout": 12.672,
+     "flagged": {
+      "w": 322,
+      "l": 310,
+      "p": 16,
+      "pct": 50.9,
+      "lo": 47.1,
+      "hi": 54.8,
+      "units": -17.3,
+      "roi": -2.7
+     }
+    },
+    {
+     "id": "market",
+     "name": "Ratings from past lines only",
+     "dev": 13.062,
+     "holdout": 12.698,
+     "flagged": {
+      "w": 426,
+      "l": 420,
+      "p": 18,
+      "pct": 50.4,
+      "lo": 47.0,
+      "hi": 53.7,
+      "units": -32.7,
+      "roi": -3.8
+     }
+    },
+    {
+     "id": "score",
+     "name": "Ratings from scores only",
+     "dev": 13.033,
+     "holdout": 12.811,
+     "flagged": {
+      "w": 343,
+      "l": 376,
+      "p": 15,
+      "pct": 47.7,
+      "lo": 44.1,
+      "hi": 51.4,
+      "units": -64.2,
+      "roi": -8.7
+     }
+    }
+   ],
+   "flagged": {
+    "w": 322,
+    "l": 310,
+    "p": 16,
+    "pct": 50.9,
+    "lo": 47.1,
+    "hi": 54.8,
+    "units": -17.3,
+    "roi": -2.7
+   },
+   "seasons": {
+    "2020": {
+     "w": 56,
+     "l": 43,
+     "p": 5,
+     "pct": 56.6,
+     "lo": 46.8,
+     "hi": 66.3,
+     "units": 7.9,
+     "roi": 7.6
+    },
+    "2021": {
+     "w": 38,
+     "l": 50,
+     "p": 1,
+     "pct": 43.2,
+     "lo": 32.8,
+     "hi": 53.5,
+     "units": -15.5,
+     "roi": -17.4
+    },
+    "2022": {
+     "w": 50,
+     "l": 56,
+     "p": 0,
+     "pct": 47.2,
+     "lo": 37.7,
+     "hi": 56.7,
+     "units": -10.5,
+     "roi": -9.9
+    },
+    "2023": {
+     "w": 54,
+     "l": 55,
+     "p": 2,
+     "pct": 49.5,
+     "lo": 40.2,
+     "hi": 58.9,
+     "units": -5.9,
+     "roi": -5.3
+    },
+    "2024": {
+     "w": 66,
+     "l": 57,
+     "p": 4,
+     "pct": 53.7,
+     "lo": 44.8,
+     "hi": 62.5,
+     "units": 3.0,
+     "roi": 2.4
+    },
+    "2025": {
+     "w": 58,
+     "l": 49,
+     "p": 4,
+     "pct": 54.2,
+     "lo": 44.8,
+     "hi": 63.6,
+     "units": 3.7,
+     "roi": 3.4
+    }
+   },
+   "years": [
+    2020,
+    2025
+   ],
+   "dev_years": [
+    2013,
+    2019
+   ]
+  },
+  "total": {
+   "model": "fused",
+   "flag": 5.5,
+   "edge": false,
+   "games": 4372,
+   "vegas": 12.647,
+   "dev": {
+    "mae": {
+     "fused": 13.365,
+     "market": 13.457,
+     "score": 13.5
+    },
+    "vegas": 13.122,
+    "flagged": {
+     "w": 279,
+     "l": 274,
+     "p": 5,
+     "pct": 50.5,
+     "lo": 46.3,
+     "hi": 54.6,
+     "units": -20.4,
+     "roi": -3.6
+    }
+   },
+   "candidates": [
+    {
+     "id": "fused",
+     "name": "Market-fused ratings",
+     "dev": 13.365,
+     "holdout": 12.773,
+     "flagged": {
+      "w": 237,
+      "l": 209,
+      "p": 6,
+      "pct": 53.1,
+      "lo": 48.5,
+      "hi": 57.8,
+      "units": 6.5,
+      "roi": 1.4
+     }
+    },
+    {
+     "id": "market",
+     "name": "Ratings from past lines only",
+     "dev": 13.457,
+     "holdout": 12.837,
+     "flagged": {
+      "w": 431,
+      "l": 339,
+      "p": 12,
+      "pct": 56.0,
+      "lo": 52.5,
+      "hi": 59.5,
+      "units": 52.8,
+      "roi": 6.8
+     }
+    },
+    {
+     "id": "score",
+     "name": "Ratings from scores only",
+     "dev": 13.5,
+     "holdout": 12.982,
+     "flagged": {
+      "w": 361,
+      "l": 369,
+      "p": 8,
+      "pct": 49.5,
+      "lo": 45.8,
+      "hi": 53.1,
+      "units": -40.8,
+      "roi": -5.5
+     }
+    }
+   ],
+   "flagged": {
+    "w": 237,
+    "l": 209,
+    "p": 6,
+    "pct": 53.1,
+    "lo": 48.5,
+    "hi": 57.8,
+    "units": 6.5,
+    "roi": 1.4
+   },
+   "seasons": {
+    "2020": {
+     "w": 56,
+     "l": 35,
+     "p": 1,
+     "pct": 61.5,
+     "lo": 51.5,
+     "hi": 71.5,
+     "units": 15.9,
+     "roi": 17.3
+    },
+    "2021": {
+     "w": 31,
+     "l": 26,
+     "p": 0,
+     "pct": 54.4,
+     "lo": 41.5,
+     "hi": 67.3,
+     "units": 2.2,
+     "roi": 3.8
+    },
+    "2022": {
+     "w": 39,
+     "l": 51,
+     "p": 1,
+     "pct": 43.3,
+     "lo": 33.1,
+     "hi": 53.6,
+     "units": -15.5,
+     "roi": -17.1
+    },
+    "2023": {
+     "w": 52,
+     "l": 46,
+     "p": 2,
+     "pct": 53.1,
+     "lo": 43.2,
+     "hi": 62.9,
+     "units": 1.3,
+     "roi": 1.3
+    },
+    "2024": {
+     "w": 42,
+     "l": 28,
+     "p": 2,
+     "pct": 60.0,
+     "lo": 48.5,
+     "hi": 71.5,
+     "units": 10.2,
+     "roi": 14.1
+    },
+    "2025": {
+     "w": 17,
+     "l": 23,
+     "p": 0,
+     "pct": 42.5,
+     "lo": 27.2,
+     "hi": 57.8,
+     "units": -7.5,
+     "roi": -18.9
+    }
+   },
+   "years": [
+    2020,
+    2025
+   ],
+   "dev_years": [
+    2013,
+    2019
+   ]
+  }
+ }
+}
