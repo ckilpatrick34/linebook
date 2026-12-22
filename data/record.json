@@ -12,22 +12,22 @@
  },
  "all": {
   "w": 18,
-  "l": 10,
+  "l": 12,
   "p": 0,
-  "pending": 153,
-  "units": 7.59,
-  "roi": 27.1,
-  "clv": 0.46,
+  "pending": 151,
+  "units": 5.59,
+  "roi": 18.6,
+  "clv": 0.29,
   "value": null,
-  "beat_close": 17.9
+  "beat_close": 16.7
  },
  "shop": {
   "w": 1,
-  "l": 1,
+  "l": 2,
   "p": 0,
   "pending": 38,
-  "units": -0.09,
-  "roi": -4.5,
+  "units": -1.09,
+  "roi": -36.4,
   "clv": null,
   "value": 3.45,
   "beat_close": null
@@ -216,12 +216,12 @@
    },
    "all": {
     "w": 8,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 62,
-    "units": 6.23,
-    "roi": 69.2,
-    "clv": -0.22,
+    "pending": 61,
+    "units": 5.23,
+    "roi": 52.3,
+    "clv": -0.3,
     "value": null,
     "beat_close": 0.0
    }
@@ -242,14 +242,14 @@
    },
    "all": {
     "w": 4,
-    "l": 5,
+    "l": 6,
     "p": 0,
-    "pending": 62,
-    "units": -1.36,
-    "roi": -15.1,
-    "clv": 1.67,
+    "pending": 61,
+    "units": -2.36,
+    "roi": -23.6,
+    "clv": 1.2,
     "value": null,
-    "beat_close": 44.4
+    "beat_close": 40.0
    }
   },
   {
@@ -509,6 +509,26 @@
    "early": true,
    "rule": false,
    "line": false
+  },
+  {
+   "id": "nba-401910171-shop",
+   "at": "2026-12-22T20:17:09Z",
+   "league": "nba",
+   "kickoff": "2026-12-23T03:30Z",
+   "home": "Warriors",
+   "away": "Mavericks",
+   "market": "total",
+   "side": "over",
+   "ours": 0.5422,
+   "vegas": 225.5,
+   "gap": 0.0898,
+   "price": 101,
+   "flag": true,
+   "book": "Kalshi",
+   "hash": "0de51fe36d1e1306be861c55aad58e996fa962d15f46f2f8ae759c603aaa74c0",
+   "early": false,
+   "rule": "shop",
+   "line": 225.5
   },
   {
    "id": "ncaab-401920303-shop",
@@ -4371,7 +4391,13 @@
    "hash": "23ca06affb24a3057941bbe18593bcd120871b09b71a3938233861403b63b1a9",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 42,
+   "close": 143.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -3.0
   },
   {
    "id": "ncaab-401918965-spread",
@@ -4391,7 +4417,13 @@
    "hash": "44da72ad01391af2e9eff091c71315cbec044868406b591ac351acd9313fec16",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 42,
+   "close": 30.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401918965-shop",
@@ -4411,7 +4443,14 @@
    "hash": "cdbd889b6b7b0402b239000575d836fc0b02c7f52242f0ec0c4b3abc9fb9fe7e",
    "early": false,
    "rule": "shop",
-   "line": 147.5
+   "line": 147.5,
+   "home_score": 88,
+   "away_score": 42,
+   "close": null,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": null
   },
   {
    "id": "ncaab-401919013-total",
