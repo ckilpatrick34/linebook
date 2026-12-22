@@ -22,3 +22,4 @@ Spreads: losing at every gap. The threshold rule was written after seeing the ne
 - **Pass**: the "expected to be profitable" test in `docs/GOAL.md`.
 - Ten markets are being tried (two per sport), so one or two may look good by luck. Closing line value is the guard:
   lucky results do not move it.
+- Cleaning, fixed before scoring: opening spreads and totals priced outside -160 to +140 are alternate lines and are dropped.

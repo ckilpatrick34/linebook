@@ -46,6 +46,7 @@ def load():
     g["day"] = (t.dt.tz_localize(None).dt.normalize() - pd.Timestamp("2022-01-01")).dt.days
     g["week"], g["dome"] = g.day // 7, 0
     g.loc[(g.close - g.open).abs() > SD, ["open"]] = np.nan  # broken quotes
+    if not ML: g.loc[~(g.up.between(-160, 140) & g.down.between(-160, 140)), "open"] = np.nan  # alternate lines, not the main one
     if kind == "total": g.loc[g.close < .5 * MEAN, "close"] = np.nan
     return g.sort_values(["day", "id"]).reset_index(drop=True)
 
