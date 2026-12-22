@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# One pass every 30 minutes for about five hours. GitHub starts scheduled jobs hours late, so the loop keeps its own time.
+# A failed pass publishes nothing and is retried; three in a row stop the job so the failure shows up.
+set -u
+last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-1800} fails=0
+
+pass() {
+  git fetch -q origin main && git reset -q --hard origin/main &&
+    cp data/ledger.jsonl /tmp/before.jsonl &&
+    timeout 600 python -m kilbook.live &&
+    python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
+    git add data || return 1
+  git diff --cached --quiet && return 0
+  git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push -q origin HEAD:main
+}
+
+while :; do
+  start=$SECONDS
+  if pass; then fails=0; else
+    fails=$((fails + 1)); echo "::warning::pass failed ($fails in a row)"
+    git rebase --abort 2>/dev/null
+    [ "$fails" -ge 3 ] && exit 1
+  fi
+  [ $((SECONDS + every)) -ge "$last" ] && exit 0
+  left=$((every - (SECONDS - start))); [ "$left" -gt 0 ] && sleep "$left"
+done
