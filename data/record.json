@@ -11,25 +11,25 @@
   "beat_close": 66.7
  },
  "all": {
-  "w": 25,
-  "l": 21,
+  "w": 32,
+  "l": 26,
   "p": 0,
-  "pending": 153,
-  "units": 2.94,
-  "roi": 6.4,
-  "clv": -0.12,
+  "pending": 144,
+  "units": 4.27,
+  "roi": 7.4,
+  "clv": -0.04,
   "value": null,
-  "beat_close": 15.2
+  "beat_close": 19.0
  },
  "shop": {
-  "w": 2,
+  "w": 5,
   "l": 7,
   "p": 0,
-  "pending": 35,
-  "units": -5.3,
-  "roi": -58.9,
+  "pending": 32,
+  "units": -2.51,
+  "roi": -20.9,
   "clv": null,
-  "value": -6.08,
+  "value": -3.58,
   "beat_close": null
  },
  "learned": {
@@ -215,15 +215,15 @@
     "beat_close": 50.0
    },
    "all": {
-    "w": 10,
-    "l": 7,
+    "w": 12,
+    "l": 11,
     "p": 0,
-    "pending": 60,
-    "units": 2.06,
-    "roi": 12.1,
-    "clv": -0.47,
+    "pending": 56,
+    "units": -0.23,
+    "roi": -1.0,
+    "clv": -0.39,
     "value": null,
-    "beat_close": 5.9
+    "beat_close": 8.7
    }
   },
   {
@@ -241,15 +241,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 7,
-    "l": 10,
+    "w": 12,
+    "l": 11,
     "p": 0,
-    "pending": 61,
-    "units": -3.63,
-    "roi": -21.4,
-    "clv": 0.35,
+    "pending": 56,
+    "units": -0.03,
+    "roi": -0.1,
+    "clv": 0.43,
     "value": null,
-    "beat_close": 29.4
+    "beat_close": 34.8
    }
   },
   {
@@ -487,6 +487,46 @@
    "book": "DraftKings",
    "hash": "1bfdd652ebbe014a9fee1dd2306e5f0dbb765c004652f76c2c00150b72826eae",
    "early": true,
+   "rule": false,
+   "line": false
+  },
+  {
+   "id": "ncaab-401925666-total",
+   "at": "2026-12-22T23:02:06Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T04:59Z",
+   "home": "Hawai'i",
+   "away": "Alabama St",
+   "market": "total",
+   "side": "over",
+   "ours": 137.2,
+   "vegas": 135.5,
+   "gap": 1.7,
+   "price": -113,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "883796b2e8885f160e74027569eaacdb6e0ad3924fd83a88063bd74ec229984c",
+   "early": false,
+   "rule": false,
+   "line": false
+  },
+  {
+   "id": "ncaab-401925666-spread",
+   "at": "2026-12-22T23:02:06Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T04:59Z",
+   "home": "Hawai'i",
+   "away": "Alabama St",
+   "market": "spread",
+   "side": "away",
+   "ours": 18.5,
+   "vegas": 23.5,
+   "gap": -5.0,
+   "price": -116,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "f80a1a0c99e372a9ce4556647ed6da29a6f09e69d69257ae5eceec8175eee93c",
+   "early": false,
    "rule": false,
    "line": false
   },
@@ -826,6 +866,26 @@
    "flag": false,
    "book": "DraftKings",
    "hash": "f36083769bae8fb0f20de379860becf1a8101d54bbb44d19b78fef37358bf087",
+   "early": false,
+   "rule": false,
+   "line": false
+  },
+  {
+   "id": "ncaab-401911529-spread",
+   "at": "2026-12-22T23:02:06Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T03:00Z",
+   "home": "Seattle U",
+   "away": "UC Davis",
+   "market": "spread",
+   "side": "home",
+   "ours": 15.5,
+   "vegas": 14.5,
+   "gap": 1.0,
+   "price": -116,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "681f7b2a97cd1bfffe70f586637032b461db372225524e6c6b8a72684b77a1cc",
    "early": false,
    "rule": false,
    "line": false
@@ -3808,7 +3868,13 @@
    "hash": "f31c0ba630c930862b31c72a00d4b529aa23745fc5efa9cd7cf26a8ddf03675f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 85,
+   "away_score": 56,
+   "close": 146.5,
+   "result": "W",
+   "units": 0.9434,
+   "clv": 2.0
   },
   {
    "id": "ncaab-401929376-spread",
@@ -3828,7 +3894,13 @@
    "hash": "8b46690f35926aec15af952995171baf132abcb587cae0e07ad46b91a840d339",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 85,
+   "away_score": 56,
+   "close": 28.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401926139-total",
@@ -3848,7 +3920,13 @@
    "hash": "30fa366cf923b330659e02d9ad78d297d79e23de65fc9109662e7647f3ae7110",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 82,
+   "away_score": 50,
+   "close": 151.5,
+   "result": "W",
+   "units": 0.9346,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401926139-spread",
@@ -3868,7 +3946,13 @@
    "hash": "a2eb29d4e12fe2f1600a5dc6f6d7bae5f5ef9b3b3053ccd22cdab1be8859c789",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 82,
+   "away_score": 50,
+   "close": 28.5,
+   "result": "W",
+   "units": 0.8772,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401925844-total",
@@ -3888,7 +3972,13 @@
    "hash": "24961944917e0e0b15b4f9db0d85f7ce81aea6ac567ca557573da5490141edb1",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 97,
+   "away_score": 50,
+   "close": 130.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401925844-spread",
@@ -3908,7 +3998,13 @@
    "hash": "72b6bee218d4713fc4f3847490e442a11df6a47295663b0b7666d36d57827678",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 97,
+   "away_score": 50,
+   "close": 26.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401921823-total",
@@ -3928,7 +4024,13 @@
    "hash": "706b2d20448b0bade5d21888f80ee4b23cb1702e7e7600904e85e157556398fe",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 98,
+   "away_score": 62,
+   "close": 137.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401921823-spread",
@@ -3948,7 +4050,13 @@
    "hash": "8f8b85822e047f87259ee1279869d8a596b00eb8652d9acc16c8d2032308057f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 98,
+   "away_score": 62,
+   "close": 27.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401921823-shop",
@@ -3968,7 +4076,14 @@
    "hash": "3b5db5015ac6f401fcddabba243cdd6bcfb3592a1b8311be624d41c16edb4714",
    "early": false,
    "rule": "shop",
-   "line": -26.5
+   "line": -26.5,
+   "home_score": 98,
+   "away_score": 62,
+   "close": 0.5506,
+   "result": "W",
+   "units": 0.8621,
+   "clv": null,
+   "value": 2.53
   },
   {
    "id": "ncaab-401917584-total",
@@ -3988,7 +4103,13 @@
    "hash": "d61022b218da1848d66603f1dea0105f91f5fa80bf529f90c1e425a1ffe8b8f2",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 76,
+   "away_score": 72,
+   "close": 146.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": 3.0
   },
   {
    "id": "ncaab-401917584-spread",
@@ -4008,7 +4129,13 @@
    "hash": "cc5f7dbcee50febf2b8341752b58c075ee102f55bd26c10fe252dca0284dae33",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 76,
+   "away_score": 72,
+   "close": 9.5,
+   "result": "W",
+   "units": 0.8403,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401917584-shop",
@@ -4028,7 +4155,14 @@
    "hash": "cf65f522970f60e93675fc3078641921fd36eaca043ecd7c66243d36ffc95034",
    "early": false,
    "rule": "shop",
-   "line": 143.5
+   "line": 143.5,
+   "home_score": 76,
+   "away_score": 72,
+   "close": 0.5682,
+   "result": "W",
+   "units": 0.9524,
+   "clv": null,
+   "value": 10.93
   },
   {
    "id": "ncaab-401916323-total",
@@ -4207,7 +4341,13 @@
    "hash": "47163c0f1a6ed1023710a0a015a00ce5227e105d4e3b99d54b8cc3d2f02734f9",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 92,
+   "away_score": 44,
+   "close": 142.5,
+   "result": "W",
+   "units": 0.9259,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401909724-spread",
@@ -4227,7 +4367,13 @@
    "hash": "631e9fb6e754be6db3ed2a6abf00c8076d47048bfbdae2bff1d9c2d1257d7a7c",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 92,
+   "away_score": 44,
+   "close": 28.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401909724-shop",
@@ -4247,7 +4393,14 @@
    "hash": "ea14d7b8da4edcacb12177a25e7de58fad7dd9dff16a086ee09adf9293a3c854",
    "early": false,
    "rule": "shop",
-   "line": 141.5
+   "line": 141.5,
+   "home_score": 92,
+   "away_score": 44,
+   "close": 0.4736,
+   "result": "W",
+   "units": 0.9709,
+   "clv": null,
+   "value": -6.66
   },
   {
    "id": "ncaab-401925635-total",
