@@ -30,7 +30,7 @@ jobs:
         with:
           path: .cache
           key: history-${{ steps.month.outputs.is }}
-      - run: python -m pytest -q
+      - run: python -m pytest -q tests # only ours: stray files elsewhere must not stop the loop
       - run: python -m kilbook.live
       - name: Check the ledger only grew
         run: |
