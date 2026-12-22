@@ -11,21 +11,21 @@
   "beat_close": 100.0
  },
  "all": {
-  "w": 14,
+  "w": 16,
   "l": 6,
   "p": 0,
-  "pending": 144,
-  "units": 8.06,
-  "roi": 40.3,
-  "clv": 0.11,
+  "pending": 142,
+  "units": 9.8,
+  "roi": 44.5,
+  "clv": 0.3,
   "value": null,
-  "beat_close": 10.0
+  "beat_close": 13.6
  },
  "shop": {
   "w": 1,
   "l": 0,
   "p": 0,
-  "pending": 36,
+  "pending": 37,
   "units": 0.91,
   "roi": 90.9,
   "clv": null,
@@ -215,12 +215,12 @@
     "beat_close": null
    },
    "all": {
-    "w": 5,
+    "w": 6,
     "l": 0,
     "p": 0,
-    "pending": 59,
-    "units": 4.56,
-    "roi": 91.3,
+    "pending": 58,
+    "units": 5.43,
+    "roi": 90.6,
     "clv": 0.0,
     "value": null,
     "beat_close": 0.0
@@ -241,15 +241,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 3,
+    "w": 4,
     "l": 2,
     "p": 0,
-    "pending": 58,
-    "units": 0.77,
-    "roi": 15.4,
-    "clv": 0.6,
+    "pending": 57,
+    "units": 1.64,
+    "roi": 27.3,
+    "clv": 1.17,
     "value": null,
-    "beat_close": 20.0
+    "beat_close": 33.3
    }
   },
   {
@@ -1669,6 +1669,26 @@
    "early": false,
    "rule": false,
    "line": false
+  },
+  {
+   "id": "ncaab-401921147-shop",
+   "at": "2026-12-22T19:26:12Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T00:00Z",
+   "home": "Radford",
+   "away": "Elon",
+   "market": "spread",
+   "side": "away",
+   "ours": 0.5324,
+   "vegas": 1.0,
+   "gap": 0.0163,
+   "price": -110,
+   "flag": true,
+   "book": "Bovada",
+   "hash": "fb77ce2611e1ce59c83cf6520a65d891b1d54ebcb43b6a5936c706286b47d28b",
+   "early": false,
+   "rule": "shop",
+   "line": -1.0
   },
   {
    "id": "ncaab-401920314-total",
@@ -4067,7 +4087,13 @@
    "hash": "e5db73b94cba4911615c23e12010ffb9334a1a4a4322d1afa756c0619b146854",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 80,
+   "close": 162.5,
+   "result": "W",
+   "units": 0.8696,
+   "clv": 4.0
   },
   {
    "id": "ncaab-401918460-spread",
@@ -4087,7 +4113,13 @@
    "hash": "3b8d0f7e902dd97f6e1fd60af2e4ab8425bd07d653cc68e4e4810bc3dfc00cbe",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 80,
+   "close": 7.5,
+   "result": "W",
+   "units": 0.8696,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401911387-total",
