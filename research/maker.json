@@ -1,0 +1,50 @@
+{
+ "KXMLBTOTAL": {
+  "rule": [
+   "sell",
+   2,
+   1,
+   true
+  ],
+  "older": {
+   "tried": 915,
+   "fills": 421,
+   "games": 421,
+   "roi": -0.67,
+   "lo": -7.55,
+   "hi": 6.2
+  }
+ },
+ "KXMLBSPREAD": {
+  "rule": [
+   "buy",
+   null,
+   3,
+   false
+  ],
+  "older": {
+   "tried": 1750,
+   "fills": 726,
+   "games": 630,
+   "roi": 12.47,
+   "lo": 3.76,
+   "hi": 21.18
+  }
+ },
+ "KXNHLTOTAL": {
+  "rule": [
+   "buy",
+   0,
+   1,
+   true
+  ],
+  "older": {
+   "tried": 1283,
+   "fills": 753,
+   "games": 753,
+   "roi": 2.2,
+   "lo": -4.81,
+   "hi": 9.22
+  }
+ }
+}
