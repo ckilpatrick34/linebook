@@ -10,14 +10,14 @@
   "beat_close": 100.0
  },
  "all": {
-  "w": 10,
-  "l": 2,
+  "w": 11,
+  "l": 5,
   "p": 0,
-  "pending": 16,
-  "units": 8.48,
-  "roi": 70.7,
-  "clv": -0.09,
-  "beat_close": 8.3
+  "pending": 12,
+  "units": 6.3,
+  "roi": 39.4,
+  "clv": -0.07,
+  "beat_close": 6.2
  },
  "groups": [
   {
@@ -131,12 +131,12 @@
    },
    "all": {
     "w": 1,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "pending": 1,
-    "units": 0.94,
-    "roi": 94.3,
-    "clv": -1.0,
+    "pending": 0,
+    "units": -0.06,
+    "roi": -2.8,
+    "clv": -0.5,
     "beat_close": 0.0
    }
   },
@@ -155,11 +155,11 @@
    },
    "all": {
     "w": 1,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "pending": 2,
-    "units": 0.89,
-    "roi": 88.5,
+    "pending": 1,
+    "units": -0.11,
+    "roi": -5.8,
     "clv": 0.0,
     "beat_close": 0.0
    }
@@ -227,11 +227,11 @@
    },
    "all": {
     "w": 1,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "pending": 1,
-    "units": 2.35,
-    "roi": 235.0,
+    "pending": 0,
+    "units": 1.35,
+    "roi": 67.5,
     "clv": 0.0,
     "beat_close": 0.0
    }
@@ -250,12 +250,12 @@
     "beat_close": null
    },
    "all": {
-    "w": 0,
+    "w": 1,
     "l": 1,
     "p": 0,
-    "pending": 1,
-    "units": -1.0,
-    "roi": -100.0,
+    "pending": 0,
+    "units": -0.18,
+    "roi": -9.0,
     "clv": 0.0,
     "beat_close": 0.0
    }
@@ -590,7 +590,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "9a22c646f1949e89d921d76bb7326df1371ddb6ccafc0ee4ec8b04e97c171f55",
-   "early": false
+   "early": false,
+   "home_score": 88,
+   "away_score": 126,
+   "close": 229.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nba-401910168-spread",
@@ -608,7 +614,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "902e85fbb0d73b6b08c9f79aa90d73e69ded5a7bfe74f7eaba268a60d6c343af",
-   "early": false
+   "early": false,
+   "home_score": 88,
+   "away_score": 126,
+   "close": -10.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892982-total",
@@ -626,7 +638,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "6223c7f2a3eb11888535905da8d28e65a8578626233466b7d527f9c6320b0ca8",
-   "early": false
+   "early": false,
+   "home_score": 4,
+   "away_score": 1,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.8197,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892982-moneyline",
@@ -644,7 +662,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "1f898988ad043e803e2cfba079e17d743c90fc076c16031ed2e01ac7b433539a",
-   "early": false
+   "early": false,
+   "home_score": 4,
+   "away_score": 1,
+   "close": 40.7,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nba-401910167-total",
