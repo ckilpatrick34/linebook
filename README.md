@@ -41,6 +41,12 @@ Research scripts in `research/` also need scikit-learn, lightgbm and tabpfn.
 
 Data: [nflverse](https://github.com/nflverse), [SportsDataverse](https://github.com/sportsdataverse/cfbfastR-data), ESPN. The earlier Linebook project is on the `linebook-archive` branch.
 
-## Betting early
+## Betting early, and other sports
 
-College totals at the opening line, 4+ apart: 535-407-12 on 2013-2019, 341-284-6 (+4.1% ROI) on 2021-2025, each week priced before its first game (`research/openers.py`). The rule was written after the new seasons had been seen, so the live record is the real test. These picks lock as soon as a line is posted.
+NBA, college basketball, NHL, MLB and WNBA are priced from ESPN's results and sportsbook lines (`kilbook/daily.py`). No market in any
+sport has passed the test in `docs/GOAL.md` yet. Every test, including the failures, is in `docs/RESEARCH.md`.
+
+College football totals, NBA totals and college basketball flags lock as soon as a line is posted, as a live test. They are unproven.
+
+To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_sports.py` tunes and scores, `research/snapshot.py`
+freezes the result into `kilbook/state` and `kilbook/config.json`.

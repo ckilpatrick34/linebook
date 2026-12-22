@@ -2,8 +2,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const get = (f) => fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 const BREAK_EVEN = 52.4;
-const LEAGUE = { nfl: "NFL", cfb: "College" };
-const NAME = { spread: "Spread", total: "Total" };
+const LEAGUE = { nfl: "NFL", cfb: "College football", nba: "NBA", ncaab: "College basketball", nhl: "NHL", mlb: "MLB", wnba: "WNBA" };
+const NAME = { spread: "Spread", moneyline: "Moneyline", total: "Total" };
+const MANY = { spread: "spreads", moneyline: "moneylines", total: "totals" };
+const UNIT = { nfl: 12, cfb: 12, nba: 12, ncaab: 12, wnba: 12, nhl: 2, mlb: 3 }; // width of the comparison track
 const num = (v) => (Number.isInteger(v) ? v : v.toFixed(1));
 const signed = (v) => (v === 0 ? "PK" : (v > 0 ? "+" : "−") + num(Math.abs(v)));
 const plus = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
@@ -12,21 +14,24 @@ const time = (d, o) => new Date(d).toLocaleString([], o);
 
 // Lines are stored from the home side: positive means the home team is favoured.
 const favourite = (v, home, away) => (v === 0 ? "PK" : v > 0 ? `${home} ${signed(-v)}` : `${away} ${signed(v)}`);
+const chance = (v, home, away) => (v >= 50 ? `${home} ${Math.round(v)}%` : `${away} ${Math.round(100 - v)}%`);
+const number = (m, v, home, away) => (m === "total" ? num(v) : m === "moneyline" ? chance(v, home, away) : favourite(v, home, away));
 const ticket = (m, side, v, home, away) =>
+  m === "moneyline" ? `${side === "home" ? home : away} to win` :
   m === "total" ? `${side === "over" ? "Over" : "Under"} ${num(v)}` : side === "home" ? `${home} ${signed(-v)}` : `${away} ${signed(v)}`;
 
 function market(m, x, g, flags) {
   const h = esc(g.home.abbr), a = esc(g.away.abbr), l = x.locked;
   if (l) x = { ...x, ...l };
-  const say = (v) => (m === "total" ? num(v) : favourite(v, h, a));
-  const mid = (x.ours + x.vegas) / 2, at = (v) => 50 + Math.max(-50, Math.min(50, ((v - mid) / 12) * 100));
+  const say = (v) => number(m, v, h, a);
+  const mid = (x.ours + x.vegas) / 2, at = (v) => 50 + Math.max(-50, Math.min(50, ((v - mid) / (m === "moneyline" ? 40 : UNIT[g.league])) * 100));
   const [u, v] = [at(x.ours), at(x.vegas)];
   const moved = x.open == null ? 0 : Math.abs(x.vegas - x.open);
   return `<div class="mk">
     <div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${say(x.ours)}</b></span><span>Vegas <b>${say(x.vegas)}</b></span></div>
     <div class="track" aria-hidden="true"><span style="left:${Math.min(u, v)}%;width:${Math.abs(u - v)}%"></span><i class="v" style="left:${v}%"></i><i class="u" style="left:${u}%"></i></div>
-    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))} apart` : "We agree"}${l ? (l.early ? " · locked at open" : " · locked") : ""}${
-      x.flag && !x.early && !flags[g.league][m].works ? " · no proven edge" : ""}${moved >= 3 ? ` · opened ${say(x.open)}` : ""}</div></div>`;
+    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))}${m === "moneyline" ? " points" : ""} apart` : "We agree"}${l ? (l.early ? " · locked at open" : " · locked") : ""}${
+      x.flag && !(x.early ? flags[g.league][m].worksEarly : flags[g.league][m].works) ? " · no proven edge" : ""}${moved >= (m === "moneyline" ? 5 : UNIT[g.league] / 4) ? ` · opened ${say(x.open)}` : ""}</div></div>`;
 }
 
 function renderBoard(b, filter) {
@@ -38,8 +43,8 @@ function renderBoard(b, filter) {
     <div class="top"><span>${g.tbd ? "Time to be set" : time(g.kickoff, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</span><span>${LEAGUE[g.league]}${g.note ? ` · ${esc(g.note)}` : ""}</span></div>
     <div class="teams">${esc(g.away.name)} ${g.neutral ? "vs." : "at"} ${esc(g.home.name)}</div>
     ${g.qbs ? `<div class="qbs">Assumes ${esc(g.qbs[0] ?? "unknown QB")} and ${esc(g.qbs[1] ?? "unknown QB")}</div>` : ""}
-    ${Object.keys(NAME).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${m === "total" ? num(g.ours[m]) : favourite(g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
-  </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games in the next eight days."}</p>`;
+    ${Object.keys(b.flags[g.league]).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${number(m, g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
+  </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games here right now."}</p>`;
 }
 
 const wlp = (r) => `${r.w}-${r.l}-${r.p}`;
@@ -48,7 +53,7 @@ function renderRecord(r) {
   $("#tiles").innerHTML = tile(wlp(f), "Wins, losses, pushes") + tile(f.roi == null ? "–" : `${plus(f.roi)}%`, `Return on stakes (${plus(f.units, 2) || 0} units)`) +
     tile(f.clv == null ? "–" : plus(f.clv, 2), "Average closing line value, points") + tile(f.beat_close == null ? "–" : `${f.beat_close}%`, "Picks that beat the closing line") + tile(f.pending, "Locked, waiting on a result");
   const cell = (x) => `<td class="n">${wlp(x)}</td><td class="n">${x.roi == null ? "–" : plus(x.roi) + "%"}</td><td class="n">${x.clv == null ? "–" : plus(x.clv, 2)}</td>`;
-  $("#groups").innerHTML = `<table><thead><tr><th>Market</th><th class="n">Flagged W-L-P</th><th class="n">ROI</th><th class="n">CLV</th><th class="n">Every game W-L-P</th><th class="n">ROI</th><th class="n">CLV</th></tr></thead><tbody>${r.groups.map((g) => `<tr><td>${LEAGUE[g.league]} ${NAME[g.market].toLowerCase()}s</td>${cell(g.flagged)}${cell(g.all)}</tr>`).join("")}</tbody></table>`;
+  $("#groups").innerHTML = `<table><thead><tr><th>Market</th><th class="n">Flagged W-L-P</th><th class="n">ROI</th><th class="n">CLV</th><th class="n">Every game W-L-P</th><th class="n">ROI</th><th class="n">CLV</th></tr></thead><tbody>${r.groups.filter((g) => g.all.w + g.all.l + g.all.p + g.all.pending).map((g) => `<tr><td>${LEAGUE[g.league]} ${MANY[g.market]}</td>${cell(g.flagged)}${cell(g.all)}</tr>`).join("")}</tbody></table>`;
   curve(r.picks.filter((p) => p.flag && ["W", "L", "P"].includes(p.result)).reverse());
   picks(r);
 }
@@ -58,7 +63,7 @@ function picks(r) {
   const word = { W: "Win", L: "Loss", P: "Push", V: "Void" };
   $("#picks").innerHTML = rows.length ? `<table><thead><tr><th>Kickoff</th><th>Game</th><th>Pick</th><th class="n">Our line</th><th>Final</th><th>Result</th><th class="n">Units</th><th class="n">CLV</th><th>Locked</th></tr></thead><tbody>${rows.map((p) => {
     const h = esc(p.home), a = esc(p.away);
-    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${p.market === "total" ? num(p.ours) : favourite(p.ours, h, a)}</td>
+    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${number(p.market, p.ours, h, a)}</td>
     <td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result ?? ""}">${word[p.result] ?? "Pending"}</td><td class="n">${p.units == null ? "–" : plus(p.units, 2) || "0"}</td><td class="n">${p.clv == null ? "–" : plus(p.clv) || "0"}</td><td title="${esc(p.hash)}">${time(p.at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td></tr>`;
   }).join("")}</tbody></table>` : `<p class="empty">No picks locked yet. The first ones lock within six hours of kickoff.</p>`;
 }
@@ -75,45 +80,50 @@ function curve(p) {
 }
 
 // A market only counts as promising if it cleared break-even on the old seasons and again on the new ones.
-const promising = (x) => x.edge && x.flagged.pct > BREAK_EVEN;
-const status = (x) => (x.flagged.pct <= BREAK_EVEN ? "Did not beat the vig" : !x.edge ? "Ahead now, behind on old seasons" : x.flagged.lo > BREAK_EVEN ? "Beat the vig" : "Ahead twice, could be luck");
-function renderTest([t, early]) {
-  const rows = Object.entries(t).flatMap(([lg, o]) => [["spread", o.margin], ["total", o.total]].map(([m, x]) => ({ lg, m, x, name: `${LEAGUE[lg]} ${NAME[m].toLowerCase()}s` })));
+const promising = (x) => x.edge && x.flagged.pct > BREAK_EVEN && !(x.flagged.value <= 0);
+const status = (x) => (x.flagged.pct <= BREAK_EVEN ? "Did not beat the vig" : x.flagged.value <= 0 ? "Won, but at poor prices" : !x.edge ? "Ahead now, behind on old seasons" : x.flagged.lo > BREAK_EVEN ? "Beat the vig" : "Ahead twice, could be luck");
+function renderTest([t, early, sports]) {
+  const rows = Object.entries(t).flatMap(([lg, o]) => [["spread", o.margin], ["total", o.total]].map(([m, x]) => ({ lg, m, x, name: `${lg.toUpperCase()} ${MANY[m]}` })));
   const e = early.total;
-  rows.push({ lg: "cfb", m: "early", name: "College totals at open", x: { flag: e.flag, edge: true, years: [2021, 2025], flagged: e.new, dev: { flagged: e.dev } } });
+  rows.push({ lg: "cfb", m: "early", name: "CFB totals at open", x: { flag: e.flag, edge: true, years: [2021, 2025], flagged: e.new, dev: { flagged: e.dev } } });
   const W = Math.min(900, $("#verdict").clientWidth), left = W < 600 ? 150 : 190; // drawn at real size so text stays readable on phones
   const X = (v) => left + ((v - 40) / 25) * (W - left - 24), H = 50 + rows.length * 52;
   const mark = (r, y, solid) => `<g><title>${r.w}-${r.l}-${r.p}, ${r.pct}% (likely range ${r.lo}–${r.hi}%), ROI ${plus(r.roi)}%</title><rect x="${X(r.lo)}" y="${y - 9}" width="${X(r.hi) - X(r.lo)}" height="18" fill="transparent"/>
     <line x1="${X(r.lo)}" x2="${X(r.hi)}" y1="${y}" y2="${y}" stroke="${solid ? "var(--us)" : "var(--vegas)"}" stroke-width="2"/><circle cx="${X(r.pct)}" cy="${y}" r="5.5" fill="${solid ? "var(--us)" : "var(--card)"}" stroke="${solid ? "var(--us)" : "var(--vegas)"}" stroke-width="2"/></g>`;
   const good = rows.filter((r) => promising(r.x)), sure = good.filter((r) => r.x.flagged.lo > BREAK_EVEN);
-  const names = (l) => l.map((r) => r.name.replace("College", "college")).join(", ").replace(/, ([^,]*)$/, " and $1");
-  $("#verdict").innerHTML = `<p class="lead">${good.length ? `Two honest maybes so far: ${names(good)}.`.replace("Two", { 1: "One", 2: "Two", 3: "Three", 4: "Four" }[good.length] ?? good.length).replace("maybes", good.length === 1 ? "maybe" : "maybes") : "Not on the evidence so far."} We set the rules on older seasons, then tried them on newer ones. ${good.map((r) => `${r.name} went <span class="nb">${wlp(r.x.flagged)}</span> (${r.x.flagged.pct}%, ${plus(r.x.flagged.roi)}% ROI).`).join(" ")} You need ${BREAK_EVEN}% to break even.${good.length && !sure.length ? " Neither sample is big enough to rule out luck." : ""} ${names(rows.filter((r) => !good.includes(r)))} showed no steady edge, so treat those flags as talking points.</p>
+  const names = (l) => l.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " and $1");
+  $("#verdict").innerHTML = `<p class="lead">${good.length ? `Two honest maybes so far: ${names(good)}.`.replace("Two", { 1: "One", 2: "Two", 3: "Three", 4: "Four" }[good.length] ?? good.length).replace("maybes", good.length === 1 ? "maybe" : "maybes") : "Not on the evidence so far."} No market in any sport has passed our full test yet. We set the rules on older seasons, then tried them on newer ones. ${good.map((r) => `${r.name} went <span class="nb">${wlp(r.x.flagged)}</span> (${r.x.flagged.pct}%, ${plus(r.x.flagged.roi)}% ROI).`).join(" ")} You need ${BREAK_EVEN}% to break even.${good.length && !sure.length ? " That sample is too small to rule out luck." : ""} ${names(rows.filter((r) => !good.includes(r)))} showed no steady edge, so treat those flags as talking points.</p>
   <p class="legend"><i class="dot us"></i>New seasons <i class="dot vegas"></i>Old seasons</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate of flagged picks by market, with likely range, against the ${BREAK_EVEN}% break-even mark. Values are in the table below.">
     ${(W < 600 ? [40, 50, 60] : [40, 45, 50, 55, 60, 65]).map((v) => `<line x1="${X(v)}" x2="${X(v)}" y1="30" y2="${H - 22}" stroke="var(--line)"/><text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}%</text>`).join("")}
     <line x1="${X(BREAK_EVEN)}" x2="${X(BREAK_EVEN)}" y1="24" y2="${H - 22}" stroke="var(--ink)" stroke-dasharray="4 3"/><text class="s" x="${X(BREAK_EVEN)}" y="17" text-anchor="middle">Break even</text>
     
     ${rows.map((r, i) => `<text class="s" x="16" y="${62 + i * 52}">${r.name}</text>${mark(r.x.flagged, 50 + i * 52, true)}${mark(r.x.dev.flagged, 68 + i * 52, false)}`).join("")}</svg>
   <div class="scroll"><table><thead><tr><th>Flagged picks</th><th>Seasons</th><th class="n">W-L-P</th><th class="n">Win rate</th><th class="n">ROI</th><th class="n">Our miss</th><th class="n">Vegas miss</th><th>Verdict</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.name}, ${num(r.x.flag)}+ apart</td><td>${r.x.years.join("–")}</td><td class="n">${wlp(r.x.flagged)}</td><td class="n">${r.x.flagged.pct}%</td><td class="n">${plus(r.x.flagged.roi)}%</td><td class="n">${r.x.candidates?.find((c) => c.id === r.x.model).holdout.toFixed(2) ?? "–"}</td><td class="n">${r.x.vegas?.toFixed(2) ?? "–"}</td><td>${status(r.x)}</td></tr>`).join("")}</tbody></table></div>
-  <p class="fine">“Miss” is the average number of points a line was off by. Vegas is closer in every market. Tests are graded at closing lines, except “at open”, which uses the first line posted. NFL tests use the quarterbacks who actually started. The “at open” rule was found after we had looked at the new seasons, so trust its live record more than its test. College had no price history, so those bets use −110.</p>
-  <details><summary>Every model we tried</summary>${rows.filter((r) => r.x.candidates).map((r) => `<div class="scroll"><table><thead><tr><th>${r.name}</th><th class="n">Miss, old seasons</th><th class="n">Miss, new seasons</th><th class="n">Flagged, new seasons</th><th class="n">ROI</th></tr></thead><tbody>${r.x.candidates.map((c) => `<tr class="${c.id === r.x.model ? "pick" : ""}"><td>${c.name}${c.id === r.x.model ? " (used)" : ""}</td><td class="n">${c.dev.toFixed(3)}</td><td class="n">${c.holdout.toFixed(3)}</td><td class="n">${wlp(c.flagged)}</td><td class="n">${plus(c.flagged.roi)}%</td></tr>`).join("")}<tr><td>Vegas closing line</td><td class="n">${r.x.dev.vegas.toFixed(3)}</td><td class="n">${r.x.vegas.toFixed(3)}</td><td class="n">–</td><td class="n">–</td></tr></tbody></table></div>`).join("")}
+  <p class="fine">“Miss” is the average number of points a line was off by. Vegas is closer in every market. Tests are graded at closing lines, except “at open”, which uses the first line posted. NFL tests use the quarterbacks who actually started. The “at open” rule was found after we had looked at the new seasons, and at the closing price those bets were worth −0.8% each, so trust its live record more than its test. College had no price history, so those bets use −110.</p>
+  <h3>Other sports, betting the first line posted</h3>
+  <p class="sub">“Worth” is what each bet would earn if the closing line were exactly right. Luck cannot move it, so we trust it more than wins and losses. A market has to win on both.</p>
+  <div class="scroll"><table><thead><tr><th>Flagged picks, new seasons</th><th class="n">W-L-P</th><th class="n">ROI</th><th class="n">Worth</th><th class="n">Old seasons ROI</th><th>Verdict</th></tr></thead><tbody>${sports.map((x) => `<tr><td>${LEAGUE[x.league]} ${MANY[x.market]}</td><td class="n">${x.new ? wlp(x.new) : "–"}</td><td class="n">${x.new ? plus(x.new.roi) + "%" : "–"}</td><td class="n">${x.new?.value == null ? "–" : plus(x.new.value) + "%"}</td><td class="n">${x.old ? plus(x.old.roi) + "%" : "Lost"}</td><td>${x.live ? "Good prices, no profit yet. Testing live" : !x.new ? "Failed on old seasons" : x.new.value < 0 && x.new.roi > 0 ? "Won, but at poor prices" : x.new.roi > 0 ? "Too few bets to say" : "Lost money"}</td></tr>`).join("")}</tbody></table></div>
+  <details><summary>Every football model we tried</summary>${rows.filter((r) => r.x.candidates).map((r) => `<div class="scroll"><table><thead><tr><th>${r.name}</th><th class="n">Miss, old seasons</th><th class="n">Miss, new seasons</th><th class="n">Flagged, new seasons</th><th class="n">ROI</th></tr></thead><tbody>${r.x.candidates.map((c) => `<tr class="${c.id === r.x.model ? "pick" : ""}"><td>${c.name}${c.id === r.x.model ? " (used)" : ""}</td><td class="n">${c.dev.toFixed(3)}</td><td class="n">${c.holdout.toFixed(3)}</td><td class="n">${wlp(c.flagged)}</td><td class="n">${plus(c.flagged.roi)}%</td></tr>`).join("")}<tr><td>Vegas closing line</td><td class="n">${r.x.dev.vegas.toFixed(3)}</td><td class="n">${r.x.vegas.toFixed(3)}</td><td class="n">–</td><td class="n">–</td></tr></tbody></table></div>`).join("")}
   <p class="fine">Models within 0.02 points of each other count as tied, and ties go to the simplest.</p></details>`;
 }
 
 function renderRatings(b) {
-  $("#power").innerHTML = Object.entries(b.ratings).map(([lg, t]) => `<table><thead><tr><th class="n">#</th><th>${lg === "nfl" ? "NFL" : "College top 25"}</th>${lg === "nfl" ? "<th>Quarterback</th>" : ""}<th class="n">Rating</th></tr></thead><tbody>${t.map((x, i) => `<tr><td class="n">${i + 1}</td><td>${esc(x.team)}</td>${lg === "nfl" ? `<td>${esc(x.qb)}</td>` : ""}<td class="n">${plus(x.rating)}</td></tr>`).join("")}</tbody></table>`).join("");
+  $("#power").innerHTML = Object.entries(b.ratings).map(([lg, t]) => `<table><thead><tr><th class="n">#</th><th>${LEAGUE[lg]}${["cfb", "ncaab"].includes(lg) ? " top 25" : ""}</th>${lg === "nfl" ? "<th>Quarterback</th>" : ""}<th class="n">Rating</th></tr></thead><tbody>${t.map((x, i) => `<tr><td class="n">${i + 1}</td><td>${esc(x.team)}</td>${lg === "nfl" ? `<td>${esc(x.qb)}</td>` : ""}<td class="n">${plus(x.rating, ["nhl", "mlb"].includes(lg) ? 2 : 1)}</td></tr>`).join("")}</tbody></table>`).join("");
 }
 
 const fail = (sel) => (e) => { console.error(e); $(sel).innerHTML = '<p class="empty">Could not load this part. Try refreshing.</p>'; };
 const test = get("backtest");
-Promise.all([test, get("openers")]).then(renderTest).catch(fail("#verdict"));
+Promise.all([test, get("openers"), get("sports")]).then(renderTest).catch(fail("#verdict"));
 get("board").then(async (b) => {
   const t = await test.catch(() => null);
-  for (const lg in b.flags) for (const m in b.flags[lg]) b.flags[lg][m].works = !!t && promising(t[lg][m === "spread" ? "margin" : m]);
+  for (const lg in b.flags) for (const m in b.flags[lg]) b.flags[lg][m].works = !!t?.[lg] && promising(t[lg][m === "spread" ? "margin" : m]);
   const flagged = b.games.filter((g) => new Date(g.kickoff) > Date.now()).reduce((n, g) => n + Object.values(g.markets).filter((x) => (x.locked ?? x).flag).length, 0);
-  $("#status").textContent = `${flagged} flagged ${flagged === 1 ? "line" : "lines"} in the next eight days. Updated ${time(b.updated, { weekday: "short", hour: "numeric", minute: "2-digit" })}.`;
+  $("#status").textContent = `${flagged} flagged ${flagged === 1 ? "line" : "lines"} coming up. Updated ${time(b.updated, { weekday: "short", hour: "numeric", minute: "2-digit" })}.`;
   const hours = (Date.now() - new Date(b.updated)) / 36e5;
   if (hours > 8) { $("#stale").hidden = false; $("#stale").textContent = `These lines are ${Math.round(hours)} hours old. The updater may be stuck.`; }
   const draw = (f) => renderBoard(b, f);
+  const names = Object.keys(b.flags).filter((lg) => b.games.some((g) => g.league === lg && new Date(g.kickoff) > Date.now()));
+  $("#filters").innerHTML = [["all", "All"], ...names.map((lg) => [lg, LEAGUE[lg]]), ["flag", "Flagged only"]].map(([f, n]) => `<button data-f="${f}" aria-pressed="${f === "all"}">${n}</button>`).join("");
   draw("all"); renderRatings(b);
   document.querySelectorAll("[data-f]").forEach((x) => x.addEventListener("click", () => { document.querySelectorAll("[data-f]").forEach((y) => y.setAttribute("aria-pressed", y === x)); draw(x.dataset.f); }));
 }).catch(fail("#games"));

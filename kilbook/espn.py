@@ -4,9 +4,11 @@ import time
 import urllib.error
 import urllib.request
 
-SITE = "https://site.api.espn.com/apis/site/v2/sports/football/{}/scoreboard?limit=300&dates={}{}"
-CORE = "https://sports.core.api.espn.com/v2/sports/football/leagues/{}/events/{}/competitions/{}/odds?limit=50"
-LEAGUE = {"nfl": "nfl", "cfb": "college-football"}
+SITE = "https://site.api.espn.com/apis/site/v2/sports/{}/{}/scoreboard?limit=400&dates={}{}"
+CORE = "https://sports.core.api.espn.com/v2/sports/{}/leagues/{}/events/{}/competitions/{}/odds?limit=50"
+LEAGUE = {"nfl": ("football", "nfl"), "cfb": ("football", "college-football"), "nba": ("basketball", "nba"), "ncaab": ("basketball", "mens-college-basketball"),
+          "wnba": ("basketball", "wnba"), "nhl": ("hockey", "nhl"), "mlb": ("baseball", "mlb")}
+GROUPS = {"cfb": "&groups=80", "ncaab": "&groups=50"}  # every top-division game, not just ranked teams'
 
 
 def _json(url, tries=3):
@@ -37,7 +39,7 @@ def _price(side, key):
 def odds(league, event):
     """Main pregame line: {book, spread (positive = home favoured), total, prices, open_*}. None if nothing posted."""
     try:
-        items = _json(CORE.format(LEAGUE[league], event, event)).get("items", [])
+        items = _json(CORE.format(*LEAGUE[league], event, event)).get("items", [])
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
@@ -58,20 +60,52 @@ def odds(league, event):
             "open_total": _num(((o.get("open") or {}).get("total") or {}).get("american"))}
 
 
+def _american(o, *keys):
+    for k in keys:
+        o = o.get(k) if isinstance(o, dict) else None
+    v = o.get("american") if isinstance(o, dict) else o
+    return 100.0 if str(v).upper() == "EVEN" else _num(v)
+
+
+def books(league, event):
+    """Every sportsbook's current and opening numbers for a game, in the layout research/fetch_espn.py stores."""
+    try:
+        items = _json(CORE.format(*LEAGUE[league], event, event)).get("items", [])
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return []
+        raise
+    out = []
+    for o in items:
+        h, a, n = o.get("homeTeamOdds") or {}, o.get("awayTeamOdds") or {}, o["provider"]["name"]
+        if "live" in n.lower():
+            continue
+        x = {"book": n, "spread": o.get("spread"), "total": o.get("overUnder"), "op": o.get("overOdds"), "up": o.get("underOdds"),
+             "hs": h.get("spreadOdds"), "as": a.get("spreadOdds"), "hml": h.get("moneyLine"), "aml": a.get("moneyLine"),
+             "o_spread": _american(h, "open", "pointSpread"), "o_hs": _american(h, "open", "spread"), "o_as": _american(a, "open", "spread"),
+             "o_hml": _american(h, "open", "moneyLine"), "o_aml": _american(a, "open", "moneyLine"),
+             "o_total": _american(o, "open", "total"), "o_op": _american(o, "open", "over"), "o_up": _american(o, "open", "under")}
+        out.append({k: v for k, v in x.items() if v is not None})
+    return out
+
+
 def scoreboard(league, day):
     """Games on one US Eastern date (datetime.date)."""
-    d = _json(SITE.format(LEAGUE[league], day.strftime("%Y%m%d"), "&groups=80" if league == "cfb" else ""))
+    d = _json(SITE.format(*LEAGUE[league], day.strftime("%Y%m%d"), GROUPS.get(league, "")))
     out = []
     for e in d.get("events", []):
         c = e["competitions"][0]
         t = {x["homeAway"]: x for x in c["competitors"]}
+        if len(t) != 2:
+            continue
         s = c["status"]["type"]
         final = bool(s.get("completed")) and s.get("name") == "STATUS_FINAL"
         out.append({"id": e["id"], "kickoff": c.get("date") or e["date"], "tbd": c.get("timeValid") is False,
                     "status": s.get("name"), "state": s["state"], "final": final, "neutral": int(bool(c.get("neutralSite"))),
-                    "season": e["season"]["year"], "note": ((c.get("notes") or [{}])[0]).get("headline", ""),
+                    "season": e["season"]["year"], "stype": e["season"].get("type"), "day": day.isoformat(), "note": ((c.get("notes") or [{}])[0]).get("headline", ""),
                     **{f"{k}_{f}": v for k in ("home", "away") for f, v in {
                         "id": t[k]["team"]["id"], "abbr": t[k]["team"].get("abbreviation"),
                         "name": t[k]["team"].get("shortDisplayName") or t[k]["team"]["displayName"],
-                        "score": int(t[k]["score"]) if final else None}.items()}})
+                        "score": int(t[k]["score"]) if final else None,
+                        "sp": ((t[k].get("probables") or [{}])[0].get("athlete") or {}).get("id")}.items()}})
     return out

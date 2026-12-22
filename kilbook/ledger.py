@@ -65,13 +65,14 @@ def append(new, path=PATH, now=None):
 
 
 def settle(lock, home, away, close=None):
-    """Grade a lock at the number and price it was locked at. Returns result, units and closing line value (points)."""
-    actual = home - away if lock["market"] == "spread" else home + away
+    """Grade a lock at the number and price it was locked at. Returns result, units and closing line value (points, or win chance for moneylines)."""
+    actual = home + away if lock["market"] == "total" else home - away
     up = lock["side"] in ("home", "over")
-    d = (actual - lock["vegas"]) * (1 if up else -1)
+    line = 0 if lock["market"] == "moneyline" else lock["vegas"]  # a moneyline bet only needs the team to win
+    d = (actual - line) * (1 if up else -1)
     p = lock["price"]
     units = 0.0 if d == 0 else (round(p / 100 if p > 0 else 100 / -p, 4) if d > 0 else -1.0)
-    clv = None if close is None else (close - lock["vegas"]) * (1 if up else -1)
+    clv = None if close is None else round((close - lock["vegas"]) * (1 if up else -1), 2)
     return {"home": home, "away": away, "close": close, "result": "P" if d == 0 else "W" if d > 0 else "L", "units": units, "clv": clv}
 
 

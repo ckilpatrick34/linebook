@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import ledger, live, ratings
+from kilbook import daily, ledger, live, ratings
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -124,3 +124,60 @@ def test_college_total_locks_when_line_opens(before, vegas, ours, want):
     live.mark_early(b, {"games": [] if before is None else [{"league": "cfb", "id": "1", "markets": before}]})
     got = live.to_lock(b, set(), NOW)
     assert [r["early"] for r in got] == ([True] if want else [])
+
+
+BOOK = {"book": "DraftKings", "spread": -4.5, "hs": -110.0, "as": -110.0, "total": 220.5, "op": -112.0, "up": -108.0, "hml": -150, "aml": 130,
+        "o_spread": -3.5, "o_hs": -105.0, "o_as": -115.0, "o_total": 224.0, "o_op": -110.0, "o_up": -110.0, "o_hml": -130.0, "o_aml": 110.0}
+
+
+def test_quotes_are_from_the_home_side_and_skip_alternate_lines():
+    assert daily.quote(BOOK, "nba", "margin") == (4.5, -110, -110)
+    assert daily.quote(BOOK, "nba", "total", True) == (224.0, -110, -110)
+    assert daily.quote({**BOOK, "o_op": -450.0}, "nba", "total", True) is None
+    assert daily.quote({**BOOK, "hml": None}, "nhl", "margin") is None
+    assert daily.fair(-110, -110) == .5 and daily.fair(-150, 130) > .5
+    assert daily.prime([{**BOOK, "book": "Other", "total": 1}, BOOK], "nba", "total") == ("DraftKings", (220.5, -112, -108))
+
+
+@pytest.mark.parametrize("side,home,away,price,want", [("home", 3, 2, -150, ("W", .6667)), ("away", 3, 2, 130, ("L", -1.0)), ("away", 1, 4, 130, ("W", 1.3))])
+def test_moneyline_pays_when_the_team_wins(side, home, away, price, want):
+    r = ledger.settle(lock(market="moneyline", side=side, vegas=58.0, price=price), home, away, 60.0)
+    assert (r["result"], r["units"]) == want and r["clv"] == (2.0 if side == "home" else -2.0)
+
+
+def snapshot(tmp_path):
+    p = {**ratings.TOTAL, "mean": 225}
+    for k in ("margin", "total"):
+        f = ratings.Filter(k, p)
+        for t in "12":
+            f._add(("t", t), 0.0, 9.0)
+        daily.save(tmp_path / f"nba_{k}.npz", f, season=2027, week=250, names={"1": "A", "2": "B"}, through="2026-12-01", games=5)
+    return lambda: daily.Daily("nba", {k: {"params": p} for k in ("margin", "total")}, tmp_path, tmp_path / "games.jsonl")
+
+
+def test_daily_results_are_learned_once_and_replayed_exactly(tmp_path):
+    make = snapshot(tmp_path)
+    g = {"id": "9", "day": "2026-12-02", "season": 2027, "stype": 2, "final": True, "neutral": 0, "home_id": "1", "away_id": "2",
+         "home_name": "A", "away_name": "B", "home_score": 130, "away_score": 100, "home_sp": None, "away_sp": None}
+    a = make()
+    before = a.price(g)
+    a.add([g, {**g, "id": "8", "stype": 1}, {**g, "id": "7", "day": "2026-12-01"}, {**g, "id": "6", "final": False}], lambda i: [BOOK])
+    a.add([g], lambda i: [BOOK])
+    b = make()
+    assert len(a.done) == len(b.done) == 1  # no preseason, nothing already in the snapshot, nothing twice
+    assert a.price(g) == b.price(g) != before
+    assert a.price({**g, "home_id": "77"}) is None
+
+
+def test_daily_total_locks_at_the_open_but_not_later():
+    line = {"spread": 4.5, "total": 224.0, "open_spread": 3.5, "open_total": 224.0, "under_price": -108, "home_price": -110}
+    b = [{**board(20)[0], "league": "nba", "markets": live.compare("nba", {"spread": 9.0, "total": 219.0}, line)}]
+    assert not any(x["flag"] for x in b[0]["markets"].values())
+    live.mark_early(b, {"games": [{"league": "nba", "id": "1", "markets": {}}]})
+    got = live.to_lock(b, set(), NOW)
+    assert [(r["market"], r["side"], r["price"], r["flag"]) for r in got] == [("total", "under", -108, True)]
+
+
+def test_moneyline_value_is_never_averaged_with_points():
+    p = [{"market": "spread", "result": "W", "units": 1, "clv": 1.0}, {"market": "moneyline", "result": "W", "units": 1, "clv": 9.0}]
+    assert live.summary(p)["clv"] == 1.0 and live.summary(p[1:])["clv"] == 9.0

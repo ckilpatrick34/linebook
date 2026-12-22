@@ -22,3 +22,35 @@ Spreads: losing at every gap. The threshold rule was written after seeing the ne
 - **Pass**: the "expected to be profitable" test in `docs/GOAL.md`.
 - Ten markets are being tried (two per sport), so one or two may look good by luck. Closing line value is the guard:
   lucky results do not move it.
+- Cleaning, fixed before scoring: opening spreads and totals priced outside -160 to +140 are alternate lines and are dropped.
+
+### Results
+- **NBA spreads: fail.** No gap made money on old seasons, so new seasons were not scored.
+- **NBA totals: fail.** Flag 2.52+. Old: 604-472-4, +6.6% ROI, CLV +2.20. New: 381-357, -1.5% ROI, CLV +1.51 (95% low +1.26).
+  The line moves toward us, but not by enough to have paid. Worth following live as an unproven market.
+- **MLB moneylines: fail.** Flag 0.34+ runs. Old: 893-805, +6.1% ROI. New: 327-310, +1.6% ROI, CLV +0.19 runs. This met the test
+  as first written, but at the closing price those bets were worth -1.0% each (95% range -1.4% to -0.6%): the new wins were luck. The value rule was added to
+  `GOAL.md` after seeing this, and it applies to everything.
+- **MLB totals: fail.** Flag 0.48+. Old: 1192-900, +6.0%. New: 543-569-50, -7.4% ROI, value -2.5%.
+- **NBA totals on the value measure**: +4.0% old, +1.6% new (95% low +0.6%), against a -1.5% result. Still a fail, but the best lead here.
+- **Why old seasons flatter us**: from autumn 2023 to 2025 most openers are ESPN BET's, which moved far more than DraftKings' do now.
+  ESPN BET is gone from the feed. Edges tuned on it should be expected to shrink.
+- **NHL moneylines: fail.** Flag 0.12+. Old: 743-850, +10.4% ROI. New: 541-538, +1.9% ROI, but value -1.8%.
+- **NHL totals: fail.** Flag 0.57+. Old: 154-111, +2.4%. New: 167-131, -1.2%. (Value reads high for hockey totals because it ignores
+  the price attached to the closing number, so it is not used there.)
+- **WNBA spreads: fail.** Flag 2.04+. Old: 128-109, +2.5%. New: 60-50, +3.6% ROI, value +0.4% (range includes zero, under 200 bets).
+- **WNBA totals: fail.** Flag 1.28+. Old: 194-146, +8.6%. New: 117-108, -0.8% ROI, value +0.9% (range includes zero).
+- **College basketball spreads: fail.** Flag 1.87+. Old: 1548-1342-34, +1.8%, value -0.9%. New: 1164-1048, -0.2% ROI, value +1.0% (95% low +0.4%).
+- **College basketball totals: fail.** Flag 5.1+. Old: 266-216-1, +4.8%, value +1.6%. New: 315-298, -2.2% ROI, value +2.2% (95% low +0.9%).
+- **College football totals at the open (test 2), on the value measure**: +3.2% on 2013-2019 but -0.75% on 2021-2025 (95% range up to +0.1%). The
+  341-284 record was better than the prices deserved. Downgraded from lead to unproven.
+
+**Summary: ten markets tried, none passes.** Three beat the closing price on unseen games without profiting: NBA totals and
+college basketball spreads and totals. They are flagged live at the open, labelled unproven. Everything else is priced but not flagged.
+
+## Open ideas, not yet tested
+1. Forward test of the three markets above. Judge at 300 graded flags each, on value and ROI. No rule changes before then.
+2. Injuries and rest (NBA back-to-backs), known before the opener. Needs games after 2026-12-22, or live testing.
+3. Goalies (NHL): use the confirmed starter, already collected as `home_sp` and `away_sp`.
+4. Soccer (three-way prices): results and prices are being collected; no test written yet.
+5. Price attached to the closing number, so value works for hockey and baseball totals.
