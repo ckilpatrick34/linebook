@@ -1,20 +1,23 @@
-# The loop: retrain, reprice, lock, grade, publish. Twice an hour, plus whenever the code changes.
+# The loop: retrain, reprice, lock, grade, publish, every 30 minutes (scripts/loop.sh). Each job starts the next one.
+# The schedule is only a safety net that restarts the chain: GitHub often runs it hours late.
 name: Live lines
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["kilbook/**", "tests/**", "requirements.txt", ".github/workflows/live.yml"]
+    paths: ["kilbook/**", "scripts/**", "tests/**", "requirements.txt", ".github/workflows/live.yml"]
 permissions:
   contents: write
+  actions: write # to start the next job
 concurrency:
   group: live
+  cancel-in-progress: true # new code takes over at once; an unfinished pass publishes nothing
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,17 +34,16 @@ jobs:
           path: .cache
           key: history-${{ steps.month.outputs.is }}
       - run: python -m pytest -q tests # only ours: stray files elsewhere must not stop the loop
-      - run: python -m kilbook.live
-      - name: Check the ledger only grew
+      - name: Passes
         run: |
-          git show HEAD:data/ledger.jsonl > /tmp/before.jsonl
-          python -m kilbook.ledger /tmp/before.jsonl
-      - name: Publish
-        run: |
-          git add data
-          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
+          scripts/loop.sh
+      - name: Wait before restarting a broken loop
+        if: failure()
+        run: sleep 1500
+      - name: Start the next job
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --ref main --repo "$GITHUB_REPOSITORY"
