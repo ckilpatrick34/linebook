@@ -163,3 +163,10 @@ Pinnacle's last price before the start later agrees with.
   is above zero with 99% confidence and above the section 8 rule's (first price per game at 1.5%+) over the same games' period. It is switched off at any later check that fails.
 - **Section 8's own stop**: at 100 graded or more, if worth is below zero with 95% confidence, it stops locking new picks. Now automatic.
 - Being worth more than its price at Pinnacle's close is strong evidence, not proof, of profit. Its live picks are also graded on results.
+
+### Amendment, 2026-12-22 15:42 UTC, before the learner had one finished price
+- **Why**: an early look at 29 open section 8 picks. They were worth +3.2% on average when locked and -0.5% at Pinnacle's 15:20 price. On the biggest gaps
+  Pinnacle had moved to Kalshi, not the other way. Section 8's rule and its stop at 100 stay as written.
+- **Added to the learner**: what each price is worth if the middle of Kalshi's bid and ask is right (only when they are 4 cents apart or less), as a second
+  "edge" with its own unpenalised weight, plus whether it was available. It also watches prices worth +1% or more by Kalshi's middle, even if Pinnacle puts them as low as -10%.
+- Everything else in section 9 is unchanged. The outcome is still Pinnacle's last price.

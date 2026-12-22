@@ -13,7 +13,7 @@ stamp = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def features(r):
-    f = {"one": 1.0, "edge": r["edge"] * 100, "hours": math.log1p(max(r["hours"], 0)), "main": float(r["main"])}
+    f = {"one": 1.0, "edge": r["edge"] * 100, "hours": math.log1p(max(r["hours"], 0)), "main": float(r["main"]), "kal": (r.get("kal") or 0) * 100, "has_kal": float(r.get("kal") is not None)}
     return {**f, f"lg:{r['league']}": 1.0, f"mk:{r['market']}": 1.0, f"bk:{r['book']}": 1.0}
 
 
@@ -24,7 +24,7 @@ def fit(rows):
         return None
     names = sorted({k for r in rows for k in features(r)})
     x = np.array([[features(r).get(k, 0.0) for k in names] for r in rows])
-    pen = np.diag([0.0 if k in ("one", "edge") else PENALTY for k in names])
+    pen = np.diag([0.0 if k in ("one", "edge", "kal") else PENALTY for k in names])
     # A tiny extra term keeps the sums solvable when a feature never varies.
     return dict(zip(names, np.linalg.solve(x.T @ x + pen + 1e-6 * np.eye(len(names)), x.T @ np.array([r["value"] for r in rows]))))
 
@@ -81,7 +81,7 @@ class Learner:
             if r["league"] == lg and r["game"] in games and (f := ref.get((r["game"], r["market"], r["line"]))):
                 r["last"], r["seen"] = round(f[0] if r["side"] in ("home", "over") else f[1], 4), stamp(now)
         for o in sorted(found, key=lambda o: -o["edge"]):
-            if not LOW <= o["edge"] <= HIGH:
+            if not (LOW <= o["edge"] <= HIGH or (o.get("kal") or 0) >= .01 and -HIGH <= o["edge"] <= HIGH):
                 continue
             key = f"{lg}-{o['game']}-{o['market']}-{o['side']}-{o['book']}-{math.floor(o['edge'] / STEP + 1e-9)}"
             if key in self.open:

@@ -327,3 +327,19 @@ def test_fixed_rule_stops_itself_when_losing():
     lock = [{"type": "lock", "id": str(i), "rule": "shop"} for i in range(100)]
     grade = lambda v: [{"type": "grade", "id": str(i), "value": v + i % 3} for i in range(100)]
     assert shop.stopped(lock + grade(-4)) and not shop.stopped(lock + grade(-1)) and not shop.stopped(lock[:99] + grade(-4)[:99])
+
+
+def test_kalshi_middle_is_a_signal_not_a_price(monkeypatch, tmp_path):
+    feed(monkeypatch, -115, fair_home=.50)  # dear by Pinnacle, cheap by Kalshi
+    monkeypatch.setattr(shop, "kalshi", lambda lg, g: [("1", "spread", -4.5, "away", .42, "middle")])
+    found, _ = shop.look("ncaab", [game()])
+    assert [(o["book"], o["edge"], o["kal"]) for o in found] == [("Bovada", -.0652, .0843)]
+    assert shop.run([game()], [], NOW, {}, look := learn.Learner(tmp_path))[0] == [] and len(look.open) == 1
+
+
+def test_learner_can_side_with_kalshi():
+    rng = random.Random(3)
+    rows = [{**price_row(i, rng.uniform(-.05, .05), 0), "kal": rng.uniform(-.05, .05)} for i in range(400)]
+    rows = [{**r, "value": 80 * r["kal"] + 10 * r["edge"] + rng.gauss(0, 2)} for r in rows]
+    w = learn.fit(rows)
+    assert w["kal"] > .6 and w["edge"] < .3
