@@ -149,3 +149,17 @@ Ridge won on spreads and totals. Each season below was priced by a model trained
 NFL totals (-3.4%), college football spreads (-2.7%) and totals (negative on old seasons), and college football totals at the open (-0.75% at the closing
 price) failed their tests and are no longer flagged. Their lines and unflagged record continue. Still flagged as live tests: NFL spreads, NBA totals at the
 open, college basketball by the line-move model.
+
+## 9. The learner: a rule that rewrites itself (written 2026-12-22, before it has any data)
+Section 8 only learns from bets it makes. The learner watches every Kalshi and Bovada price from 1% too dear to 10% too cheap, and learns which ones
+Pinnacle's last price before the start later agrees with.
+- **Watched**: the first time a game, market, side and book reaches each half-percent step of edge.
+- **Outcome**: worth at Pinnacle's last price, at the same number. Dropped if that price was last seen over 60 minutes before the start. Luck on the field
+  does not enter, so it learns from far fewer games than wins and losses need.
+- **Model**: ridge regression (penalty 25; intercept and edge not penalised) on edge, league, market, book, main or alternate number, and log hours to
+  the start. Refitted every pass on finished games only, once 200 prices from 100 games are in.
+- **Paper bets**: the prediction is written down when the price is seen and never revised. The first price per game predicted to be worth +1% or more is its bet.
+- **Going live**: checked at every 150th finished paper bet, on all of them. It bets for real on the site ("learned" rule, own record) while its average worth
+  is above zero with 99% confidence and above the section 8 rule's (first price per game at 1.5%+) over the same games' period. It is switched off at any later check that fails.
+- **Section 8's own stop**: at 100 graded or more, if worth is below zero with 95% confidence, it stops locking new picks. Now automatic.
+- Being worth more than its price at Pinnacle's close is strong evidence, not proof, of profit. Its live picks are also graded on results.
