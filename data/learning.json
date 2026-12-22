@@ -1,8 +1,7 @@
 {
- "watched": 68,
- "games": 16,
- "dropped": 2,
- "watching": 246,
+ "watched": 59,
+ "games": 14,
+ "dropped": 11,
  "ready": false,
  "leader": null,
  "born": 6,
@@ -106,16 +105,116 @@
    "bet": 2.0
   }
  ],
+ "watching": 261,
  "posting": {
-  "posted": 1678,
-  "standing": 139,
-  "holding": 15,
-  "filled": 24,
-  "at_price": 346,
-  "games": 7,
-  "value": 0.76,
+  "posted": 1806,
+  "standing": 128,
+  "scouts": 456,
+  "filled": 30,
+  "at_price": 392,
+  "games": 4,
+  "value": -4.14,
   "next": 150,
   "passed": false,
-  "stopped": false
+  "stopped": false,
+  "learner": {
+   "watched": 4,
+   "games": 4,
+   "dropped": 5,
+   "ready": false,
+   "leader": null,
+   "born": 6,
+   "versions": [
+    {
+     "id": 1,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "edge",
+      "kal",
+      "drift",
+      "hours",
+      "league",
+      "market"
+     ],
+     "bet": 1.0
+    },
+    {
+     "id": 2,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "edge",
+      "kal"
+     ],
+     "bet": 1.0
+    },
+    {
+     "id": 3,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "kal",
+      "drift",
+      "hours"
+     ],
+     "bet": 0.5
+    },
+    {
+     "id": 4,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "edge",
+      "drift"
+     ],
+     "bet": 0.5
+    },
+    {
+     "id": 5,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "edge",
+      "kal",
+      "drift",
+      "hours",
+      "league",
+      "market"
+     ],
+     "bet": 0.5
+    },
+    {
+     "id": 6,
+     "bets": 0,
+     "value": null,
+     "next": 150,
+     "live": false,
+     "low": null,
+     "inputs": [
+      "edge",
+      "kal",
+      "hours",
+      "market"
+     ],
+     "bet": 2.0
+    }
+   ]
+  }
  }
 }
