@@ -1,31 +1,31 @@
 {
  "flagged": {
   "w": 1,
-  "l": 0,
+  "l": 1,
   "p": 0,
-  "pending": 12,
-  "units": 0.81,
-  "roi": 80.7,
-  "clv": 1.0,
+  "pending": 13,
+  "units": -0.19,
+  "roi": -9.7,
+  "clv": 0.5,
   "value": null,
-  "beat_close": 100.0
+  "beat_close": 50.0
  },
  "all": {
   "w": 16,
-  "l": 6,
+  "l": 8,
   "p": 0,
   "pending": 149,
-  "units": 9.8,
-  "roi": 44.5,
-  "clv": 0.3,
+  "units": 7.8,
+  "roi": 32.5,
+  "clv": 0.23,
   "value": null,
-  "beat_close": 13.6
+  "beat_close": 12.5
  },
  "shop": {
   "w": 1,
   "l": 0,
   "p": 0,
-  "pending": 37,
+  "pending": 38,
   "units": 0.91,
   "roi": 90.9,
   "clv": null,
@@ -205,22 +205,22 @@
    "market": "spread",
    "flagged": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pending": 10,
-    "units": 0,
-    "roi": null,
-    "clv": null,
+    "units": -1.0,
+    "roi": -100.0,
+    "clv": 0.0,
     "value": null,
-    "beat_close": null
+    "beat_close": 0.0
    },
    "all": {
     "w": 6,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pending": 60,
-    "units": 5.43,
-    "roi": 90.6,
+    "units": 4.43,
+    "roi": 63.3,
     "clv": 0.0,
     "value": null,
     "beat_close": 0.0
@@ -233,7 +233,7 @@
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 1,
+    "pending": 2,
     "units": 0,
     "roi": null,
     "clv": null,
@@ -242,14 +242,14 @@
    },
    "all": {
     "w": 4,
-    "l": 2,
+    "l": 3,
     "p": 0,
     "pending": 60,
-    "units": 1.64,
-    "roi": 27.3,
-    "clv": 1.17,
+    "units": 0.64,
+    "roi": 9.1,
+    "clv": 0.86,
     "value": null,
-    "beat_close": 33.3
+    "beat_close": 28.6
    }
   },
   {
@@ -429,6 +429,46 @@
    "early": false,
    "rule": "shop",
    "line": 50.5
+  },
+  {
+   "id": "ncaab-401920578-total",
+   "at": "2026-12-22T19:56:13Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T20:00Z",
+   "home": "UConn",
+   "away": "Georgetown",
+   "market": "total",
+   "side": "under",
+   "ours": 148.8,
+   "vegas": 152.5,
+   "gap": -3.7,
+   "price": -114,
+   "flag": true,
+   "book": "DraftKings",
+   "hash": "a4bd0407e8ac0ae7894b27669d5dc3c8a4d0df6f927af38b311ce2620e75dacb",
+   "early": true,
+   "rule": false,
+   "line": false
+  },
+  {
+   "id": "ncaab-401920578-spread",
+   "at": "2026-12-22T19:56:13Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T20:00Z",
+   "home": "UConn",
+   "away": "Georgetown",
+   "market": "spread",
+   "side": "home",
+   "ours": 17.7,
+   "vegas": 14.5,
+   "gap": 3.2,
+   "price": -105,
+   "flag": true,
+   "book": "DraftKings",
+   "hash": "530898328fa2f0587a685f506939c12562eb7f8693059c75b1561c4b635d34ee",
+   "early": true,
+   "rule": false,
+   "line": false
   },
   {
    "id": "ncaab-401925666-shop",
@@ -3351,6 +3391,26 @@
    "line": false
   },
   {
+   "id": "ncaab-401917584-shop",
+   "at": "2026-12-22T19:56:13Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-22T21:00Z",
+   "home": "San Diego",
+   "away": "Bakersfield",
+   "market": "total",
+   "side": "over",
+   "ours": 0.5264,
+   "vegas": 143.5,
+   "gap": 0.0278,
+   "price": -105,
+   "flag": true,
+   "book": "Bovada",
+   "hash": "cf65f522970f60e93675fc3078641921fd36eaca043ecd7c66243d36ffc95034",
+   "early": false,
+   "rule": "shop",
+   "line": 143.5
+  },
+  {
    "id": "ncaab-401916323-total",
    "at": "2026-12-22T15:01:08Z",
    "league": "ncaab",
@@ -3948,7 +4008,13 @@
    "hash": "bea35de76af797bda9f475acef7a63084f348a47f21d5811b34670e9dd7d05ef",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 66,
+   "away_score": 70,
+   "close": 136.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401923314-spread",
@@ -3968,7 +4034,13 @@
    "hash": "601189d139a35f13aea4ac2e9969c2f13e727066f2387badb14ee153fea1aa77",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 66,
+   "away_score": 70,
+   "close": -3.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401921807-total",
