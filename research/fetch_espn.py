@@ -6,7 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from kilbook.espn import _json, _num
 PATHS = {"nba": "basketball/nba", "ncaab": "basketball/mens-college-basketball", "wnba": "basketball/wnba", "nhl": "hockey/nhl", "mlb": "baseball/mlb",
-         "epl": "soccer/eng.1", "laliga": "soccer/esp.1", "seriea": "soccer/ita.1", "bundesliga": "soccer/ger.1", "ligue1": "soccer/fra.1"}
+         "epl": "soccer/eng.1", "laliga": "soccer/esp.1", "seriea": "soccer/ita.1", "bundesliga": "soccer/ger.1", "ligue1": "soccer/fra.1",
+         "wcbb": "basketball/womens-college-basketball", "cbase": "baseball/college-baseball", "champ": "soccer/eng.2", "league1": "soccer/eng.3", "mls": "soccer/usa.1",
+         "ligamx": "soccer/mex.1", "brazil": "soccer/bra.1", "eredivisie": "soccer/ned.1", "portugal": "soccer/por.1", "turkey": "soccer/tur.1"}
 lg, a, b = sys.argv[1], date.fromisoformat(sys.argv[2]), date.fromisoformat(sys.argv[3])
 sport, league = PATHS[lg].split("/")
 OUT = Path(__file__).resolve().parent.parent / f".cache/espn_{lg}.jsonl"
@@ -21,7 +23,7 @@ def am(o, *ks):
 
 
 def day(d):
-    u = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?limit=400&dates={d:%Y%m%d}" + ("&groups=50" if lg == "ncaab" else "")
+    u = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?limit=400&dates={d:%Y%m%d}" + ("&groups=50" if lg in ("ncaab", "wcbb") else "")
     try:
         ev = _json(u).get("events", [])
     except Exception as e:

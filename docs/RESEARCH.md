@@ -54,3 +54,19 @@ college basketball spreads and totals. They are flagged live at the open, labell
 3. Goalies (NHL): use the confirmed starter, already collected as `home_sp` and `away_sp`.
 4. Soccer (three-way prices): results and prices are being collected; no test written yet.
 5. Price attached to the closing number, so value works for hockey and baseball totals.
+
+## 4. Softer markets at the open (written 2026-12-22, before any scoring)
+Idea: bookmakers spend less effort on small leagues, so their first numbers should be easier to beat.
+- **Markets (six)**: women's college basketball spreads and totals; college baseball moneylines and totals; soccer match result
+  (home, draw or away) and totals, pooled over 13 leagues: Premier League, Championship, League One, La Liga, Bundesliga, Serie A,
+  Ligue 1, Eredivisie, Primeira Liga, Super Lig, MLS, Liga MX, Brazil Serie A.
+- **Old and new**: women's basketball old 2023-24 and 2024-25, new 2025-26 and 2026-27 to date. College baseball old 2024 and 2025,
+  new 2026. Soccer old is before 2025-07-01, new is from then on. New games are scored once.
+- **Basketball and baseball model, bets and lag**: exactly as in test 3.
+- **Soccer model**: closing prices are turned into the two teams' expected goals (Poisson, bookmaker's cut removed by the power
+  method). The same filter rates each league's teams on goal difference and on total goals, from those closing expectations and the
+  scores. Our expected goals then give a chance for each result and each total. A bet is flagged when chance times price minus 1 passes a threshold.
+- **Settings**: lowest error on old seasons from 40 random samples, as before.
+- **Flag, changed from test 3**: the threshold with the most total *value at the closing price* on old seasons, at least 200 bets, and only if
+  old seasons also show positive value and positive ROI. Reason: test 3 showed that picking on old profit mostly picks luck.
+- **Pass**: `docs/GOAL.md`. With tests 1 to 3 this makes about twenty markets tried, so a single pass still needs live confirmation.

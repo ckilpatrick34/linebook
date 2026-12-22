@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 N = NormalDist()
 EPOCH = date(2022, 1, 1)
 # Typical spread of results around the line, in points, goals or runs: (home margin, total). Then the average total.
-SD = {"nba": (13, 18), "ncaab": (11, 17), "wnba": (12, 16), "nhl": (2.5, 2.3), "mlb": (4.3, 4.4)}
-MEAN = {"nba": 225, "ncaab": 143, "wnba": 163, "nhl": 6.1, "mlb": 8.7}
-MONEYLINE = {"nhl", "mlb"}  # sides are bet on the moneyline, because the spread is always 1.5
+SD = {"nba": (13, 18), "ncaab": (11, 17), "wnba": (12, 16), "nhl": (2.5, 2.3), "mlb": (4.3, 4.4), "wcbb": (13, 16), "cbase": (6, 6)}
+MEAN = {"nba": 225, "ncaab": 143, "wnba": 163, "nhl": 6.1, "mlb": 8.7, "wcbb": 131, "cbase": 12.5}
+MONEYLINE = {"nhl", "mlb", "cbase"}  # sides are bet on the moneyline, because the spread is always 1.5
 
 
 def prob(american):
