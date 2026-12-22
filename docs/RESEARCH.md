@@ -190,3 +190,18 @@ Pinnacle's last price before the start later agrees with.
   numbers and guessing them: average miss 0.3 points of chance on basketball totals, 0.6 on basketball spreads and 0.9 on football totals up to 1.5 points away;
   0.5, 1.7 and 1.8 at 2 to 3 points; bias under 0.15 throughout. Trusted up to 3 points past the last listed number on spreads and 6 on totals.
 - **Not used** for football spreads (misses of 3 to 6 points) or hockey (biased by 3 to 6). Those still use the last price seen, or are dropped, as before.
+
+## 10. Setting the price instead of taking it (written 2026-12-22, before any price was downloaded)
+- **Idea**: every test so far paid somebody else's price plus a fee. On Kalshi, studies of tens of millions of trades find that people who post prices earn what
+  people who accept them lose, about 2 points a trade in sports ([Becker 2026](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7217640),
+  [CEPR 2026](https://cepr.org/voxeu/columns/economics-kalshi-prediction-market)), and that most buyers want "yes". But on game winners a new poster's
+  edge may be nil after fees. So: spreads and totals where Kalshi charges posters nothing (MLB totals, MLB run lines, NHL totals).
+- **Data**: Kalshi's own one-minute history of bid, ask and trades, with real start times and opening totals from ESPN.
+- **Bet**: at a set time before the start, post one offer on a fixed contract at the current best price, leave it until the start, then cancel. No changes.
+- **Filled only if** a later trade before the start goes at least a cent through our price, or the other side bids up to it. A trade at exactly our price does not count,
+  since others were in line first. This keeps the bad fills and drops many good ones.
+- **Settled** at Kalshi's result. Return is per dollar at risk. No fee for posting, as Kalshi lists these series today.
+- **Choices, made on older games only**: sell yes or buy yes; the strike nearest the opening total, or 2 (MLB) or 1 (NHL) higher; posted 6, 3 or 1 hours before;
+  at the best price or a cent better. MLB run line: each team's "wins by over 1.5". At least 300 fills. Highest lower bound of the 95% range wins, one rule per series.
+- **Older**: MLB before 2026-06-01, NHL 2025-26. **Unseen**: MLB from 2026-06-01, NHL 2026-27. Scored once, grouped by game.
+- **Pass**: unseen return above zero, 95% range excluding zero, 200+ fills, and older games profitable too. A pass goes to a live paper test, not to a claim of profit.
