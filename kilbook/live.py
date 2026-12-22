@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, espn, ledger, ratings, shop
+from . import college, daily, data, espn, learn, ledger, ratings, shop
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -136,7 +136,7 @@ def to_grade(rows, final, close, last=None):
             continue
         if g["status"] in VOID:
             out.append({"type": "grade", "id": r["id"], "home": None, "away": None, "close": None, "result": "V", "units": 0.0, "clv": None})
-        elif g["final"] and r.get("rule") == "shop":
+        elif g["final"] and r.get("rule") in shop.RULES:
             out.append({"type": "grade", "id": r["id"], **shop.grade(r, g["home_score"], g["away_score"], last or {})})
         elif g["final"]:
             line = close(r["league"], r["game"]) or {}
@@ -164,9 +164,9 @@ def record(rows):
     picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
               **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv", "value") if k in g[r["id"]]}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
     groups = [(lg, m) for lg in CONFIG for m in MARKETS[lg]]
-    pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] != "shop" and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
+    pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] not in shop.RULES and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
-            "shop": summary([p for p in picks if p["rule"] == "shop"]),
+            **{k: summary([p for p in picks if p["rule"] == k]) for k in shop.RULES},
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
             "picks": sorted(picks, key=lambda p: (p["kickoff"], p["id"]), reverse=True)}
 
@@ -219,7 +219,8 @@ def main():
 
     path_last = ROOT / "data" / "shop.json"
     last = json.loads(path_last.read_text()) if path_last.exists() else {}
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last)
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner := learn.Learner(ROOT / "data"))
+    write(ROOT / "data" / "learning.json", learn.verdict(learner.closed) | {"watching": len(learner.open)})
     write(path_last, kept)
 
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.

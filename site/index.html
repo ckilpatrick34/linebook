@@ -31,6 +31,7 @@
     <p class="sub">Every flagged pick is locked before kickoff and stays here, win or lose. One unit per pick, graded at the line and price we locked.</p>
     <h3>Price picks</h3>
     <div id="shop" class="tiles"></div>
+    <div id="learning"></div>
     <h3>Model picks</h3>
     <div id="tiles" class="tiles"></div>
     <div id="curve"></div>
@@ -52,7 +53,8 @@
     <h2>How it works</h2>
     <div class="prose">
       <p><b>Our line.</b> A rating for every team that moves after each game, plus one for each NFL quarterback and each starting pitcher in baseball. It learns from the score and from what the closing line said the market believed. In the NFL it also learns from how efficiently each team played. We never feed it the Vegas line for the game it is pricing.</p>
-      <p><b>Price picks.</b> Every ten minutes we compare what Kalshi and Bovada are charging with Pinnacle, the bookmaker whose prices are hardest to beat. When one of them sells the same bet for at least 1.5% less than Pinnacle says it is worth, after fees, we lock it. This does not need us to know more than Vegas, only to catch a book out of line. Prices move, so check it is still there.</p>
+      <p><b>Price picks.</b> About every 15 minutes we compare what Kalshi and Bovada are charging with Pinnacle, the bookmaker whose prices are hardest to beat. When one of them sells the same bet for at least 1.5% less than Pinnacle says it is worth, after fees, we lock it. This does not need us to know more than Vegas, only to catch a book out of line. Prices move, so check it is still there.</p>
+      <p><b>The learner.</b> It writes down every price from slightly too dear to far too cheap, waits to see where Pinnacle ends up, and works out which kinds of cheap price are real. It refits itself after every game. It only gets to post picks once its practice bets beat our fixed rule, and it loses that right if it slips.</p>
       <p><b>Flags.</b> A game is flagged when our number and Vegas are far enough apart. How far was fixed on old seasons, before we checked it on newer ones.</p>
       <p><b>Locks.</b> Picks lock at the first update inside six hours of kickoff. NBA totals and college basketball flags lock as soon as the line is posted, because early numbers have been softer. In college basketball a second model predicts which way each opening line will move, and only bets when the move is worth more than the price. Nothing can be locked after kickoff. Each entry in <a href="data/ledger.jsonl">the ledger</a> carries a fingerprint of the one before it, so changing an old pick would break every entry after it.</p>
       <p><b>Closing line value.</b> How many points better our locked number was than the final Vegas number. It is a quicker sign of skill than wins and losses.</p>

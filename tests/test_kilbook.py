@@ -1,11 +1,12 @@
 import json
+import random
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, ledger, live, ratings, shop
+from kilbook import daily, learn, ledger, live, ratings, shop
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -264,3 +265,65 @@ def test_one_book_down_leaves_the_other(monkeypatch):
     feed(monkeypatch, 100)
     monkeypatch.setattr(shop, "kalshi", down)
     assert len(shop.run([game()], [], NOW, {})[0]) == 1
+
+
+def price_row(i, edge, value, pred=None, book="Kalshi", day=0):
+    at = NOW + timedelta(days=day, minutes=i)
+    return {"league": "ncaab", "game": str(i), "market": "total", "side": "over", "line": 140.5, "book": book, "price": 100, "fair": .5, "edge": edge, "main": False,
+            "at": learn.stamp(at), "kickoff": learn.stamp(at + timedelta(hours=5)), "hours": 5.0, "last": .5, "seen": "", "pred": pred, "value": value}
+
+
+def test_learner_finds_the_book_whose_edges_are_real():
+    rng = random.Random(1)
+    rows = [price_row(i, e := rng.uniform(-.01, .05), (100 * e if b == "Kalshi" else -3) + rng.gauss(0, 3), book=b) for i, b in enumerate(["Kalshi", "Bovada"] * 300)]
+    w = learn.fit(rows)
+    assert learn.fit(rows[:150]) is None
+    assert learn.predict(w, price_row(0, .03, None)) > 1.5 > 0 > learn.predict(w, price_row(0, .03, None, book="Bovada"))
+
+
+@pytest.mark.parametrize("n,worth,live", [(149, 3, False), (150, 3, True), (299, 3, True), (150, 0, False), (150, -3, False)])
+def test_learner_earns_its_place_only_at_a_check(n, worth, live):
+    rng = random.Random(2)
+    rows = [price_row(i, .012, worth + rng.gauss(0, 4), pred=2.0) for i in range(n)]
+    v = learn.verdict(rows)
+    assert (v["live"], v["bets"]) == (live, n)
+    # Beating nothing is not enough: it must also beat the fixed rule over the same games.
+    better = [price_row(10_000 + i, .02, worth + 5, pred=0.0) for i in range(50)]
+    better = [{**r, "at": rows[1]["at"], "kickoff": rows[1]["kickoff"]} for r in better]
+    assert not learn.verdict(rows + better)["live"]
+
+
+def test_learner_writes_a_price_once_tracks_it_and_settles_it(monkeypatch, tmp_path):
+    feed(monkeypatch, 100)
+    look = learn.Learner(tmp_path)
+    shop.run([game()], [], NOW, {}, look)
+    assert len(look.open) == 1
+    feed(monkeypatch, 100, fair_home=.525)  # small move: refreshed, and written again only when it crosses a step
+    shop.run([game()], [], NOW + timedelta(hours=4, minutes=30), {}, look := learn.Learner(tmp_path))
+    assert {r["last"] for r in look.open.values()} == {.525}
+    shop.run([], [], NOW + timedelta(hours=6), {}, look := learn.Learner(tmp_path))
+    assert not look.open and {r["value"] for r in look.closed} == {5.0} and learn.Learner(tmp_path).closed == look.closed
+
+
+def test_stale_last_price_teaches_nothing(monkeypatch, tmp_path):
+    feed(monkeypatch, 100)
+    shop.run([game()], [], NOW, {}, learn.Learner(tmp_path))
+    shop.run([], [], NOW + timedelta(hours=6), {}, look := learn.Learner(tmp_path))
+    assert [r["value"] for r in look.closed] == [None]
+
+
+def test_learner_posts_only_when_allowed(monkeypatch, tmp_path):
+    feed(monkeypatch, 100)
+    monkeypatch.setattr(learn, "predict", lambda w, r: 2.0)
+    for live_now, rules in ((False, ["shop"]), (True, ["shop", "learned"])):
+        look = learn.Learner(tmp_path / "none")
+        look.open_path = look.closed_path = tmp_path / "x"
+        look.weights = {"one": 1}
+        monkeypatch.setattr(learn, "verdict", lambda c: {"live": live_now})
+        assert [r["rule"] for r in shop.run([game()], [], NOW, {}, look)[0]] == rules
+
+
+def test_fixed_rule_stops_itself_when_losing():
+    lock = [{"type": "lock", "id": str(i), "rule": "shop"} for i in range(100)]
+    grade = lambda v: [{"type": "grade", "id": str(i), "value": v + i % 3} for i in range(100)]
+    assert shop.stopped(lock + grade(-4)) and not shop.stopped(lock + grade(-1)) and not shop.stopped(lock[:99] + grade(-4)[:99])

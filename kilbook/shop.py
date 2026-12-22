@@ -14,12 +14,15 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
+from . import learn
+
 PIN = "https://guest.api.arcadia.pinnacle.com/0.1/leagues/{}/{}"
 BOV = "https://www.bovada.lv/services/sports/event/coupon/events/A/description/{}?marketFilterId=def&preMatchOnly=true&lang=en"
 KAL = "https://api.elections.kalshi.com/trade-api/v2/events?series_ticker={}&status=open&with_nested_markets=true&limit=200"
 # league: (Pinnacle id, Bovada path, Kalshi prefix)
 LEAGUES = {"nba": (487, "basketball/nba", "KXNBA"), "ncaab": (493, "basketball/college-basketball", "KXNCAAMB"), "nfl": (889, "football/nfl", "KXNFL"),
            "cfb": (880, "football/college-football", "KXNCAAF"), "nhl": (1456, "hockey/nhl", "KXNHL")}
+RULES = ("shop", "learned")  # the fixed rule, and the one that rewrites itself (learn.py)
 LOW, HIGH = .015, .10  # bet between these edges; anything above is a stale or mismatched quote, not a gift
 FEE = .07  # Kalshi taker fee: 7% of price times (1 - price), per $1 contract
 
@@ -179,7 +182,7 @@ def look(lg, games):
         if r := ref.get((g, kind, line)):
             p = r[0] if side in ("home", "over") else r[1]
             if .15 <= p <= .85:
-                out.append({"game": g, "market": kind, "line": line, "side": side, "book": book, "price": american(d), "fair": round(p, 4), "edge": round(p * d - 1, 4)})
+                out.append({"game": g, "market": kind, "line": line, "side": side, "book": book, "price": american(d), "fair": round(p, 4), "edge": round(p * d - 1, 4), "main": r[4]})
     return out, ref
 
 
@@ -192,12 +195,26 @@ def best(found):
     return top
 
 
-def run(games, rows, now, last):
+def lock(lg, g, o, rule):
+    line = o["line"]
+    return {"type": "lock", "id": f"{lg}-{g['id']}-{rule}", "rule": rule, "league": lg, "game": g["id"], "kickoff": g["kickoff"], "home": g["home_name"], "away": g["away_name"],
+            "market": o["market"], "side": o["side"], "line": line, "ours": o["fair"], "vegas": -line + 0.0 if o["market"] == "spread" else line,
+            "gap": o["edge"], "price": o["price"], "flag": True, "early": False, "book": o["book"]}
+
+
+def stopped(rows):
+    """The fixed rule's own stop, set before its first pick: worth below zero with 95% confidence after 100 graded picks."""
+    ids = {r["id"] for r in rows if r["type"] == "lock" and r.get("rule") == "shop"}
+    v = [r["value"] for r in rows if r["type"] == "grade" and r["id"] in ids and r.get("value") is not None]
+    return len(v) >= 100 and -learn.low([-x for x in v], 1.96) < 0
+
+
+def run(games, rows, now, last, learner=None):
     """(new lock rows, latest Pinnacle chance for every open pick). games: ESPN games not started yet; last: the saved chances."""
-    have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") == "shop"}
+    have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") in RULES}
     graded = {r["id"] for r in rows if r["type"] == "grade"}
     keep = {k: v for k, v in last.items() if k in have and k not in graded}
-    locks = []
+    locks, off = [], stopped(rows)
     for lg in LEAGUES:
         soon = {g["id"]: g for g in games if g["league"] == lg and utc(g["kickoff"]) - now > timedelta(minutes=6)}
         if not soon:
@@ -210,14 +227,16 @@ def run(games, rows, now, last):
         for pid, r in have.items():
             if r["league"] == lg and r["game"] in soon and (f := ref.get((r["game"], r["market"], r["line"]))):
                 keep[pid] = {"fair": round(f[0] if r["side"] in ("home", "over") else f[1], 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
-        for gid, o in best(found).items():
-            g, pid = soon[gid], f"{lg}-{gid}-shop"
-            if pid in have:
-                continue
-            line = o["line"]
-            locks.append({"type": "lock", "id": pid, "rule": "shop", "league": lg, "game": gid, "kickoff": g["kickoff"], "home": g["home_name"], "away": g["away_name"],
-                          "market": o["market"], "side": o["side"], "line": line, "ours": o["fair"], "vegas": -line + 0.0 if o["market"] == "spread" else line,
-                          "gap": o["edge"], "price": o["price"], "flag": True, "early": False, "book": o["book"]})
+        if not off:
+            locks += [lock(lg, soon[gid], o, "shop") for gid, o in best(found).items()]
+        if learner:
+            learner.see(lg, {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}, found, ref, now)
+    if learner:
+        by_id = {(g["league"], g["id"]): g for g in games}
+        locks += [lock(r["league"], by_id[r["league"], r["game"]], {**r, "edge": round(r["pred"] / 100, 4)}, "learned") for r in learner.bets()]
+        learner.close(now, decimal, utc)
+    seen = set(have)
+    locks = [r for r in locks if r["id"] not in seen and not seen.add(r["id"])]
     return locks, keep
 
 
