@@ -3,21 +3,21 @@
   "w": 1,
   "l": 0,
   "p": 0,
-  "pending": 11,
+  "pending": 12,
   "units": 0.81,
   "roi": 80.7,
   "clv": 1.0,
   "beat_close": 100.0
  },
  "all": {
-  "w": 5,
-  "l": 1,
+  "w": 6,
+  "l": 2,
   "p": 0,
-  "pending": 21,
-  "units": 3.49,
-  "roi": 58.2,
+  "pending": 20,
+  "units": 4.84,
+  "roi": 60.6,
   "clv": 0.0,
-  "beat_close": 16.7
+  "beat_close": 12.5
  },
  "groups": [
   {
@@ -147,7 +147,7 @@
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 0,
+    "pending": 1,
     "units": 0,
     "roi": null,
     "clv": null,
@@ -157,7 +157,7 @@
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 2,
+    "pending": 3,
     "units": 0,
     "roi": null,
     "clv": null,
@@ -226,14 +226,14 @@
     "beat_close": null
    },
    "all": {
-    "w": 0,
+    "w": 1,
     "l": 0,
     "p": 0,
-    "pending": 2,
-    "units": 0,
-    "roi": null,
-    "clv": null,
-    "beat_close": null
+    "pending": 1,
+    "units": 2.35,
+    "roi": 235.0,
+    "clv": 0.0,
+    "beat_close": 0.0
    }
   },
   {
@@ -251,13 +251,13 @@
    },
    "all": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "pending": 2,
-    "units": 0,
-    "roi": null,
-    "clv": null,
-    "beat_close": null
+    "pending": 1,
+    "units": -1.0,
+    "roi": -100.0,
+    "clv": 0.0,
+    "beat_close": 0.0
    }
   },
   {
@@ -358,6 +358,24 @@
   }
  ],
  "picks": [
+  {
+   "id": "nba-401910171-total",
+   "at": "2026-12-22T05:08:53Z",
+   "league": "nba",
+   "kickoff": "2026-12-23T03:30Z",
+   "home": "Warriors",
+   "away": "Mavericks",
+   "market": "total",
+   "side": "over",
+   "ours": 228.4,
+   "vegas": 225.5,
+   "gap": 2.9,
+   "price": -110,
+   "flag": true,
+   "book": "DraftKings",
+   "hash": "066cd954e76e97b1197a2974a639307f61be62e4efed7649850fb0c59cf12332",
+   "early": true
+  },
   {
    "id": "ncaab-401920804-spread",
    "at": "2026-12-22T03:41:48Z",
@@ -680,7 +698,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "4ae7e215d4f9ad95201f9a450f9fdb1cc964c7f4e1788fbd6e61626545e43aa0",
-   "early": false
+   "early": false,
+   "home_score": 5,
+   "away_score": 1,
+   "close": 6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892981-moneyline",
@@ -698,7 +722,13 @@
    "flag": false,
    "book": "Draft Kings",
    "hash": "36099374e61d5f8b145d2eee48d6e3b6eb20b79e9a8c78ca7f7f62f666406903",
-   "early": false
+   "early": false,
+   "home_score": 5,
+   "away_score": 1,
+   "close": 28.6,
+   "result": "W",
+   "units": 2.35,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401932059-total",
