@@ -12,10 +12,19 @@ from kilbook.ratings import Filter
 from evaluate import record
 lg, kind = sys.argv[1], sys.argv[2]
 # season label = year it ends (ESPN); sd = spread of results around the line
-SPLIT = {"nba": ((2024, 2025), (2026, 2027)), "ncaab": ((2024, 2025), (2026, 2027)), "nhl": ((2024, 2025), (2026, 2027)), "wnba": ((2024, 2025), (2026,)), "mlb": ((2024, 2025), (2026,))}[lg]
+SPLIT = {"nba": ((2024, 2025), (2026, 2027)), "ncaab": ((2024, 2025), (2026, 2027)), "nhl": ((2024, 2025), (2026, 2027)), "wnba": ((2024, 2025), (2026,)), "mlb": ((2024, 2025), (2026,)), "wcbb": ((2024, 2025), (2026, 2027)), "cbase": ((2024, 2025), (2026,))}[lg]
+TEST4 = lg in ("wcbb", "cbase")  # flag chosen on value at the close, and closing totals carry their price
 SD = daily.SD[lg][kind == "total"]
 ML = lg in daily.MONEYLINE and kind == "margin"
 MEAN = daily.MEAN[lg]
+
+
+def priced(books):
+    """Closing total nudged by its price: 6.5 with the over favoured counts as a bit more than 6.5."""
+    v = [b["total"] + SD * norm.ppf(daily.fair(b["op"], b["up"])) for b in books if b.get("total", 0) > MEAN / 2 and b.get("op") and b.get("up") and -250 < b["op"] < 250 and -250 < b["up"] < 250]
+    return float(np.median(v)) if v else np.nan
+
+
 dec = lambda a: np.where(a > 0, a / 100, 100 / np.abs(a)) + 1
 
 
@@ -23,11 +32,13 @@ def load():
     rows = []
     for x in map(json.loads, open(ROOT / f".cache/espn_{lg}.jsonl")):
         if x["stype"] not in (2, 3) or not x["books"] or x["home_score"] is None: continue
+        if lg == "cbase":  # ESPN stores college baseball's current moneylines with home and away swapped
+            for b in x["books"]: b["hml"], b["aml"] = b.get("aml"), b.get("hml")
         close = daily.consensus(x["books"], lg, kind)
         o, up, down = (daily.prime(x["books"], lg, kind, True) or (0, (np.nan,) * 3))[1]
         rows.append((x["id"], x["date"], x["season"], x["neutral"], x["home_id"], x["away_id"], x["home_sp"] if lg == "mlb" else None, x["away_sp"] if lg == "mlb" else None,
-                     x["home_score"] - x["away_score"] if kind == "margin" else x["home_score"] + x["away_score"], close, o, up, down))
-    g = pd.DataFrame(rows, columns="id date season neutral home_team away_team home_qb away_qb y close open up down".split()).drop_duplicates("id").astype({"close": float})
+                     x["home_score"] - x["away_score"] if kind == "margin" else x["home_score"] + x["away_score"], close, o, up, down, priced(x["books"]) if TEST4 and kind == "total" else close))
+    g = pd.DataFrame(rows, columns="id date season neutral home_team away_team home_qb away_qb y close open up down worth".split()).drop_duplicates("id").astype({"close": float, "worth": float})
     t = pd.to_datetime(g.date, utc=True, format="ISO8601").dt.tz_convert("America/New_York")
     g["day"] = (t.dt.tz_localize(None).dt.normalize() - pd.Timestamp("2022-01-01")).dt.days
     g["week"], g["dome"] = g.day // 7, 0
@@ -65,7 +76,7 @@ def bets(d, t):
 def value(x):
     """Profit per bet if the closing line is exactly right: needs no results, so luck cannot help it."""
     s = np.sign(x.p - x.open)
-    win = norm.cdf(s * (x.close - (0 if ML else x.open)) / SD)
+    win = norm.cdf(s * (x.worth.fillna(x.close) - (0 if ML else x.open)) / SD)
     v = win * dec(np.where(s > 0, x.up, x.down)) - 1
     return {"value": round(100 * float(v.mean()), 2), "value_lo": round(100 * float(v.mean() - 1.96 * v.std() / np.sqrt(max(len(v), 1))), 2)}
 
@@ -95,8 +106,8 @@ if __name__ == "__main__":
         d = G.assign(p=run(G, p)); d = d[DEV & d.open.notna() & d.close.notna() & d.y.notna()]
         grid = {round(k * SD, 2): score(bets(d, k * SD)) for k in (.05, .08, .11, .14, .17, .2, .25, .3)}
         for t, r in grid.items(): print(f"  {t}: {r}")
-        ok = {t: r for t, r in grid.items() if r["w"] + r["l"] + r["p"] >= 200 and r["units"] > 0}
-        flag = max(ok, key=lambda t: ok[t]["units"]) if ok else None
+        ok = {t: r for t, r in grid.items() if r["w"] + r["l"] + r["p"] >= 200 and r["units"] > 0 and (not TEST4 or r["value"] > 0)}
+        flag = max(ok, key=lambda t: ok[t]["value"] * (ok[t]["w"] + ok[t]["l"] + ok[t]["p"]) if TEST4 else ok[t]["units"]) if ok else None
         mae = lambda c: round(float((d[c] - d.y).abs().mean()), 3)
         path.write_text(json.dumps({"params": p, "flag": flag, "old": ok.get(flag), "old_games": len(d), "miss": {c: mae(c) for c in ("p", "open", "close")}}, indent=1) + "\n")
     c = json.loads(path.read_text()); print(lg, kind, "flag", c["flag"], "old", c["old"], c["miss"], c["old_games"])

@@ -102,7 +102,9 @@ def mark_early(board, old):
         for m, x in g["markets"].items():
             need = CONFIG[g["league"]][KIND[m]].get("early_flag")
             before = seen.get((g["league"], g["id"]))
-            if need and before is not None and m not in before and x["vegas"] == x["open"] and x["side"] and points(g["league"], x, m) >= need:
+            move = g.get("moves", {}).get(m)  # where a line-move model exists it decides, not the size of the gap
+            wanted = move["bet"] if move else need and points(g["league"], x, m) >= need
+            if wanted and before is not None and m not in before and x["vegas"] == x["open"] and x["side"]:
                 x["early"] = x["flag"] = True
 
 
@@ -119,7 +121,8 @@ def to_lock(board, locked, now):
             if due and x["side"] and pid not in locked:
                 out.append({"type": "lock", "id": pid, "league": g["league"], "game": g["id"], "kickoff": g["kickoff"],
                             "home": g["home"]["name"], "away": g["away"]["name"], "market": m, "side": x["side"],
-                            "ours": x["ours"], "vegas": x["vegas"], "gap": x["gap"], "price": x["price"], "flag": x["flag"], "early": x["early"], "book": g["book"]})
+                            "ours": x["ours"], "vegas": x["vegas"], "gap": x["gap"], "price": x["price"], "flag": x["flag"], "early": x["early"], "book": g["book"],
+                            **({"move": g["moves"][m]["by"]} if x["early"] and m in g.get("moves", {}) else {})})
     return out
 
 
@@ -201,7 +204,8 @@ def main():
     board = []
     for (g, ours), line in zip(priced, lines):
         side = lambda s: {"abbr": g[f"{s}_abbr"], "name": g[f"{s}_name"], "id": g[f"{s}_id"]}
-        board.append({**{k: g[k] for k in ("league", "id", "kickoff", "tbd", "state", "neutral", "note")}, "home": side("home"), "away": side("away"),
+        moves = leagues[g["league"]].move(g, line) if g["league"] in daily.SD else {}
+        board.append({**({"moves": moves} if moves else {}), **{k: g[k] for k in ("league", "id", "kickoff", "tbd", "state", "neutral", "note")}, "home": side("home"), "away": side("away"),
                       "qbs": ours["qbs"], "ours": {m: ours[m] for m in MARKETS[g["league"]]}, "book": line and line["book"], "markets": compare(g["league"], ours, line)})
     board.sort(key=lambda g: (g["kickoff"], g["id"]))
 

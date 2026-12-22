@@ -50,7 +50,65 @@ college basketball spreads and totals. They are flagged live at the open, labell
 
 ## Open ideas, not yet tested
 1. Forward test of the three markets above. Judge at 300 graded flags each, on value and ROI. No rule changes before then.
-2. Injuries and rest (NBA back-to-backs), known before the opener. Needs games after 2026-12-22, or live testing.
+2. Injuries (NBA), known before the opener. Rest days are in test 6. Needs live testing.
 3. Goalies (NHL): use the confirmed starter, already collected as `home_sp` and `away_sp`.
-4. Soccer (three-way prices): results and prices are being collected; no test written yet.
-5. Price attached to the closing number, so value works for hockey and baseball totals.
+4. (Done, test 4.) Soccer.
+5. (Done, test 4.) Price attached to the closing number.
+
+## 4. Softer markets at the open (written 2026-12-22, before any scoring)
+Idea: bookmakers spend less effort on small leagues, so their first numbers should be easier to beat.
+- **Markets (six)**: women's college basketball spreads and totals; college baseball moneylines and totals; soccer match result
+  (home, draw or away) and totals, pooled over 13 leagues: Premier League, Championship, League One, La Liga, Bundesliga, Serie A,
+  Ligue 1, Eredivisie, Primeira Liga, Super Lig, MLS, Liga MX, Brazil Serie A.
+- **Old and new**: women's basketball old 2023-24 and 2024-25, new 2025-26 and 2026-27 to date. College baseball old 2024 and 2025,
+  new 2026. Soccer old is before 2025-07-01, new is from then on. New games are scored once.
+- **Basketball and baseball model, bets and lag**: exactly as in test 3.
+- **Soccer model**: closing prices are turned into the two teams' expected goals (Poisson, bookmaker's cut removed by the power
+  method). The same filter rates each league's teams on goal difference and on total goals, from those closing expectations and the
+  scores. Our expected goals then give a chance for each result and each total. A bet is flagged when chance times price minus 1 passes a threshold.
+- **Settings**: lowest error on old seasons from 40 random samples, as before.
+- **Flag, changed from test 3**: the threshold with the most total *value at the closing price* on old seasons, at least 200 bets, and only if
+  old seasons also show positive value and positive ROI. Reason: test 3 showed that picking on old profit mostly picks luck.
+- **Pass**: `docs/GOAL.md`. With tests 1 to 3 this makes about twenty markets tried, so a single pass still needs live confirmation.
+- **Fixed before scoring**: ESPN keeps no opening draw price, so soccer result bets are on home or away only. Closing totals now carry
+  their price (a total of 6.5 with the over favoured counts as a little more than 6.5) when working out value; ratings are unchanged.
+  Opening quotes that are not a possible market (chances adding to under 100%, or moving more than 25 points by the close) are dropped.
+- **Data repair before new games were scored**: ESPN stores college baseball's closing moneylines with the teams swapped (they
+  correlate -0.99 with the openers, and predict worse than chance). They are swapped back and the old seasons rerun.
+
+### Results
+- **College baseball: fail**, both markets lost on old seasons; the bookmaker's cut is about 8%. New season not scored.
+- **Soccer results: fail.** Lost on old games at every threshold. New games not scored.
+- **Soccer totals: fail.** Edge 15%+. Old: 113-89, +12.4%. New: 57-67, -10.4% ROI, value -0.5%.
+- **Women's college basketball spreads: fail** on old seasons. New not scored.
+- **Women's college basketball totals: no flag under the rule above** (value at the close -4.7%), so new seasons were not scored.
+
+## 5. Women's college basketball totals against results (written 2026-12-22, before scoring new seasons)
+- **Why a second look**: on old seasons our number missed by 12.97 points, the opener by 13.04 and the close by 12.99, and flagged
+  picks won 983-771 at 1.76+ apart, more often the larger the gap. The line hardly moves, so the close is no better a judge than we
+  are, and value at the close cannot show an edge. Only results can. This was noticed on old seasons only; 2025-26 and 2026-27 are unseen.
+- **Test**: settings unchanged. Flag 1.76+, the gap with the most profit on old seasons. New seasons scored once, twice over: at the
+  opening line, and at the closing line at one book's closing price (same gap rule against that line).
+- **Pass**: the route in `docs/GOAL.md` for bets made at the close, since value cannot be used: win rate's 95% range above break-even at
+  the closing line, 200+ bets, old seasons profitable too. The opening result is reported but cannot pass by itself.
+- This is about the twenty-first market or variant tried.
+- **Result: fail.** New seasons at the open 375-380 (-5.4% ROI), at the close 364-378 (-6.6%). The old 983-771 record was luck or a softer book.
+
+## 6. Predicting the opening line's move (written 2026-12-22, before fitting)
+- **Idea**: in 2025-26 and 2026-27 our NBA total and college basketball flags beat the closing price without profiting. So learn the move
+  itself (close minus open), which is far less noisy than results, and bet the opener when the predicted move is worth more than the price.
+- **Inputs, all known when the line opens**: our gap on both markets, the opening spread and total, opening prices, days of rest, games played,
+  neutral site, time of season. **Models**: ridge, and small gradient-boosted trees; the better one on 2025-26 (trained on earlier seasons) is kept.
+- **Check**: trained through 2025-26, applied to 2026-27 to date, against the present gap rule at the same number of bets.
+  Bets are those whose predicted value is above 1%. Those games were already used in test 3, so this can only earn a **live test**, never a pass.
+- **Typo guard, set by reasoning and not by results**: some recorded openers are errors (wrong team favoured, or 7+ points off). A bet is skipped
+  when the opener is more than 5 points (spread) or 9 points (total) from our own number, or favours the other team by 3+ on each side.
+
+### Result (college basketball only; NBA had too few bets to tell and keeps its rule)
+Ridge won on spreads and totals. Each season below was priced by a model trained only on earlier ones, with the typo guard.
+- **Spreads**: 434-380, +2.2% ROI (95% range -4.5% to +9.0%), value +4.3%. Without the guard it read 572-444, +7.9%: much of that was bad openers.
+- **Totals**: 794-672, +3.5% ROI (95% range -1.7% to +8.8%), value +4.8%. By season: 2025-26 +5.1%, 2026-27 -0.4%.
+- **Not a pass**: those games were already used and the ranges include losing. It replaces the gap rule in the live test from 2026-12-22.
+  At that point no flag had been graded. Rows locked by this model carry a `move` field in the ledger; the 11 college basketball flags locked
+  earlier used the old rule and are judged apart from it.
+- **Judge** at 300 graded flags per market, on value at the close and ROI. The first real question is whether the opening price can be had at all.

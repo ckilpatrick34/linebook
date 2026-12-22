@@ -181,3 +181,26 @@ def test_daily_total_locks_at_the_open_but_not_later():
 def test_moneyline_value_is_never_averaged_with_points():
     p = [{"market": "spread", "result": "W", "units": 1, "clv": 1.0}, {"market": "moneyline", "result": "W", "units": 1, "clv": 9.0}]
     assert live.summary(p)["clv"] == 1.0 and live.summary(p[1:])["clv"] == 9.0
+
+
+def test_line_move_model_replaces_the_gap_rule_where_it_exists():
+    line = {"spread": 9.5, "total": 143.5, "open_spread": 9.5, "open_total": 143.5, "home_price": -110, "over_price": -110}
+    for bet in (True, False):
+        b = [{**board(20)[0], "league": "ncaab", "moves": {"spread": {"by": .9, "bet": bet}, "total": {"by": 0, "bet": False}},
+              "markets": live.compare("ncaab", {"spread": 14.0, "total": 160.0}, line)}]
+        live.mark_early(b, {"games": [{"league": "ncaab", "id": "1", "markets": {}}]})
+        got = live.to_lock(b, set(), NOW)
+        assert [(r["market"], r["side"], r["move"]) for r in got] == ([("spread", "home", .9)] if bet else [])
+
+
+def test_line_move_model_skips_likely_typos():
+    d = daily.Daily("ncaab", live.CONFIG["ncaab"], log="/nonexistent")
+    home, away = (k[1] for k in list(d.f["margin"].ix) if k[0] == "t" and k[1] in d.moves["teams"] and k[1] in ("150", "153"))
+    g = {"id": "x", "day": "2026-12-23", "season": 2027, "neutral": 0, "home_id": home, "away_id": away, "home_score": None, "away_score": None}
+    ours = d.price(g)
+    line = lambda s, t: {"open_spread": s, "open_total": t, "home_price": -110, "away_price": -110, "over_price": -110, "under_price": -110}
+    ok = d.move(g, line(ours["spread"] - 4, ours["total"] - 8))
+    wild = d.move(g, line(ours["spread"] - 12, ours["total"] - 20))
+    assert ok["spread"] == {"by": ok["spread"]["by"], "bet": True} and ok["total"]["bet"]
+    assert wild["spread"]["by"] > ok["spread"]["by"] and not wild["spread"]["bet"] and not wild["total"]["bet"]
+    assert d.move(g, {**line(1.0, 140.0), "over_price": None}) == {}
