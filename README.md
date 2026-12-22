@@ -46,7 +46,11 @@ Data: [nflverse](https://github.com/nflverse), [SportsDataverse](https://github.
 NBA, college basketball, NHL, MLB and WNBA are priced from ESPN's results and sportsbook lines (`kilbook/daily.py`). No market in any
 sport has passed the test in `docs/GOAL.md` yet. Every test, including the failures, is in `docs/RESEARCH.md`.
 
-College football totals, NBA totals and college basketball flags lock as soon as a line is posted, as a live test. They are unproven.
+NBA totals and college basketball flags lock as soon as a line is posted, as a live test. They are unproven.
+Football markets that failed their tests (NFL totals, college football) are priced but no longer flagged.
+
+**Price picks** (`kilbook/shop.py`) are a separate live test. They compare Kalshi and Bovada with Pinnacle's no-vig price and lock a bet that is
+at least 1.5% cheap after fees. The rules are in [RESEARCH.md](docs/RESEARCH.md), section 8. Also unproven.
 
 To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_sports.py` tunes and scores, `research/snapshot.py`
 freezes the result into `kilbook/state` and `kilbook/config.json`.

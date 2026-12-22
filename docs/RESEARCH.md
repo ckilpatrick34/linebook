@@ -115,3 +115,37 @@ Ridge won on spreads and totals. Each season below was priced by a model trained
 - **2026-12-22, first night live**: the loop looked every 30 minutes. One total the model wanted (FDU at Indiana) opened at 155.5 and was 150.5
   when first seen, so it was not bet. The loop now looks every 10 minutes. Betting rules unchanged. Report the share of wanted bets missed this way:
   results measured at the true opener overstate what can be had.
+
+## 7. Line shopping: bet the book that is out of line (written 2026-12-22, before any scoring)
+- **Idea**: stop out-guessing the market. Take the middle of many books as the true chance and bet a single book whose price is better than
+  that by enough to cover its cut. Published evidence: Kaunitz, Zhong and Kreiner, "Beating the bookies with their own numbers" (arXiv 1710.02824).
+- **Data**: games with 7+ books listed (2022-23 and 2023-24; ESPN lists one book after that). NBA, college basketball, NHL, MLB, 13 soccer leagues.
+- **Fair chance**: each book's cut is removed by the power method; the fair chance is the median of all the *other* books. Spreads and totals
+  only compare books on the same number, with at least five others there.
+- **Bet**: the best price in the game and market if chance times price minus 1 is between the threshold and 10%. Above 10% is treated as a stale
+  or in-game quote, not a bet. Same book may not be in its own fair chance. One bet per game and market.
+- **Old**: games before 2023-07-01 choose the threshold from 1, 2, 3, 4 and 5% (most profit, 200+ bets, all sports pooled). **New**: 2023-07-01 on, scored once.
+- **Pass**: new ROI above zero with its 95% range above zero. ESPN does not time-stamp quotes, so a pass still needs the live version, where
+  every price is fetched at the same moment.
+
+### Result
+- Threshold 3%, chosen on old games (1,409 bets, +2.6% ROI; return rose with the size of the edge). **New: 718-805, 1,543 bets, +0.3% ROI, 95% range
+  -5.7% to +6.2%. Fail.** Break-even after the bookmaker's cut is better than any market but far under the 5.6% the prices promised, probably
+  because ESPN's quotes are not time-stamped: ESPN BET's "good" prices lost 33%.
+
+## 8. Line shopping live against Pinnacle (rules written 2026-12-22, before any pick)
+- **Fair chance**: Pinnacle's two-way price at the same number and moment, cut removed by the power method.
+- **Where we bet**: Kalshi (asking price plus its 7% x P x (1-P) taker fee, $100+ on offer) and Bovada. DraftKings only reaches us through
+  ESPN and may lag, so it is not bet.
+- **Bet**: worth 1.5% to 10% more than it costs, chance between 15% and 85%, best one per game, locked at once and flagged. NBA, college basketball,
+  NHL, NFL, college football.
+- **Judge**: the main measure is value at Pinnacle's last price before the start, at our number (last look is 6 to 16 minutes before; if Pinnacle
+  stops listing our number, the last price it showed, with its time in the ledger). Pass at 300 graded bets if average value and ROI are both above zero
+  and value's 95% range excludes zero. If value holds at 100 bets but ROI does not, keep going; if value's range is below zero at 100, stop it.
+- First look: the typical price at every book was 4.5% worse than fair. In five looks over seven minutes at 89 games, Kalshi had 4 to 6 offers
+  worth 1%+ and one worth 2%+; Bovada had none.
+
+## Retired flags (2026-12-22)
+NFL totals (-3.4%), college football spreads (-2.7%) and totals (negative on old seasons), and college football totals at the open (-0.75% at the closing
+price) failed their tests and are no longer flagged. Their lines and unflagged record continue. Still flagged as live tests: NFL spreads, NBA totals at the
+open, college basketball by the line-move model.
