@@ -4,50 +4,33 @@ import json, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
-from scipy.stats import norm
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "research")]
+from kilbook import daily
 from kilbook.ratings import Filter
 from evaluate import record
 lg, kind = sys.argv[1], sys.argv[2]
 # season label = year it ends (ESPN); sd = spread of results around the line
 SPLIT = {"nba": ((2024, 2025), (2026, 2027)), "ncaab": ((2024, 2025), (2026, 2027)), "nhl": ((2024, 2025), (2026, 2027)), "wnba": ((2024, 2025), (2026,)), "mlb": ((2024, 2025), (2026,))}[lg]
-SD = {"nba": (13, 18), "ncaab": (11, 17), "wnba": (12, 16), "nhl": (2.5, 2.3), "mlb": (4.3, 4.4)}[lg][kind == "total"]
-ML = lg in ("nhl", "mlb") and kind == "margin"
-MEAN = {"nba": 225, "ncaab": 143, "wnba": 163, "nhl": 6.1, "mlb": 8.7}[lg]
+SD = daily.SD[lg][kind == "total"]
+ML = lg in daily.MONEYLINE and kind == "margin"
+MEAN = daily.MEAN[lg]
 dec = lambda a: np.where(a > 0, a / 100, 100 / np.abs(a)) + 1
-
-
-def implied(h, a):
-    """Expected home margin behind a two-way moneyline."""
-    ph, pa = 1 / dec(h), 1 / dec(a)
-    return norm.ppf(ph / (ph + pa)) * SD
 
 
 def load():
     rows = []
     for x in map(json.loads, open(ROOT / f".cache/espn_{lg}.jsonl")):
         if x["stype"] not in (2, 3) or not x["books"] or x["home_score"] is None: continue
-        b = pd.DataFrame(x["books"]); med = lambda c: b[c].median() if c in b else np.nan
-        if ML: close = float(implied(b.hml, b.aml).median()) if {"hml", "aml"} <= set(b) else np.nan
-        else: close = -med("spread") if kind == "margin" else med("total")
-        need = ("o_hml", "o_aml") if ML else ("o_spread", "o_hs", "o_as") if kind == "margin" else ("o_total", "o_op", "o_up")
-        prime = sorted((k for k in x["books"] if all(k.get(c) for c in need)), key=lambda k: (k["book"] != "DraftKings", k["book"].upper() != "ESPN BET"))
-        o, up, down = np.nan, np.nan, np.nan
-        if prime:
-            k = prime[0]
-            if ML: o, up, down = float(implied(np.float64(k["o_hml"]), np.float64(k["o_aml"]))), k["o_hml"], k["o_aml"]
-            elif kind == "margin": o, up, down = -k["o_spread"], k["o_hs"], k["o_as"]
-            else: o, up, down = k["o_total"], k["o_op"], k["o_up"]
+        close = daily.consensus(x["books"], lg, kind)
+        o, up, down = (daily.prime(x["books"], lg, kind, True) or (0, (np.nan,) * 3))[1]
         rows.append((x["id"], x["date"], x["season"], x["neutral"], x["home_id"], x["away_id"], x["home_sp"] if lg == "mlb" else None, x["away_sp"] if lg == "mlb" else None,
                      x["home_score"] - x["away_score"] if kind == "margin" else x["home_score"] + x["away_score"], close, o, up, down))
-    g = pd.DataFrame(rows, columns="id date season neutral home_team away_team home_qb away_qb y close open up down".split()).drop_duplicates("id")
+    g = pd.DataFrame(rows, columns="id date season neutral home_team away_team home_qb away_qb y close open up down".split()).drop_duplicates("id").astype({"close": float})
     t = pd.to_datetime(g.date, utc=True, format="ISO8601").dt.tz_convert("America/New_York")
     g["day"] = (t.dt.tz_localize(None).dt.normalize() - pd.Timestamp("2022-01-01")).dt.days
     g["week"], g["dome"] = g.day // 7, 0
     g.loc[(g.close - g.open).abs() > SD, ["open"]] = np.nan  # broken quotes
-    if not ML: g.loc[~(g.up.between(-160, 140) & g.down.between(-160, 140)), "open"] = np.nan  # alternate lines, not the main one
-    if kind == "total": g.loc[g.close < .5 * MEAN, "close"] = np.nan
     return g.sort_values(["day", "id"]).reset_index(drop=True)
 
 

@@ -2,8 +2,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const get = (f) => fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 const BREAK_EVEN = 52.4;
-const LEAGUE = { nfl: "NFL", cfb: "College" };
-const NAME = { spread: "Spread", total: "Total" };
+const LEAGUE = { nfl: "NFL", cfb: "College football", nba: "NBA", ncaab: "College basketball", nhl: "NHL", mlb: "MLB", wnba: "WNBA" };
+const NAME = { spread: "Spread", moneyline: "Moneyline", total: "Total" };
+const MANY = { spread: "spreads", moneyline: "moneylines", total: "totals" };
+const UNIT = { nfl: 12, cfb: 12, nba: 12, ncaab: 12, wnba: 12, nhl: 2, mlb: 3 }; // width of the comparison track
 const num = (v) => (Number.isInteger(v) ? v : v.toFixed(1));
 const signed = (v) => (v === 0 ? "PK" : (v > 0 ? "+" : "−") + num(Math.abs(v)));
 const plus = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
@@ -12,21 +14,24 @@ const time = (d, o) => new Date(d).toLocaleString([], o);
 
 // Lines are stored from the home side: positive means the home team is favoured.
 const favourite = (v, home, away) => (v === 0 ? "PK" : v > 0 ? `${home} ${signed(-v)}` : `${away} ${signed(v)}`);
+const chance = (v, home, away) => (v >= 50 ? `${home} ${Math.round(v)}%` : `${away} ${Math.round(100 - v)}%`);
+const number = (m, v, home, away) => (m === "total" ? num(v) : m === "moneyline" ? chance(v, home, away) : favourite(v, home, away));
 const ticket = (m, side, v, home, away) =>
+  m === "moneyline" ? `${side === "home" ? home : away} to win` :
   m === "total" ? `${side === "over" ? "Over" : "Under"} ${num(v)}` : side === "home" ? `${home} ${signed(-v)}` : `${away} ${signed(v)}`;
 
 function market(m, x, g, flags) {
   const h = esc(g.home.abbr), a = esc(g.away.abbr), l = x.locked;
   if (l) x = { ...x, ...l };
-  const say = (v) => (m === "total" ? num(v) : favourite(v, h, a));
-  const mid = (x.ours + x.vegas) / 2, at = (v) => 50 + Math.max(-50, Math.min(50, ((v - mid) / 12) * 100));
+  const say = (v) => number(m, v, h, a);
+  const mid = (x.ours + x.vegas) / 2, at = (v) => 50 + Math.max(-50, Math.min(50, ((v - mid) / (m === "moneyline" ? 40 : UNIT[g.league])) * 100));
   const [u, v] = [at(x.ours), at(x.vegas)];
   const moved = x.open == null ? 0 : Math.abs(x.vegas - x.open);
   return `<div class="mk">
     <div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${say(x.ours)}</b></span><span>Vegas <b>${say(x.vegas)}</b></span></div>
     <div class="track" aria-hidden="true"><span style="left:${Math.min(u, v)}%;width:${Math.abs(u - v)}%"></span><i class="v" style="left:${v}%"></i><i class="u" style="left:${u}%"></i></div>
-    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))} apart` : "We agree"}${l ? (l.early ? " · locked at open" : " · locked") : ""}${
-      x.flag && !x.early && !flags[g.league][m].works ? " · no proven edge" : ""}${moved >= 3 ? ` · opened ${say(x.open)}` : ""}</div></div>`;
+    <div class="gap">${x.flag ? `<span class="flag">⚑ ${ticket(m, x.side, x.vegas, h, a)}</span>` : ""}${x.gap ? `${num(Math.abs(x.gap))}${m === "moneyline" ? " points" : ""} apart` : "We agree"}${l ? (l.early ? " · locked at open" : " · locked") : ""}${
+      x.flag && !(x.early ? flags[g.league][m].worksEarly : flags[g.league][m].works) ? " · no proven edge" : ""}${moved >= (m === "moneyline" ? 5 : UNIT[g.league] / 4) ? ` · opened ${say(x.open)}` : ""}</div></div>`;
 }
 
 function renderBoard(b, filter) {
@@ -38,8 +43,8 @@ function renderBoard(b, filter) {
     <div class="top"><span>${g.tbd ? "Time to be set" : time(g.kickoff, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</span><span>${LEAGUE[g.league]}${g.note ? ` · ${esc(g.note)}` : ""}</span></div>
     <div class="teams">${esc(g.away.name)} ${g.neutral ? "vs." : "at"} ${esc(g.home.name)}</div>
     ${g.qbs ? `<div class="qbs">Assumes ${esc(g.qbs[0] ?? "unknown QB")} and ${esc(g.qbs[1] ?? "unknown QB")}</div>` : ""}
-    ${Object.keys(NAME).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${m === "total" ? num(g.ours[m]) : favourite(g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
-  </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games in the next eight days."}</p>`;
+    ${Object.keys(b.flags[g.league]).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${number(m, g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
+  </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games here right now."}</p>`;
 }
 
 const wlp = (r) => `${r.w}-${r.l}-${r.p}`;
@@ -48,7 +53,7 @@ function renderRecord(r) {
   $("#tiles").innerHTML = tile(wlp(f), "Wins, losses, pushes") + tile(f.roi == null ? "–" : `${plus(f.roi)}%`, `Return on stakes (${plus(f.units, 2) || 0} units)`) +
     tile(f.clv == null ? "–" : plus(f.clv, 2), "Average closing line value, points") + tile(f.beat_close == null ? "–" : `${f.beat_close}%`, "Picks that beat the closing line") + tile(f.pending, "Locked, waiting on a result");
   const cell = (x) => `<td class="n">${wlp(x)}</td><td class="n">${x.roi == null ? "–" : plus(x.roi) + "%"}</td><td class="n">${x.clv == null ? "–" : plus(x.clv, 2)}</td>`;
-  $("#groups").innerHTML = `<table><thead><tr><th>Market</th><th class="n">Flagged W-L-P</th><th class="n">ROI</th><th class="n">CLV</th><th class="n">Every game W-L-P</th><th class="n">ROI</th><th class="n">CLV</th></tr></thead><tbody>${r.groups.map((g) => `<tr><td>${LEAGUE[g.league]} ${NAME[g.market].toLowerCase()}s</td>${cell(g.flagged)}${cell(g.all)}</tr>`).join("")}</tbody></table>`;
+  $("#groups").innerHTML = `<table><thead><tr><th>Market</th><th class="n">Flagged W-L-P</th><th class="n">ROI</th><th class="n">CLV</th><th class="n">Every game W-L-P</th><th class="n">ROI</th><th class="n">CLV</th></tr></thead><tbody>${r.groups.filter((g) => g.all.w + g.all.l + g.all.p + g.all.pending).map((g) => `<tr><td>${LEAGUE[g.league]} ${MANY[g.market]}</td>${cell(g.flagged)}${cell(g.all)}</tr>`).join("")}</tbody></table>`;
   curve(r.picks.filter((p) => p.flag && ["W", "L", "P"].includes(p.result)).reverse());
   picks(r);
 }
@@ -58,7 +63,7 @@ function picks(r) {
   const word = { W: "Win", L: "Loss", P: "Push", V: "Void" };
   $("#picks").innerHTML = rows.length ? `<table><thead><tr><th>Kickoff</th><th>Game</th><th>Pick</th><th class="n">Our line</th><th>Final</th><th>Result</th><th class="n">Units</th><th class="n">CLV</th><th>Locked</th></tr></thead><tbody>${rows.map((p) => {
     const h = esc(p.home), a = esc(p.away);
-    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${p.market === "total" ? num(p.ours) : favourite(p.ours, h, a)}</td>
+    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${number(p.market, p.ours, h, a)}</td>
     <td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result ?? ""}">${word[p.result] ?? "Pending"}</td><td class="n">${p.units == null ? "–" : plus(p.units, 2) || "0"}</td><td class="n">${p.clv == null ? "–" : plus(p.clv) || "0"}</td><td title="${esc(p.hash)}">${time(p.at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td></tr>`;
   }).join("")}</tbody></table>` : `<p class="empty">No picks locked yet. The first ones lock within six hours of kickoff.</p>`;
 }

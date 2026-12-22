@@ -8,13 +8,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, data, espn, ledger, ratings
+from . import college, daily, data, espn, ledger, ratings
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
-KIND = {"spread": "margin", "total": "total"}
+KIND = {"spread": "margin", "moneyline": "margin", "total": "total"}
+MARKETS = {lg: ("moneyline" if lg in daily.MONEYLINE else "spread", "total") for lg in CONFIG}
 LOCK_WINDOW = timedelta(hours=6)  # wide, because scheduled jobs can start late
-HORIZON = 8  # days shown on the board
+HORIZON = {"nfl": 8, "cfb": 8}  # days shown on the board; two for sports that play daily
 ESPN_TO_NFLVERSE = {"WSH": "WAS", "LAR": "LA"}
 VOID = {"STATUS_CANCELED", "STATUS_FORFEIT"}
 REPUBLISH = timedelta(hours=3)
@@ -29,7 +30,7 @@ class League:
 
     def __init__(self, name, games):
         self.name, self.games = name, games
-        self.f = {m: ratings.run(games, k, CONFIG[name][k]["params"], state=True)[2] for m, k in KIND.items()}
+        self.f = {m: ratings.run(games, k, CONFIG[name][k]["params"], state=True)[2] for m, k in (("spread", "margin"), ("total", "total"))}
         done = games[games.result.notna()]
         self.season = int(games.season.max())
         self.trained = {"games": int(len(done)), "through": str(done.gameday.max())}
@@ -75,14 +76,22 @@ class League:
 def compare(league, ours, line):
     """Our number against Vegas for each market, and whether the gap is big enough to flag."""
     out = {}
-    for m, k in KIND.items():
+    for m in MARKETS[league]:
         if line and line.get(m) is not None:
-            gap = round(ours[m] - line[m], 1)
-            up, down = ("home", "away") if m == "spread" else ("over", "under")
+            gap, need = round(ours[m] - line[m], 1), CONFIG[league][KIND[m]]["flag"]
+            up, down = ("over", "under") if m == "total" else ("home", "away")
             side = up if gap > 0 else down if gap < 0 else None
             out[m] = {"ours": ours[m], "vegas": line[m], "open": line[f"open_{m}"], "gap": gap, "side": side,
-                      "early": False, "price": (line.get(f"{side}_price") if side else None) or -110, "flag": abs(gap) >= CONFIG[league][k]["flag"]}
+                      "early": False, "price": (line.get(f"{side}_price") if side else None) or -110, "flag": need is not None and abs(gap) >= need}
     return out
+
+
+def points(league, x, m):
+    """Size of the gap in the unit its flag was tested in: points, goals or runs."""
+    if m != "moneyline":
+        return abs(x["gap"])
+    z = lambda v: daily.N.inv_cdf(v / 100) * daily.SD[league][0]
+    return abs(z(x["ours"]) - z(x["vegas"]))
 
 
 def mark_early(board, old):
@@ -93,7 +102,7 @@ def mark_early(board, old):
         for m, x in g["markets"].items():
             need = CONFIG[g["league"]][KIND[m]].get("early_flag")
             before = seen.get((g["league"], g["id"]))
-            if need and before is not None and m not in before and x["vegas"] == x["open"] and abs(x["gap"]) >= need:
+            if need and before is not None and m not in before and x["vegas"] == x["open"] and x["side"] and points(g["league"], x, m) >= need:
                 x["early"] = x["flag"] = True
 
 
@@ -133,11 +142,13 @@ def to_grade(rows, final, close):
 def summary(picks):
     s = [p for p in picks if p.get("result") in ("W", "L", "P")]
     n = {k: sum(p["result"] == k for p in s) for k in "WLP"}
-    clv = [p["clv"] for p in s if p["clv"] is not None]
+    beat = [p["clv"] for p in s if p["clv"] is not None]
+    # Moneyline value is measured in win chance, not points, so the two are never averaged together.
+    clv = [p["clv"] for p in ([p for p in s if p["market"] != "moneyline"] or s) if p["clv"] is not None]
     units = sum(p["units"] for p in s)
     return {"w": n["W"], "l": n["L"], "p": n["P"], "pending": sum("result" not in p for p in picks), "units": round(units, 2),
             "roi": round(100 * units / len(s), 1) if s else None, "clv": round(sum(clv) / len(clv), 2) if clv else None,
-            "beat_close": round(100 * sum(c > 0 for c in clv) / len(clv), 1) if clv else None}
+            "beat_close": round(100 * sum(c > 0 for c in beat) / len(beat), 1) if beat else None}
 
 
 def record(rows):
@@ -146,7 +157,7 @@ def record(rows):
     keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early")
     picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
               **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv")}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
-    groups = [("nfl", "spread"), ("nfl", "total"), ("cfb", "spread"), ("cfb", "total")]
+    groups = [(lg, m) for lg in CONFIG for m in MARKETS[lg]]
     pick = lambda flag, lg=None, m=None: summary([p for p in picks if (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
@@ -160,28 +171,38 @@ def write(path, obj):
 def main():
     now = datetime.now(timezone.utc)
     college.collect_lines(refresh=True)
-    leagues = {"nfl": League("nfl", data.load(refresh=True)), "cfb": League("cfb", college.load())}
+    leagues = {"nfl": League("nfl", data.load(refresh=True)), "cfb": League("cfb", college.load()),
+               **{lg: daily.Daily(lg, CONFIG[lg]) for lg in CONFIG if lg not in ("nfl", "cfb")}}
+    line_for = lambda lg, i: leagues[lg].line(espn.books(lg, i)) if lg in daily.SD else espn.odds(lg, i)
+    close_for = lambda lg, i: leagues[lg].close(espn.books(lg, i)) if lg in daily.SD else espn.odds(lg, i)
 
     # Today backwards covers unfinished grading; forwards is the board.
     rows = ledger.verify(ledger.read())
     graded = {r["id"] for r in rows if r["type"] == "grade"}
     today = now.astimezone(ZoneInfo("America/New_York")).date()
     waiting = [r for r in rows if r["type"] == "lock" and r["id"] not in graded]
-    first = min([today - timedelta(days=1)] + [ledger.when(r["kickoff"]).astimezone(ZoneInfo("America/New_York")).date() for r in waiting])
-    first = max(first, today - timedelta(days=30))
-    days = [(lg, first + timedelta(days=i)) for lg in leagues for i in range((today - first).days + HORIZON + 1)]
+    local = lambda t: ledger.when(t).astimezone(ZoneInfo("America/New_York")).date()
+    days = []
+    for lg, v in leagues.items():
+        since = [today - timedelta(days=1)] + [local(r["kickoff"]) for r in waiting if r["league"] == lg]
+        if lg in daily.SD:
+            since.append(datetime.fromisoformat(v.through).date())  # catch up on every result since the last one recorded
+        first = max(min(since), today - timedelta(days=30))
+        days += [(lg, first + timedelta(days=i)) for i in range((today - first).days + HORIZON.get(lg, 2) + 1)]
     with ThreadPoolExecutor(6) as ex:
         games = [{"league": lg, **g} for (lg, _), day in zip(days, ex.map(lambda d: espn.scoreboard(*d), days)) for g in day]
         games = list({(g["league"], g["id"]): g for g in games}.values())
+        for lg in daily.SD.keys() & leagues.keys():
+            leagues[lg].add([g for g in games if g["league"] == lg], lambda i: espn.books(lg, i))
         soon = [g for g in games if g["state"] == "pre" and ledger.when(g["kickoff"]) > now]
         priced = [(g, p) for g in soon if (p := leagues[g["league"]].price(g))]
-        lines = list(ex.map(lambda x: espn.odds(x[0]["league"], x[0]["id"]), priced))
+        lines = list(ex.map(lambda x: line_for(x[0]["league"], x[0]["id"]), priced))
 
     board = []
     for (g, ours), line in zip(priced, lines):
         side = lambda s: {"abbr": g[f"{s}_abbr"], "name": g[f"{s}_name"], "id": g[f"{s}_id"]}
         board.append({**{k: g[k] for k in ("league", "id", "kickoff", "tbd", "state", "neutral", "note")}, "home": side("home"), "away": side("away"),
-                      "qbs": ours["qbs"], "ours": {m: ours[m] for m in KIND}, "book": line and line["book"], "markets": compare(g["league"], ours, line)})
+                      "qbs": ours["qbs"], "ours": {m: ours[m] for m in MARKETS[g["league"]]}, "book": line and line["book"], "markets": compare(g["league"], ours, line)})
     board.sort(key=lambda g: (g["kickoff"], g["id"]))
 
     path = ROOT / "data" / "board.json"
@@ -191,7 +212,7 @@ def main():
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.
     clock = datetime.now(timezone.utc)
     locks = to_lock(board, {r["id"] for r in rows if r["type"] == "lock"}, clock)
-    grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, espn.odds)
+    grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for)
     rows = ledger.append(locks + grades, now=clock)
     lock = {r["id"]: r for r in rows if r["type"] == "lock"}
     for g in board:
@@ -200,7 +221,7 @@ def main():
                 x["locked"] = {k: r[k] for k in ("at", "side", "ours", "vegas", "gap", "price", "flag", "early") if k in r}
 
     out = {"trained": {k: v.trained for k, v in leagues.items()}, "ratings": {k: v.table() for k, v in leagues.items()},
-           "flags": {lg: {m: {"gap": CONFIG[lg][k]["flag"], "edge": CONFIG[lg][k]["edge"]} for m, k in KIND.items()} for lg in leagues}, "games": board}
+           "flags": {lg: {m: {"gap": CONFIG[lg][KIND[m]]["flag"], "early": CONFIG[lg][KIND[m]].get("early_flag"), "edge": CONFIG[lg][KIND[m]]["edge"]} for m in MARKETS[lg]} for lg in leagues}, "games": board}
     at = old.pop("updated", None)
     if old != json.loads(json.dumps(out)) or now - ledger.when(at) > REPUBLISH:  # skip commits that change nothing
         write(path, {"updated": utc(now), **out})
