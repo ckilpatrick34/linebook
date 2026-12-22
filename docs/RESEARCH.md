@@ -170,3 +170,15 @@ Pinnacle's last price before the start later agrees with.
 - **Added to the learner**: what each price is worth if the middle of Kalshi's bid and ask is right (only when they are 4 cents apart or less), as a second
   "edge" with its own unpenalised weight, plus whether it was available. It also watches prices worth +1% or more by Kalshi's middle, even if Pinnacle puts them as low as -10%.
 - Everything else in section 9 is unchanged. The outcome is still Pinnacle's last price.
+
+### Amendment, 2026-12-22 18:10 UTC: the learner's design evolves too (2 finished prices, no predictions made)
+- **Versions**: six at a time. Each has its own inputs, ridge penalty, memory (how fast old prices fade) and betting threshold. The first is section 9's model as written.
+  Every version writes its own prediction beside each price when it is seen. Predictions are never revised.
+- **New input**: how far Pinnacle's price for that number moved since the last look (45 minutes or less ago), toward or away from the bet. The early look
+  at section 8's picks suggested its sudden moves are the trap.
+- **Replacement**: at most every 7 days, and only after 300 more finished prices. The version with the worst average worth among those with 75+ finished paper bets,
+  or one older than 14 days with under 20, is retired unless it is live. Its replacement is a changed copy of the best one: 20 random changes are fitted on the
+  oldest 70% of finished prices and the best on the newest 30% is born. That test only picks which to try. **Its own record starts at zero.**
+- **Bar, stricter than before**: version k at its j-th check (every 150 finished paper bets) needs average worth above zero at one-sided error 0.01 / (k(k+1) j(j+1)), so
+  trying versions forever still leaves at most a 1% chance that any useless one ever goes live. It must also beat section 8's rule over the same period.
+- **Posting**: one version at a time, the live one with the highest lower bound. A failed check switches it off.
