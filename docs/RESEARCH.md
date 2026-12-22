@@ -139,7 +139,7 @@ Ridge won on spreads and totals. Each season below was priced by a model trained
   ESPN and may lag, so it is not bet.
 - **Bet**: worth 1.5% to 10% more than it costs, chance between 15% and 85%, best one per game, locked at once and flagged. NBA, college basketball,
   NHL, NFL, college football.
-- **Judge**: the main measure is value at Pinnacle's last price before the start, at our number (last look is 6 to 16 minutes before; if Pinnacle
+- **Judge**: the main measure is value at Pinnacle's last price before the start, at our number (last look is 6 to 21 minutes before; if Pinnacle
   stops listing our number, the last price it showed, with its time in the ledger). Pass at 300 graded bets if average value and ROI are both above zero
   and value's 95% range excludes zero. If value holds at 100 bets but ROI does not, keep going; if value's range is below zero at 100, stop it.
 - First look: the typical price at every book was 4.5% worse than fair. In five looks over seven minutes at 89 games, Kalshi had 4 to 6 offers

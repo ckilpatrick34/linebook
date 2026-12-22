@@ -1,5 +1,6 @@
 {
-  "buildCommand": "mkdir -p dist/data && cp site/* dist/ && cp data/board.json data/record.json data/backtest.json data/openers.json data/sports.json data/ledger.jsonl dist/data/",
+  "buildCommand": "mkdir -p dist/data && cp site/* dist/ && cp data/board.json data/record.json data/backtest.json data/openers.json data/sports.json data/learning.json data/ledger.jsonl dist/data/",
+  "git": { "deploymentEnabled": { "claude/*": false } },
   "outputDirectory": "dist",
   "installCommand": "",
   "headers": [

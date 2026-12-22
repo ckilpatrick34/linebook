@@ -54,3 +54,6 @@ at least 1.5% cheap after fees. The rules are in [RESEARCH.md](docs/RESEARCH.md)
 
 To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_sports.py` tunes and scores, `research/snapshot.py`
 freezes the result into `kilbook/state` and `kilbook/config.json`.
+
+**The learner** (`kilbook/learn.py`) watches every price near fair, learns which ones Pinnacle's last price agrees with, refits itself each pass, and
+may only post picks while its practice bets pass the check in [RESEARCH.md](docs/RESEARCH.md), section 9.

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# One pass every 10 minutes for about five hours, because new lines can move within minutes of being posted.
+# One pass every 15 minutes (Vercel allows 100 deployments a day) for about five hours, because new lines can move within minutes of being posted.
 # The site is republished when a pick locks or is graded, and otherwise about every 30 minutes. GitHub starts scheduled jobs hours late, so the loop keeps its own time.
 # A failed pass publishes nothing and is retried; three in a row stop the job so the failure shows up.
 set -u
-last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-600} quiet=${LOOP_QUIET:-1600} fails=0 published=-99999
+last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-900} quiet=${LOOP_QUIET:-1600} fails=0 published=-99999
 
 pass() {
   git fetch -q origin main && git reset -q --hard origin/main &&
     cp data/ledger.jsonl /tmp/before.jsonl &&
-    { [ ! -f /tmp/shop.json ] || cp /tmp/shop.json data/shop.json; } && # unpublished passes also saw Pinnacle prices; the reset above dropped them
+    { [ ! -d /tmp/keep ] || cp /tmp/keep/* data/; } && # unpublished passes also saw prices; the reset above dropped them
     timeout 600 python -m kilbook.live &&
-    cp data/shop.json /tmp/shop.json &&
+    mkdir -p /tmp/keep && cp data/shop.json data/watch.json data/learned.jsonl /tmp/keep/ &&
     python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
     git add data || return 1
   git diff --cached --quiet && return 0

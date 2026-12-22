@@ -49,7 +49,7 @@ function renderBoard(b, filter) {
 
 const bet = (p) => ticket(p.market, p.side, p.vegas, esc(p.home), esc(p.away));
 function renderShop(r) {
-  const s = r.shop, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => p.rule === "shop" && !p.result && new Date(p.kickoff) > Date.now()).reverse();
+  const s = r.shop, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => ["shop", "learned"].includes(p.rule) && !p.result && new Date(p.kickoff) > Date.now()).reverse();
   $("#shop").innerHTML = tile(wlp(s), "Wins, losses, pushes") + tile(s.roi == null ? "–" : `${plus(s.roi)}%`, `Return on stakes (${plus(s.units, 2) || 0} units)`) +
     tile(s.value == null ? "–" : `${plus(s.value, 1)}%`, "Average worth at Pinnacle’s last price") + tile(s.pending, "Locked, waiting on a result");
   $("#buys").innerHTML = `<h2 class="day">Price picks</h2><p class="sub">Bets on sale for less than Pinnacle says they are worth. New and unproven: we judge them after 300.</p>` + (open.length ? `<div class="scroll"><table><thead><tr><th>Bet</th><th>Where</th><th class="n">Price</th><th class="n">Edge</th><th class="n">Chance</th><th>Starts</th></tr></thead><tbody>${open.map((p) =>
@@ -72,7 +72,7 @@ function picks(r) {
   const word = { W: "Win", L: "Loss", P: "Push", V: "Void" };
   $("#picks").innerHTML = rows.length ? `<table><thead><tr><th>Kickoff</th><th>Game</th><th>Pick</th><th class="n">Our line</th><th>Final</th><th>Result</th><th class="n">Units</th><th class="n">CLV</th><th>Locked</th></tr></thead><tbody>${rows.map((p) => {
     const h = esc(p.home), a = esc(p.away);
-    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${p.rule === "shop" ? `${Math.round(p.ours * 100)}% chance` : number(p.market, p.ours, h, a)}</td>
+    return `<tr><td>${time(p.kickoff, { month: "short", day: "numeric" })}</td><td>${a} at ${h}</td><td>${p.flag ? "⚑ " : ""}${ticket(p.market, p.side, p.vegas, h, a)} (${price(p.price)})</td><td class="n">${["shop", "learned"].includes(p.rule) ? `${Math.round(p.ours * 100)}% chance` : number(p.market, p.ours, h, a)}</td>
     <td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result ?? ""}">${word[p.result] ?? "Pending"}</td><td class="n">${p.units == null ? "–" : plus(p.units, 2) || "0"}</td><td class="n">${p.value != null ? `${plus(p.value)}% worth` : p.clv == null ? "–" : plus(p.clv) || "0"}</td><td title="${esc(p.hash)}">${time(p.at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td></tr>`;
   }).join("")}</tbody></table>` : `<p class="empty">No picks locked yet. The first ones lock within six hours of kickoff.</p>`;
 }
@@ -136,4 +136,5 @@ get("board").then(async (b) => {
   draw("all"); renderRatings(b);
   document.querySelectorAll("[data-f]").forEach((x) => x.addEventListener("click", () => { document.querySelectorAll("[data-f]").forEach((y) => y.setAttribute("aria-pressed", y === x)); draw(x.dataset.f); }));
 }).catch(fail("#games"));
+get("learning").then((l) => { $("#learning").innerHTML = `<h3>The learner</h3><p class="sub">${l.live ? "Posting picks: its practice bets have beaten our fixed rule." : "Still practising, not posting picks."} It has learned from ${l.watched} prices in ${l.games} games and made ${l.bets} practice bets${l.value == null ? "" : `, worth ${plus(l.value) || 0}% on average`}. Next check at ${l.next}.${l.watching ? ` Watching ${l.watching} prices now.` : ""}</p>`; }).catch(() => {});
 get("record").then((r) => { renderShop(r); renderRecord(r); $("#every").addEventListener("change", () => picks(r)); }).catch(fail("#tiles"));
