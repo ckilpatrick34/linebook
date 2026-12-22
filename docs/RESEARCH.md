@@ -70,3 +70,25 @@ Idea: bookmakers spend less effort on small leagues, so their first numbers shou
 - **Flag, changed from test 3**: the threshold with the most total *value at the closing price* on old seasons, at least 200 bets, and only if
   old seasons also show positive value and positive ROI. Reason: test 3 showed that picking on old profit mostly picks luck.
 - **Pass**: `docs/GOAL.md`. With tests 1 to 3 this makes about twenty markets tried, so a single pass still needs live confirmation.
+- **Fixed before scoring**: ESPN keeps no opening draw price, so soccer result bets are on home or away only. Closing totals now carry
+  their price (a total of 6.5 with the over favoured counts as a little more than 6.5) when working out value; ratings are unchanged.
+  Opening quotes that are not a possible market (chances adding to under 100%, or moving more than 25 points by the close) are dropped.
+- **Data repair before new games were scored**: ESPN stores college baseball's closing moneylines with the teams swapped (they
+  correlate -0.99 with the openers, and predict worse than chance). They are swapped back and the old seasons rerun.
+
+### Results
+- **College baseball: fail**, both markets lost on old seasons; the bookmaker's cut is about 8%. New season not scored.
+- **Soccer results: fail.** Lost on old games at every threshold. New games not scored.
+- **Soccer totals: fail.** Edge 15%+. Old: 113-89, +12.4%. New: 57-67, -10.4% ROI, value -0.5%.
+- **Women's college basketball spreads: fail** on old seasons. New not scored.
+- **Women's college basketball totals: no flag under the rule above** (value at the close -4.7%), so new seasons were not scored.
+
+## 5. Women's college basketball totals against results (written 2026-12-22, before scoring new seasons)
+- **Why a second look**: on old seasons our number missed by 12.97 points, the opener by 13.04 and the close by 12.99, and flagged
+  picks won 983-771 at 1.76+ apart, more often the larger the gap. The line hardly moves, so the close is no better a judge than we
+  are, and value at the close cannot show an edge. Only results can. This was noticed on old seasons only; 2025-26 and 2026-27 are unseen.
+- **Test**: settings unchanged. Flag 1.76+, the gap with the most profit on old seasons. New seasons scored once, twice over: at the
+  opening line, and at the closing line at one book's closing price (same gap rule against that line).
+- **Pass**: the route in `docs/GOAL.md` for bets made at the close, since value cannot be used: win rate's 95% range above break-even at
+  the closing line, 200+ bets, old seasons profitable too. The opening result is reported but cannot pass by itself.
+- This is about the twenty-first market or variant tried.
