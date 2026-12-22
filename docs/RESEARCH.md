@@ -190,3 +190,40 @@ Pinnacle's last price before the start later agrees with.
   numbers and guessing them: average miss 0.3 points of chance on basketball totals, 0.6 on basketball spreads and 0.9 on football totals up to 1.5 points away;
   0.5, 1.7 and 1.8 at 2 to 3 points; bias under 0.15 throughout. Trusted up to 3 points past the last listed number on spreads and 6 on totals.
 - **Not used** for football spreads (misses of 3 to 6 points) or hockey (biased by 3 to 6). Those still use the last price seen, or are dropped, as before.
+
+## 10. Setting the price instead of taking it (written 2026-12-22, before any price was downloaded)
+- **Idea**: every test so far paid somebody else's price plus a fee. On Kalshi, studies of tens of millions of trades find that people who post prices earn what
+  people who accept them lose, about 2 points a trade in sports ([Becker 2026](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7217640),
+  [CEPR 2026](https://cepr.org/voxeu/columns/economics-kalshi-prediction-market)), and that most buyers want "yes". But on game winners a new poster's
+  edge may be nil after fees. So: spreads and totals where Kalshi charges posters nothing (MLB totals, MLB run lines, NHL totals).
+- **Data**: Kalshi's own one-minute history of bid, ask and trades, with real start times and opening totals from ESPN.
+- **Bet**: at a set time before the start, post one offer on a fixed contract at the current best price, leave it until the start, then cancel. No changes.
+- **Filled only if** a later trade before the start goes at least a cent through our price, or the other side bids up to it. A trade at exactly our price does not count,
+  since others were in line first. This keeps the bad fills and drops many good ones.
+- **Settled** at Kalshi's result. Return is per dollar at risk. No fee for posting, as Kalshi lists these series today.
+- **Choices, made on older games only**: sell yes or buy yes; the strike nearest the opening total, or 2 (MLB) or 1 (NHL) higher; posted 6, 3 or 1 hours before;
+  at the best price or a cent better. MLB run line: each team's "wins by over 1.5". At least 300 fills. Highest lower bound of the 95% range wins, one rule per series.
+- **Older**: MLB before 2026-06-01, NHL 2025-26. **Unseen**: MLB from 2026-06-01, NHL 2026-27. Scored once, grouped by game.
+- **Pass**: unseen return above zero, 95% range excluding zero, 200+ fills, and older games profitable too. A pass goes to a live paper test, not to a claim of profit.
+
+### Result: fail, all three
+| Series | Chosen on older games | Older | Unseen |
+|---|---|---|---|
+| MLB totals | sell yes, 2 above the opener, 1 h before, a cent better | -0.7% on 421 | +1.1% on 460 (-5.7 to +7.8) |
+| MLB run line | buy yes on "wins by over 1.5", 3 h before | **+12.5%** on 726 (+3.8 to +21.2) | **-7.6%** on 872 (-15.9 to +0.8) |
+| NHL totals | buy yes at the opener, 1 h before, a cent better | +2.2% on 753 | +1.1% on 174 (-13.9 to +16.0) |
+
+- **Why** (older games only, each fill against the price just before the start): filled offers had lost 0 to 0.7 cents, unfilled ones would have gained 1 to 2.
+  An offer left standing is taken when the news is against it. The strict fill rule makes this look somewhat worse than it is.
+
+## 11. Posting with a fair price in hand, live on paper (written 2026-12-22, before any order)
+- **Idea**: post only where Pinnacle says the price is good, and pull the offer when that changes. Section 10 had no fair price to go by.
+- **Order**: every pass (about 15 minutes), for each game and market (moneyline, spread, total) in the five leagues of section 8, the one Kalshi contract and side where
+  joining the best posted price is worth most by Pinnacle's price at that number, after Kalshi's posting fee (0.0175 x P x (1-P), nothing on NHL totals and spreads where
+  Kalshi lists none), if that is +2% to +10%, Pinnacle's chance is 15% to 85%, and Kalshi's bid and ask are 10 cents apart or less. One order per game and market at a time.
+- **Pulled** at the next pass and posted again only if it still qualifies. Dead at the start.
+- **Filled only if** Kalshi's one-minute history shows a trade at least a cent through our price while the order stood, as in section 10. One fill per game and market.
+  Fills at exactly our price are counted separately, for information only.
+- **Judge**: worth at Pinnacle's last price before the start, averaged by game. Checked at every 150th game with a fill: pass if above zero at one-sided error 0.01 / (j(j+1)) at
+  check j. Stop if, at 150 or later, it is below zero with 95% confidence. A pass still needs positive results on the field over 300 games before it is called profitable.
+- Paper only: no picks on the front page and nothing in the ledger until it passes.

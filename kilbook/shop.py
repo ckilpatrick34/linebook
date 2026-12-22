@@ -175,6 +175,9 @@ def kalshi(lg, games):
                 bid, ask = float(m.get("yes_bid_dollars") or 0), float(m.get("yes_ask_dollars") or 0)
                 if 0 < bid < ask <= bid + .0401:
                     yield hit[0], kind, line, yes, (bid + ask) / 2, "middle"  # a chance, not a price for sale
+                if 0 < bid < ask < 1 and ask - bid <= .1001:  # joining the best posted price on either side (post.py)
+                    yield hit[0], kind, line, yes, (bid, m["ticker"], True), "post"
+                    yield hit[0], kind, line, no, (round(1 - ask, 4), m["ticker"], False), "post"
                 for side, ask, size in ((yes, m.get("yes_ask_dollars"), m.get("yes_ask_size_fp")), (no, m.get("no_ask_dollars"), m.get("yes_bid_size_fp"))):
                     c = float(ask or 0)
                     if .05 <= c <= .95 and float(size or 0) * c >= 100:
@@ -193,16 +196,18 @@ def offers(source, lg, games):
         return []
 
 
-def look(lg, games):
+def look(lg, games, posts=None):
     """Every offer that can be checked against Pinnacle at the same number: game, market, line, side, book, price, edge."""
     games = [{**g, "when": utc(g["kickoff"])} for g in games]
     with ThreadPoolExecutor(3) as ex:
         ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(offers, s, lg, games) for s in (bovada, kalshi)]]
     out, mid = [], {}
-    for g, kind, line, side, chance, book in found[1]:
+    for g, kind, line, side, x, book in found[1]:
         if book == "middle":
-            mid[g, kind, line] = chance if side in ("home", "over") else 1 - chance
-    for g, kind, line, side, d, book in (o for f in found for o in f if o[5] != "middle"):
+            mid[g, kind, line] = x if side in ("home", "over") else 1 - x
+        elif book == "post" and posts is not None:
+            posts.append({"game": g, "market": kind, "line": line, "side": side, "price": x[0], "ticker": x[1], "yes": x[2]})
+    for g, kind, line, side, d, book in (o for f in found for o in f if o[5] not in ("middle", "post")):
         if r := ref.get((g, kind, line)):
             p = r[0] if side in ("home", "over") else r[1]
             if .15 <= p <= .85:
@@ -235,7 +240,7 @@ def stopped(rows):
     return len(v) >= 100 and -learn.low([-x for x in v], 1.96) < 0
 
 
-def run(games, rows, now, last, learner=None):
+def run(games, rows, now, last, learner=None, poster=None):
     """(new lock rows, latest Pinnacle chance for every open pick). games: ESPN games not started yet; last: the saved chances."""
     have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") in RULES}
     graded = {r["id"] for r in rows if r["type"] == "grade"}
@@ -246,7 +251,7 @@ def run(games, rows, now, last, learner=None):
         if not soon:
             continue
         try:
-            found, ref = look(lg, soon.values())
+            found, ref = look(lg, soon.values(), posts := [])
         except DOWN as e:  # no Pinnacle, no comparison; the rest of the pass goes on
             print(f"shop: {lg} skipped, {type(e).__name__}: {e}")
             continue
@@ -255,12 +260,17 @@ def run(games, rows, now, last, learner=None):
                 keep[pid] = {"fair": round(f if r["side"] in ("home", "over") else 1 - f, 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
         if not off:
             locks += [lock(lg, soon[gid], o, "shop") for gid, o in best(found).items()]
+        starts = {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}
+        if poster:
+            poster.see(lg, starts, posts, ref, now, chance)
         if learner:
-            learner.see(lg, {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}, found, ref, now, chance)
+            learner.see(lg, starts, found, ref, now, chance)
     if learner:
         by_id = {(g["league"], g["id"]): g for g in games}
         locks += [lock(r["league"], by_id[r["league"], r["game"]], {**r, "edge": round(r["pred"] / 100, 4)}, "learned") for r in learner.bets()]
         learner.close(now, decimal)
+    if poster:
+        poster.close(now)
     seen = set(have)
     locks = [r for r in locks if r["id"] not in seen and not seen.add(r["id"])]
     return locks, keep
