@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, ledger, live, ratings
+from kilbook import daily, ledger, live, ratings, shop
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -118,7 +118,8 @@ def test_published_ledger_and_record_agree():
     ({}, 51.0, 54.0, False),           # already moved
     ({}, 50.0, 52.0, False),           # gap too small
 ])
-def test_college_total_locks_when_line_opens(before, vegas, ours, want):
+def test_college_total_locks_when_line_opens(monkeypatch, before, vegas, ours, want):
+    monkeypatch.setitem(live.CONFIG["cfb"]["total"], "early_flag", 4.0)  # retired live, but the mechanism still serves NBA totals
     line = {"spread": None, "total": vegas, "open_total": 50.0, "over_price": -110}
     b = [{**board(100)[0], "league": "cfb", "markets": live.compare("cfb", {"spread": 0.0, "total": ours}, line)}]
     live.mark_early(b, {"games": [] if before is None else [{"league": "cfb", "id": "1", "markets": before}]})
@@ -204,3 +205,54 @@ def test_line_move_model_skips_likely_typos():
     assert ok["spread"] == {"by": ok["spread"]["by"], "bet": True} and ok["total"]["bet"]
     assert wild["spread"]["by"] > ok["spread"]["by"] and not wild["spread"]["bet"] and not wild["total"]["bet"]
     assert d.move(g, {**line(1.0, 140.0), "over_price": None}) == {}
+
+
+def game(i="1", home=("Kansas", "Kansas Jayhawks"), away=("Indiana State", "Indiana State Sycamores"), hours=5):
+    return {"id": i, "league": "ncaab", "kickoff": iso(NOW + timedelta(hours=hours)), "when": NOW + timedelta(hours=hours), "home_names": list(home), "away_names": list(away), "home_name": home[0], "away_name": away[0]}
+
+
+def test_books_are_matched_to_the_right_game_or_not_at_all():
+    gs = [game(), game("2", ("Kansas State", "Kansas State Wildcats"), ("Indiana", "Indiana Hoosiers"))]
+    at = gs[0]["when"]
+    assert shop.match(gs, "Kansas", "Indiana St.", at) == ("1", False)
+    assert shop.match(gs, "Indiana State", "Kansas", at) == ("1", True)
+    assert shop.match(gs, "Kansas St", "Indiana", at) == ("2", False)
+    assert shop.match(gs, "Kansas", "Indiana", at) is None  # neither game has both
+    assert shop.match(gs, "Kansas", "Indiana State", at + timedelta(hours=2)) is None
+
+
+def test_fair_chance_removes_the_cut():
+    assert abs(shop.fair(-110, -110) - .5) < 1e-6
+    assert abs(shop.fair(-200, 170) + shop.fair(170, -200) - 1) < 1e-6
+    assert shop.fair(-200, 170) > .64
+
+
+def feed(monkeypatch, price, fair_home=.52, line=-4.5):
+    monkeypatch.setattr(shop, "LEAGUES", {"ncaab": shop.LEAGUES["ncaab"]})
+    monkeypatch.setattr(shop, "pinnacle", lambda lg, g: {("1", "spread", line): (fair_home, 1 - fair_home, -110, -110, True)})
+    monkeypatch.setattr(shop, "bovada", lambda lg, g: [("1", "spread", line, "home", shop.decimal(price), "Bovada")])
+    monkeypatch.setattr(shop, "kalshi", lambda lg, g: [("1", "spread", line - 1, "home", 3.0, "Kalshi")])  # another number: not comparable
+
+
+@pytest.mark.parametrize("price,bought", [(-110, 0), (-105, 1), (100, 1), (150, 0)])  # -0.7%, +1.5%, +4%, +30% (too good)
+def test_shop_buys_only_believable_edges(monkeypatch, price, bought):
+    feed(monkeypatch, price)
+    locks, _ = shop.run([game()], [], NOW, {})
+    assert len(locks) == bought
+    if bought:
+        assert (locks[0]["vegas"], locks[0]["line"], locks[0]["book"]) == (4.5, -4.5, "Bovada")
+    assert shop.run([game(hours=.05)], [], NOW, {})[0] == []
+
+
+def test_shop_pick_is_bought_once_tracked_and_graded_at_the_last_fair_price(monkeypatch, tmp_path):
+    feed(monkeypatch, 100)
+    locks, _ = shop.run([game()], [], NOW, {})
+    rows = ledger.append(locks, tmp_path / "l.jsonl", NOW)
+    feed(monkeypatch, 100, fair_home=.55)
+    again, last = shop.run([game()], rows, NOW + timedelta(hours=1), {})
+    assert again == [] and last["ncaab-1-shop"]["fair"] == .55
+    final = {("ncaab", "1"): {"status": "STATUS_FINAL", "final": True, "home_score": 80, "away_score": 75}}
+    g = live.to_grade(rows, final, None, last)
+    assert (g[0]["result"], g[0]["units"], g[0]["value"]) == ("W", 1.0, 10.0)
+    r = live.record(ledger.append(g, tmp_path / "l.jsonl", NOW + timedelta(hours=9)))
+    assert r["shop"]["w"] == 1 and r["shop"]["value"] == 10.0 and r["flagged"]["w"] == 0

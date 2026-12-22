@@ -106,6 +106,7 @@ def scoreboard(league, day):
                     **{f"{k}_{f}": v for k in ("home", "away") for f, v in {
                         "id": t[k]["team"]["id"], "abbr": t[k]["team"].get("abbreviation"),
                         "name": t[k]["team"].get("shortDisplayName") or t[k]["team"]["displayName"],
+                        "names": [t[k]["team"].get(f) for f in ("location", "displayName", "shortDisplayName", "name", "abbreviation")],
                         "score": int(t[k]["score"]) if final else None,
                         "sp": ((t[k].get("probables") or [{}])[0].get("athlete") or {}).get("id")}.items()}})
     return out

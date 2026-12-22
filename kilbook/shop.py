@@ -1,0 +1,218 @@
+"""Line shopping: compare what several books offer right now with the sharpest one, Pinnacle, and find prices that are too good.
+
+Fair chances come from Pinnacle's own two-way price with its cut removed. We look for better prices at books an American can
+use: Bovada and Kalshi (after its fee). DraftKings reaches us through ESPN and may lag, so it is not bet. All read-only public pages, a handful of requests per look.
+"""
+import json
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
+
+PIN = "https://guest.api.arcadia.pinnacle.com/0.1/leagues/{}/{}"
+BOV = "https://www.bovada.lv/services/sports/event/coupon/events/A/description/{}?marketFilterId=def&preMatchOnly=true&lang=en"
+KAL = "https://api.elections.kalshi.com/trade-api/v2/events?series_ticker={}&status=open&with_nested_markets=true&limit=200"
+# league: (Pinnacle id, Bovada path, Kalshi prefix)
+LEAGUES = {"nba": (487, "basketball/nba", "KXNBA"), "ncaab": (493, "basketball/college-basketball", "KXNCAAMB"), "nfl": (889, "football/nfl", "KXNFL"),
+           "cfb": (880, "football/college-football", "KXNCAAF"), "nhl": (1456, "hockey/nhl", "KXNHL")}
+LOW, HIGH = .015, .10  # bet between these edges; anything above is a stale or mismatched quote, not a gift
+FEE = .07  # Kalshi taker fee: 7% of price times (1 - price), per $1 contract
+
+
+def get(url, tries=4):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (kilbook hobby site)"}), timeout=25) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries - 1:
+                raise
+            time.sleep(2 * (i + 1))  # asked to slow down, so slow down
+
+
+def decimal(a):
+    return a / 100 + 1 if a > 0 else 100 / -a + 1
+
+
+def american(d):
+    return round((d - 1) * 100) if d >= 2 else round(-100 / (d - 1))
+
+
+def fair(a, b):
+    """Chance of the first of two outcomes, cut removed by the power method (longshots carry more of the cut)."""
+    p, q = 1 / decimal(a), 1 / decimal(b)
+    lo, hi = .5, 3.0
+    for _ in range(40):
+        k = (lo + hi) / 2
+        lo, hi = (k, hi) if p ** k + q ** k > 1 else (lo, k)
+    return p ** k
+
+
+def words(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("&", " and ").replace("saint", "st").replace("state", "st")
+    return re.sub(r"[^a-z0-9 ]", "", s).strip()
+
+
+def alike(a, names):
+    """How well a book's team name matches any of ESPN's names for a team, 0 to 1."""
+    a = words(a)
+    return max((1.0 if a == (n := words(x)) else .95 if n.startswith(a + " ") or a.startswith(n + " ") else SequenceMatcher(None, a, n).ratio() for x in names if x), default=0)
+
+
+def match(games, home, away, when, slack=timedelta(minutes=45)):
+    """The one ESPN game with these teams near this time, or None when unsure. The flag says the book lists them the other way round."""
+    best = []
+    for g in games:
+        if abs(g["when"] - when) <= slack:
+            for flip, (h, a) in ((False, (home, away)), (True, (away, home))):
+                best.append((min(alike(h, g["home_names"]), alike(a, g["away_names"])), flip, g["id"]))
+    best.sort(key=lambda x: -x[0])
+    if not best or best[0][0] < .8 or len(best) > 1 and best[1][0] > best[0][0] - .05:
+        return None
+    return best[0][2], best[0][1]
+
+
+utc = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def pinnacle(lg, games):
+    """{(game, market, line): (chance of home/over, chance of away/under, both prices)}. Spread lines are the home team's handicap."""
+    ids = {}
+    for m in get(PIN.format(LEAGUES[lg][0], "matchups")):
+        if m.get("type") == "matchup" and not m.get("parent") and not m.get("isLive") and m.get("units", "Regular") == "Regular":
+            t = {p["alignment"]: p["name"] for p in m["participants"]}
+            if {"home", "away"} <= t.keys() and (hit := match(games, t["home"], t["away"], utc(m["startTime"]))):
+                ids[m["id"]] = hit
+    out = {}
+    for m in get(PIN.format(LEAGUES[lg][0], "markets/straight")):
+        if m["matchupId"] in ids and m["period"] == 0 and m.get("status") == "open" and m["type"] in ("moneyline", "spread", "total"):
+            g, flip = ids[m["matchupId"]]
+            p = {x.get("designation"): x for x in m["prices"]}
+            if m["type"] == "total" and {"over", "under"} <= p.keys():
+                a, b, line = p["over"], p["under"], p["over"]["points"]
+            elif m["type"] != "total" and {"home", "away"} <= p.keys() and len(p) == 2:
+                a, b = (p["away"], p["home"]) if flip else (p["home"], p["away"])
+                line = a["points"] if m["type"] == "spread" else 0
+            else:
+                continue
+            f = fair(a["price"], b["price"])
+            if 1 < 1 / decimal(a["price"]) + 1 / decimal(b["price"]) < 1.12:
+                out[g, m["type"], line] = (f, 1 - f, a["price"], b["price"], not m.get("isAlternate"))
+    return out
+
+
+def bovada(lg, games):
+    for block in get(BOV.format(LEAGUES[lg][1])):
+        for e in block["events"]:
+            t = {("home" if c["home"] else "away"): c["name"] for c in e.get("competitors", [])}
+            clean = lambda s: re.sub(r"\s*\(#?\d+\)$", "", s)
+            if len(t) != 2 or e.get("live") or not (hit := match(games, clean(t["home"]), clean(t["away"]), datetime.fromtimestamp(e["startTime"] / 1000, timezone.utc))):
+                continue
+            for m in (m for d in e["displayGroups"] for m in d["markets"] if m["period"].get("main") and m.get("status") == "O"):
+                kind = {"Point Spread": "spread", "Puck Line": "spread", "Moneyline": "moneyline", "Total": "total"}.get(m["description"])
+                for o in m["outcomes"] if kind else ():
+                    pr, side = o["price"], {"H": "home", "A": "away", "O": "over", "U": "under"}.get(o.get("type"))
+                    if not side or not pr.get("american") or pr.get("handicap2"):  # split lines pay in halves
+                        continue
+                    if hit[1] and side in ("home", "away"):
+                        side = "away" if side == "home" else "home"
+                    line = 0 if kind == "moneyline" else float(pr["handicap"]) * (-1 if kind == "spread" and side == "away" else 1) + 0.0
+                    yield hit[0], kind, line, side, decimal(100 if pr["american"] == "EVEN" else int(pr["american"])), "Bovada"
+
+
+def kalshi(lg, games):
+    """Prices to buy yes or no right now, fee included. Only offers with at least $100 behind them count."""
+    for kind, tail in (("moneyline", "GAME"), ("spread", "SPREAD"), ("total", "TOTAL")):
+        time.sleep(.5)
+        for e in get(KAL.format(LEAGUES[lg][2] + tail))["events"]:
+            teams = re.split(r" vs\.? | at ", e["title"].split(":")[0])
+            if len(teams) != 2 or not e["markets"]:
+                continue
+            tag = e["event_ticker"].split("-")[1][:7]  # 26DEC22, a US date
+            day = datetime.strptime(tag, "%y%b%d").date()
+            near = [g for g in games if (g["when"] - timedelta(hours=5)).date() == day]
+            if not (hit := match([{**g, "when": g["when"].replace(year=2000, month=1, day=1, hour=0, minute=0)} for g in near], teams[1], teams[0], datetime(2000, 1, 1, tzinfo=timezone.utc))):
+                continue
+            g = next(x for x in near if x["id"] == hit[0])
+            for m in e["markets"]:
+                if kind == "total":
+                    yes, no, line = "over", "under", m.get("floor_strike")
+                else:
+                    who = m["yes_sub_title"].split(" wins by")[0]
+                    h, a = alike(who, g["home_names"]), alike(who, g["away_names"])
+                    if abs(h - a) < .1:
+                        continue
+                    yes, no = ("home", "away") if h > a else ("away", "home")
+                    line = 0 if kind == "moneyline" else (-1 if yes == "home" else 1) * m["floor_strike"]
+                if line is None or m.get("status") != "active":
+                    continue
+                for side, ask, size in ((yes, m.get("yes_ask_dollars"), m.get("yes_ask_size_fp")), (no, m.get("no_ask_dollars"), m.get("yes_bid_size_fp"))):
+                    c = float(ask or 0)
+                    if .05 <= c <= .95 and float(size or 0) * c >= 100:
+                        yield hit[0], kind, line, side, 1 / (c + FEE * c * (1 - c)), "Kalshi"
+
+
+def look(lg, games):
+    """Every offer that can be checked against Pinnacle at the same number: game, market, line, side, book, price, edge."""
+    games = [{**g, "when": utc(g["kickoff"])} for g in games]
+    with ThreadPoolExecutor(3) as ex:
+        ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(lambda s=s: list(s(lg, games))) for s in (bovada, kalshi)]]
+    out = []
+    for g, kind, line, side, d, book in (o for f in found for o in f):
+        if r := ref.get((g, kind, line)):
+            p = r[0] if side in ("home", "over") else r[1]
+            if .15 <= p <= .85:
+                out.append({"game": g, "market": kind, "line": line, "side": side, "book": book, "price": american(d), "fair": round(p, 4), "edge": round(p * d - 1, 4)})
+    return out, ref
+
+
+def best(offers):
+    """At most one bet per game: the largest believable edge."""
+    top = {}
+    for o in offers:
+        if LOW <= o["edge"] <= HIGH and o["edge"] > top.get(o["game"], {"edge": 0})["edge"]:
+            top[o["game"]] = o
+    return top
+
+
+def run(games, rows, now, last):
+    """(new lock rows, latest Pinnacle chance for every open pick). games: ESPN games not started yet; last: the saved chances."""
+    have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") == "shop"}
+    graded = {r["id"] for r in rows if r["type"] == "grade"}
+    keep = {k: v for k, v in last.items() if k in have and k not in graded}
+    locks = []
+    for lg in LEAGUES:
+        soon = {g["id"]: g for g in games if g["league"] == lg and utc(g["kickoff"]) - now > timedelta(minutes=6)}
+        if not soon:
+            continue
+        try:
+            offers, ref = look(lg, soon.values())
+        except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:  # a book being down must not stop the rest of the pass
+            print(f"shop: {lg} skipped, {type(e).__name__}: {e}")
+            continue
+        for pid, r in have.items():
+            if r["league"] == lg and r["game"] in soon and (f := ref.get((r["game"], r["market"], r["line"]))):
+                keep[pid] = {"fair": round(f[0] if r["side"] in ("home", "over") else f[1], 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        for gid, o in best(offers).items():
+            g, pid = soon[gid], f"{lg}-{gid}-shop"
+            if pid in have:
+                continue
+            line = o["line"]
+            locks.append({"type": "lock", "id": pid, "rule": "shop", "league": lg, "game": gid, "kickoff": g["kickoff"], "home": g["home_name"], "away": g["away_name"],
+                          "market": o["market"], "side": o["side"], "line": line, "ours": o["fair"], "vegas": -line + 0.0 if o["market"] == "spread" else line,
+                          "gap": o["edge"], "price": o["price"], "flag": True, "early": False, "book": o["book"]})
+    return locks, keep
+
+
+def grade(r, home, away, last):
+    """Result at the price taken, and what the bet was worth at Pinnacle's last price before the start."""
+    d = {"spread": home - away - r["vegas"], "total": home + away - r["vegas"], "moneyline": home - away}[r["market"]] * (1 if r["side"] in ("home", "over") else -1)
+    pay = decimal(r["price"])
+    f = last.get(r["id"])
+    return {"home": home, "away": away, "close": f and f["fair"], "result": "P" if d == 0 else "W" if d > 0 else "L", "units": 0.0 if d == 0 else round(pay - 1, 4) if d > 0 else -1.0,
+            "clv": None, "value": round(100 * (f["fair"] * pay - 1), 2) if f else None}

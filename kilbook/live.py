@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, espn, ledger, ratings
+from . import college, daily, data, espn, ledger, ratings, shop
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -126,7 +126,7 @@ def to_lock(board, locked, now):
     return out
 
 
-def to_grade(rows, final, close):
+def to_grade(rows, final, close, last=None):
     """Grade rows for locked picks whose game is over. final: {(league, id): game}; close(league, id) -> line."""
     done = {r["id"] for r in rows if r["type"] == "grade"}
     out = []
@@ -136,6 +136,8 @@ def to_grade(rows, final, close):
             continue
         if g["status"] in VOID:
             out.append({"type": "grade", "id": r["id"], "home": None, "away": None, "close": None, "result": "V", "units": 0.0, "clv": None})
+        elif g["final"] and r.get("rule") == "shop":
+            out.append({"type": "grade", "id": r["id"], **shop.grade(r, g["home_score"], g["away_score"], last or {})})
         elif g["final"]:
             line = close(r["league"], r["game"]) or {}
             out.append({"type": "grade", "id": r["id"], **ledger.settle(r, g["home_score"], g["away_score"], line.get(r["market"]))})
@@ -151,18 +153,20 @@ def summary(picks):
     units = sum(p["units"] for p in s)
     return {"w": n["W"], "l": n["L"], "p": n["P"], "pending": sum("result" not in p for p in picks), "units": round(units, 2),
             "roi": round(100 * units / len(s), 1) if s else None, "clv": round(sum(clv) / len(clv), 2) if clv else None,
+            "value": round(sum(v) / len(v), 2) if (v := [p["value"] for p in s if p.get("value") is not None]) else None,
             "beat_close": round(100 * sum(c > 0 for c in beat) / len(beat), 1) if beat else None}
 
 
 def record(rows):
     """Public record from the ledger alone."""
     g = {r["id"]: r for r in rows if r["type"] == "grade"}
-    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early")
+    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early", "rule", "line")
     picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
-              **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv")}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
+              **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv", "value") if k in g[r["id"]]}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
     groups = [(lg, m) for lg in CONFIG for m in MARKETS[lg]]
-    pick = lambda flag, lg=None, m=None: summary([p for p in picks if (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
+    pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] != "shop" and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
+            "shop": summary([p for p in picks if p["rule"] == "shop"]),
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
             "picks": sorted(picks, key=lambda p: (p["kickoff"], p["id"]), reverse=True)}
 
@@ -213,11 +217,17 @@ def main():
     old = json.loads(path.read_text()) if path.exists() else {}
     mark_early(board, old)
 
+    path_last = ROOT / "data" / "shop.json"
+    last = json.loads(path_last.read_text()) if path_last.exists() else {}
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last)
+    write(path_last, kept)
+
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.
     clock = datetime.now(timezone.utc)
     locks = to_lock(board, {r["id"] for r in rows if r["type"] == "lock"}, clock)
-    grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for)
-    rows = ledger.append(locks + grades, now=clock)
+    bought = [r for r in bought if ledger.when(r["kickoff"]) - clock > ledger.MARGIN]
+    grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for, last)
+    rows = ledger.append(locks + bought + grades, now=clock)
     lock = {r["id"]: r for r in rows if r["type"] == "lock"}
     for g in board:
         for m, x in g["markets"].items():
@@ -230,7 +240,7 @@ def main():
     if old != json.loads(json.dumps(out)) or now - ledger.when(at) > REPUBLISH:  # skip commits that change nothing
         write(path, {"updated": utc(now), **out})
     write(ROOT / "data" / "record.json", record(rows))
-    print(f"{len(board)} games priced, {len(locks)} locked, {len(grades)} graded")
+    print(f"{len(board)} games priced, {len(locks)} locked, {len(bought)} shopped, {len(grades)} graded")
 
 
 if __name__ == "__main__":
