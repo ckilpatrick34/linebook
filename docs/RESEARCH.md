@@ -112,3 +112,6 @@ Ridge won on spreads and totals. Each season below was priced by a model trained
   At that point no flag had been graded. Rows locked by this model carry a `move` field in the ledger; the 11 college basketball flags locked
   earlier used the old rule and are judged apart from it.
 - **Judge** at 300 graded flags per market, on value at the close and ROI. The first real question is whether the opening price can be had at all.
+- **2026-12-22, first night live**: the loop looked every 30 minutes. One total the model wanted (FDU at Indiana) opened at 155.5 and was 150.5
+  when first seen, so it was not bet. The loop now looks every 10 minutes. Betting rules unchanged. Report the share of wanted bets missed this way:
+  results measured at the true opener overstate what can be had.

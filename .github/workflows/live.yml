@@ -1,4 +1,4 @@
-# The loop: retrain, reprice, lock, grade, publish, every 30 minutes (scripts/loop.sh). Each job starts the next one.
+# The loop: retrain, reprice, lock, grade, publish, every 10 minutes (scripts/loop.sh). Each job starts the next one.
 # The schedule is only a safety net that restarts the chain: GitHub often runs it hours late.
 name: Live lines
 on:

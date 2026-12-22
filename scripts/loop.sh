@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# One pass every 30 minutes for about five hours. GitHub starts scheduled jobs hours late, so the loop keeps its own time.
+# One pass every 10 minutes for about five hours, because new lines can move within minutes of being posted.
+# The site is republished when a pick locks or is graded, and otherwise about every 30 minutes. GitHub starts scheduled jobs hours late, so the loop keeps its own time.
 # A failed pass publishes nothing and is retried; three in a row stop the job so the failure shows up.
 set -u
-last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-1800} fails=0
+last=${LOOP_SECONDS:-18000} every=${LOOP_EVERY:-600} quiet=${LOOP_QUIET:-1600} fails=0 published=-99999
 
 pass() {
   git fetch -q origin main && git reset -q --hard origin/main &&
@@ -11,7 +12,9 @@ pass() {
     python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
     git add data || return 1
   git diff --cached --quiet && return 0
-  git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push -q origin HEAD:main
+  # Nothing locked or graded: keep it for the next pass, which starts again from what is published.
+  git diff --cached --quiet -- data/ledger.jsonl && [ $((SECONDS - published)) -lt "$quiet" ] && return 0
+  git commit -qm "Update lines $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push -q origin HEAD:main && published=$SECONDS
 }
 
 while :; do
