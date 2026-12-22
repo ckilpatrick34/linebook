@@ -10,7 +10,7 @@ pass() {
     cp data/ledger.jsonl /tmp/before.jsonl &&
     { [ ! -d /tmp/keep ] || cp /tmp/keep/* data/; } && # unpublished passes also saw prices; the reset above dropped them
     timeout 600 python -m kilbook.live &&
-    mkdir -p /tmp/keep && cp data/shop.json data/watch.json data/learned.jsonl data/versions.json /tmp/keep/ &&
+    mkdir -p /tmp/keep && cp data/shop.json data/watch.json data/learned.jsonl data/versions.json data/posts.json data/posted.jsonl /tmp/keep/ &&
     python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
     git add data || return 1
   git diff --cached --quiet && return 0

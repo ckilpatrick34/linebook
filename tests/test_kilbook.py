@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, learn, ledger, live, ratings, shop
+from kilbook import daily, learn, ledger, live, post, ratings, shop
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -397,3 +397,55 @@ def test_chance_at_a_number_pinnacle_dropped():
     assert shop.chance(ref, "ncaab", "1", "total", 160) is None  # too far
     assert shop.chance(ref, "nfl", "1", "spread", -9.5) is None and shop.chance(ref, "nhl", "1", "total", 144.5) is None  # not trusted there
     assert shop.chance({k: v for k, v in list(ref.items())[:2]}, "ncaab", "1", "total", 144.5) is None
+
+
+def tick(minute, lo, hi):
+    return {"end_period_ts": int(NOW.timestamp()) + 60 * minute, "price": {"low_dollars": str(lo), "high_dollars": str(hi)}}
+
+
+@pytest.mark.parametrize("yes,price,candle,want", [
+    (True, .48, tick(5, .48, .50), "at"), (True, .48, tick(5, .47, .50), "through"), (True, .48, tick(5, .49, .50), None),
+    (False, .48, tick(5, .50, .52), "at"), (False, .48, tick(5, .50, .53), "through"), (False, .48, tick(5, .40, .51), None),
+    (True, .48, tick(1, .40, .50), None),  # the minute it was posted in
+    (True, .48, tick(90, .40, .50), None),  # after it was pulled
+])
+def test_posted_price_is_filled_only_when_the_market_goes_through_it(yes, price, candle, want):
+    start = int(NOW.timestamp()) + 60
+    assert post.touched([candle], {"yes": yes, "price": price}, start, start + 1800) == want
+
+
+def test_posting_life_cycle(monkeypatch, tmp_path):
+    offers = [("1", "spread", -4.5, "home", (.48, "T1", True), "post"), ("1", "spread", -4.5, "away", (.50, "T1", False), "post")]
+    feed(monkeypatch, -115, fair_home=.50)
+    monkeypatch.setattr(shop, "kalshi", lambda lg, g: offers)
+    calls = []
+    def get(url):
+        calls.append(url)
+        return {"markets": [{"market_ticker": "T1", "candlesticks": [tick(5, .46, .5)]}]}
+    p = post.Poster(tmp_path, get)
+    p.check(NOW)
+    shop.run([game()], [], NOW, {}, None, p)
+    assert calls == [] and [(o["side"], o["price"], o["edge"]) for o in p.open.values()] == [("home", .48, .0323)]  # the other side is not cheap
+    later = NOW + timedelta(minutes=15)
+    p = post.Poster(tmp_path, get)
+    p.check(later)
+    feed(monkeypatch, -115, fair_home=.46)
+    monkeypatch.setattr(shop, "kalshi", lambda lg, g: offers)
+    shop.run([game()], [], NOW + timedelta(hours=4, minutes=30), {}, None, p)
+    assert not p.open and len(p.filled) == 1  # taken once; nothing more on this game and market
+    p = post.Poster(tmp_path, get)
+    shop.run([], [], NOW + timedelta(hours=6), {}, None, p)
+    r = p.report()
+    assert (r["filled"], r["games"], r["passed"]) == (1, 1, False) and r["value"] == round(100 * (.46 / post.cost(.48, "ncaab", "spread") - 1), 2) < 0
+
+
+@pytest.mark.parametrize("n,worth,passed,stopped", [(149, 2, False, False), (150, 2, True, False), (150, 0, False, False), (150, -2, False, True)])
+def test_posting_is_judged_only_at_a_check(tmp_path, n, worth, passed, stopped):
+    rng = random.Random(4)
+    p = post.Poster(tmp_path, None)
+    p.done = [{"key": str(i), "league": "nba", "game": str(i), "kickoff": str(1000 + i), "value": worth + rng.gauss(0, 5)} for i in range(n)]
+    assert (p.report()["passed"], p.report()["stopped"]) == (passed, stopped)
+
+
+def test_nhl_totals_have_no_posting_fee():
+    assert post.cost(.5, "nhl", "total") == .5 and post.cost(.5, "nhl", "moneyline") == post.cost(.5, "nba", "total") == .5 + .0175 / 4
