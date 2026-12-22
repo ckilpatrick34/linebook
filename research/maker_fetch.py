@@ -1,4 +1,4 @@
-"""Test 10 data: one-minute Kalshi history for the last six hours before each game. Resumable; stays in .cache (never published)."""
+"""Test 10 data: one-minute Kalshi history for the last day before each game. Resumable; stays in .cache (never published)."""
 import calendar
 import json
 import re
@@ -17,16 +17,20 @@ SERIES = {"KXMLBTOTAL": ("mlb", "2025-03", 2), "KXMLBSPREAD": ("mlb", "2025-03",
 
 
 def get(path):
-    for i in range(12):
+    for i in range(40):
         try:
-            time.sleep(.35)
             with urllib.request.urlopen(urllib.request.Request(API + path, headers={"User-Agent": "kilbook research"}), timeout=60) as r:
+                left, cost = float(r.headers.get("x-ratelimit-remaining") or 100), float(r.headers.get("x-ratelimit-cost") or 50)
+                if left < 2 * cost:  # Kalshi publishes its allowance (600, refilled at about 200 a second); stay inside it
+                    time.sleep((2 * cost - left) / 180)
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return {}
             if e.code != 429 and e.code < 500:
                 raise
+            time.sleep(float(e.headers.get("x-ratelimit-reset") or 2) / 2)
+            continue
         except (urllib.error.URLError, TimeoutError):
             pass
         time.sleep(2 * (i + 1))
@@ -48,7 +52,7 @@ def listing(series):
     return list(out.values())
 
 
-def main(series):
+def plan(series):
     lg, since, up = SERIES[series]
     path = CACHE / f"kalshi_{series}_list.json"
     if not path.exists():
@@ -62,8 +66,6 @@ def main(series):
         if g["date"] >= since:
             t = datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
             games[(t - timedelta(hours=5)).date()].append({**g, "when": t, "home_names": [g["home_name"]], "away_names": [g["away_name"]]})
-    out = CACHE / f"kalshi_{series}.jsonl"
-    done = {json.loads(l)["ticker"] for l in open(out)} if out.exists() else set()
     todo, missed = [], 0
     for ev, ms in events.items():
         g = pick(ev, ms, games, lg)
@@ -81,20 +83,27 @@ def main(series):
             want = [m for m in ms if m["floor_strike"] in (mid, mid + up)]
             for m in want:
                 m["offset"] = m["floor_strike"] - mid
-        todo += [(m, g) for m in want if m["ticker"] not in done]
+        todo += [{"ticker": m["ticker"], "event": m["event_ticker"], "game": g["id"], "date": g["date"], "strike": m["floor_strike"], "offset": m.get("offset"), "team": m["yes_sub_title"], "result": m["result"], "old": m["old"], "series": series} for m in want]
     print(series, len(events), "events,", missed, "not matched to a game,", len(todo), "contracts to fetch", flush=True)
+    return sorted(todo, key=lambda x: x["date"])
+
+
+def fetch(todo, out):
+    """One request per contract. Only bid, ask and trade range per minute are kept."""
+    done = {json.loads(l)["ticker"] for l in open(out)} if out.exists() else set()
+    v = lambda x: None if x is None else round(float(x), 4)
     with open(out, "a") as f:
-        for i, (m, g) in enumerate(sorted(todo, key=lambda x: x[1]["date"])):
-            end = calendar.timegm(g["when"].timetuple())
-            q = f"start_ts={end - 6 * 3600 - 60}&end_ts={end}&period_interval=1"
-            c = get(f"/historical/markets/{m['ticker']}/candlesticks?{q}" if m["old"] else f"/series/{series}/markets/{m['ticker']}/candlesticks?{q}").get("candlesticks", [])
-            v = lambda x: None if x is None else round(float(x), 4)
-            rows = [[k["end_period_ts"] - end, v(b["close"]), v(b["high"]), v(a["close"]), v(a["low"]), v(p.get("low")), v(p.get("high")), float(k.get("volume") or k.get("volume_fp") or 0)]
-                    for k in c for b, a, p in [[{n.removesuffix("_dollars"): z for n, z in k[s].items()} for s in ("yes_bid", "yes_ask", "price")]]]
-            f.write(json.dumps({"ticker": m["ticker"], "event": m["event_ticker"], "game": g["id"], "date": g["date"], "strike": m["floor_strike"], "offset": m.get("offset"), "team": m["yes_sub_title"], "result": m["result"], "rows": rows}) + "\n")
-            f.flush()
-            if i % 200 == 0:
-                print(series, i, "of", len(todo), g["date"], len(rows), flush=True)
+        for i, x in enumerate(x for x in todo if x["ticker"] not in done):
+            end = calendar.timegm(datetime.fromisoformat(x["date"].replace("Z", "+00:00")).utctimetuple())
+            q = f"start_ts={end - 24 * 3600}&end_ts={end}&period_interval=1"
+            c = get(f"/historical/markets/{x['ticker']}/candlesticks?{q}" if x["old"] else f"/series/{x['series']}/markets/{x['ticker']}/candlesticks?{q}").get("candlesticks", [])
+            rows = []
+            for k in c:
+                b, a, p = ({n.removesuffix("_dollars"): z for n, z in (k.get(s) or {}).items()} for s in ("yes_bid", "yes_ask", "price"))
+                rows.append([k["end_period_ts"] - end, v(b.get("close")), v(b.get("high")), v(a.get("close")), v(a.get("low")), v(p.get("low")), v(p.get("high")), float(k.get("volume") or k.get("volume_fp") or 0)])
+            f.write(json.dumps({**x, "rows": rows}, separators=(",", ":")) + "\n")
+            if i % 500 == 0:
+                print(x["series"], i, "of", len(todo), x["date"], len(rows), flush=True)
 
 
 MLB = """Angels:Los Angeles A|Astros:Houston|Athletics:A's,Athletics,Oakland,Sacramento|Blue Jays:Toronto|Braves:Atlanta|Brewers:Milwaukee|Cardinals:St. Louis|Cubs:Chicago C|Diamondbacks:Arizona
@@ -120,4 +129,10 @@ def pick(ev, ms, games, lg):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    want = ROOT / "research" / "maker_want.json"
+    if sys.argv[1] == "list":  # needs the ESPN cache, so it runs here
+        want.write_text(json.dumps({s: plan(s) for s in SERIES}, separators=(",", ":")))
+    else:
+        CACHE.mkdir(exist_ok=True)
+        for s, todo in json.loads(want.read_text()).items():
+            fetch(todo, CACHE / f"kalshi_{s}.jsonl")
