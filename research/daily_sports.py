@@ -4,6 +4,7 @@ import json, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
+from scipy.stats import norm
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "research")]
 from kilbook import daily
@@ -61,9 +62,17 @@ def bets(d, t):
     return x
 
 
+def value(x):
+    """Profit per bet if the closing line is exactly right: needs no results, so luck cannot help it."""
+    s = np.sign(x.p - x.open)
+    win = norm.cdf(s * (x.close - (0 if ML else x.open)) / SD)
+    v = win * dec(np.where(s > 0, x.up, x.down)) - 1
+    return {"value": round(100 * float(v.mean()), 2), "value_lo": round(100 * float(v.mean() - 1.96 * v.std() / np.sqrt(max(len(v), 1))), 2)}
+
+
 def score(x):
     c = x.clv.dropna(); r = record(x)
-    return {**r, "clv": round(float(c.mean()), 3), "clv_lo": round(float(c.mean() - 1.96 * c.std() / np.sqrt(max(len(c), 1))), 3), "even": round(100 * float((1 / dec(np.where(x.p > x.open, x.up, x.down))).mean()), 1)}
+    return {**r, **value(x), "clv": round(float(c.mean()), 3), "clv_lo": round(float(c.mean() - 1.96 * c.std() / np.sqrt(max(len(c), 1))), 3), "even": round(100 * float((1 / dec(np.where(x.p > x.open, x.up, x.down))).mean()), 1)}
 
 
 G = load()

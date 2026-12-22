@@ -10,7 +10,10 @@ A market counts as **expected to be profitable** when, on seasons not used to ch
 - flagged ROI is above zero with 200+ bets, and
 - average closing line value is positive and its 95% range excludes zero (for bets made at the open), or the win rate's
   95% range is above break-even (for bets made at the close), and
-- the older seasons used to set the rules also show a profit.
+- the older seasons used to set the rules also show a profit, and
+- for bets made at the open: the price we took is worth more than we paid if the closing line is exactly right (`value` in
+  `research/daily_sports.py`), and its 95% range excludes zero. Added 2026-12-22 because MLB moneylines met the rules above
+  while losing 1% a bet on this measure. It can only make the test harder.
 
 Rules for anyone, or any loop, working on this:
 

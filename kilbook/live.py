@@ -185,8 +185,8 @@ def main():
     days = []
     for lg, v in leagues.items():
         since = [today - timedelta(days=1)] + [local(r["kickoff"]) for r in waiting if r["league"] == lg]
-        if lg in daily.SD:
-            since.append(datetime.fromisoformat(v.through).date())  # catch up on every result since the last one recorded
+        if lg in daily.SD and today - (last := datetime.fromisoformat(v.through).date()) < timedelta(days=30):  # longer means off season
+            since.append(last)  # catch up on every result since the last one recorded
         first = max(min(since), today - timedelta(days=30))
         days += [(lg, first + timedelta(days=i)) for i in range((today - first).days + HORIZON.get(lg, 2) + 1)]
     with ThreadPoolExecutor(6) as ex:

@@ -26,6 +26,6 @@ for k in ("margin", "total"):
     for r in rows:
         at = daily.advance(f, r, *at); daily.learn(f, r, k)
     daily.save(ROOT / f"kilbook/state/{lg}_{k}.npz", f, season=at[0], week=at[1], names={t: n for t, n in names.items() if t in now}, through=rows[-1]["day"], games=len(rows))
-    config[lg][k] = {"flag": None, "early_flag": c["flag"], "edge": bool(c.get("pass")), "params": c["params"]}
+    config[lg][k] = {"flag": None, "early_flag": c["flag"] if c.get("live") else None, "edge": False, "params": c["params"]}
 path.write_text(json.dumps(config, indent=1) + "\n")
 print(lg, len(rows), rows[-1]["day"], {k: v["early_flag"] for k, v in config[lg].items()})
