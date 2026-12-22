@@ -154,6 +154,9 @@ def kalshi(lg, games):
                     line = 0 if kind == "moneyline" else (-1 if yes == "home" else 1) * m["floor_strike"]
                 if line is None or m.get("status") != "active":
                     continue
+                bid, ask = float(m.get("yes_bid_dollars") or 0), float(m.get("yes_ask_dollars") or 0)
+                if 0 < bid < ask <= bid + .0401:
+                    yield hit[0], kind, line, yes, (bid + ask) / 2, "middle"  # a chance, not a price for sale
                 for side, ask, size in ((yes, m.get("yes_ask_dollars"), m.get("yes_ask_size_fp")), (no, m.get("no_ask_dollars"), m.get("yes_bid_size_fp"))):
                     c = float(ask or 0)
                     if .05 <= c <= .95 and float(size or 0) * c >= 100:
@@ -177,12 +180,17 @@ def look(lg, games):
     games = [{**g, "when": utc(g["kickoff"])} for g in games]
     with ThreadPoolExecutor(3) as ex:
         ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(offers, s, lg, games) for s in (bovada, kalshi)]]
-    out = []
-    for g, kind, line, side, d, book in (o for f in found for o in f):
+    out, mid = [], {}
+    for g, kind, line, side, chance, book in found[1]:
+        if book == "middle":
+            mid[g, kind, line] = chance if side in ("home", "over") else 1 - chance
+    for g, kind, line, side, d, book in (o for f in found for o in f if o[5] != "middle"):
         if r := ref.get((g, kind, line)):
             p = r[0] if side in ("home", "over") else r[1]
             if .15 <= p <= .85:
-                out.append({"game": g, "market": kind, "line": line, "side": side, "book": book, "price": american(d), "fair": round(p, 4), "edge": round(p * d - 1, 4), "main": r[4]})
+                k = mid.get((g, kind, line))
+                kal = None if k is None else round((k if side in ("home", "over") else 1 - k) * d - 1, 4)
+                out.append({"game": g, "market": kind, "line": line, "side": side, "book": book, "price": american(d), "fair": round(p, 4), "edge": round(p * d - 1, 4), "main": r[4], "kal": kal})
     return out, ref
 
 
