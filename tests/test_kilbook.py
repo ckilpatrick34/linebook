@@ -270,7 +270,7 @@ def test_one_book_down_leaves_the_other(monkeypatch):
 def price_row(i, edge, value, pred=None, book="Kalshi", day=0):
     at = NOW + timedelta(days=day, minutes=i)
     return {"league": "ncaab", "game": str(i), "market": "total", "side": "over", "line": 140.5, "book": book, "price": 100, "fair": .5, "edge": edge, "main": False,
-            "at": learn.stamp(at), "kickoff": learn.stamp(at + timedelta(hours=5)), "hours": 5.0, "last": .5, "seen": "", "pred": pred, "value": value}
+            "at": learn.stamp(at), "kickoff": learn.stamp(at + timedelta(hours=5)), "hours": 5.0, "last": .5, "seen": "", "preds": {} if pred is None else {"1": pred}, "value": value}
 
 
 def test_learner_finds_the_book_whose_edges_are_real():
@@ -282,15 +282,57 @@ def test_learner_finds_the_book_whose_edges_are_real():
 
 
 @pytest.mark.parametrize("n,worth,live", [(149, 3, False), (150, 3, True), (299, 3, True), (150, 0, False), (150, -3, False)])
-def test_learner_earns_its_place_only_at_a_check(n, worth, live):
-    rng = random.Random(2)
+def test_version_earns_its_place_only_at_a_check(n, worth, live):
+    rng, one = random.Random(2), learn.FOUNDERS[0]
     rows = [price_row(i, .012, worth + rng.gauss(0, 4), pred=2.0) for i in range(n)]
-    v = learn.verdict(rows)
-    assert (v["live"], v["bets"]) == (live, n)
-    # Beating nothing is not enough: it must also beat the fixed rule over the same games.
-    better = [price_row(10_000 + i, .02, worth + 5, pred=0.0) for i in range(50)]
-    better = [{**r, "at": rows[1]["at"], "kickoff": rows[1]["kickoff"]} for r in better]
-    assert not learn.verdict(rows + better)["live"]
+    j = learn.judge(rows, one)
+    assert (j["live"], j["bets"]) == (live, n)
+    assert not learn.judge(rows, {**one, "id": 2})["bets"]  # another version gets no credit for these
+    # Beating nothing is not enough: it must also beat the fixed rule over the same period.
+    better = [{**price_row(10_000 + i, .02, worth + 5, pred=0.0), "at": rows[1]["at"], "kickoff": rows[1]["kickoff"]} for i in range(50)]
+    assert not learn.judge(rows + better, one)["live"]
+
+
+def test_bar_rises_with_every_version_and_check():
+    assert 2.7 < learn.bar(1, 1) < learn.bar(1, 2) < learn.bar(7, 2) < learn.bar(40, 9)
+    p = lambda k, j: 1 - learn.NormalDist().cdf(learn.bar(k, j))
+    assert sum(p(k, j) for k in range(1, 60) for j in range(1, 60)) < .01
+
+
+def grown(n=400):
+    """Prices where Kalshi is right and Pinnacle is noise; version 1 bets well, version 3 badly, the rest never."""
+    rng = random.Random(5)
+    rows = [{**price_row(i, rng.uniform(-.01, .05), 0, day=i % 20), "kal": rng.uniform(-.04, .04)} for i in range(n)]
+    return [{**r, "value": round(100 * r["kal"] + rng.gauss(0, 2), 2), "preds": {"1": 2.0 if r["kal"] > .01 else -2.0, "3": 2.0 if r["kal"] < -.01 else -2.0}} for r in rows]
+
+
+def test_weakest_version_is_replaced_by_a_changed_copy_of_the_best(tmp_path):
+    state = learn.Learner(tmp_path, NOW).state
+    rows = grown()
+    assert learn.evolve(state, rows, NOW + timedelta(days=6)) is None and learn.evolve(state, rows[:299], NOW + timedelta(days=8)) is None
+    born = learn.evolve(state, rows, NOW + timedelta(days=8))
+    assert (born["id"], born["from"], state["retired"][0]["id"], len(state["versions"])) == (7, 1, 3, 6)
+    assert learn.judge(rows, born)["bets"] == 0  # its record starts at zero
+    assert learn.evolve(state, rows, NOW + timedelta(days=9)) is None
+
+
+def test_live_version_is_never_retired(monkeypatch, tmp_path):
+    state = learn.Learner(tmp_path, NOW).state
+    real = learn.judge
+    monkeypatch.setattr(learn, "judge", lambda c, v: {**real(c, v), "live": v["id"] == 3})
+    learn.evolve(state, grown(), NOW + timedelta(days=8))
+    assert 3 in [v["id"] for v in state["versions"]]
+
+
+def test_drift_is_how_far_pinnacle_moved_toward_the_bet(monkeypatch, tmp_path):
+    for minutes, want in ((15, 2.0), (90, None)):
+        d = tmp_path / str(minutes)
+        d.mkdir()
+        feed(monkeypatch, 100, fair_home=.50)
+        shop.run([game()], [], NOW, {}, learn.Learner(d, NOW, d))
+        feed(monkeypatch, 100, fair_home=.52)
+        shop.run([game()], [], NOW + timedelta(minutes=minutes), {}, look := learn.Learner(d, NOW, d))
+        assert look.fresh[0]["drift"] == want
 
 
 def test_learner_writes_a_price_once_tracks_it_and_settles_it(monkeypatch, tmp_path):
@@ -312,14 +354,14 @@ def test_stale_last_price_teaches_nothing(monkeypatch, tmp_path):
     assert [r["value"] for r in look.closed] == [None]
 
 
-def test_learner_posts_only_when_allowed(monkeypatch, tmp_path):
+def test_only_the_leading_version_posts(monkeypatch, tmp_path):
     feed(monkeypatch, 100)
-    monkeypatch.setattr(learn, "predict", lambda w, r: 2.0)
-    for live_now, rules in ((False, ["shop"]), (True, ["shop", "learned"])):
-        look = learn.Learner(tmp_path / "none")
-        look.open_path = look.closed_path = tmp_path / "x"
-        look.weights = {"one": 1}
-        monkeypatch.setattr(learn, "verdict", lambda c: {"live": live_now})
+    monkeypatch.setattr(learn, "predict", lambda w, r, inputs: 3.0)
+    for k, (lead, rules) in enumerate(((None, ["shop"]), (3, ["shop", "learned"]))):
+        (d := tmp_path / str(k)).mkdir()
+        look = learn.Learner(d, NOW)
+        look.weights = {v["id"]: {"one": 1} for v in look.state["versions"]}
+        look.leader = lambda: lead
         assert [r["rule"] for r in shop.run([game()], [], NOW, {}, look)[0]] == rules
 
 
@@ -343,3 +385,15 @@ def test_learner_can_side_with_kalshi():
     rows = [{**r, "value": 80 * r["kal"] + 10 * r["edge"] + rng.gauss(0, 2)} for r in rows]
     w = learn.fit(rows)
     assert w["kal"] > .6 and w["edge"] < .3
+
+
+def test_chance_at_a_number_pinnacle_dropped():
+    bell = learn.NormalDist()
+    ref = {("1", "total", n): (1 - bell.cdf((n - 140.3) / 17),) for n in (138, 138.5, 139, 139.5, 140, 140.5, 141)}
+    ref |= {("1", "spread", n): (bell.cdf((n + 6.2) / 11),) for n in (-7, -6.5, -6, -5.5)}
+    assert shop.chance(ref, "ncaab", "1", "total", 139) == ref["1", "total", 139][0]
+    assert abs(shop.chance(ref, "ncaab", "1", "total", 144.5) - (1 - bell.cdf(4.2 / 17))) < .002
+    assert abs(shop.chance(ref, "ncaab", "1", "spread", -9.5) - bell.cdf(-3.3 / 11)) < .002
+    assert shop.chance(ref, "ncaab", "1", "total", 160) is None  # too far
+    assert shop.chance(ref, "nfl", "1", "spread", -9.5) is None and shop.chance(ref, "nhl", "1", "total", 144.5) is None  # not trusted there
+    assert shop.chance({k: v for k, v in list(ref.items())[:2]}, "ncaab", "1", "total", 144.5) is None

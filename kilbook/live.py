@@ -219,8 +219,8 @@ def main():
 
     path_last = ROOT / "data" / "shop.json"
     last = json.loads(path_last.read_text()) if path_last.exists() else {}
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner := learn.Learner(ROOT / "data"))
-    write(ROOT / "data" / "learning.json", learn.verdict(learner.closed) | {"watching": len(learner.open)})
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner := learn.Learner(ROOT / "data", cache=data.CACHE))
+    write(ROOT / "data" / "learning.json", learner.report())
     write(path_last, kept)
 
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.

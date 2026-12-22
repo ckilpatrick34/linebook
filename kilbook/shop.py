@@ -13,6 +13,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
+from statistics import NormalDist, linear_regression
 
 from . import learn
 
@@ -78,6 +79,23 @@ def match(games, home, away, when, slack=timedelta(minutes=45)):
     if not best or best[0][0] < .8 or len(best) > 1 and best[1][0] > best[0][0] - .05:
         return None
     return best[0][2], best[0][1]
+
+
+# How many points past Pinnacle's last listed number we trust the estimate. Football spreads and hockey are too lumpy (docs/RESEARCH.md, section 9).
+REACH = {(lg, m): r for lg, m, r in (("nba", "spread", 3), ("ncaab", "spread", 3), ("nba", "total", 6), ("ncaab", "total", 6), ("nfl", "total", 6), ("cfb", "total", 6))}
+
+
+def chance(ref, lg, game, market, line, near=9):
+    """Pinnacle's chance of home or over at this number. If it no longer lists the number, read it off the ones it does: win chance falls along a bell
+    curve as the number moves, so fit a straight line through the nearest few on that scale. None if there is too little to go on."""
+    if f := ref.get((game, market, line)):
+        return f[0]
+    listed = sorted(((n, f[0]) for (g, m, n), f in ref.items() if g == game and m == market), key=lambda x: abs(x[0] - line))[:near]
+    if len(listed) < 3 or abs(listed[0][0] - line) > REACH.get((lg, market), -1):
+        return None
+    bell = NormalDist()
+    slope, base = linear_regression([n for n, _ in listed], [bell.inv_cdf(p) for _, p in listed])
+    return bell.cdf(base + slope * line) if slope * (1 if market == "spread" else -1) > 0 else None
 
 
 utc = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -233,16 +251,16 @@ def run(games, rows, now, last, learner=None):
             print(f"shop: {lg} skipped, {type(e).__name__}: {e}")
             continue
         for pid, r in have.items():
-            if r["league"] == lg and r["game"] in soon and (f := ref.get((r["game"], r["market"], r["line"]))):
-                keep[pid] = {"fair": round(f[0] if r["side"] in ("home", "over") else f[1], 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+            if r["league"] == lg and r["game"] in soon and (f := chance(ref, lg, r["game"], r["market"], r["line"])) is not None:
+                keep[pid] = {"fair": round(f if r["side"] in ("home", "over") else 1 - f, 4), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
         if not off:
             locks += [lock(lg, soon[gid], o, "shop") for gid, o in best(found).items()]
         if learner:
-            learner.see(lg, {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}, found, ref, now)
+            learner.see(lg, {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}, found, ref, now, chance)
     if learner:
         by_id = {(g["league"], g["id"]): g for g in games}
         locks += [lock(r["league"], by_id[r["league"], r["game"]], {**r, "edge": round(r["pred"] / 100, 4)}, "learned") for r in learner.bets()]
-        learner.close(now, decimal, utc)
+        learner.close(now, decimal)
     seen = set(have)
     locks = [r for r in locks if r["id"] not in seen and not seen.add(r["id"])]
     return locks, keep

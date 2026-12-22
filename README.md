@@ -56,4 +56,4 @@ To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_spo
 freezes the result into `kilbook/state` and `kilbook/config.json`.
 
 **The learner** (`kilbook/learn.py`) watches every price near fair, learns which ones Pinnacle's last price agrees with, refits itself each pass, and
-may only post picks while its practice bets pass the check in [RESEARCH.md](docs/RESEARCH.md), section 9.
+keeps six versions competing, replacing the weakest about weekly. A version may only post picks while its practice bets pass the check in [RESEARCH.md](docs/RESEARCH.md), section 9.

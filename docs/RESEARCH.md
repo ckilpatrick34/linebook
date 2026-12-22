@@ -182,3 +182,11 @@ Pinnacle's last price before the start later agrees with.
 - **Bar, stricter than before**: version k at its j-th check (every 150 finished paper bets) needs average worth above zero at one-sided error 0.01 / (k(k+1) j(j+1)), so
   trying versions forever still leaves at most a 1% chance that any useless one ever goes live. It must also beat section 8's rule over the same period.
 - **Posting**: one version at a time, the live one with the highest lower bound. A failed check switches it off.
+
+### Correction, 2026-12-22 18:25 UTC: prices Pinnacle stops listing (sections 8 and 9; no pick graded on it, no prediction made)
+- **Flaw**: when a line moves far, Pinnacle drops the old number. Such prices were frozen at the last one seen or thrown out. Those are the biggest moves,
+  so both tests looked better than they were.
+- **Fix**: read the chance off the numbers still listed (straight line on the bell-curve scale through the nearest nine). Checked by hiding listed
+  numbers and guessing them: average miss 0.3 points of chance on basketball totals, 0.6 on basketball spreads and 0.9 on football totals up to 1.5 points away;
+  0.5, 1.7 and 1.8 at 2 to 3 points; bias under 0.15 throughout. Trusted up to 3 points past the last listed number on spreads and 6 on totals.
+- **Not used** for football spreads (misses of 3 to 6 points) or hockey (biased by 3 to 6). Those still use the last price seen, or are dropped, as before.
