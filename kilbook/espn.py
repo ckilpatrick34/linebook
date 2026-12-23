@@ -6,9 +6,9 @@ import urllib.request
 
 SITE = "https://site.api.espn.com/apis/site/v2/sports/{}/{}/scoreboard?limit=400&dates={}{}"
 CORE = "https://sports.core.api.espn.com/v2/sports/{}/leagues/{}/events/{}/competitions/{}/odds?limit=50"
-LEAGUE = {"nfl": ("football", "nfl"), "cfb": ("football", "college-football"), "nba": ("basketball", "nba"), "ncaab": ("basketball", "mens-college-basketball"),
+LEAGUE = {"nfl": ("football", "nfl"), "cfb": ("football", "college-football"), "nba": ("basketball", "nba"), "ncaab": ("basketball", "mens-college-basketball"), "wcbb": ("basketball", "womens-college-basketball"),
           "wnba": ("basketball", "wnba"), "nhl": ("hockey", "nhl"), "mlb": ("baseball", "mlb")}
-GROUPS = {"cfb": "&groups=80", "ncaab": "&groups=50"}  # every top-division game, not just ranked teams'
+GROUPS = {"cfb": "&groups=80", "ncaab": "&groups=50", "wcbb": "&groups=50"}  # every top-division game, not just ranked teams'
 
 
 def _json(url, tries=3):

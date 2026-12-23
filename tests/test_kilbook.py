@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, espn, follow, learn, ledger, live, post, ratings, shop, winners
+from kilbook import daily, deep, espn, follow, learn, ledger, live, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -570,3 +570,68 @@ def test_winner_is_locked_once_graded_and_kept_apart_from_bets(tmp_path):
     a = r["winners"]["all"]
     assert (a["right"], a["wrong"], a["both"], a["us"], a["favorite"], a["units"], a["priced"]) == (1, 1, 1, 100.0, 0.0, 1.3, 1)
     assert r["picks"] == [] and r["all"]["w"] == r["shop"]["w"] == 0
+
+
+def deep_game(hours=20, total=150.5, over=-110, i="1"):
+    dk = [] if total is None else [("total", total, "over", over), ("total", total, "under", -110)]
+    return {**game(i, hours=hours), "dk": dk}
+
+
+def deep_look(monkeypatch, tmp_path, g, seen, by=8, now=NOW):
+    (tmp_path / "deep_stack.json").write_text(json.dumps({"ncaab": {k: {"mu": [0] * 4, "sd": [1] * 4, "w": [.25] * 4, "b": 0, "spread": 17} for k in ("margin", "total")}}))
+    monkeypatch.setattr(deep, "STATE", tmp_path)
+    return deep.look([g], {"ncaab": {"1": {"margin": [3] * 4, "total": [150.5 + by] * 4}}}, seen, now, ledger.MARGIN)
+
+
+def test_deep_model_bets_only_on_a_line_it_has_just_seen_appear(monkeypatch, tmp_path):
+    seen = {}
+    assert deep_look(monkeypatch, tmp_path, deep_game(), seen) == []  # already there at our first look: not new
+    seen = {}
+    assert deep_look(monkeypatch, tmp_path, deep_game(total=None), seen) == [] and seen["ncaab-1-total"] is False
+    r, = deep_look(monkeypatch, tmp_path, deep_game(), seen)
+    assert (r["side"], r["vegas"], r["ours"], r["price"], r["flag"]) == ("over", 150.5, 158.5, -110, True)
+    assert deep_look(monkeypatch, tmp_path, deep_game(), seen) == []  # one chance
+    assert deep_look(monkeypatch, tmp_path, deep_game(total=None), seen) == [] and seen["ncaab-1-total"] is True  # a line that vanishes and returns is not new
+
+
+@pytest.mark.parametrize("by,over,side", [(8, -110, "over"), (-8, -110, "under"), (1, -110, None), (8, -170, None), (3, -140, None)])
+def test_deep_model_needs_a_price_worth_more_than_it_costs(monkeypatch, tmp_path, by, over, side):
+    got = deep_look(monkeypatch, tmp_path, deep_game(over=over), {"ncaab-1-total": False}, by)
+    assert [r["side"] for r in got] == ([side] if side else [])
+
+
+def test_deep_pick_is_graded_on_results_and_on_the_closing_line(monkeypatch, tmp_path):
+    rows = ledger.append(deep_look(monkeypatch, tmp_path, deep_game(), {"ncaab-1-total": False}), tmp_path / "l.jsonl", NOW)
+    final = {("ncaab", "1"): {"status": "STATUS_FINAL", "final": True, "home_score": 80, "away_score": 75}}
+    g, = live.to_grade(rows, final, lambda lg, i: {"total": 153.5})
+    assert (g["result"], g["clv"]) == ("W", 3.0) and 2 < g["value"] < 10
+    r = live.record(ledger.append([g], tmp_path / "l.jsonl", NOW + timedelta(hours=30)))
+    assert r["deep"]["w"] == 1 and r["deep"]["next"] == 100 and r["flagged"]["w"] == r["all"]["w"] == 0
+
+
+@pytest.mark.parametrize("n,worth,passed,stopped", [(99, 5, False, False), (100, 5, True, False), (100, 0, False, False), (100, -5, False, True)])
+def test_deep_model_is_judged_only_at_a_check(n, worth, passed, stopped):
+    rng = random.Random(9)
+    v = deep.verdict([{"kickoff": str(i), "id": str(i), "value": worth + rng.gauss(0, 10)} for i in range(n)])
+    assert (v["passed"], v["stopped"]) == (passed, stopped)
+
+
+def test_deep_model_reads_only_the_past():
+    rng, stat = random.Random(1), len(deep.STAT)
+    rows = [{"id": str(i), "season": 2027, "neutral": 0, "home_team": h, "away_team": a, "home_qb": None, "away_qb": None, "dome": 0, "day": i // 2, "week": i // 14, "margin": rng.gauss(3, 10), "total": rng.gauss(140, 10)}
+            for i in range(60) for h, a in [rng.sample("ABCD", 2)]]
+    def made(rows, scale):
+        box = {}
+        for r in rows:
+            for t in (r["home_team"], r["away_team"]):
+                ps = [(f"{t}{k}", 20.0 + k, k < 5, np.arange(1, stat + 1) * (scale if r["day"] >= 18 else 1.0)) for k in range(7)]
+                box.setdefault(r["id"], {})[t] = (np.sum([p[3] for p in ps], 0), ps)
+        g = pd.DataFrame(rows)
+        par = json.loads((live.ROOT / "kilbook" / "config.json").read_text())["ncaab"]
+        K = {(k, l): deep.kalman(g, k, par[k]["params"], 1, False) for k in ("margin", "total") for l in (False, True)}
+        return deep.build(g, box, K, 1)
+    a = made(rows, 1.0)
+    b = made([{**r, "margin": float("nan"), "total": float("nan")} if r["day"] >= 18 else r for r in rows], 9.0)  # everything from day 18 on is changed or missing
+    upto = [i for i, r in enumerate(rows) if r["day"] <= 19]  # with a day's lag, day 19 still knows nothing of day 18
+    assert a[0].iloc[upto].equals(b[0].iloc[upto]) and (a[1][upto] == b[1][upto]).all() and (a[2][upto] == b[2][upto]).all()
+    assert (a[1][-1] != b[1][-1]).any()

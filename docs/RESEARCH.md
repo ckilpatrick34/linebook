@@ -293,3 +293,65 @@ Pinnacle's last price before the start later agrees with.
 - **Verdict**: a real forecaster in six sports. NHL and MLB do not clearly beat always picking the home team. Chances are close to honest, a little too sure in college.
 - **Not a betting edge**: the market's log loss is lower everywhere. Betting where we disagree most lost the most, so disagreement mostly means we are missing something.
 - Closest to the market: women's college basketball, where few games are priced (916) and we picked as many winners as the favorite.
+
+## 15. Deep model on player box scores, against the line (written 2026-12-23, before training)
+- **Idea**: every rating so far sees only final scores. Give modern models what actually happened: each player's box score in every game (free from SportsDataverse), for the NBA and men's and
+  women's college basketball, seasons 2023 to 2027.
+- **Models**: (1) a transformer that reads each team's last ten games and its ten likeliest players; (2) boosted trees on about 80 hand-made numbers (shooting, turnovers, rebounds, pace, who has been
+  missing, how rested, how concentrated the scoring is); (3) the Kalman ratings, with and without old lines. Each predicts margin and total. Only games before the day count, and nothing about who actually suited up.
+- **Against the line**: a small ridge regression learns, from predictions on seasons each model had not trained on (2024 and 2025), how much of each model's disagreement with the line comes true.
+  It bets when that makes the price worth over 2%.
+- **Cells**: 3 leagues x spread and total x opening and closing line = 12 looks at the data. One fixed design, no tuning on results after the first run.
+- **Rehearsal** on 2024 and 2025 (regression fitted on one, scored on the other). **Check** on 2026 and 2027 to date. Those seasons are spent by earlier basketball tests, so they can reject a cell but cannot prove one.
+  A cell goes on to a live paper test only if, on the check, 200+ bets have ROI above zero, the bets are worth more than zero at the closing line (opening bets) or ROI is above zero with z of 2.64 (closing
+  bets; 0.05 / 12), and the rehearsal was positive too.
+- **Also reported**: share of the line's own error explained by the models, which is what "knowing something Vegas does not" means.
+- **Expected**: no gain at the close. A 2026 study of 198,144 football matches found boosted trees added nothing to Pinnacle. The hope is the opening line and women's basketball.
+
+## 16. Selling "yes" on player props (written 2026-12-23, before downloading any prices)
+- **Idea**: on Kalshi, casual buyers want a player to go over, so "yes" is a little dear. The side that posts an offer and waits has the edge, not the side with the better forecast.
+  Outside evidence: resting "no" on every 2025-26 NBA prop made +1.65 cents a contract, buying "yes" the same way lost 2.0 (A. Traders' study, simulated and fitted to the same games);
+  sellers of NBA and NFL props came out ahead of buyers after fees (H. Cosentino); sellers of longshots made money in 2025, less each quarter since (Anar Capital). Kalshi lists no posting fee on these props.
+- **Rule, taken from those studies and fixed here**: three hours before the start, on every listed line whose bid and ask are 10 cents apart or less and whose ask is 5 to 95 cents, offer to sell "yes" one cent
+  below the lowest ask (at the ask if the gap is only a cent). Leave it until the start, then pull it. Hold what was taken until it settles, at the settled value: players who sit out settle at a "fair price", not 0 or 1.
+- **Counted as taken only if** a later trade went at least a cent above our price, or someone bid our price or more, before the start (section 10's rule).
+- **Data**: every NBA (points, rebounds, assists, threes), NHL (points, goals, assists) and NFL (receiving, rushing and passing yards, receptions) prop settled from 2026-11-02 to 2026-12-22. All of it is later than those studies. Scored once.
+- **Judge**: cents per contract, grouped by game, for the three sports. Pass: 100+ games (NFL 60+), above zero with z of 2.4 or more (0.05 / 3, two-sided). A pass goes to a live paper test, as filled offers in a
+  real queue can be worse than in this simulation.
+- **For information**: the same rule on the "yes" side, by price band, and what filled offers earned against offers nobody took.
+
+### Results of test 15 (scored once, 2026-12-23)
+Bets at the opening line on the check seasons (2026 and 2027 to date), with 95% ranges. "Worth" is what the bet would earn if the closing line were exactly right.
+| Cell | Bets | ROI | Worth at the close | Rehearsal ROI (2025, 2024) |
+|---|---|---|---|---|
+| Men's college totals | 1,963 | +7.7% (3.5 to 11.9) | +2.9% (2.3 to 3.4) | -0.7%, +4.0% |
+| Men's college spreads | 2,022 | +3.7% (-0.5 to 7.8) | +2.4% (1.8 to 3.0) | +8.9%, +7.2% |
+| Women's college spreads | 736 | +7.0% (0.1 to 13.8) | +2.0% (0.8 to 3.2) | +4.5%, +6.5% |
+| Women's college totals | 660 | +4.8% (-2.5 to 12.0) | -2.4% | +5.8%, +7.1% |
+| NBA totals | 561 | -2.3% | +2.8% | +2.2%, +1.3% |
+| NBA spreads | 281 | -0.4% | -2.4% | -4.3%, -4.3% |
+
+At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.6%, NBA -6.5% and +4.5%, all within luck.
+- **Go on to a live test**: men's totals and spreads, women's spreads. (Men's totals lost slightly in one of its two rehearsals and were ahead over both together, +1.3%; the rule did not say how to treat that, so it is noted here.)
+- **Tried to break it**: both check seasons are positive for all three; larger predicted edges earned more; for men's totals the line then moved our way 66% of the time and against us 20%; the old
+  ratings alone earned +0.7% on men's totals, so the gain comes from the player data. Blind betting on overs lost 5.7% and on unders 3.4%.
+- **Weak points**: these seasons were already used by earlier tests, so this is not proof. The same bets at the closing number earned nothing (+0.1%, -3.4%, +1.1%): the edge is the opening price alone, and it
+  has to be there when we look. In 2024 and 2025 the bets won but were worth nothing at the close, which I cannot explain. Sportsbooks cut limits on people who beat openers.
+
+## 17. The deep model, live (written 2026-12-23, before its first bet)
+- **Frozen**: networks and trees trained on every game to 2026-12-21, three of each; the regression against the line fitted on 2024 to 2027 predictions made without seeing those games. They are not retrained during the test.
+- **Each day** a job rebuilds every team and player history from box scores up to two days before each game and predicts the next two days. **Every 15 minutes** the loop looks for lines posted since its last look.
+- **Bet** (one unit, on the public ledger, marked as a test): when a line we had not seen before appears at DraftKings, at the number and price shown then, not the recorded opener, if that price is worth over 2%.
+  Men's spreads and totals, women's spreads. One bet per game and market, first look only.
+- **Judge** on worth at the closing line, checked at every 100th graded bet, all three together: pass if above zero at one-sided error 0.01 / (j(j+1)) at check j; stop if below zero with 95% confidence at a check.
+  "Proven live" still needs docs/GOAL.md: 300+ graded, positive ROI, and closing line value above zero with 95% confidence.
+
+### Results of test 16 (scored once, 2026-12-23): fail
+| Offers to sell "yes" | Lines | Taken | Games | Cents per contract taken | Not taken, would have made |
+|---|---|---|---|---|---|
+| NBA | 60,361 | 29,854 | 343 | -0.68 (-1.37 to +0.01) | +1.34 |
+| NFL | 26,065 | 14,276 | 104 | -1.03 (-2.58 to +0.53) | +0.85 |
+| NHL | 35,753 | 17,231 | 359 | -0.26 (-1.40 to +0.88) | +0.67 |
+
+- The edge reported for last season is gone this season. Held at the same price, every line together would have made about nothing; the ones somebody takes are the worse half, as in tests 10 and 11.
+- Offering to buy "yes" did no better (-0.28, -0.60, +0.12). Of 36 price bands and 22 series and sides looked at, the best were noise-sized. None goes further.
