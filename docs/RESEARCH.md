@@ -242,3 +242,20 @@ Pinnacle's last price before the start later agrees with.
 - **Learning**: exactly section 9's machinery: six versions with their own inputs, refitted every pass once 200 graded fills from 100 games are in, predictions frozen when the offer is
   posted, one replaced about weekly, paper bets judged at every 150th at the same rising bar (its own 1% error budget). The rule to beat is posting at 1.5%+ by Pinnacle.
 - Paper only. A version that passes still needs 300 games of positive results before anything is called profitable.
+
+## 13. Follow Kalshi at slower books (written 2026-12-23, before any of its data)
+- **Finding behind it** (live data to 2026-12-23 01:25 UTC, 53 games, 111 numbers): when Kalshi's middle price and Pinnacle disagreed, Pinnacle then moved 1.04 times the gap
+  towards Kalshi (95% range 0.78 to 1.32): totals 1.46, spreads 0.59, moneylines 0.21, hockey none. Sections 8, 9 and 11 trust Pinnacle, the slower of the two; everything
+  they watched has been worth -2.9%. Caveats: one evening, mostly college basketball, and only numbers those tests chose to watch.
+  Outside evidence points the same way: Seslija (SSRN 7804442) and Ng et al. (SSRN 5331995).
+- **Not on Kalshi itself**: taking there costs about 2.5 cents in fee and spread, more than is left to gain, and offers we post on the side Kalshi favours have been worth -2.3% once taken (22 games).
+- **Rule**: fair chance = middle of Kalshi's bid and ask (4 cents apart or less), at the same number or read off its nearby numbers by section 9's method. Bet on paper at Bovada, or at
+  DraftKings as ESPN reports it, when that price is worth +1.5% to +10%, the chance is 15% to 85%, Pinnacle can price the number too, and the start is over 25 minutes away.
+  The best one per game, market and book, kept from the first time seen. Leagues as in section 8.
+- **Judge**: worth at Pinnacle's last price before the start (seen after the bet, within an hour of the start), averaged by game, each book on its own. Checked at every 50th game: pass if above zero
+  at one-sided error 0.005 / (j(j+1)) at check j; stopped if below zero with 95% confidence at a check. Results on the field are kept too, and a pass still needs
+  300 graded games with positive results before anything is called profitable.
+- **Could the price be had?** ESPN may show DraftKings late, which would make old prices look good. So each bet notes whether the same price or better was still shown at the next look,
+  10 or more minutes later, and a book only passes if the bets that lasted are also above zero on average.
+- **Already seen**: section 9 holds 7 Bovada prices that Kalshi liked, worth +0.5% (-3.2 to +4.2). They do not count here.
+- Paper only: nothing on the front page or in the ledger until it passes.
