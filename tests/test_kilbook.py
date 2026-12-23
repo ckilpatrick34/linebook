@@ -635,3 +635,14 @@ def test_deep_model_reads_only_the_past():
     upto = [i for i, r in enumerate(rows) if r["day"] <= 19]  # with a day's lag, day 19 still knows nothing of day 18
     assert a[0].iloc[upto].equals(b[0].iloc[upto]) and (a[1][upto] == b[1][upto]).all() and (a[2][upto] == b[2][upto]).all()
     assert (a[1][-1] != b[1][-1]).any()
+
+
+def test_the_board_keeps_the_shape_chaptiv_reads():
+    """The Chaptiv app reads data/board.json from the main branch (its src/linebook.js). Moving or renaming these breaks its Linebook page."""
+    b = json.loads((live.ROOT / "data" / "board.json").read_text())
+    ledger.when(b["updated"])
+    for g in b["games"]:
+        assert g["league"] and g["id"] and g["home"]["name"] and g["away"]["name"] and isinstance(g["tbd"], bool)
+        ledger.when(g["kickoff"])
+        for m in g["markets"].keys() & {"spread", "total"}:
+            assert {"ours", "vegas"} <= g["markets"][m].keys()
