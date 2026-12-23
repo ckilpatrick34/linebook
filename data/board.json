@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:15:27Z",
+ "updated": "2026-12-23T15:45:27Z",
  "trained": {
   "nfl": {
    "games": 7500,
@@ -92,14 +92,14 @@
     "qb": "Jared Goff"
    },
    {
-    "team": "CIN",
-    "rating": 2.9,
-    "qb": "Joe Burrow"
-   },
-   {
     "team": "GB",
     "rating": 2.9,
     "qb": "Jordan Love"
+   },
+   {
+    "team": "CIN",
+    "rating": 2.9,
+    "qb": "Joe Burrow"
    },
    {
     "team": "DAL",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "NO",
-    "rating": -4.5,
-    "qb": "Spencer Rattler"
-   },
-   {
     "team": "ATL",
     "rating": -4.5,
     "qb": "Andy Dalton"
+   },
+   {
+    "team": "NO",
+    "rating": -4.5,
+    "qb": "Spencer Rattler"
    },
    {
     "team": "LV",
@@ -1295,12 +1295,53 @@
     "spread": -7.6,
     "total": 119.2
    },
-   "book": null,
+   "book": "DraftKings",
    "winner": {
     "side": "away",
     "chance": 83.3
    },
-   "markets": {}
+   "markets": {
+    "spread": {
+     "ours": -7.6,
+     "vegas": -10.5,
+     "open": -10.5,
+     "gap": 2.9,
+     "side": "home",
+     "early": false,
+     "price": -108,
+     "flag": false,
+     "locked": {
+      "at": "2026-12-23T15:30:52Z",
+      "side": "home",
+      "ours": -7.6,
+      "vegas": -10.5,
+      "gap": 2.9,
+      "price": -108,
+      "flag": false,
+      "early": false
+     }
+    },
+    "total": {
+     "ours": 119.2,
+     "vegas": 128.5,
+     "open": 128.5,
+     "gap": -9.3,
+     "side": "under",
+     "early": false,
+     "price": -112,
+     "flag": false,
+     "locked": {
+      "at": "2026-12-23T15:30:52Z",
+      "side": "under",
+      "ours": 119.2,
+      "vegas": 128.5,
+      "gap": -9.3,
+      "price": -112,
+      "flag": false,
+      "early": false
+     }
+    }
+   }
   },
   {
    "league": "wcbb",
@@ -1556,12 +1597,12 @@
    "markets": {
     "spread": {
      "ours": -1.6,
-     "vegas": -3.5,
+     "vegas": -4.0,
      "open": 1.5,
-     "gap": 1.9,
+     "gap": 2.4,
      "side": "home",
      "early": false,
-     "price": -115,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-23T13:14:51Z",
@@ -1599,11 +1640,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.05,
+     "by": 0.06,
      "bet": false
     },
     "total": {
-     "by": 0.04,
+     "by": -0.07,
      "bet": false
     }
    },
@@ -1657,12 +1698,12 @@
     },
     "total": {
      "ours": 147.6,
-     "vegas": 148.5,
+     "vegas": 149.5,
      "open": 147.5,
-     "gap": -0.9,
+     "gap": -1.9,
      "side": "under",
      "early": false,
-     "price": -108,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2026-12-23T13:14:51Z",
@@ -1680,11 +1721,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.6,
+     "by": 1.38,
      "bet": true
     },
     "total": {
-     "by": -1.71,
+     "by": -1.74,
      "bet": true
     }
    },
@@ -1723,7 +1764,7 @@
      "gap": 4.3,
      "side": "home",
      "early": false,
-     "price": -112,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-22T19:56:13Z",
@@ -1885,7 +1926,7 @@
      "gap": 0.6,
      "side": "over",
      "early": false,
-     "price": -112,
+     "price": -108,
      "flag": false
     }
    }
@@ -2109,7 +2150,7 @@
      "gap": -0.7,
      "side": "away",
      "early": false,
-     "price": -112,
+     "price": -107,
      "flag": false
     },
     "total": {
@@ -2644,10 +2685,10 @@
    "markets": {
     "spread": {
      "ours": -9.8,
-     "vegas": -9.5,
+     "vegas": -10.5,
      "open": -10.5,
-     "gap": -0.3,
-     "side": "away",
+     "gap": 0.7,
+     "side": "home",
      "early": false,
      "price": -114,
      "flag": false
@@ -2728,11 +2769,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.53,
+     "by": 0.3,
      "bet": false
     },
     "total": {
-     "by": -0.88,
+     "by": -0.91,
      "bet": false
     }
    },
@@ -2766,12 +2807,12 @@
    "markets": {
     "spread": {
      "ours": -7.4,
-     "vegas": -8.5,
+     "vegas": -7.5,
      "open": -8.5,
-     "gap": 1.1,
+     "gap": 0.1,
      "side": "home",
      "early": false,
-     "price": -117,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -2985,7 +3026,7 @@
      "gap": -5.1,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -118,
      "flag": false
     },
     "total": {
@@ -3092,12 +3133,12 @@
    "markets": {
     "spread": {
      "ours": -3.4,
-     "vegas": -5.5,
+     "vegas": -4.5,
      "open": -4.5,
-     "gap": 2.1,
+     "gap": 1.1,
      "side": "home",
      "early": false,
-     "price": -116,
+     "price": -104,
      "flag": false
     },
     "total": {
@@ -4833,12 +4874,12 @@
     },
     "total": {
      "ours": 54.7,
-     "vegas": 57.5,
+     "vegas": 56.5,
      "open": 55.5,
-     "gap": -2.8,
+     "gap": -1.8,
      "side": "under",
      "early": false,
-     "price": -115,
+     "price": -105,
      "flag": false
     }
    }
