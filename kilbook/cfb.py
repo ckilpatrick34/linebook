@@ -190,12 +190,13 @@ def features(g, b_margin, b_total, k=0.12, keep=0.6):
 
 def trees(g, x, base, y, seasons, cfg):
     """The base number plus a correction learned only from earlier seasons."""
-    from lightgbm import LGBMRegressor
+    import lightgbm as lgb  # its own interface: the one the test used needs scikit-learn, which the live job does not have
     out, ok = np.full(len(g), np.nan), (g.season >= 2008) & y.notna()
     for s in seasons:
         tr, te = ok & (g.season < s), g.season == s
-        m = LGBMRegressor(learning_rate=0.03, subsample=0.7, subsample_freq=1, colsample_bytree=0.5, reg_lambda=10, verbose=-1, n_jobs=1, random_state=0, **cfg)
-        out[te] = base[te] + m.fit(x[tr], (y - base)[tr]).predict(x[te])
+        m = lgb.train(dict(objective="regression", learning_rate=0.03, bagging_fraction=0.7, bagging_freq=1, feature_fraction=0.5, lambda_l2=10, verbose=-1, num_threads=1, seed=0,
+                           num_leaves=cfg["num_leaves"], min_data_in_leaf=cfg["min_child_samples"]), lgb.Dataset(x[tr], (y - base)[tr]), cfg["n_estimators"])
+        out[te] = base[te] + m.predict(x[te])
     return out
 
 
