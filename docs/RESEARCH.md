@@ -431,3 +431,24 @@ minutes, scaled to a full game, times their values. What counts is tonight's str
 **Seasons** (named by the year they end): settings chosen on 2023 and 2024, B or C chosen on 2025, then 2026 and 2027 to date are scored once. These seasons were used for betting tests before; the current line's average miss on them has not been looked at next to this idea.
 **Pass**: average miss smaller than A's with the 95% range of the difference below zero, with all absences known and with 25% hidden, and smaller in both scored seasons.
 **If it passes**: it becomes our NBA spread on the site, using ESPN's list. Because that list is not what was tested, the old and new lines are both recorded for every game, and the change is undone if after 200 games the new one is not ahead.
+
+Choice frozen before scoring: C (average miss on 2025: A 10.934, B 10.865, C 10.843, Vegas 10.616).
+
+### Results of test 19 (scored once, 2026-12-23): fail
+| Absences | Seasons | Games | Current line | New line | Vegas close | New minus current (95% range) |
+|---|---|---|---|---|---|---|
+| All known | 2026 and 2027 | 1,741 | 11.233 | 11.104 | 10.915 | -0.129 (-0.222 to -0.037) |
+| All known | 2027 to date | 425 | 11.043 | 10.912 | 10.667 | -0.131 (-0.308 to +0.045) |
+| 25% hidden | 2026 and 2027 | 1,741 | 11.233 | 11.154 | 10.915 | -0.079 (-0.162 to +0.003) |
+| 25% hidden | 2027 to date | 425 | 11.043 | 11.055 | 10.667 | +0.012 (-0.143 to +0.166) |
+
+- **Verdict**: knowing who is out closes about 40% of the gap to Vegas, but only if nearly all absences are known. With a quarter hidden it misses the bar twice, so the site's NBA line stays as it was.
+- Not a betting edge either way: 852-889 against the closing line.
+- What decides it is how many absences ESPN really lists before the game. That was never tested, and past lists are not kept anywhere we found.
+
+## 20. The same NBA line, run silently on real injury lists (written 2026-12-23, before its first game)
+**What**: in the last hour before each NBA game, `kilbook/nba_out.py` writes down our real spread and what test 19's frozen model would have said, using ESPN's list of players who are out. Day-to-day players are taken to play. Traded players do not count for their old team.
+Nothing is shown on the site and nothing is bet on it. The model is frozen; the live code gives the tested numbers when replayed over history, apart from All-Star games, which it leaves out.
+**Decision, once, at 300 finished games**: it replaces our NBA spread if its average miss is smaller than the real line's and its average distance from the closing line is smaller with the 95% range of the difference below zero. The distance is used because
+300 results are too noisy to settle a tenth of a point, and in every season checked the closing line was closer than ours. Otherwise it is dropped.
+**Also reported**: the share of rotation players who sat out that were on the list.
