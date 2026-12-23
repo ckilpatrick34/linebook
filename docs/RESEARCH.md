@@ -277,3 +277,19 @@ Pinnacle's last price before the start later agrees with.
   betting every pick at the closing moneyline, and only those where our chance times the payout is over 1.05.
 - **What counts as good**: beats "always home" with 95% confidence, and is honest (games called 70% are won about 70% of the time). Expected: a little below the closing favorite. If it is not above
   the favorite, the site must say so.
+
+### Results of test 14 (scored once, 2026-12-23)
+| Sport | Games | Right | Always home | Same games: us / closing favorite | Log loss: us / market | Every pick at the close | Only "value" picks |
+|---|---|---|---|---|---|---|---|
+| NFL | 1,909 | 65.2% | 53.7% | 65.3 / 66.7 | .629 / .607 | -2.4% | -12.3% |
+| College football | 5,156 | 71.2% | 58.4% | 71.3 / 73.1 | .547 / .525 | no prices | no prices |
+| NBA | 1,745 | 67.2% | 54.4% | 67.3 / 68.1 | .608 / .583 | -2.8% | -16.0% |
+| Men's college basketball | 8,921 | 75.6% | 69.3% | 71.3 / 72.4 | .538 / .516 | -4.2% | -15.4% |
+| Women's college basketball | 8,609 | 79.7% | 65.1% | 78.2 / 77.9 | .448 / .442 | -3.6% | -7.6% |
+| NHL | 1,979 | 54.4% | 51.9% | 54.7 / 57.5 | .680 / .672 | -9.0% | -10.5% |
+| MLB | 2,471 | 54.8% | 52.8% | 54.8 / 57.3 | .686 / .679 | -5.1% | -5.9% |
+| WNBA | 352 | 65.9% | 54.8% | 66.1 / 70.4 | .603 / .582 | -5.0% | -12.2% |
+
+- **Verdict**: a real forecaster in six sports. NHL and MLB do not clearly beat always picking the home team. Chances are close to honest, a little too sure in college.
+- **Not a betting edge**: the market's log loss is lower everywhere. Betting where we disagree most lost the most, so disagreement mostly means we are missing something.
+- Closest to the market: women's college basketball, where few games are priced (916) and we picked as many winners as the favorite.

@@ -34,13 +34,14 @@ class Winners:
 
     def __init__(self, params):
         self.p, self.f = params, Filter("margin", params)
-        self.season = self.week = None
+        self.season = self.week = self.first = None
         self.played, self.X, self.y = {}, [], []
 
     def advance(self, season, day):
         if self.season is not None and season != self.season:
             self.f.new_season(season)
             self.played = {}
+        self.first = self.first or season
         week = ordinal(day) // 7
         if week != self.week:
             self.f.new_week()
@@ -57,7 +58,7 @@ class Winners:
         self.advance(rows[0]["season"], rows[0]["day"])
         xs = [self.inputs(r) for r in rows]
         for r, x in zip(rows, xs):
-            if r["margin"]:  # a tie has no winner to learn
+            if r["margin"] and r["season"] != self.first:  # ratings are still blank in the first season, and a tie has no winner
                 self.X.append(x)
                 self.y.append(float(r["margin"] > 0))
             cap = self.p["cap"]
@@ -104,6 +105,7 @@ def resume(name, done, path=None):
     """The model for a sport that plays daily: a saved snapshot plus every result recorded since (daily.Daily.done)."""
     w = Winners(json.loads(SETTINGS.read_text())[name])
     w.f, m = daily.restore(path or STATE / f"{name}_winner.npz", "margin", w.p)
+    w.first = -1
     w.season, w.week, w.played, w.X, w.y = m["season"], m["week"], m["played"], m["X"], m["y"]
     w.run([{**r, "margin": r["home_score"] - r["away_score"]} for r in done])
     return w.train()

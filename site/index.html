@@ -12,7 +12,7 @@
 <body>
 <header>
   <a class="logo" href="#board">Kilbook</a>
-  <nav aria-label="Sections"><a href="#board">Lines</a><a href="#record">Record</a><a href="#test">Does it work?</a><a href="#ratings">Ratings</a><a href="#how">How</a></nav>
+  <nav aria-label="Sections"><a href="#board">Games</a><a href="#winners">Winners</a><a href="#record">Record</a><a href="#test">Does it work?</a><a href="#ratings">Ratings</a><a href="#how">How</a></nav>
 </header>
 <main>
   <p id="stale" class="notice" hidden></p>
@@ -25,6 +25,13 @@
     </div>
     <div id="games"></div>
     <div id="buys"></div>
+  </section>
+  <section id="winners">
+    <h2>Who wins?</h2>
+    <p class="sub">Our own model calls a winner for every game from past results, home field, rest, NFL quarterbacks and baseball starting pitchers. It never sees a betting line, and it learns from every new result. Each call locks before the game starts.</p>
+    <div id="calls" class="tiles"></div>
+    <div id="tested"></div>
+    <div id="called"></div>
   </section>
   <section id="record">
     <h2>The record</h2>
@@ -53,6 +60,7 @@
     <h2>How it works</h2>
     <div class="prose">
       <p><b>Our line.</b> A rating for every team that moves after each game, plus one for each NFL quarterback and each starting pitcher in baseball. It learns from the score and from what the closing line said the market believed. In the NFL it also learns from how efficiently each team played. We never feed it the Vegas line for the game it is pricing.</p>
+      <p><b>Winners.</b> A separate model that uses no betting lines at all, not even old ones. It rates every team from final scores, allows for home field and rest, and turns the difference into a win chance. Its settings were fixed on older seasons and then checked once on newer ones.</p>
       <p><b>Price picks.</b> About every 15 minutes we compare what Kalshi and Bovada are charging with Pinnacle, the bookmaker whose prices are hardest to beat. When one of them sells the same bet for at least 1.5% less than Pinnacle says it is worth, after fees, we lock it. This does not need us to know more than Vegas, only to catch a book out of line. Prices move, so check it is still there.</p>
       <p><b>The learner.</b> It writes down every price from slightly too dear to far too cheap, waits to see where Pinnacle ends up, and works out which kinds of cheap price are real. It refits itself as games finish. Six versions compete, and about once a week the weakest is replaced by a changed copy of the best. Every new version starts from zero. A version only gets to post picks once its practice bets clearly beat our fixed rule, and it loses that right if it slips.</p>
       <p><b>Flags.</b> A game is flagged when our number and Vegas are far enough apart. How far was fixed on old seasons, before we checked it on newer ones.</p>

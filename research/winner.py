@@ -1,6 +1,6 @@
 """Section 14: choose the winner model's settings on old seasons, then score it once on new ones.
 
-python -m research.winner choose LEAGUE    python -m research.winner score LEAGUE
+python -m research.winner choose LEAGUE    python -m research.winner score LEAGUE    python -m research.winner snapshot LEAGUE
 """
 import json
 import sys
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from kilbook import college, daily, data
-from kilbook.winners import SETTINGS, Winners, fit
+from kilbook.winners import SETTINGS, STATE, Winners, fit, snapshot
 
 SPLIT = {"nba": ((2024, 2025), (2026, 2027)), "ncaab": ((2024, 2025), (2026, 2027)), "wcbb": ((2024, 2025), (2026, 2027)), "nhl": ((2024, 2025), (2026, 2027)),
          "mlb": ((2024, 2025), (2026, 2026)), "wnba": ((2024, 2025), (2026, 2026)), "nfl": ((2010, 2019), (2020, 2026)), "cfb": ((2012, 2019), (2020, 2026))}
@@ -114,5 +114,11 @@ if __name__ == "__main__":
     part = data.CACHE / f"winner_{lg}.json"
     if sys.argv[1] == "choose":
         part.write_text(json.dumps(choose(lg)))
+    elif sys.argv[1] == "snapshot":  # the live loop adds every result after this day
+        through = daily.restore(STATE / f"{lg}_margin.npz", "margin", CONFIG[lg]["margin"]["params"])[1]["through"]
+        w = Winners(json.loads(SETTINGS.read_text())[lg])
+        w.run([r for r in load(lg) if r["day"] <= through])
+        snapshot(w, STATE / f"{lg}_winner.npz")
+        print(lg, through, len(w.y), "games")
     else:
         print(json.dumps(score(lg, json.loads(part.read_text()))), flush=True)
