@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, post, ratings, shop, winners
+from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -697,3 +697,35 @@ def test_standing_orders_are_checked_in_requests_kalshi_accepts(tmp_path):
     p.get = get
     p.check(now)
     assert len(asked) == 120 and p.open == {}
+
+
+def test_nba_line_knows_who_is_out(tmp_path):
+    r = nba_out.Rosters()
+    star = lambda t: [(f"{t}{k}", 34.0 if k < 2 else 25.0, 25.0 if k == 0 else 9.0) for k in range(9)]
+    for d in range(1, 8):
+        r.learn(d, {"1": star("a"), "2": star("b")})
+    r.learn(8, {"3": [("a8", 25.0, 9.0)]})  # traded
+    t = r.teams()
+    assert t["1"]["moved"] == ["a8"] and t["2"]["moved"] == []
+    line = lambda h=(), a=(): nba_out.price(3.0, t["1"], t["2"], 9, set(h), set(a))
+    assert line(["a0"]) < line() - 1 and line(a=["b0"]) > line() + 1 and line(["nobody"]) == line()
+
+    now = datetime(2026, 12, 23, 23, 40, tzinfo=timezone.utc)
+    (tmp_path / "nba_rosters.json").write_text(json.dumps({"made": "2026-12-23T12:00:00Z", "through": "2026-12-22", "teams": {k: t[k] for k in "12"}}))
+    g = {"id": "9", "kickoff": "2026-12-24T00:00Z", "tbd": False, "home_id": 1, "away_id": 2, "day": str(datetime.fromordinal(9).date())}
+    page = {"injuries": [{"id": "1", "injuries": [{"status": s, "athlete": {"links": [{"href": f"https://x/nba/player/_/id/{i}/n"}]}} for s, i in (("Out", 77), ("Day-To-Day", 78))]}]}
+    assert nba_out.listed_out(page) == {"1": ["77"]}
+    watch = lambda games, done, at: nba_out.watch(games, {"9": 3.0}, done, tmp_path, at, lambda url: page)
+    read = lambda: json.loads((tmp_path / "nba_out.json").read_text())
+    watch([g], [], now - timedelta(hours=3))
+    assert read() == {}  # too early
+    watch([g], [], now)
+    assert read()["9"]["old"] == 3.0 and set(read()["9"]["out"]) == {"77", "a8"}
+    kept = read()["9"]
+    watch([g], [], now + timedelta(minutes=25))  # already started
+    assert read()["9"] == kept
+    over = [{"id": "9", "home_score": 110, "away_score": 100, "lines": {"margin": 4.5}}]
+    for _ in range(2):
+        watch([], over, now + timedelta(hours=4))
+    rows = [json.loads(x) for x in (tmp_path / "nba_out.jsonl").read_text().splitlines()]
+    assert len(rows) == 1 and rows[0]["margin"] == 10 and rows[0]["close"] == 4.5 and rows[0]["new"] == kept["new"]
