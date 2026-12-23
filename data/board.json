@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:39:51Z",
+ "updated": "2026-12-23T23:09:52Z",
  "trained": {
   "nfl": {
    "games": 7500,
@@ -14,7 +14,7 @@
    "through": "2026-12-22"
   },
   "ncaab": {
-   "games": 25429,
+   "games": 25430,
    "through": "2026-12-23"
   },
   "nhl": {
@@ -72,14 +72,14 @@
     "qb": "Matthew Stafford"
    },
    {
-    "team": "HOU",
-    "rating": 3.7,
-    "qb": "C.J. Stroud"
-   },
-   {
     "team": "MIN",
     "rating": 3.7,
     "qb": "Kirk Cousins"
+   },
+   {
+    "team": "HOU",
+    "rating": 3.7,
+    "qb": "C.J. Stroud"
    },
    {
     "team": "DEN",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "BAL",
-    "rating": -1.0,
-    "qb": "Jacoby Brissett"
-   },
-   {
     "team": "PIT",
     "rating": -1.0,
     "qb": "Mason Rudolph"
+   },
+   {
+    "team": "BAL",
+    "rating": -1.0,
+    "qb": "Jacoby Brissett"
    },
    {
     "team": "NE",
@@ -275,11 +275,11 @@
     "rating": 14.8
    },
    {
-    "team": "Nebraska",
+    "team": "Louisville",
     "rating": 13.8
    },
    {
-    "team": "Louisville",
+    "team": "Nebraska",
     "rating": 13.8
    },
    {
@@ -1060,168 +1060,6 @@
  },
  "games": [
   {
-   "moves": {
-    "spread": {
-     "by": 0.07,
-     "bet": false
-    },
-    "total": {
-     "by": -1.75,
-     "bet": true
-    }
-   },
-   "league": "ncaab",
-   "id": "401917589",
-   "kickoff": "2026-12-23T23:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 1,
-   "note": "",
-   "home": {
-    "abbr": "ORST",
-    "name": "Oregon St",
-    "id": "204"
-   },
-   "away": {
-    "abbr": "SCU",
-    "name": "Santa Clara",
-    "id": "2541"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": 1.2,
-    "total": 168.6
-   },
-   "book": "Draft Kings",
-   "winner": {
-    "side": "home",
-    "chance": 51.0
-   },
-   "markets": {
-    "spread": {
-     "ours": 1.2,
-     "vegas": 3.5,
-     "open": 1.5,
-     "gap": -2.3,
-     "side": "away",
-     "early": false,
-     "price": -117,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T17:00:54Z",
-      "side": "away",
-      "ours": 1.2,
-      "vegas": 2.5,
-      "gap": -1.3,
-      "price": -109,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 168.6,
-     "vegas": 167.5,
-     "open": 169.5,
-     "gap": 1.1,
-     "side": "over",
-     "early": false,
-     "price": -108,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T17:00:54Z",
-      "side": "over",
-      "ours": 168.6,
-      "vegas": 167.5,
-      "gap": 1.1,
-      "price": -108,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
-   "moves": {
-    "spread": {
-     "by": -0.48,
-     "bet": false
-    },
-    "total": {
-     "by": 0.7,
-     "bet": false
-    }
-   },
-   "league": "ncaab",
-   "id": "401920576",
-   "kickoff": "2026-12-23T23:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "BTLR",
-    "name": "Butler",
-    "id": "2086"
-   },
-   "away": {
-    "abbr": "MARQ",
-    "name": "Marquette",
-    "id": "269"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": -8.0,
-    "total": 147.6
-   },
-   "book": "Draft Kings",
-   "winner": {
-    "side": "away",
-    "chance": 76.5
-   },
-   "markets": {
-    "spread": {
-     "ours": -8.0,
-     "vegas": -7.5,
-     "open": -7.5,
-     "gap": -0.5,
-     "side": "away",
-     "early": false,
-     "price": -114,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T17:00:54Z",
-      "side": "away",
-      "ours": -8.0,
-      "vegas": -7.5,
-      "gap": -0.5,
-      "price": -117,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 147.6,
-     "vegas": 145.5,
-     "open": 145.5,
-     "gap": 2.1,
-     "side": "over",
-     "early": false,
-     "price": -107,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T17:00:54Z",
-      "side": "over",
-      "ours": 147.6,
-      "vegas": 146.5,
-      "gap": 1.1,
-      "price": -110,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
    "league": "nba",
    "id": "401910172",
    "kickoff": "2026-12-24T00:00Z",
@@ -1394,12 +1232,12 @@
    "markets": {
     "spread": {
      "ours": -6.0,
-     "vegas": -9.5,
+     "vegas": -10.5,
      "open": -7.5,
-     "gap": 3.5,
+     "gap": 4.5,
      "side": "home",
      "early": false,
-     "price": -116,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:00:52Z",
@@ -1414,12 +1252,12 @@
     },
     "total": {
      "ours": 230.4,
-     "vegas": 225.5,
+     "vegas": 226.5,
      "open": 227.5,
-     "gap": 4.9,
+     "gap": 3.9,
      "side": "over",
      "early": false,
-     "price": -115,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-23T04:02:32Z",
@@ -1551,7 +1389,7 @@
      "gap": -6.1,
      "side": "away",
      "early": false,
-     "price": -116,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -1708,12 +1546,12 @@
     },
     "total": {
      "ours": 234.8,
-     "vegas": 235.5,
+     "vegas": 236.5,
      "open": 236.5,
-     "gap": -0.7,
+     "gap": -1.7,
      "side": "under",
      "early": false,
-     "price": -106,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -1759,12 +1597,12 @@
    "markets": {
     "spread": {
      "ours": 9.3,
-     "vegas": 6.5,
+     "vegas": 8.5,
      "open": 8.5,
-     "gap": 2.8,
+     "gap": 0.8,
      "side": "home",
      "early": false,
-     "price": -104,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -1779,12 +1617,12 @@
     },
     "total": {
      "ours": 222.6,
-     "vegas": 224.5,
+     "vegas": 226.5,
      "open": 221.5,
-     "gap": -1.9,
+     "gap": -3.9,
      "side": "under",
      "early": false,
-     "price": -110,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -1855,7 +1693,7 @@
      "gap": -1.5,
      "side": "under",
      "early": false,
-     "price": -106,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -1926,7 +1764,7 @@
      "gap": -3.7,
      "side": "under",
      "early": false,
-     "price": -118,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -2048,7 +1886,7 @@
      "gap": 1.7,
      "side": "home",
      "early": false,
-     "price": -110,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-23T19:00:24Z",
@@ -2063,12 +1901,12 @@
     },
     "total": {
      "ours": 228.9,
-     "vegas": 227.5,
+     "vegas": 226.5,
      "open": 230.5,
-     "gap": 1.4,
+     "gap": 2.4,
      "side": "over",
      "early": false,
-     "price": -105,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2026-12-23T19:00:24Z",
@@ -2238,11 +2076,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.79,
+     "by": -0.78,
      "bet": false
     },
     "total": {
-     "by": -0.78,
+     "by": -0.8,
      "bet": false
     }
    },
@@ -2266,7 +2104,7 @@
    "qbs": null,
    "ours": {
     "spread": 20.0,
-    "total": 147.0
+    "total": 146.9
    },
    "book": "Draft Kings",
    "winner": {
@@ -2295,10 +2133,10 @@
      }
     },
     "total": {
-     "ours": 147.0,
+     "ours": 146.9,
      "vegas": 145.5,
      "open": 149.5,
-     "gap": 1.5,
+     "gap": 1.4,
      "side": "over",
      "early": false,
      "price": -108,
@@ -2509,12 +2347,12 @@
     },
     "total": {
      "ours": 233.5,
-     "vegas": 234.5,
+     "vegas": 233.5,
      "open": 236.5,
-     "gap": -1.0,
-     "side": "under",
+     "gap": 0.0,
+     "side": null,
      "early": false,
-     "price": -112,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2026-12-23T21:14:50Z",
@@ -2560,12 +2398,12 @@
    "markets": {
     "spread": {
      "ours": -10.0,
-     "vegas": -6.5,
+     "vegas": -7.5,
      "open": -5.5,
-     "gap": -3.5,
+     "gap": -2.5,
      "side": "away",
      "early": false,
-     "price": -118,
+     "price": -103,
      "flag": false,
      "locked": {
       "at": "2026-12-23T21:14:50Z",
@@ -2585,7 +2423,7 @@
      "gap": -1.4,
      "side": "under",
      "early": false,
-     "price": -110,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2026-12-23T04:17:32Z",
@@ -3916,7 +3754,7 @@
      "gap": -1.8,
      "side": "away",
      "early": false,
-     "price": -108,
+     "price": -107,
      "flag": false
     },
     "total": {
