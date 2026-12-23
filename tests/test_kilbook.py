@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, learn, ledger, live, post, ratings, shop
+from kilbook import daily, espn, follow, learn, ledger, live, post, ratings, shop
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -470,3 +470,44 @@ def test_a_price_is_never_graded_against_itself(monkeypatch, tmp_path):
 def test_unpublished_lock_goes_out_before_its_game(tmp_path):
     lock = {"type": "lock", "id": "a", "kickoff": iso(NOW + timedelta(hours=1))}
     assert not ledger.soon([lock], [], NOW) and ledger.soon([lock], [], NOW + timedelta(minutes=40)) and not ledger.soon([lock], [lock], NOW + timedelta(minutes=40))
+
+
+def test_draftkings_prices_from_the_scoreboard():
+    now = lambda line, odds: {"close": {"line": line, "odds": odds}, "open": {"line": "-1.5", "odds": "-110"}}
+    c = {"odds": [{"provider": {"name": "DraftKings"}, "moneyline": {"home": {"close": {"odds": "-148"}}, "away": {"close": {"odds": "OFF"}}},
+                   "pointSpread": {"home": now("-3.5", "-103"), "away": now("+3.5", "EVEN")}, "total": {"over": now("o207.5", "-112"), "under": now("u207.5", "-108")}}]}
+    assert espn.draftkings(c) == [("moneyline", 0.0, "home", -148), ("spread", -3.5, "home", -103), ("spread", -3.5, "away", 100), ("total", 207.5, "over", -112), ("total", 207.5, "under", -108)]
+    assert espn.draftkings({}) == espn.draftkings({"odds": [None]}) == []
+
+
+def test_follower_sides_with_kalshi_at_a_slower_book(monkeypatch, tmp_path):
+    feed(monkeypatch, -105, fair_home=.50)  # dear by Pinnacle
+    monkeypatch.setattr(shop, "kalshi", lambda lg, g: [("1", "spread", -4.5, "away", .46, "middle")])  # Kalshi: home .54
+    go = lambda when, games: shop.run(games, [], when, {}, None, None, f := follow.Follower(tmp_path)) and f
+    dk = [("spread", -4.5, "home", -120), ("spread", -4.5, "away", 100)]
+    f = go(NOW, [{**game(), "dk": dk}])
+    assert [(o["book"], o["side"], o["price"], o["kalshi"], o["edge"], o["lasted"]) for o in f.open.values()] == [("Bovada", "home", -105, .54, .0543, None)]
+    f.close(NOW, {})
+    feed(monkeypatch, -115, fair_home=.55)  # the price is gone, and Pinnacle has come round
+    f = go(NOW + timedelta(hours=4, minutes=30), [game()])
+    f.close(NOW + timedelta(hours=6), {})
+    f = follow.Follower(tmp_path)
+    assert not f.open and (f.done[0]["lasted"], f.done[0]["value"], f.done[0]["units"]) == (False, 7.38, None)
+    f.close(NOW + timedelta(hours=9), {("ncaab", "1"): {"final": True, "home_score": 80, "away_score": 75}})
+    r = follow.Follower(tmp_path).report()["Bovada"]
+    assert (r["games"], r["settled"], r["units"], r["lasting"]) == (1, 1, .95, 0)
+    assert not go(NOW, [game(hours=.3)]).open  # too late to be graded
+
+
+@pytest.mark.parametrize("side,line,pay,want", [("home", -4.5, 2.0, True), ("home", -4, 2.0, True), ("home", -5, 2.0, False), ("away", -5, 2.0, True), ("away", -4, 2.0, False), ("home", -4.5, 1.9, False)])
+def test_a_price_lasts_only_if_it_is_still_as_good(side, line, pay, want):
+    assert follow.as_good({"side": side, "line": -4.5, "pay": 2.0}, line, pay) == want
+    assert follow.as_good({"side": "over", "line": 140, "pay": 2.0}, 139, 2.0) and not follow.as_good({"side": "under", "line": 140, "pay": 2.0}, 139, 2.0)
+
+
+@pytest.mark.parametrize("n,worth,lasted,passed,stopped", [(49, 3, True, False, False), (50, 3, True, True, False), (50, 3, False, False, False), (50, 0, True, False, False), (50, -3, True, False, True)])
+def test_following_is_judged_only_at_a_check(tmp_path, n, worth, lasted, passed, stopped):
+    rng, f = random.Random(6), follow.Follower(tmp_path)
+    f.done = [{"league": "nba", "game": str(i), "book": "Bovada", "kickoff": str(1000 + i), "value": worth + rng.gauss(0, 4), "lasted": lasted, "units": None} for i in range(n)]
+    r = f.report()
+    assert (r["Bovada"]["passed"], r["Bovada"]["stopped"], r["DraftKings"]["games"]) == (passed, stopped, 0)

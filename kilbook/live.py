@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, espn, learn, ledger, post, ratings, shop
+from . import college, daily, data, espn, follow, learn, ledger, post, ratings, shop
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -226,8 +226,10 @@ def main():
     except shop.DOWN as e:  # unknown fills: drop the orders rather than guess
         print(f"post: could not check {len(poster.open)} orders, {type(e).__name__}: {e}")
         poster.open = {}
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster)
-    write(ROOT / "data" / "learning.json", learner.report() | {"posting": poster.report()})
+    follower = follow.Follower(ROOT / "data")
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster, follower)
+    follower.close(datetime.now(timezone.utc), {(g["league"], g["id"]): g for g in games})
+    write(ROOT / "data" / "learning.json", learner.report() | {"posting": poster.report(), "following": follower.report()})
     write(path_last, kept)
 
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.

@@ -259,3 +259,7 @@ Pinnacle's last price before the start later agrees with.
   10 or more minutes later, and a book only passes if the bets that lasted are also above zero on average.
 - **Already seen**: section 9 holds 7 Bovada prices that Kalshi liked, worth +0.5% (-3.2 to +4.2). They do not count here.
 - Paper only: nothing on the front page or in the ledger until it passes.
+
+### How often (checked 2026-12-23, before the first bet)
+- Late evening, 502 Bovada and DraftKings prices could be compared: none was worth +1.5% by Kalshi, the best +1.3%, the average -4.6% (the bookmaker's margin).
+- Over 8.5 hours of the day before, three of section 9's Bovada prices would have qualified, in 57 games. So expect a few a day per book and weeks, not days, to reach 50 games.
