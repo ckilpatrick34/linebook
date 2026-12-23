@@ -12,14 +12,14 @@
  },
  "all": {
   "w": 107,
-  "l": 98,
+  "l": 100,
   "p": 0,
-  "pending": 53,
-  "units": 2.11,
-  "roi": 1.0,
-  "clv": 0.17,
+  "pending": 51,
+  "units": 0.11,
+  "roi": 0.1,
+  "clv": 0.18,
   "value": null,
-  "beat_close": 31.7
+  "beat_close": 31.9
  },
  "shop": {
   "w": 26,
@@ -424,14 +424,14 @@
    },
    "all": {
     "w": 2,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 3,
-    "units": 0.83,
-    "roi": 27.8,
-    "clv": -0.67,
+    "pending": 2,
+    "units": -0.17,
+    "roi": -4.1,
+    "clv": 0.0,
     "value": null,
-    "beat_close": 0.0
+    "beat_close": 25.0
    }
   },
   {
@@ -450,11 +450,11 @@
    },
    "all": {
     "w": 1,
-    "l": 2,
+    "l": 3,
     "p": 0,
-    "pending": 3,
-    "units": -1.09,
-    "roi": -36.4,
+    "pending": 2,
+    "units": -2.09,
+    "roi": -52.3,
     "clv": 0.0,
     "value": null,
     "beat_close": 0.0
@@ -477,11 +477,11 @@
  },
  "winners": {
   "all": {
-   "right": 10,
+   "right": 11,
    "wrong": 3,
-   "pending": 27,
-   "pct": 76.9,
-   "expected": 75.7,
+   "pending": 26,
+   "pct": 78.6,
+   "expected": 77.2,
    "both": 10,
    "us": 90.0,
    "favorite": 90.0,
@@ -526,11 +526,11 @@
     "priced": 0
    },
    "wcbb": {
-    "right": 1,
+    "right": 2,
     "wrong": 2,
-    "pending": 3,
-    "pct": 33.3,
-    "expected": 85.5,
+    "pending": 2,
+    "pct": 50.0,
+    "expected": 88.4,
     "both": 0,
     "us": null,
     "favorite": null,
@@ -551,6 +551,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-23T18:00Z",
+    "home": "Villanova",
+    "away": "UConn",
+    "side": "away",
+    "ours": 96.9,
+    "vegas": null,
+    "home_score": 79,
+    "away_score": 99,
+    "result": "W",
+    "at": "2026-12-23T12:14:52Z",
+    "hash": "f341d191f15c528c3c04ca6ec51fdacd64d22a4cf0dabb96147c0738c9e11e84"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-23T17:00Z",
@@ -2036,7 +2050,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 79,
+   "away_score": 99,
+   "close": 138.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "wcbb-401923024-spread",
@@ -2057,7 +2077,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 79,
+   "away_score": 99,
+   "close": -23.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 2.0
   },
   {
    "id": "wcbb-401915971-total",
