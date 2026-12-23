@@ -407,8 +407,74 @@
     "value": null,
     "beat_close": null
    }
+  },
+  {
+   "league": "wcbb",
+   "market": "spread",
+   "flagged": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pending": 0,
+    "units": 0,
+    "roi": null,
+    "clv": null,
+    "value": null,
+    "beat_close": null
+   },
+   "all": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pending": 0,
+    "units": 0,
+    "roi": null,
+    "clv": null,
+    "value": null,
+    "beat_close": null
+   }
+  },
+  {
+   "league": "wcbb",
+   "market": "total",
+   "flagged": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pending": 0,
+    "units": 0,
+    "roi": null,
+    "clv": null,
+    "value": null,
+    "beat_close": null
+   },
+   "all": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pending": 0,
+    "units": 0,
+    "roi": null,
+    "clv": null,
+    "value": null,
+    "beat_close": null
+   }
   }
  ],
+ "deep": {
+  "w": 0,
+  "l": 0,
+  "p": 0,
+  "pending": 0,
+  "units": 0,
+  "roi": null,
+  "clv": null,
+  "value": null,
+  "beat_close": null,
+  "next": 100,
+  "passed": false,
+  "stopped": false
+ },
  "winners": {
   "all": {
    "right": 0,
@@ -481,7 +547,8 @@
    "hash": "6b8e2e3eee9ab9efecb601e9b97ba9ca752f81bc3e0fd5a26777f78d111e3788",
    "early": false,
    "rule": "shop",
-   "line": 59.5
+   "line": 59.5,
+   "edge": false
   },
   {
    "id": "cfb-401874416-shop",
@@ -501,7 +568,8 @@
    "hash": "ff449fb37a2c3d6239922332fbd4a535473e58ebcee9d580c01b51decdd74831",
    "early": false,
    "rule": "shop",
-   "line": 50.5
+   "line": 50.5,
+   "edge": false
   },
   {
    "id": "ncaab-401920578-total",
@@ -521,7 +589,8 @@
    "hash": "a4bd0407e8ac0ae7894b27669d5dc3c8a4d0df6f927af38b311ce2620e75dacb",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920578-spread",
@@ -541,7 +610,8 @@
    "hash": "530898328fa2f0587a685f506939c12562eb7f8693059c75b1561c4b635d34ee",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920874-spread",
@@ -561,7 +631,8 @@
    "hash": "1bfdd652ebbe014a9fee1dd2306e5f0dbb765c004652f76c2c00150b72826eae",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401925666-total",
@@ -581,7 +652,8 @@
    "hash": "883796b2e8885f160e74027569eaacdb6e0ad3924fd83a88063bd74ec229984c",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401925666-spread",
@@ -601,7 +673,8 @@
    "hash": "f80a1a0c99e372a9ce4556647ed6da29a6f09e69d69257ae5eceec8175eee93c",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401925666-shop",
@@ -621,7 +694,8 @@
    "hash": "9753e53f6d6fbe9badd653b8e2dc453988a4c5dac6aa377cc895493c577a22af",
    "early": false,
    "rule": "shop",
-   "line": 136.5
+   "line": 136.5,
+   "edge": false
   },
   {
    "id": "nba-401910171-total",
@@ -641,7 +715,8 @@
    "hash": "066cd954e76e97b1197a2974a639307f61be62e4efed7649850fb0c59cf12332",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910171-spread",
@@ -661,7 +736,8 @@
    "hash": "affc4c65ee5ca172726b80e4f255ca2cb97307e000bb8111e33f312d3ceb1ce9",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910171-shop",
@@ -681,7 +757,8 @@
    "hash": "0de51fe36d1e1306be861c55aad58e996fa962d15f46f2f8ae759c603aaa74c0",
    "early": false,
    "rule": "shop",
-   "line": 225.5
+   "line": 225.5,
+   "edge": false
   },
   {
    "id": "ncaab-401926775-total",
@@ -701,7 +778,8 @@
    "hash": "1625872f728edc7f4a7bea927488b03c81a53e32dfa5b7aa230914b96183e5cb",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401926775-spread",
@@ -721,7 +799,8 @@
    "hash": "599bcdb9eecd0bc6a4cfa1df028e765c9095515d191ec5ba9b089b63241cf196",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920725-total",
@@ -741,7 +820,8 @@
    "hash": "786772622f4e2ebb7cbf39e07518fe8f0f64a25ee32a8b5ddc3a9bc93c856812",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920725-spread",
@@ -761,7 +841,8 @@
    "hash": "19b5b0539aaa1c7076ee497bfdee450fa577285e5ff7342d3b5d981604359306",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920725-shop",
@@ -781,7 +862,8 @@
    "hash": "d92129b7f8fec0b82ccce3cb4d61b8810a9aea3c12adea4044ee4f6130fb4b11",
    "early": false,
    "rule": "shop",
-   "line": 150.5
+   "line": 150.5,
+   "edge": false
   },
   {
    "id": "ncaab-401920303-total",
@@ -801,7 +883,8 @@
    "hash": "89d69add2f86dafaef94289892457bba071dc7d74bc6a1040e0e6abb7ba1b3db",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920303-spread",
@@ -821,7 +904,8 @@
    "hash": "45103c40107191d347db47126a6020b7da9bab521ca72cdbe677e156d9995979",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920303-shop",
@@ -841,7 +925,8 @@
    "hash": "c27ff1cbad32447720dd666a91732581d40347cbcb689decd5bc26194c04af7e",
    "early": false,
    "rule": "shop",
-   "line": 165.0
+   "line": 165.0,
+   "edge": false
   },
   {
    "id": "ncaab-401920127-total",
@@ -861,7 +946,8 @@
    "hash": "62e4357e320adf8d2a22cc09152ed78832cd71882586412e58b31b3ea45b8dcd",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920127-spread",
@@ -881,7 +967,8 @@
    "hash": "1c03c844a9de231f9fd63ef8adddf4202736902beb61f3ed6e395d51072ebfde",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920127-shop",
@@ -901,7 +988,8 @@
    "hash": "f44a488d250497f40cf6ae4aae2e7b2d6ca9cdee39b507dd673183801c094e2a",
    "early": false,
    "rule": "shop",
-   "line": -11.5
+   "line": -11.5,
+   "edge": false
   },
   {
    "id": "ncaab-401917586-total",
@@ -921,7 +1009,8 @@
    "hash": "53bc3cc0c21389250b64ce952aac2c8fecadeec6d20cbec18e421f65530bdb4a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401917586-spread",
@@ -941,7 +1030,8 @@
    "hash": "3c19b5c279a07da2f41aef59f5c64c4c54e51ba6d98952bffe3d2891e070ad77",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911529-total",
@@ -961,7 +1051,8 @@
    "hash": "f36083769bae8fb0f20de379860becf1a8101d54bbb44d19b78fef37358bf087",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911529-spread",
@@ -981,7 +1072,8 @@
    "hash": "681f7b2a97cd1bfffe70f586637032b461db372225524e6c6b8a72684b77a1cc",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911529-shop",
@@ -1001,7 +1093,8 @@
    "hash": "eae8321ff06b14d1244b98f69ddef1da07c1e4e861e923e4ec1186fed7d01c8d",
    "early": false,
    "rule": "shop",
-   "line": 142.0
+   "line": 142.0,
+   "edge": false
   },
   {
    "id": "nhl-401892992-total",
@@ -1021,7 +1114,8 @@
    "hash": "9057cc049434e9b92f341a6375b783628e0a32c2e716b1527083c935e0b4b16d",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892992-moneyline",
@@ -1041,7 +1135,8 @@
    "hash": "50b22cec8505aadc0ce7b3bba9120add7164cd0431c4256c462292c0f0e05d80",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892993-total",
@@ -1061,7 +1156,8 @@
    "hash": "0f528e948e4408fe3762afd3735252d8d08141d1e7e285892a847490601089d0",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892993-moneyline",
@@ -1081,7 +1177,8 @@
    "hash": "fbed5d6c6f9a2097bf6c122906d0697826f33f73786341fd93a8e628f29dbbc7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401922520-total",
@@ -1101,7 +1198,8 @@
    "hash": "eadfa4d485d1a1909348676f85f4233d7ec3e9d6c0fa3fbab6b2ff0b138f94f0",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401922520-spread",
@@ -1121,7 +1219,8 @@
    "hash": "844f399bcf3f68e521e99ad039fa3d81880c88ef3e55c5c856c993e097beb3b4",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401922520-shop",
@@ -1141,7 +1240,8 @@
    "hash": "9ceb6227bc4a69e667a510dcc775b518cd2a5b048d9e0b7d88ab0a2041df0641",
    "early": false,
    "rule": "shop",
-   "line": 148.5
+   "line": 148.5,
+   "edge": false
   },
   {
    "id": "ncaab-401921762-total",
@@ -1161,7 +1261,8 @@
    "hash": "73263fe0ead4c402b29de7e820ff60ceb69a039b9821aaace5e0a89bbd87bce8",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921762-spread",
@@ -1181,7 +1282,8 @@
    "hash": "4a37575fd527dabcc236d4eca6b9ccad450700073c034d4e9a354f6bc9cb4268",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921745-total",
@@ -1201,7 +1303,8 @@
    "hash": "906afe1824a724801429242b6f7324731054260f419d7dceba807bf385aee894",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921745-spread",
@@ -1221,7 +1324,8 @@
    "hash": "0e0be5bc80a6facd60d7ac0487b20786419313820fa965729358c44fc60ecfe0",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921745-shop",
@@ -1241,7 +1345,8 @@
    "hash": "a11c0a9584fa9648ec31740139b6936a1825eb77d8ea133976769bf2e2761265",
    "early": false,
    "rule": "shop",
-   "line": 160.0
+   "line": 160.0,
+   "edge": false
   },
   {
    "id": "ncaab-401917585-total",
@@ -1261,7 +1366,8 @@
    "hash": "265823fe22069e7882079ccf4b4940adfb5c225b1fe0fa50b93501c555786d3c",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401917585-spread",
@@ -1281,7 +1387,8 @@
    "hash": "2604274cef5f93f3a47a234ec5ada213083a815c978fe4d05cc683fdd430ca02",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401917585-shop",
@@ -1301,7 +1408,8 @@
    "hash": "5cc4d3809bba1b4a52d0c6efc1914f169e06827cb576a6bc45abb44b74ff0b1a",
    "early": false,
    "rule": "shop",
-   "line": -18.0
+   "line": -18.0,
+   "edge": false
   },
   {
    "id": "ncaab-401920804-total",
@@ -1321,7 +1429,8 @@
    "hash": "398f0bbbdeb33b2dae0658dcbe670afa089792ab632eed2823d6fd5ea561fe5b",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920804-spread",
@@ -1341,7 +1450,8 @@
    "hash": "90443157ca910c5448519fa70895888bf8b94c01bbb1eeaca9469520a7adbe09",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920574-total",
@@ -1361,7 +1471,8 @@
    "hash": "8f560a9cafe23f4cf8ecdea708a6949b5b4f739c44c6106fbfcbacd7d0ace85d",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920574-spread",
@@ -1381,7 +1492,8 @@
    "hash": "20044bda11a2f156ff71e148bf5c47da55935f63db800057aa6721455a6b926e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401906813-total",
@@ -1401,7 +1513,8 @@
    "hash": "987492dc49307d914f8c1de29a6c304660ad3066f6cf7c69a78838c583783af6",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401906813-spread",
@@ -1421,7 +1534,8 @@
    "hash": "3f401fe0e018b42bdd36c0fadc2e6d318c8c34cbc70777f0d37166d6bd2df49a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401906813-shop",
@@ -1441,7 +1555,8 @@
    "hash": "dd4057ad88c162c2384dcaa98e4469763b5d74d4f794ee6b0791d12791141694",
    "early": false,
    "rule": "shop",
-   "line": -3.0
+   "line": -3.0,
+   "edge": false
   },
   {
    "id": "cfb-401874411-total",
@@ -1461,7 +1576,8 @@
    "hash": "c37388bb3ea95455c18f48892f28eefab5091cd5b5f0cad988e5da5ebd1b2aa3",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "cfb-401874411-spread",
@@ -1481,7 +1597,8 @@
    "hash": "0e2c0593b20cd4c151e166efd0900d20cc5b060ee0453a7a012cc34727f427b7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "cfb-401874411-shop",
@@ -1501,7 +1618,8 @@
    "hash": "35db6d61db836a375ef1862cde2e31324fb140f5902a0dd71d65277ab0cd8c0b",
    "early": false,
    "rule": "shop",
-   "line": 49.5
+   "line": 49.5,
+   "edge": false
   },
   {
    "id": "nhl-401892991-total",
@@ -1521,7 +1639,8 @@
    "hash": "e46db9b50cbcf57efb16c044b211cdf001ead474759665d1521394d8efc70df6",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892991-moneyline",
@@ -1541,7 +1660,8 @@
    "hash": "3eb240364d3ac484b834fcb987d56d6b49fecec1914d19f5b7285209038d6f59",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892990-total",
@@ -1561,7 +1681,8 @@
    "hash": "6673c9080a885735e73f162531a49ee9d31143b1b8a24ee06a91c912595986b0",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892990-moneyline",
@@ -1581,7 +1702,8 @@
    "hash": "5f9fd99f71be69acb7abaf91e6cc487e9a776e1801eaaaea1a087310f5521bb7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892989-total",
@@ -1601,7 +1723,8 @@
    "hash": "ddb50f526652b6000e82f5a1b44a21d021859872a1c6ff5f90ddbb4ca3feab33",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892989-moneyline",
@@ -1621,7 +1744,8 @@
    "hash": "88803868f675d403c0d6df90f63f667b98c2aa1caec22cb620b009c25c0168d8",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920898-total",
@@ -1641,7 +1765,8 @@
    "hash": "f495d22c52c53e561b655dcf4870677990e7a8bd0fc061ff24bf125b8467a3dc",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920898-spread",
@@ -1661,7 +1786,8 @@
    "hash": "3f4d2e467340a02112551b04fb4a8b265366a744cdd975718b9ad05f75a65ec4",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920854-total",
@@ -1681,7 +1807,8 @@
    "hash": "dbefe6f3ba860745ef9ba411646428cffd3fd1586aa400ae425c3692bcc7bd63",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920854-spread",
@@ -1701,7 +1828,8 @@
    "hash": "75f39e855ceba7444b0c079f090c358b23556fa865db54cfdc48d1fc7b64c7be",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401919742-total",
@@ -1721,7 +1849,8 @@
    "hash": "cfbd97a2289131c4df767c05299a1745d5c1f3ed20017938f89f199c79cf44ae",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401919742-spread",
@@ -1741,7 +1870,8 @@
    "hash": "8eede485d4a6f4d660dc7853d9cba8e3cf313b9f5f9dc79ae04779f299e6a332",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401919742-shop",
@@ -1761,7 +1891,8 @@
    "hash": "fbe920f54312eecd183533c4507e1616c86eeb584ecc0d25d3496f522b240649",
    "early": false,
    "rule": "shop",
-   "line": 144.5
+   "line": 144.5,
+   "edge": false
   },
   {
    "id": "ncaab-401919054-total",
@@ -1781,7 +1912,8 @@
    "hash": "d5c5f8105fe507709208622d7fa3d27a290322e4f482de83e16460a87d69043d",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401919054-spread",
@@ -1801,7 +1933,8 @@
    "hash": "e97db7c28a38693bef44f557d652dfc2bd0ed9a5a6a9d8fbf5f64d3326d3e914",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401918990-total",
@@ -1821,7 +1954,8 @@
    "hash": "b6d81c2cc6165485c33c925d374503f1f5f87f85d4a3b8ef4ba8b4252ba82d5e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401918990-spread",
@@ -1841,7 +1975,8 @@
    "hash": "6f535933d8020232a5d98a712693d1c222de234d486f492f1f8b0537b96cc89f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911354-total",
@@ -1861,7 +1996,8 @@
    "hash": "14aa60ac2373bda795a819d44b4c7fbe4795e5f51e6d83b8cc289a0a36482c48",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911354-spread",
@@ -1881,7 +2017,8 @@
    "hash": "d1bd83d265ffd11fab414582c638fcb9ea75ede478de85813ed164680ed8bfeb",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401909511-total",
@@ -1901,7 +2038,8 @@
    "hash": "5ecf9175e26223c9a91b6d16e33c5009a35eeb987064d837ca191d8eee8b9183",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401909511-spread",
@@ -1921,7 +2059,8 @@
    "hash": "9613708dd55a86557e80a241079c246ce824aca5d1e250f34becfaedfc44b5a5",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910170-total",
@@ -1941,7 +2080,8 @@
    "hash": "d1152d959b41132633117a1787f1b7d67d17259328627f60806c321f10f5008e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910170-spread",
@@ -1961,7 +2101,8 @@
    "hash": "dac5d9c79614a6f525f394206ac7434bf82bf0db0f29c7b1b9ee11efd93c191a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911831-total",
@@ -1981,7 +2122,8 @@
    "hash": "9c2e16d6008c88e9645ac463e3a7cef04fdc6998b62a1856a42f3f37d220d31f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911831-spread",
@@ -2001,7 +2143,8 @@
    "hash": "69c85378d4926dcc4c6068fd43a5a2d5078bfac831003a003abe75096ddcb19e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911831-shop",
@@ -2021,7 +2164,8 @@
    "hash": "bbcdf345d9d68dc6220d3f4c18bed2c07d03b624db1eafaac61afa9792528a96",
    "early": false,
    "rule": "shop",
-   "line": 179.5
+   "line": 179.5,
+   "edge": false
   },
   {
    "id": "ncaab-401911478-total",
@@ -2041,7 +2185,8 @@
    "hash": "4f570d191c8d00a7c94138bcc7a4418922e8f6a52fb587a531189d256dc8c48f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911478-spread",
@@ -2061,7 +2206,8 @@
    "hash": "ebfa562b1dd09b3993a239e13e3e0d43ea7bed7ae899d71a672c6e7c864d57eb",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911478-shop",
@@ -2081,7 +2227,8 @@
    "hash": "568321689229c42cf836869b3535bac08ac1db945c7497071f35f18f8e954766",
    "early": false,
    "rule": "shop",
-   "line": 151.5
+   "line": 151.5,
+   "edge": false
   },
   {
    "id": "nhl-401892988-total",
@@ -2101,7 +2248,8 @@
    "hash": "5381628491213655a74948caa03b47a68a41fe565e3a9e64113c84f5d8717bf7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892988-moneyline",
@@ -2121,7 +2269,8 @@
    "hash": "81fa5ee496b449ed4f59356e4f1c8b2c9b1b60a421062909c558cf43278f8db8",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892987-total",
@@ -2141,7 +2290,8 @@
    "hash": "7c9404910a814139a22a537458d1c2e8dfaeb3c93d9fdd6a0a4163db02b9d968",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892987-moneyline",
@@ -2161,7 +2311,8 @@
    "hash": "4bf823d02b5d4cce9f6b7a0939bf7672e897d6d998fa7edbb8accde55a1ebccf",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892986-total",
@@ -2181,7 +2332,8 @@
    "hash": "bc32d10371dfb33626701fe691aa3b1cca707f9e4fc4e4309c597e032067d502",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892986-moneyline",
@@ -2201,7 +2353,8 @@
    "hash": "af0212bc44625c5888cdae76c781f2f147fb5898f2f6130ad30c1f153476bd19",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892985-total",
@@ -2221,7 +2374,8 @@
    "hash": "55e2a2866830480c9d8972e920e634f5b299c100499a44c10812016dff9b9a39",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892985-moneyline",
@@ -2241,7 +2395,8 @@
    "hash": "4b3e6e14f2200c5a15aa40b702bd292780c1e4f09e7130ba910e476abce9fb73",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892984-total",
@@ -2261,7 +2416,8 @@
    "hash": "7e1c2ee080c08c346181de5a98aecfcdd8e8effbd83c0065dd924cbf815ce40e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892984-moneyline",
@@ -2281,7 +2437,8 @@
    "hash": "dfc67621123c70f7adee1104bf5b028b3d59148e7f662e0f2da48a68c8d2e8ae",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892983-total",
@@ -2301,7 +2458,8 @@
    "hash": "1aad6b7b89f04b140b92291112d818be00ed8e0347a9569960874376ea1da73b",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401892983-moneyline",
@@ -2321,7 +2479,8 @@
    "hash": "57e958987e551127c2f3caca9d95d5ca105e1e8d05e41f122f285fd80aee3894",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401928355-total",
@@ -2342,6 +2501,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 68,
    "away_score": 56,
    "close": 145.5,
@@ -2368,6 +2528,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 68,
    "away_score": 56,
    "close": -4.5,
@@ -2394,6 +2555,7 @@
    "early": false,
    "rule": "shop",
    "line": 6.0,
+   "edge": false,
    "home_score": 68,
    "away_score": 56,
    "close": 0.5324,
@@ -2421,6 +2583,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 67,
    "away_score": 78,
    "close": 144.5,
@@ -2447,6 +2610,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 67,
    "away_score": 78,
    "close": 1.5,
@@ -2473,6 +2637,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 79,
    "away_score": 70,
    "close": 148.5,
@@ -2499,6 +2664,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 79,
    "away_score": 70,
    "close": 4.5,
@@ -2524,7 +2690,8 @@
    "hash": "2d3724850165fb71669d1a991b10102314ed6322b998ccaa13ce82a282a47a22",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921751-spread",
@@ -2544,7 +2711,8 @@
    "hash": "e6ca85db694896cc50e5eaa4c2b36ec7b42308d6e1b03d7ff4c02d29fc0ba92a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921751-shop",
@@ -2564,7 +2732,8 @@
    "hash": "15d765cfbd4be6068663a55bd9a636fe0864da4b098de998a6e89d4f4fb69157",
    "early": false,
    "rule": "shop",
-   "line": -29.0
+   "line": -29.0,
+   "edge": false
   },
   {
    "id": "ncaab-401921147-total",
@@ -2584,7 +2753,8 @@
    "hash": "4fe78f4bfb6fe32f552faeaa4fa73132fffa8d2f7b09c9e4e93cda0ff2179e2e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921147-spread",
@@ -2604,7 +2774,8 @@
    "hash": "a706ca6c012ad6ab882790172e0e7adb7c9088408a48d79844011d08e7717a80",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401921147-shop",
@@ -2624,7 +2795,8 @@
    "hash": "fb77ce2611e1ce59c83cf6520a65d891b1d54ebcb43b6a5936c706286b47d28b",
    "early": false,
    "rule": "shop",
-   "line": -1.0
+   "line": -1.0,
+   "edge": false
   },
   {
    "id": "ncaab-401920314-total",
@@ -2644,7 +2816,8 @@
    "hash": "21ded1d15db7f2da384e9883b1e52dad49355dffbf5eac9a6544ab28b39ea3f7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920314-spread",
@@ -2664,7 +2837,8 @@
    "hash": "0bdff346c82ce7ef2574e9dd27c1347ca518c5c5ea9cfae56813bd81be5b0414",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920314-shop",
@@ -2684,7 +2858,8 @@
    "hash": "3eebc3d0f7fae6a778ac1db1737829785ec4458f52453527d64407e4cc61557d",
    "early": false,
    "rule": "shop",
-   "line": 0
+   "line": 0,
+   "edge": false
   },
   {
    "id": "ncaab-401920208-total",
@@ -2704,7 +2879,8 @@
    "hash": "f5e2d660fab4db68b87acda867e090c3e27c2b7d9215e5b7387ca51c3dbfbc38",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920208-spread",
@@ -2724,7 +2900,8 @@
    "hash": "043a014d7fe9e8902247a634d7bc29f36f6569b4f666aad62f34ae877a1dbe90",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920208-shop",
@@ -2744,7 +2921,8 @@
    "hash": "67fb6ea2bb781a6162313a9c138a6a92475412315a8931a4954ec3d3e1b715f4",
    "early": false,
    "rule": "shop",
-   "line": -35.5
+   "line": -35.5,
+   "edge": false
   },
   {
    "id": "ncaab-401920082-total",
@@ -2764,7 +2942,8 @@
    "hash": "92b19407e0da0e620cd2f7385c2d3dbc589e0babd54a5b1b8860fb18be70d69c",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920082-spread",
@@ -2784,7 +2963,8 @@
    "hash": "2a5e97fd75f02a91a88be841625ae4d8213e19764efef42d4fced165ad9ea6f9",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920082-shop",
@@ -2804,7 +2984,8 @@
    "hash": "67182a45ffdd946d7e2ea1ae5a106dd70dbc4a9a26f5abb995fa91506340c7f9",
    "early": false,
    "rule": "shop",
-   "line": 134.0
+   "line": 134.0,
+   "edge": false
   },
   {
    "id": "ncaab-401919000-total",
@@ -2824,7 +3005,8 @@
    "hash": "b2506e97c1b59d900cc0ddfda3f621a79c592e1efd79de2d782b967ff943ab61",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401919000-spread",
@@ -2844,7 +3026,8 @@
    "hash": "735e5cb4d217cdbe841b2fc047f783eba6efdf9358efaa1fcc07d99f4678ca1f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401917179-total",
@@ -2864,7 +3047,8 @@
    "hash": "4f1ed41fe38b7faa75a46085616eb83b8c8c21cacd340fb77bf9ca8bbd16bde1",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401917179-spread",
@@ -2884,7 +3068,8 @@
    "hash": "94aede22b3acbf7aa8a872cc2709c2ce1b2543a914d07e7aaa7fbe6a14670690",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401916295-total",
@@ -2905,6 +3090,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 92,
    "away_score": 61,
    "close": 149.5,
@@ -2931,6 +3117,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 92,
    "away_score": 61,
    "close": 34.5,
@@ -2957,6 +3144,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 74,
    "away_score": 78,
    "close": 147.5,
@@ -2983,6 +3171,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 74,
    "away_score": 78,
    "close": 3.5,
@@ -3009,6 +3198,7 @@
    "early": false,
    "rule": "shop",
    "line": 149.0,
+   "edge": false,
    "home_score": 74,
    "away_score": 78,
    "close": 0.5287,
@@ -3036,6 +3226,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 86,
    "away_score": 84,
    "close": 145.5,
@@ -3062,6 +3253,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 86,
    "away_score": 84,
    "close": 1.5,
@@ -3087,7 +3279,8 @@
    "hash": "4ef0abfc0daac066f3ceb6794b56d51f86ce098febee4e8a6fea2029041504aa",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911064-spread",
@@ -3107,7 +3300,8 @@
    "hash": "54b913876b057109a35235390e8c0b8a46ca5c7b26e4ace2ecc7c4ed1cb6970b",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911063-total",
@@ -3127,7 +3321,8 @@
    "hash": "adc617538f24d1feb69f34faf7c1869ee1ef48666a6960d0ebe08b2cd7ccbad7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911063-spread",
@@ -3147,7 +3342,8 @@
    "hash": "d2236076b3065b7afed0fe96089fa427c9199858f6eb99f6e6c6d6488f163c7a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401911063-shop",
@@ -3167,7 +3363,8 @@
    "hash": "43be71c33eee67115392ef15b14ffafd90e4a9b52f5a85fafc6bedc868693e35",
    "early": false,
    "rule": "shop",
-   "line": 156.5
+   "line": 156.5,
+   "edge": false
   },
   {
    "id": "ncaab-401909561-total",
@@ -3188,6 +3385,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 57,
    "away_score": 55,
    "close": 132.5,
@@ -3214,6 +3412,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 57,
    "away_score": 55,
    "close": 23.5,
@@ -3239,7 +3438,8 @@
    "hash": "e36eb9918b90c676cf21aa68980e5bbbd18a67851e1c0c6102b68b2f2e300543",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910169-spread",
@@ -3259,7 +3459,8 @@
    "hash": "fe324f4c2306b8b5c8d70d0be7f1a8881cdff25b0536a725e4b00d0ac36adbad",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "edge": false
   },
   {
    "id": "ncaab-401920575-total",
@@ -3280,6 +3481,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 64,
    "close": 144.5,
@@ -3306,6 +3508,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 64,
    "close": 1.5,
@@ -3332,6 +3535,7 @@
    "early": false,
    "rule": "shop",
    "line": 0,
+   "edge": false,
    "home_score": 73,
    "away_score": 64,
    "close": 0.4906,
@@ -3359,6 +3563,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 77,
    "away_score": 73,
    "close": 140.5,
@@ -3385,6 +3590,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 77,
    "away_score": 73,
    "close": 6.5,
@@ -3411,6 +3617,7 @@
    "early": false,
    "rule": "shop",
    "line": -8.5,
+   "edge": false,
    "home_score": 77,
    "away_score": 73,
    "close": 0.5712,
@@ -3438,6 +3645,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 100,
    "away_score": 57,
    "close": 145.5,
@@ -3464,6 +3672,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 100,
    "away_score": 57,
    "close": 28.5,
@@ -3490,6 +3699,7 @@
    "early": false,
    "rule": "shop",
    "line": -26.5,
+   "edge": false,
    "home_score": 100,
    "away_score": 57,
    "close": 0.4091,
@@ -3517,6 +3727,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 83,
    "away_score": 66,
    "close": 137.5,
@@ -3543,6 +3754,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 83,
    "away_score": 66,
    "close": 27.5,
@@ -3569,6 +3781,7 @@
    "early": false,
    "rule": "shop",
    "line": -28.5,
+   "edge": false,
    "home_score": 83,
    "away_score": 66,
    "close": 0.5211,
@@ -3596,6 +3809,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 89,
    "away_score": 70,
    "close": 143.5,
@@ -3622,6 +3836,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 89,
    "away_score": 70,
    "close": 15.5,
@@ -3648,6 +3863,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 86,
    "away_score": 49,
    "close": 144.5,
@@ -3674,6 +3890,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 86,
    "away_score": 49,
    "close": 28.5,
@@ -3700,6 +3917,7 @@
    "early": false,
    "rule": "shop",
    "line": -27.5,
+   "edge": false,
    "home_score": 86,
    "away_score": 49,
    "close": 0.5094,
@@ -3727,6 +3945,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 57,
    "close": 151.5,
@@ -3753,6 +3972,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 57,
    "close": 16.5,
@@ -3779,6 +3999,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 71,
    "away_score": 67,
    "close": 143.5,
@@ -3805,6 +4026,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 71,
    "away_score": 67,
    "close": -5.5,
@@ -3831,6 +4053,7 @@
    "early": false,
    "rule": "shop",
    "line": 142.5,
+   "edge": false,
    "home_score": 71,
    "away_score": 67,
    "close": 0.4736,
@@ -3858,6 +4081,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 57,
    "close": 149.5,
@@ -3884,6 +4108,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 73,
    "away_score": 57,
    "close": 6.5,
@@ -3910,6 +4135,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 72,
    "away_score": 84,
    "close": 153.5,
@@ -3936,6 +4162,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 72,
    "away_score": 84,
    "close": -1.5,
@@ -3962,6 +4189,7 @@
    "early": false,
    "rule": "shop",
    "line": -1.0,
+   "edge": false,
    "home_score": 72,
    "away_score": 84,
    "close": 0.5301,
@@ -3989,6 +4217,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 67,
    "away_score": 59,
    "close": 144.5,
@@ -4015,6 +4244,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 67,
    "away_score": 59,
    "close": 6.5,
@@ -4041,6 +4271,7 @@
    "early": false,
    "rule": "shop",
    "line": 143.5,
+   "edge": false,
    "home_score": 67,
    "away_score": 59,
    "close": 0.5139,
@@ -4068,6 +4299,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 61,
    "close": 154.5,
@@ -4094,6 +4326,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 61,
    "close": 32.5,
@@ -4120,6 +4353,7 @@
    "early": false,
    "rule": "shop",
    "line": -32.5,
+   "edge": false,
    "home_score": 91,
    "away_score": 61,
    "close": 0.5094,
@@ -4147,6 +4381,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 76,
    "away_score": 73,
    "close": 155.5,
@@ -4173,6 +4408,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 76,
    "away_score": 73,
    "close": 21.5,
@@ -4199,6 +4435,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 75,
    "away_score": 83,
    "close": 145.5,
@@ -4225,6 +4462,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 75,
    "away_score": 83,
    "close": 1.5,
@@ -4251,6 +4489,7 @@
    "early": false,
    "rule": "shop",
    "line": 144.5,
+   "edge": false,
    "home_score": 75,
    "away_score": 83,
    "close": 0.522,
@@ -4278,6 +4517,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 21,
    "away_score": 13,
    "close": 50.5,
@@ -4304,6 +4544,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 21,
    "away_score": 13,
    "close": 13.5,
@@ -4330,6 +4571,7 @@
    "early": false,
    "rule": "shop",
    "line": 51.5,
+   "edge": false,
    "home_score": 21,
    "away_score": 13,
    "close": 0.47,
@@ -4357,6 +4599,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 85,
    "away_score": 56,
    "close": 146.5,
@@ -4383,6 +4626,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 85,
    "away_score": 56,
    "close": 28.5,
@@ -4409,6 +4653,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 82,
    "away_score": 50,
    "close": 151.5,
@@ -4435,6 +4680,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 82,
    "away_score": 50,
    "close": 28.5,
@@ -4461,6 +4707,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 97,
    "away_score": 50,
    "close": 130.5,
@@ -4487,6 +4734,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 97,
    "away_score": 50,
    "close": 26.5,
@@ -4513,6 +4761,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 62,
    "close": 137.5,
@@ -4539,6 +4788,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 62,
    "close": 27.5,
@@ -4565,6 +4815,7 @@
    "early": false,
    "rule": "shop",
    "line": -26.5,
+   "edge": false,
    "home_score": 98,
    "away_score": 62,
    "close": 0.5506,
@@ -4592,6 +4843,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 76,
    "away_score": 72,
    "close": 146.5,
@@ -4618,6 +4870,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 76,
    "away_score": 72,
    "close": 9.5,
@@ -4644,6 +4897,7 @@
    "early": false,
    "rule": "shop",
    "line": 143.5,
+   "edge": false,
    "home_score": 76,
    "away_score": 72,
    "close": 0.5682,
@@ -4671,6 +4925,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 74,
    "away_score": 55,
    "close": 152.5,
@@ -4697,6 +4952,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 74,
    "away_score": 55,
    "close": 32.5,
@@ -4723,6 +4979,7 @@
    "early": false,
    "rule": "shop",
    "line": -34.5,
+   "edge": false,
    "home_score": 74,
    "away_score": 55,
    "close": 0.4143,
@@ -4750,6 +5007,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 78,
    "away_score": 71,
    "close": 136.5,
@@ -4776,6 +5034,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 78,
    "away_score": 71,
    "close": -5.5,
@@ -4802,6 +5061,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 94,
    "away_score": 76,
    "close": 145.5,
@@ -4828,6 +5088,7 @@
    "early": false,
    "rule": "shop",
    "line": -20.5,
+   "edge": false,
    "home_score": 94,
    "away_score": 76,
    "close": 0.6105,
@@ -4855,6 +5116,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 92,
    "away_score": 44,
    "close": 142.5,
@@ -4881,6 +5143,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 92,
    "away_score": 44,
    "close": 28.5,
@@ -4907,6 +5170,7 @@
    "early": false,
    "rule": "shop",
    "line": 141.5,
+   "edge": false,
    "home_score": 92,
    "away_score": 44,
    "close": 0.4736,
@@ -4934,6 +5198,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 70,
    "away_score": 57,
    "close": 137.5,
@@ -4960,6 +5225,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 70,
    "away_score": 57,
    "close": 20.5,
@@ -4986,6 +5252,7 @@
    "early": false,
    "rule": "shop",
    "line": 137.5,
+   "edge": false,
    "home_score": 70,
    "away_score": 57,
    "close": 0.4625,
@@ -5013,6 +5280,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 65,
    "away_score": 52,
    "close": 132.5,
@@ -5039,6 +5307,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 65,
    "away_score": 52,
    "close": 12.5,
@@ -5065,6 +5334,7 @@
    "early": false,
    "rule": "shop",
    "line": -12.5,
+   "edge": false,
    "home_score": 65,
    "away_score": 52,
    "close": 0.4941,
@@ -5092,6 +5362,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 106,
    "away_score": 58,
    "close": 151.5,
@@ -5118,6 +5389,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 106,
    "away_score": 58,
    "close": 20.5,
@@ -5144,6 +5416,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 79,
    "close": 135.5,
@@ -5170,6 +5443,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 79,
    "close": 8.5,
@@ -5196,6 +5470,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 79,
    "away_score": 83,
    "close": 153.5,
@@ -5222,6 +5497,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 79,
    "away_score": 83,
    "close": 13.5,
@@ -5248,6 +5524,7 @@
    "early": false,
    "rule": "shop",
    "line": -12.5,
+   "edge": false,
    "home_score": 79,
    "away_score": 83,
    "close": 0.5106,
@@ -5275,6 +5552,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 72,
    "away_score": 61,
    "close": 138.5,
@@ -5301,6 +5579,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 72,
    "away_score": 61,
    "close": 14.5,
@@ -5327,6 +5606,7 @@
    "early": false,
    "rule": "shop",
    "line": 136.0,
+   "edge": false,
    "home_score": 72,
    "away_score": 61,
    "close": 0.545,
@@ -5354,6 +5634,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 28,
    "away_score": 9,
    "close": 58.5,
@@ -5380,6 +5661,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 28,
    "away_score": 9,
    "close": -4.0,
@@ -5406,6 +5688,7 @@
    "early": false,
    "rule": "shop",
    "line": 0,
+   "edge": false,
    "home_score": 28,
    "away_score": 9,
    "close": 0.6315,
@@ -5433,6 +5716,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 66,
    "away_score": 70,
    "close": 136.5,
@@ -5459,6 +5743,7 @@
    "early": true,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 66,
    "away_score": 70,
    "close": -3.5,
@@ -5485,6 +5770,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 66,
    "close": 165.5,
@@ -5511,6 +5797,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 66,
    "close": 30.5,
@@ -5537,6 +5824,7 @@
    "early": false,
    "rule": "shop",
    "line": -30.0,
+   "edge": false,
    "home_score": 91,
    "away_score": 66,
    "close": null,
@@ -5564,6 +5852,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 83,
    "away_score": 48,
    "close": 144.5,
@@ -5590,6 +5879,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 83,
    "away_score": 48,
    "close": 9.5,
@@ -5616,6 +5906,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 42,
    "close": 143.5,
@@ -5642,6 +5933,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 42,
    "close": 30.5,
@@ -5668,6 +5960,7 @@
    "early": false,
    "rule": "shop",
    "line": 147.5,
+   "edge": false,
    "home_score": 88,
    "away_score": 42,
    "close": null,
@@ -5695,6 +5988,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 93,
    "close": 154.5,
@@ -5721,6 +6015,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 93,
    "close": -9.5,
@@ -5747,6 +6042,7 @@
    "early": false,
    "rule": "shop",
    "line": 151.5,
+   "edge": false,
    "home_score": 88,
    "away_score": 93,
    "close": 0.5419,
@@ -5774,6 +6070,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 80,
    "close": 162.5,
@@ -5800,6 +6097,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 80,
    "close": 7.5,
@@ -5826,6 +6124,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 78,
    "close": 162.5,
@@ -5852,6 +6151,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 98,
    "away_score": 78,
    "close": 4.5,
@@ -5878,6 +6178,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 126,
    "close": 229.5,
@@ -5904,6 +6205,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 88,
    "away_score": 126,
    "close": -10.5,
@@ -5930,6 +6232,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 4,
    "away_score": 1,
    "close": 6.5,
@@ -5956,6 +6259,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 4,
    "away_score": 1,
    "close": 40.7,
@@ -5982,6 +6286,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 109,
    "away_score": 108,
    "close": 232.5,
@@ -6008,6 +6313,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 109,
    "away_score": 108,
    "close": 10.5,
@@ -6034,6 +6340,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 5,
    "away_score": 1,
    "close": 6.5,
@@ -6060,6 +6367,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 5,
    "away_score": 1,
    "close": 28.6,
@@ -6086,6 +6394,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 61,
    "away_score": 65,
    "close": 140.5,
@@ -6112,6 +6421,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 61,
    "away_score": 65,
    "close": 3.5,
@@ -6138,6 +6448,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 75,
    "away_score": 67,
    "close": 140.5,
@@ -6164,6 +6475,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 75,
    "away_score": 67,
    "close": 7.5,
@@ -6190,6 +6502,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 60,
    "close": 151.5,
@@ -6216,6 +6529,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 91,
    "away_score": 60,
    "close": 25.5,
@@ -6242,6 +6556,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 20,
    "away_score": 23,
    "close": 37.5,
@@ -6268,6 +6583,7 @@
    "early": false,
    "rule": false,
    "line": false,
+   "edge": false,
    "home_score": 20,
    "away_score": 23,
    "close": 11.5,

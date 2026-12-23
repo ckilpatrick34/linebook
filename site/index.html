@@ -24,6 +24,7 @@
       <span class="key"><i class="dot us"></i>Us <i class="dot vegas"></i>Vegas</span>
     </div>
     <div id="games"></div>
+    <div id="deep"></div>
     <div id="buys"></div>
   </section>
   <section id="winners">
@@ -36,6 +37,8 @@
   <section id="record">
     <h2>The record</h2>
     <p class="sub">Every flagged pick is locked before kickoff and stays here, win or lose. One unit per pick, graded at the line and price we locked.</p>
+    <h3>Deep model picks</h3>
+    <div id="deeptiles" class="tiles"></div>
     <h3>Price picks</h3>
     <div id="shop" class="tiles"></div>
     <div id="learning"></div>
@@ -61,6 +64,7 @@
     <div class="prose">
       <p><b>Our line.</b> A rating for every team that moves after each game, plus one for each NFL quarterback and each starting pitcher in baseball. It learns from the score and from what the closing line said the market believed. In the NFL it also learns from how efficiently each team played. We never feed it the Vegas line for the game it is pricing.</p>
       <p><b>Winners.</b> A separate model that uses no betting lines at all, not even old ones. It rates every team from final scores, allows for home field and rest, and turns the difference into a win chance. Its settings were fixed on older seasons and then checked once on newer ones.</p>
+      <p><b>The deep model.</b> For men’s and women’s college basketball, a neural network and hundreds of small decision trees read every player’s box scores: who plays, how well, who has been missing, and how each team has shot, rebounded and turned the ball over. When a sportsbook posts its first line for a game, we compare within about 15 minutes and lock a pick if the price looks at least 2% too good. On two seasons it had not trained on, those first lines were beatable. By game time the same bets only broke even, so an old pick is not worth copying at a new number.</p>
       <p><b>Price picks.</b> About every 15 minutes we compare what Kalshi and Bovada are charging with Pinnacle, the bookmaker whose prices are hardest to beat. When one of them sells the same bet for at least 1.5% less than Pinnacle says it is worth, after fees, we lock it. This does not need us to know more than Vegas, only to catch a book out of line. Prices move, so check it is still there.</p>
       <p><b>The learner.</b> It writes down every price from slightly too dear to far too cheap, waits to see where Pinnacle ends up, and works out which kinds of cheap price are real. It refits itself as games finish. Six versions compete, and about once a week the weakest is replaced by a changed copy of the best. Every new version starts from zero. A version only gets to post picks once its practice bets clearly beat our fixed rule, and it loses that right if it slips.</p>
       <p><b>Flags.</b> A game is flagged when our number and Vegas are far enough apart. How far was fixed on old seasons, before we checked it on newer ones.</p>

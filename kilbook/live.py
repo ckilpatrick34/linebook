@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, espn, follow, learn, ledger, post, ratings, shop, winners
+from . import college, daily, data, deep, espn, follow, learn, ledger, post, ratings, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -142,6 +142,9 @@ def to_grade(rows, final, close, last=None):
             continue
         if g["status"] in VOID:
             out.append({"type": "grade", "id": r["id"], "home": None, "away": None, "close": None, "result": "V", "units": 0.0, "clv": None})
+        elif g["final"] and r.get("rule") == "deep":
+            line = close(r["league"], r["game"]) or {}
+            out.append({"type": "grade", "id": r["id"], **deep.grade(r, g["home_score"], g["away_score"], line.get(r["market"]))})
         elif g["final"] and r.get("rule") == "winner":
             out.append({"type": "grade", "id": r["id"], **winners.grade(r, g["home_score"], g["away_score"])})
         elif g["final"] and r.get("rule") in shop.RULES:
@@ -168,17 +171,17 @@ def summary(picks):
 def record(rows):
     """Public record from the ledger alone."""
     g = {r["id"]: r for r in rows if r["type"] == "grade"}
-    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early", "rule", "line")
+    keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early", "rule", "line", "edge")
     picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
               **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv", "value") if k in g[r["id"]]}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
     picks.sort(key=lambda p: (p["kickoff"], p["id"]), reverse=True)
     called, picks = [p for p in picks if p["rule"] == "winner"], [p for p in picks if p["rule"] != "winner"]
     groups = [(lg, m) for lg in CONFIG for m in MARKETS[lg]]
-    pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] not in shop.RULES and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
+    pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] not in (*shop.RULES, "deep") and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
             **{k: summary([p for p in picks if p["rule"] == k]) for k in shop.RULES},
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
-            "winners": winners.summary(called), "picks": picks}
+            "deep": summary(tried := [p for p in picks if p["rule"] == "deep"]) | deep.verdict(tried), "winners": winners.summary(called), "picks": picks}
 
 
 def write(path, obj):
@@ -248,6 +251,14 @@ def main():
     clock = datetime.now(timezone.utc)
     locks = to_lock(board, {r["id"] for r in rows if r["type"] == "lock"}, clock)
     locks += winners.to_lock(soon, called, {r["id"] for r in rows if r["type"] == "lock"}, clock, LOCK_WINDOW, ledger.MARGIN)
+    path_deep, path_seen = ROOT / "data" / "deep.json", ROOT / "data" / "deep_seen.json"
+    made, seen = (json.loads(p.read_text()) if p.exists() else {} for p in (path_deep, path_seen))
+    late = not made or clock - ledger.when(made["made"]) > timedelta(hours=40)
+    if late:
+        print("deep: predictions are missing or over 40 hours old; no bets from them")
+    if not deep.verdict([p for p in record(rows)["picks"] if p["rule"] == "deep"])["stopped"]:
+        locks += [r for r in deep.look(soon, {} if late else made, seen, clock, ledger.MARGIN) if r["id"] not in {x["id"] for x in rows if x["type"] == "lock"}]
+    write(path_seen, seen)
     bought = [r for r in bought if ledger.when(r["kickoff"]) - clock > ledger.MARGIN]
     grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for, last)
     rows = ledger.append(locks + bought + grades, now=clock)

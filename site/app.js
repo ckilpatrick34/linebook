@@ -2,10 +2,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const get = (f) => fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 const BREAK_EVEN = 52.4;
-const LEAGUE = { nfl: "NFL", cfb: "College football", nba: "NBA", ncaab: "College basketball", nhl: "NHL", mlb: "MLB", wnba: "WNBA" };
+const LEAGUE = { nfl: "NFL", cfb: "College football", nba: "NBA", ncaab: "College basketball", wcbb: "Women’s college basketball", nhl: "NHL", mlb: "MLB", wnba: "WNBA" };
 const NAME = { spread: "Spread", moneyline: "Moneyline", total: "Total" };
 const MANY = { spread: "spreads", moneyline: "moneylines", total: "totals" };
-const UNIT = { nfl: 12, cfb: 12, nba: 12, ncaab: 12, wnba: 12, nhl: 2, mlb: 3 }; // width of the comparison track
+const UNIT = { nfl: 12, cfb: 12, nba: 12, ncaab: 12, wcbb: 12, wnba: 12, nhl: 2, mlb: 3 }; // width of the comparison track
 const num = (v) => (Number.isInteger(v) ? v : v.toFixed(1));
 const signed = (v) => (v === 0 ? "PK" : (v > 0 ? "+" : "−") + num(Math.abs(v)));
 const plus = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
@@ -49,6 +49,13 @@ function renderBoard(b, filter) {
 }
 
 const bet = (p) => ticket(p.market, p.side, p.vegas, esc(p.home), esc(p.away));
+function renderDeep(r) {
+  const s = r.deep, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => p.rule === "deep" && !p.result && new Date(p.kickoff) > Date.now()).reverse();
+  $("#deeptiles").innerHTML = tile(wlp(s), "Wins, losses, pushes") + tile(s.roi == null ? "–" : `${plus(s.roi)}%`, `Return on stakes (${plus(s.units, 2) || 0} units)`) +
+    tile(s.value == null ? "–" : `${plus(s.value)}%`, `Average worth at the closing line. ${s.passed ? "Passed its check" : s.stopped ? "Stopped: losing" : `Next check at ${s.next} bets`}`) + tile(s.pending, "Locked, waiting on a result");
+  $("#deep").innerHTML = `<h2 class="day">Deep model picks</h2><p class="sub">College basketball lines our newest model thought were off when they were first posted. It made money on past seasons, but this is its first live test. The edge was only in the first number, so do not chase a line that has moved.</p>` + (open.length ? `<div class="scroll"><table><thead><tr><th>Pick</th><th class="n">Price</th><th class="n">Our number</th><th class="n">Edge</th><th>Starts</th></tr></thead><tbody>${open.map((p) => `<tr><td><span class="flag">⚑ ${bet(p)}</span><br><small>${esc(p.away)} at ${esc(p.home)}, ${p.league === "wcbb" ? "women" : "men"}</small></td><td class="n">${price(p.price)}</td><td class="n">${number(p.market, p.ours, esc(p.home), esc(p.away))}</td><td class="n">${plus(p.edge * 100)}%</td><td>${time(p.kickoff, { weekday: "short", hour: "numeric", minute: "2-digit" })}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">Nothing yet. Picks appear within about 15 minutes of a new line being posted.</p>`);
+}
+
 function renderShop(r) {
   const s = r.shop, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => ["shop", "learned"].includes(p.rule) && !p.result && new Date(p.kickoff) > Date.now()).reverse();
   $("#shop").innerHTML = tile(wlp(s), "Wins, losses, pushes") + tile(s.roi == null ? "–" : `${plus(s.roi)}%`, `Return on stakes (${plus(s.units, 2) || 0} units)`) +
@@ -61,7 +68,7 @@ function renderWinners(r, test) {
   const w = r.winners, a = w.all, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, pc = (v) => (v == null ? "–" : `${v}%`);
   $("#calls").innerHTML = tile(`${a.right}-${a.wrong}`, "Winners called right and wrong, live") + tile(pc(a.pct), `Right so far${a.expected == null ? "" : ` (we expected ${a.expected}%)`}`) +
     tile(pc(a.favorite), a.both ? `Vegas favorite on ${a.both} of the same games (us ${pc(a.us)})` : "Vegas favorite on the same games") + tile(a.pending, "Locked, waiting on a result");
-  const all = { wcbb: "Women’s college basketball", ...LEAGUE }, no = test.filter((t) => t.over_home[0] <= 0).map((t) => all[t.league]);
+  const all = LEAGUE, no = test.filter((t) => t.over_home[0] <= 0).map((t) => all[t.league]);
   $("#tested").innerHTML = `<h3>Tested on games it had never seen</h3><p class="sub">It picks winners far better than guessing in most sports, but in most of them the Vegas favorite is a little better still. So use it to call games, not to beat the odds: backing every pick at the closing price lost money in every sport we could check.${no.length ? ` In ${no.join(" and ")}, it was not clearly better than always picking the home team.` : ""}</p>
   <div class="scroll"><table><thead><tr><th>Sport</th><th class="n">Games</th><th class="n">We got right</th><th class="n">Always home</th><th class="n">Same games: us</th><th class="n">Vegas favorite</th><th class="n">Return on every pick</th><th class="n">Live so far</th></tr></thead><tbody>${test.map((t) => { const l = w.leagues[t.league]; return `<tr><td>${all[t.league]}</td><td class="n">${t.games.toLocaleString()}</td><td class="n"><b>${t.right}%</b></td><td class="n">${t.home}%</td><td class="n">${t.vs.us}%</td><td class="n">${t.vs.favorite}%</td><td class="n">${t.every ? `${plus(t.every.roi)}%` : "–"}</td><td class="n">${l ? `${l.right}-${l.wrong}` : "–"}</td></tr>`; }).join("")}</tbody></table></div>`;
   $("#called").innerHTML = w.recent.length ? `<details><summary>Latest calls</summary><div class="scroll"><table><thead><tr><th>Game</th><th>We called</th><th class="n">Chance</th><th>Final</th><th>Result</th></tr></thead><tbody>${w.recent.map((p) => `<tr><td>${esc(p.away)} at ${esc(p.home)}</td><td title="${esc(p.hash)}">${esc(p[p.side])}</td><td class="n">${Math.round(p.ours)}%</td><td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result}">${{ W: "Right", L: "Wrong", P: "Tie", V: "Void" }[p.result]}</td></tr>`).join("")}</tbody></table></div></details>` : "";
@@ -128,7 +135,7 @@ function renderTest([t, early, sports]) {
 }
 
 function renderRatings(b) {
-  $("#power").innerHTML = Object.entries(b.ratings).map(([lg, t]) => `<table><thead><tr><th class="n">#</th><th>${LEAGUE[lg]}${["cfb", "ncaab"].includes(lg) ? " top 25" : ""}</th>${lg === "nfl" ? "<th>Quarterback</th>" : ""}<th class="n">Rating</th></tr></thead><tbody>${t.map((x, i) => `<tr><td class="n">${i + 1}</td><td>${esc(x.team)}</td>${lg === "nfl" ? `<td>${esc(x.qb)}</td>` : ""}<td class="n">${plus(x.rating, ["nhl", "mlb"].includes(lg) ? 2 : 1)}</td></tr>`).join("")}</tbody></table>`).join("");
+  $("#power").innerHTML = Object.entries(b.ratings).map(([lg, t]) => `<table><thead><tr><th class="n">#</th><th>${LEAGUE[lg]}${["cfb", "ncaab", "wcbb"].includes(lg) ? " top 25" : ""}</th>${lg === "nfl" ? "<th>Quarterback</th>" : ""}<th class="n">Rating</th></tr></thead><tbody>${t.map((x, i) => `<tr><td class="n">${i + 1}</td><td>${esc(x.team)}</td>${lg === "nfl" ? `<td>${esc(x.qb)}</td>` : ""}<td class="n">${plus(x.rating, ["nhl", "mlb"].includes(lg) ? 2 : 1)}</td></tr>`).join("")}</tbody></table>`).join("");
 }
 
 const fail = (sel) => (e) => { console.error(e); $(sel).innerHTML = '<p class="empty">Could not load this part. Try refreshing.</p>'; };
@@ -153,4 +160,4 @@ get("learning").then((l) => { $("#learning").innerHTML = `<h3>The learner</h3><p
   <h3>Setting our own price</h3><p class="sub">A paper test: post an offer on Kalshi when Pinnacle says our price is good, and pull it when that changes. ${l.posting.passed ? "It has passed its check." : l.posting.stopped ? "Stopped: it was losing." : "Unproven."} So far: ${l.posting.posted} offers posted, ${l.posting.filled} taken${l.posting.value == null ? "" : `, worth ${plus(l.posting.value) || 0}% on average over ${l.posting.games} games`}. Next check at ${l.posting.next} games. Six more versions are learning which offers turn out well once someone takes them: ${l.posting.learner.watched} of 200 graded offers so far.</p>
   <h3>Following Kalshi</h3><p class="sub">Our newest paper test. When Kalshi and Pinnacle disagree, Pinnacle has tended to move to Kalshi, so this one trusts Kalshi and bets at slower sportsbooks. Nothing here is a pick.</p>
   <div class="scroll"><table><thead><tr><th>Book</th><th class="n">Paper bets</th><th class="n">Games graded</th><th class="n">Average worth</th><th class="n">Results</th><th>Status</th></tr></thead><tbody>${Object.entries(l.following || {}).map(([b, f]) => `<tr><td>${b}</td><td class="n">${f.bets}</td><td class="n">${f.games}</td><td class="n">${f.value == null ? "–" : `${plus(f.value) || 0}%`}</td><td class="n">${f.settled ? `${plus(f.units) || 0} units` : "–"}</td><td>${f.passed ? "Passed its check" : f.stopped ? "Stopped: losing" : `Next check at ${f.next} games`}</td></tr>`).join("")}</tbody></table></div>`; }).catch(() => {});
-get("record").then(async (r) => { renderShop(r); renderRecord(r); $("#every").addEventListener("change", () => picks(r)); renderWinners(r, await get("winner_test")); }).catch(fail("#tiles"));
+get("record").then(async (r) => { renderDeep(r); renderShop(r); renderRecord(r); $("#every").addEventListener("change", () => picks(r)); renderWinners(r, await get("winner_test")); }).catch(fail("#tiles"));

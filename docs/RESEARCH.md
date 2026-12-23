@@ -345,3 +345,13 @@ At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.
   Men's spreads and totals, women's spreads. One bet per game and market, first look only.
 - **Judge** on worth at the closing line, checked at every 100th graded bet, all three together: pass if above zero at one-sided error 0.01 / (j(j+1)) at check j; stop if below zero with 95% confidence at a check.
   "Proven live" still needs docs/GOAL.md: 300+ graded, positive ROI, and closing line value above zero with 95% confidence.
+
+### Results of test 16 (scored once, 2026-12-23): fail
+| Offers to sell "yes" | Lines | Taken | Games | Cents per contract taken | Not taken, would have made |
+|---|---|---|---|---|---|
+| NBA | 60,361 | 29,854 | 343 | -0.68 (-1.37 to +0.01) | +1.34 |
+| NFL | 26,065 | 14,276 | 104 | -1.03 (-2.58 to +0.53) | +0.85 |
+| NHL | 35,753 | 17,231 | 359 | -0.26 (-1.40 to +0.88) | +0.67 |
+
+- The edge reported for last season is gone this season. Held at the same price, every line together would have made about nothing; the ones somebody takes are the worse half, as in tests 10 and 11.
+- Offering to buy "yes" did no better (-0.28, -0.60, +0.12). Of 36 price bands and 22 series and sides looked at, the best were noise-sized. None goes further.
