@@ -419,3 +419,15 @@ Final choice after the wider tuning, frozen before scoring (average miss, 2021-2
 
 **Bug fix to sections 11 and 12, 2026-12-23**: after a gap of about 100 minutes between looks, asking Kalshi about every standing order at once went over its limit of 10,000 prices, and would have kept failing. Requests are now sized to fit.
 No log checked shows this happening live; it turned up in a rehearsal. No rule changes.
+
+## 19. Who is playing: a more accurate NBA spread (written 2026-12-23, before any scoring)
+**Why**: our NBA spreads sit about 2.4 points from Vegas on average, and our ratings do not know who is out. They also swing after a game that stars missed, because they learn from that game's line and score as if everyone had played.
+**This is a test of accuracy, not of betting**, as in section 18. NBA totals are in a live test and are not touched.
+**How**: each player gets a value per minute from box scores (points, shooting, rebounds, assists, steals, blocks, turnovers, fouls), pulled towards average when he has played little. A team's strength on a night is its available players' usual
+minutes, scaled to a full game, times their values. What counts is tonight's strength against the strength of the lineups our rating has been learning from.
+**Candidates**: A, the current line. B, A plus one number times that difference. C, B plus a small boosted-tree correction that also sees minutes missing, starters missing and rest.
+**Who counts as available**: anyone who played for the team in its last 15 games, minus those who did not play tonight. Live, the second part has to come from ESPN's list of players who are out.
+**The weak spot, stated now**: past games tell us who did not play, not who was known to be out beforehand. So the result is also given with a random 25% of the absences hidden from the model, and it has to pass that way too.
+**Seasons** (named by the year they end): settings chosen on 2023 and 2024, B or C chosen on 2025, then 2026 and 2027 to date are scored once. These seasons were used for betting tests before; the current line's average miss on them has not been looked at next to this idea.
+**Pass**: average miss smaller than A's with the 95% range of the difference below zero, with all absences known and with 25% hidden, and smaller in both scored seasons.
+**If it passes**: it becomes our NBA spread on the site, using ESPN's list. Because that list is not what was tested, the old and new lines are both recorded for every game, and the change is undone if after 200 games the new one is not ahead.
