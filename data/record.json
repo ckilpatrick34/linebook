@@ -11,25 +11,25 @@
   "beat_close": 70.0
  },
  "all": {
-  "w": 68,
-  "l": 59,
+  "w": 74,
+  "l": 65,
   "p": 0,
-  "pending": 75,
-  "units": 3.66,
+  "pending": 63,
+  "units": 3.96,
   "roi": 2.9,
   "clv": 0.25,
   "value": null,
-  "beat_close": 36.2
+  "beat_close": 35.3
  },
  "shop": {
   "w": 17,
-  "l": 16,
+  "l": 17,
   "p": 0,
-  "pending": 15,
-  "units": -1.71,
-  "roi": -5.2,
+  "pending": 16,
+  "units": -2.71,
+  "roi": -8.0,
   "clv": null,
-  "value": -2.62,
+  "value": -3.01,
   "beat_close": null
  },
  "learned": {
@@ -164,14 +164,14 @@
    },
    "all": {
     "w": 1,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 3,
-    "units": -0.06,
-    "roi": -2.8,
-    "clv": -0.5,
+    "pending": 2,
+    "units": -1.06,
+    "roi": -35.2,
+    "clv": 0.67,
     "value": null,
-    "beat_close": 0.0
+    "beat_close": 33.3
    }
   },
   {
@@ -190,11 +190,11 @@
    },
    "all": {
     "w": 1,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 3,
-    "units": -0.11,
-    "roi": -5.8,
+    "pending": 2,
+    "units": -1.11,
+    "roi": -37.2,
     "clv": 0.0,
     "value": null,
     "beat_close": 0.0
@@ -215,15 +215,15 @@
     "beat_close": 62.5
    },
    "all": {
-    "w": 30,
+    "w": 31,
     "l": 25,
     "p": 0,
-    "pending": 24,
-    "units": 2.04,
-    "roi": 3.7,
+    "pending": 23,
+    "units": 3.0,
+    "roi": 5.4,
     "clv": 0.2,
     "value": null,
-    "beat_close": 27.3
+    "beat_close": 26.8
    }
   },
   {
@@ -242,14 +242,14 @@
    },
    "all": {
     "w": 27,
-    "l": 29,
+    "l": 30,
     "p": 0,
-    "pending": 23,
-    "units": -4.52,
-    "roi": -8.1,
-    "clv": 0.46,
+    "pending": 22,
+    "units": -5.52,
+    "roi": -9.7,
+    "clv": 0.4,
     "value": null,
-    "beat_close": 51.8
+    "beat_close": 50.9
    }
   },
   {
@@ -267,15 +267,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 1,
-    "l": 2,
+    "w": 4,
+    "l": 3,
     "p": 0,
-    "pending": 10,
-    "units": 0.35,
-    "roi": 11.7,
-    "clv": -0.7,
+    "pending": 6,
+    "units": 3.02,
+    "roi": 43.2,
+    "clv": -0.24,
     "value": null,
-    "beat_close": 0.0
+    "beat_close": 14.3
    }
   },
   {
@@ -293,15 +293,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 2,
-    "l": 1,
+    "w": 4,
+    "l": 3,
     "p": 0,
-    "pending": 10,
-    "units": 0.67,
-    "roi": 22.2,
-    "clv": 0.0,
+    "pending": 6,
+    "units": 0.34,
+    "roi": 4.8,
+    "clv": 0.14,
     "value": null,
-    "beat_close": 0.0
+    "beat_close": 14.3
    }
   },
   {
@@ -482,6 +482,26 @@
    "early": false,
    "rule": "shop",
    "line": 59.5
+  },
+  {
+   "id": "nfl-401873141-shop",
+   "at": "2026-12-23T02:50:21Z",
+   "league": "nfl",
+   "kickoff": "2026-12-25T18:00Z",
+   "home": "Bears",
+   "away": "Packers",
+   "market": "total",
+   "side": "under",
+   "ours": 0.5918,
+   "vegas": 50.5,
+   "gap": 0.0252,
+   "price": -137,
+   "flag": true,
+   "book": "Kalshi",
+   "hash": "90342688bea232eae67e0720a288b1af7e5ea7c5c95d791a1cf98ce78399ceaa",
+   "early": false,
+   "rule": "shop",
+   "line": 50.5
   },
   {
    "id": "cfb-401874416-shop",
@@ -942,6 +962,26 @@
    "early": false,
    "rule": false,
    "line": false
+  },
+  {
+   "id": "ncaab-401917586-shop",
+   "at": "2026-12-23T02:50:21Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-23T03:00Z",
+   "home": "Sacramento St",
+   "away": "Pacific",
+   "market": "total",
+   "side": "under",
+   "ours": 0.4759,
+   "vegas": 145.5,
+   "gap": 0.0183,
+   "price": 114,
+   "flag": true,
+   "book": "Kalshi",
+   "hash": "49485b4b778c570e3f55d24e2fb33f7556364f1624c88075ede0d43fe06d1af4",
+   "early": false,
+   "rule": "shop",
+   "line": 145.5
   },
   {
    "id": "ncaab-401911529-total",
@@ -1981,7 +2021,13 @@
    "hash": "9c2e16d6008c88e9645ac463e3a7cef04fdc6998b62a1856a42f3f37d220d31f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 95,
+   "away_score": 86,
+   "close": 181.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -3.0
   },
   {
    "id": "ncaab-401911831-spread",
@@ -2001,7 +2047,13 @@
    "hash": "69c85378d4926dcc4c6068fd43a5a2d5078bfac831003a003abe75096ddcb19e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 95,
+   "away_score": 86,
+   "close": 13.5,
+   "result": "W",
+   "units": 0.9615,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401911831-shop",
@@ -2021,7 +2073,14 @@
    "hash": "bbcdf345d9d68dc6220d3f4c18bed2c07d03b624db1eafaac61afa9792528a96",
    "early": false,
    "rule": "shop",
-   "line": 179.5
+   "line": 179.5,
+   "home_score": 95,
+   "away_score": 86,
+   "close": 0.4487,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -15.07
   },
   {
    "id": "ncaab-401911478-total",
@@ -2172,7 +2231,13 @@
    "hash": "7c9404910a814139a22a537458d1c2e8dfaeb3c93d9fdd6a0a4163db02b9d968",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 4,
+   "away_score": 3,
+   "close": 5.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "nhl-401892987-moneyline",
@@ -2192,7 +2257,13 @@
    "hash": "4bf823d02b5d4cce9f6b7a0939bf7672e897d6d998fa7edbb8accde55a1ebccf",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 4,
+   "away_score": 3,
+   "close": 40.7,
+   "result": "W",
+   "units": 1.36,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892986-total",
@@ -2212,7 +2283,13 @@
    "hash": "bc32d10371dfb33626701fe691aa3b1cca707f9e4fc4e4309c597e032067d502",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 3,
+   "away_score": 4,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.8,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892986-moneyline",
@@ -2232,7 +2309,13 @@
    "hash": "af0212bc44625c5888cdae76c781f2f147fb5898f2f6130ad30c1f153476bd19",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 3,
+   "away_score": 4,
+   "close": 48.3,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892985-total",
@@ -2252,7 +2335,13 @@
    "hash": "55e2a2866830480c9d8972e920e634f5b299c100499a44c10812016dff9b9a39",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.8696,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892985-moneyline",
@@ -2272,7 +2361,13 @@
    "hash": "4b3e6e14f2200c5a15aa40b702bd292780c1e4f09e7130ba910e476abce9fb73",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 41.7,
+   "result": "W",
+   "units": 1.36,
+   "clv": 1.0
   },
   {
    "id": "nhl-401892984-total",
@@ -2292,7 +2387,13 @@
    "hash": "7e1c2ee080c08c346181de5a98aecfcdd8e8effbd83c0065dd924cbf815ce40e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 5,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892984-moneyline",
@@ -2312,7 +2413,13 @@
    "hash": "dfc67621123c70f7adee1104bf5b028b3d59148e7f662e0f2da48a68c8d2e8ae",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 5,
+   "away_score": 2,
+   "close": 48.3,
+   "result": "W",
+   "units": 0.9524,
+   "clv": -0.6
   },
   {
    "id": "nhl-401892983-total",
@@ -3420,7 +3527,13 @@
    "hash": "e36eb9918b90c676cf21aa68980e5bbbd18a67851e1c0c6102b68b2f2e300543",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 109,
+   "away_score": 102,
+   "close": 221.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nba-401910169-spread",
@@ -3440,7 +3553,13 @@
    "hash": "fe324f4c2306b8b5c8d70d0be7f1a8881cdff25b0536a725e4b00d0ac36adbad",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 109,
+   "away_score": 102,
+   "close": -1.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 3.0
   },
   {
    "id": "ncaab-401920575-total",
