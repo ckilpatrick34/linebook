@@ -307,3 +307,15 @@ Pinnacle's last price before the start later agrees with.
   bets; 0.05 / 12), and the rehearsal was positive too.
 - **Also reported**: share of the line's own error explained by the models, which is what "knowing something Vegas does not" means.
 - **Expected**: no gain at the close. A 2026 study of 198,144 football matches found boosted trees added nothing to Pinnacle. The hope is the opening line and women's basketball.
+
+## 16. Selling "yes" on player props (written 2026-12-23, before downloading any prices)
+- **Idea**: on Kalshi, casual buyers want a player to go over, so "yes" is a little dear. The side that posts an offer and waits has the edge, not the side with the better forecast.
+  Outside evidence: resting "no" on every 2025-26 NBA prop made +1.65 cents a contract, buying "yes" the same way lost 2.0 (A. Traders' study, simulated and fitted to the same games);
+  sellers of NBA and NFL props came out ahead of buyers after fees (H. Cosentino); sellers of longshots made money in 2025, less each quarter since (Anar Capital). Kalshi lists no posting fee on these props.
+- **Rule, taken from those studies and fixed here**: three hours before the start, on every listed line whose bid and ask are 10 cents apart or less and whose ask is 5 to 95 cents, offer to sell "yes" one cent
+  below the lowest ask (at the ask if the gap is only a cent). Leave it until the start, then pull it. Hold what was taken until it settles, at the settled value: players who sit out settle at a "fair price", not 0 or 1.
+- **Counted as taken only if** a later trade went at least a cent above our price, or someone bid our price or more, before the start (section 10's rule).
+- **Data**: every NBA (points, rebounds, assists, threes), NHL (points, goals, assists) and NFL (receiving, rushing and passing yards, receptions) prop settled from 2026-11-02 to 2026-12-22. All of it is later than those studies. Scored once.
+- **Judge**: cents per contract, grouped by game, for the three sports. Pass: 100+ games (NFL 60+), above zero with z of 2.4 or more (0.05 / 3, two-sided). A pass goes to a live paper test, as filled offers in a
+  real queue can be worse than in this simulation.
+- **For information**: the same rule on the "yes" side, by price band, and what filled offers earned against offers nobody took.
