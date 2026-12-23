@@ -30,6 +30,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .game{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;gap:.6rem;color:var(--mute);font-size:.85rem}
 .teams{font:600 1.4rem/1.15 Barlow,sans-serif;margin:.15rem 0 .1rem}
+.call{margin:.25rem 0 .1rem}.call b{color:var(--us);font-weight:650}
 .qbs{color:var(--mute);font-size:.85rem}
 .mk{padding:.65rem 0 .2rem;margin-top:.6rem;border-top:1px solid var(--line)}
 .nums{display:flex;justify-content:space-between;font-size:.92rem;gap:.4rem}

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, espn, follow, learn, ledger, live, post, ratings, shop
+from kilbook import daily, espn, follow, learn, ledger, live, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -511,3 +511,62 @@ def test_following_is_judged_only_at_a_check(tmp_path, n, worth, lasted, passed,
     f.done = [{"league": "nba", "game": str(i), "book": "Bovada", "kickoff": str(1000 + i), "value": worth + rng.gauss(0, 4), "lasted": lasted, "units": None} for i in range(n)]
     r = f.report()
     assert (r["Bovada"]["passed"], r["Bovada"]["stopped"], r["DraftKings"]["games"]) == (passed, stopped, 0)
+
+
+def results(n=2400, teams=12, seed=8):
+    """Made-up seasons where better teams win more and home field is worth 3 points."""
+    rng = random.Random(seed)
+    skill, rows = {str(i): rng.gauss(0, 7) for i in range(teams)}, []
+    for i in range(n):
+        h, a = rng.sample(sorted(skill), 2)
+        rows.append({"day": (datetime(2022, 11, 1) + timedelta(days=i // 4 + (i // 800) * 160)).date().isoformat(), "season": 2023 + i // 800, "home_team": h, "away_team": a, "home_qb": None, "away_qb": None,
+                     "neutral": 0, "epa_margin": None, "margin": round(3 + skill[h] - skill[a] + rng.gauss(0, 12)) or 1})
+    return skill, rows
+
+
+def test_winner_model_learns_teams_and_is_honest_about_its_chances():
+    skill, rows = results()
+    w = winners.Winners(json.loads(winners.SETTINGS.read_text())["nba"])
+    w.run(rows[:1600])
+    w.train()
+    _, X = w.run(rows[1600:])
+    p, won = 1 / (1 + winners.np.exp(-X @ w.w)), winners.np.array([r["margin"] > 0 for r in rows[1600:]])
+    assert ((p > .5) == won).mean() > .64 and abs(winners.np.maximum(p, 1 - p).mean() - ((p > .5) == won).mean()) < .05
+    best, worst = max(skill, key=skill.get), min(skill, key=skill.get)
+    ask = lambda h, a: w.chance({**rows[-1], "day": "2027-01-01", "home_team": h, "away_team": a})
+    assert ask(best, worst) > .8 > .5 > ask(worst, best) and ask("new", best) is None
+
+
+def test_winner_model_never_sees_a_price_or_the_future():
+    _, rows = results(400)
+    w = lambda rs: winners.Winners(json.loads(winners.SETTINGS.read_text())["nba"]).run(rs)[1]
+    changed = [{**r, "margin": -r["margin"]} if r["day"] == rows[-1]["day"] else {**r, "fav": .9, "lines": {"margin": 50}} for r in rows]
+    assert (w(rows) == w(changed)).all()  # prices and the day's own results change nothing
+
+
+def test_winner_snapshot_resumes_where_it_stopped(tmp_path):
+    _, rows = results(1200)
+    day = rows[900]["day"]
+    p = json.loads(winners.SETTINGS.read_text())["nba"]
+    a, whole = winners.Winners(p), winners.Winners(p)
+    whole.run(rows)
+    a.run([r for r in rows if r["day"] < day])
+    winners.snapshot(a, tmp_path / "s.npz")
+    b = winners.resume("nba", [{**r, "home_score": r["margin"], "away_score": 0} for r in rows if r["day"] >= day], tmp_path / "s.npz")
+    assert abs(b.chance({**rows[-1], "day": "2024-06-01"}) - whole.train().chance({**rows[-1], "day": "2024-06-01"})) < .002
+
+
+def test_winner_is_locked_once_graded_and_kept_apart_from_bets(tmp_path):
+    g = {**game(), "tbd": False, "dk": [("moneyline", 0.0, "home", -150), ("moneyline", 0.0, "away", 130)]}
+    bare = {**game("2"), "tbd": False}
+    calls = {("ncaab", "1"): {"side": "away", "chance": 61.0}, ("ncaab", "2"): {"side": "home", "chance": 70.0}}
+    lock = lambda now, locked=(): winners.to_lock([g, bare], calls, set(locked), now, live.LOCK_WINDOW, ledger.MARGIN)
+    rows = lock(NOW)
+    assert [(r["side"], r["price"], r["vegas"]) for r in rows] == [("away", 130, 58.0), ("home", None, None)]
+    assert lock(NOW, [r["id"] for r in rows]) == lock(NOW - timedelta(hours=2)) == lock(NOW + timedelta(hours=5)) == []
+    led = ledger.append(rows, tmp_path / "l.jsonl", NOW)
+    final = {("ncaab", i): {"status": "STATUS_FINAL", "final": True, "home_score": 60, "away_score": 70} for i in "12"}
+    r = live.record(ledger.append(live.to_grade(led, final, None), tmp_path / "l.jsonl", NOW + timedelta(hours=9)))
+    a = r["winners"]["all"]
+    assert (a["right"], a["wrong"], a["both"], a["us"], a["favorite"], a["units"], a["priced"]) == (1, 1, 1, 100.0, 0.0, 1.3, 1)
+    assert r["picks"] == [] and r["all"]["w"] == r["shop"]["w"] == 0

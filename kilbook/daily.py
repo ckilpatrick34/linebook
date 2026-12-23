@@ -143,6 +143,9 @@ class Daily:
         for g in new:
             self.names.update({str(g["home_id"]): g["home_name"], str(g["away_id"]): g["away_name"]})
 
+    def row(self, g):
+        return game_row(g, self.name)
+
     def price(self, g):
         """Our margin (or home win chance, in percent, for moneyline sports) and total. None if a team is new to us."""
         r = game_row(g, self.name)
