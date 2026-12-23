@@ -319,3 +319,29 @@ Pinnacle's last price before the start later agrees with.
 - **Judge**: cents per contract, grouped by game, for the three sports. Pass: 100+ games (NFL 60+), above zero with z of 2.4 or more (0.05 / 3, two-sided). A pass goes to a live paper test, as filled offers in a
   real queue can be worse than in this simulation.
 - **For information**: the same rule on the "yes" side, by price band, and what filled offers earned against offers nobody took.
+
+### Results of test 15 (scored once, 2026-12-23)
+Bets at the opening line on the check seasons (2026 and 2027 to date), with 95% ranges. "Worth" is what the bet would earn if the closing line were exactly right.
+| Cell | Bets | ROI | Worth at the close | Rehearsal ROI (2025, 2024) |
+|---|---|---|---|---|
+| Men's college totals | 1,963 | +7.7% (3.5 to 11.9) | +2.9% (2.3 to 3.4) | -0.7%, +4.0% |
+| Men's college spreads | 2,022 | +3.7% (-0.5 to 7.8) | +2.4% (1.8 to 3.0) | +8.9%, +7.2% |
+| Women's college spreads | 736 | +7.0% (0.1 to 13.8) | +2.0% (0.8 to 3.2) | +4.5%, +6.5% |
+| Women's college totals | 660 | +4.8% (-2.5 to 12.0) | -2.4% | +5.8%, +7.1% |
+| NBA totals | 561 | -2.3% | +2.8% | +2.2%, +1.3% |
+| NBA spreads | 281 | -0.4% | -2.4% | -4.3%, -4.3% |
+
+At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.6%, NBA -6.5% and +4.5%, all within luck.
+- **Go on to a live test**: men's totals and spreads, women's spreads. (Men's totals lost slightly in one of its two rehearsals and were ahead over both together, +1.3%; the rule did not say how to treat that, so it is noted here.)
+- **Tried to break it**: both check seasons are positive for all three; larger predicted edges earned more; for men's totals the line then moved our way 66% of the time and against us 20%; the old
+  ratings alone earned +0.7% on men's totals, so the gain comes from the player data. Blind betting on overs lost 5.7% and on unders 3.4%.
+- **Weak points**: these seasons were already used by earlier tests, so this is not proof. The same bets at the closing number earned nothing (+0.1%, -3.4%, +1.1%): the edge is the opening price alone, and it
+  has to be there when we look. In 2024 and 2025 the bets won but were worth nothing at the close, which I cannot explain. Sportsbooks cut limits on people who beat openers.
+
+## 17. The deep model, live (written 2026-12-23, before its first bet)
+- **Frozen**: networks and trees trained on every game to 2026-12-21, three of each; the regression against the line fitted on 2024 to 2027 predictions made without seeing those games. They are not retrained during the test.
+- **Each day** a job rebuilds every team and player history from box scores up to two days before each game and predicts the next two days. **Every 15 minutes** the loop looks for lines posted since its last look.
+- **Bet** (one unit, on the public ledger, marked as a test): when a line we had not seen before appears at DraftKings, at the number and price shown then, not the recorded opener, if that price is worth over 2%.
+  Men's spreads and totals, women's spreads. One bet per game and market, first look only.
+- **Judge** on worth at the closing line, checked at every 100th graded bet, all three together: pass if above zero at one-sided error 0.01 / (j(j+1)) at check j; stop if below zero with 95% confidence at a check.
+  "Proven live" still needs docs/GOAL.md: 300+ graded, positive ROI, and closing line value above zero with 95% confidence.
