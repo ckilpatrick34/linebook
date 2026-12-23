@@ -1,0 +1,21 @@
+name: Research download
+on:
+  push:
+    branches: [claude/props-download]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q -r requirements.txt && mkdir -p .cache
+      - run: PYTHONPATH=. python -u -m research.props list
+      - run: PYTHONPATH=. timeout 18000 python -u -m research.props fetch || true
+      # Encrypted, because this repository is public and the prices are not ours to republish.
+      - run: tar cz .cache/props_list.json .cache/props_prices.jsonl | openssl cms -encrypt -binary -stream -aes256 -outform DER -out prices.cms research/props_cert.pem
+      - uses: actions/upload-artifact@v4
+        with: {name: prices, path: prices.cms, retention-days: 3}
