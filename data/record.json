@@ -1,35 +1,35 @@
 {
  "flagged": {
-  "w": 2,
+  "w": 3,
   "l": 3,
   "p": 0,
-  "pending": 11,
-  "units": -1.28,
-  "roi": -25.5,
+  "pending": 10,
+  "units": -0.37,
+  "roi": -6.1,
   "clv": 1.0,
   "value": null,
-  "beat_close": 60.0
+  "beat_close": 66.7
  },
  "all": {
-  "w": 44,
-  "l": 39,
+  "w": 46,
+  "l": 41,
   "p": 0,
-  "pending": 119,
-  "units": 1.98,
-  "roi": 2.4,
-  "clv": 0.18,
+  "pending": 115,
+  "units": 1.79,
+  "roi": 2.1,
+  "clv": 0.17,
   "value": null,
-  "beat_close": 30.1
+  "beat_close": 31.0
  },
  "shop": {
   "w": 13,
-  "l": 8,
+  "l": 9,
   "p": 0,
   "pending": 26,
-  "units": 3.38,
-  "roi": 16.1,
+  "units": 2.38,
+  "roi": 10.8,
   "clv": null,
-  "value": -3.54,
+  "value": -3.35,
   "beat_close": null
  },
  "learned": {
@@ -204,26 +204,26 @@
    "league": "ncaab",
    "market": "spread",
    "flagged": {
-    "w": 1,
+    "w": 2,
     "l": 3,
     "p": 0,
-    "pending": 8,
-    "units": -2.08,
-    "roi": -52.1,
+    "pending": 7,
+    "units": -1.17,
+    "roi": -23.5,
     "clv": 1.0,
     "value": null,
-    "beat_close": 50.0
+    "beat_close": 60.0
    },
    "all": {
-    "w": 19,
+    "w": 21,
     "l": 16,
     "p": 0,
-    "pending": 44,
-    "units": 1.04,
-    "roi": 3.0,
-    "clv": -0.03,
+    "pending": 42,
+    "units": 2.85,
+    "roi": 7.7,
+    "clv": 0.0,
     "value": null,
-    "beat_close": 17.1
+    "beat_close": 18.9
    }
   },
   {
@@ -242,12 +242,12 @@
    },
    "all": {
     "w": 17,
-    "l": 19,
+    "l": 21,
     "p": 0,
-    "pending": 43,
-    "units": -3.58,
-    "roi": -10.0,
-    "clv": 0.53,
+    "pending": 41,
+    "units": -5.58,
+    "roi": -14.7,
+    "clv": 0.47,
     "value": null,
     "beat_close": 50.0
    }
@@ -410,6 +410,26 @@
   }
  ],
  "picks": [
+  {
+   "id": "nfl-401873142-shop",
+   "at": "2026-12-23T01:25:20Z",
+   "league": "nfl",
+   "kickoff": "2026-12-25T21:30Z",
+   "home": "Broncos",
+   "away": "Bills",
+   "market": "total",
+   "side": "under",
+   "ours": 0.7259,
+   "vegas": 59.5,
+   "gap": 0.0157,
+   "price": -251,
+   "flag": true,
+   "book": "Kalshi",
+   "hash": "6b8e2e3eee9ab9efecb601e9b97ba9ca752f81bc3e0fd5a26777f78d111e3788",
+   "early": false,
+   "rule": "shop",
+   "line": 59.5
+  },
   {
    "id": "cfb-401874416-shop",
    "at": "2026-12-22T12:40:40Z",
@@ -3798,7 +3818,13 @@
    "hash": "9fba85288a173e9a5602c702c72c2db4e4c49b84ac8f26f37aaf37eba19d591c",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 67,
+   "away_score": 59,
+   "close": 144.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401911062-spread",
@@ -3818,7 +3844,13 @@
    "hash": "4f5a125803d72461de9be4b72bbfa67bd406a13a5cb3d3352485f83a92216476",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 67,
+   "away_score": 59,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401911062-shop",
@@ -3838,7 +3870,14 @@
    "hash": "4c55970841c811b27cd72334bccdbf3a414131c6628cd29cc0e82ee8fca0b417",
    "early": false,
    "rule": "shop",
-   "line": 143.5
+   "line": 143.5,
+   "home_score": 67,
+   "away_score": 59,
+   "close": 0.5139,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": 0.33
   },
   {
    "id": "ncaab-401909794-total",
@@ -3937,7 +3976,13 @@
    "hash": "da96518cbeb7f253f54cfdc248a443c7a34415cea0d0977148d28624f0979f50",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 76,
+   "away_score": 73,
+   "close": 155.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -2.0
   },
   {
    "id": "ncaab-401909704-spread",
@@ -3957,7 +4002,13 @@
    "hash": "30d9b01c82a066ee4ca638dc196744756a2fd0c7bb304728f9c255c061648d64",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 76,
+   "away_score": 73,
+   "close": 21.5,
+   "result": "W",
+   "units": 0.9091,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401917587-total",
