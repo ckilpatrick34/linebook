@@ -43,12 +43,14 @@ class Poster:
     def check(self, now):
         """See which standing orders were taken since the last look, then pull the rest."""
         keys = list(self.open)
-        for i in range(0, len(keys), 100):
-            part = [self.open[k] for k in keys[i:i + 100]]
+        oldest = min((when(o["at"]) for o in self.open.values()), default=now)
+        size = max(1, min(100, int(9900 // ((now - oldest).total_seconds() / 60 + 2))))  # Kalshi sends at most 10,000 one-minute prices at a time
+        for i in range(0, len(keys), size):
+            part = [self.open[k] for k in keys[i:i + size]]
             first = min(int(when(o["at"]).timestamp()) for o in part)
             got = self.get(URL.format(",".join(o["ticker"] for o in part), first, int(now.timestamp())))
             candles = {m["market_ticker"]: m["candlesticks"] for m in got.get("markets", [])}
-            for k in keys[i:i + 100]:
+            for k in keys[i:i + size]:
                 o = self.open[k]
                 # Skip the minute it was posted in: a trade there may have come first.
                 start = (int(when(o["at"]).timestamp()) // 60 + 1) * 60

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, deep, espn, follow, learn, ledger, post, ratings, shop, winners
+from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, post, ratings, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -35,6 +35,7 @@ class League:
         self.season = int(games.season.max())
         self.trained = {"games": int(len(done)), "through": str(done.gameday.max())}
         self.qb, self.qb_name = {}, {}
+        self.plays = cfb.ours() if name == "cfb" else {}  # college football spreads priced from every play (cfb.py)
         if name == "nfl":
             self.rows = {str(int(r["espn"])): r for r in games[games.season == self.season].to_dict("records") if r["espn"] == r["espn"]}
             for s in ("home", "away"):
@@ -62,6 +63,7 @@ class League:
         if not (row := self.row(g)):
             return None
         out = {m: round(f.predict(row, self.season)[0], 1) + 0.0 for m, f in self.f.items()}
+        out["spread"] = self.plays.get(g["id"], out["spread"])
         out["qbs"] = [self.qb_name.get(row[f"{s}_qb"]) for s in ("away", "home")] if self.name == "nfl" else None
         return out
 
