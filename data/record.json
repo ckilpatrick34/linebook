@@ -1,35 +1,35 @@
 {
  "flagged": {
-  "w": 4,
-  "l": 3,
+  "w": 6,
+  "l": 4,
   "p": 0,
-  "pending": 9,
-  "units": 0.56,
-  "roi": 8.0,
-  "clv": 1.0,
+  "pending": 6,
+  "units": 1.33,
+  "roi": 13.3,
+  "clv": 1.2,
   "value": null,
-  "beat_close": 71.4
+  "beat_close": 70.0
  },
  "all": {
-  "w": 55,
-  "l": 50,
+  "w": 68,
+  "l": 59,
   "p": 0,
-  "pending": 97,
-  "units": 0.98,
-  "roi": 0.9,
-  "clv": 0.19,
+  "pending": 75,
+  "units": 3.66,
+  "roi": 2.9,
+  "clv": 0.25,
   "value": null,
-  "beat_close": 34.3
+  "beat_close": 36.2
  },
  "shop": {
-  "w": 14,
-  "l": 12,
+  "w": 17,
+  "l": 16,
   "p": 0,
-  "pending": 22,
-  "units": 0.29,
-  "roi": 1.1,
+  "pending": 15,
+  "units": -1.71,
+  "roi": -5.2,
   "clv": null,
-  "value": -2.81,
+  "value": -2.62,
   "beat_close": null
  },
  "learned": {
@@ -204,52 +204,52 @@
    "league": "ncaab",
    "market": "spread",
    "flagged": {
-    "w": 3,
-    "l": 3,
+    "w": 4,
+    "l": 4,
     "p": 0,
-    "pending": 6,
-    "units": -0.25,
-    "roi": -4.1,
-    "clv": 1.0,
+    "pending": 4,
+    "units": -0.37,
+    "roi": -4.6,
+    "clv": 0.88,
     "value": null,
-    "beat_close": 66.7
+    "beat_close": 62.5
    },
    "all": {
-    "w": 25,
-    "l": 20,
+    "w": 30,
+    "l": 25,
     "p": 0,
-    "pending": 34,
-    "units": 2.53,
-    "roi": 5.6,
-    "clv": 0.09,
+    "pending": 24,
+    "units": 2.04,
+    "roi": 3.7,
+    "clv": 0.2,
     "value": null,
-    "beat_close": 22.2
+    "beat_close": 27.3
    }
   },
   {
    "league": "ncaab",
    "market": "total",
    "flagged": {
-    "w": 0,
+    "w": 1,
     "l": 0,
     "p": 0,
-    "pending": 2,
-    "units": 0,
-    "roi": null,
-    "clv": null,
+    "pending": 1,
+    "units": 0.89,
+    "roi": 89.3,
+    "clv": 4.0,
     "value": null,
-    "beat_close": null
+    "beat_close": 100.0
    },
    "all": {
-    "w": 20,
-    "l": 26,
+    "w": 27,
+    "l": 29,
     "p": 0,
-    "pending": 33,
-    "units": -7.84,
-    "roi": -17.0,
+    "pending": 23,
+    "units": -4.52,
+    "roi": -8.1,
     "clv": 0.46,
     "value": null,
-    "beat_close": 52.2
+    "beat_close": 51.8
    }
   },
   {
@@ -268,12 +268,12 @@
    },
    "all": {
     "w": 1,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 11,
-    "units": 1.35,
-    "roi": 67.5,
-    "clv": 0.0,
+    "pending": 10,
+    "units": 0.35,
+    "roi": 11.7,
+    "clv": -0.7,
     "value": null,
     "beat_close": 0.0
    }
@@ -293,12 +293,12 @@
     "beat_close": null
    },
    "all": {
-    "w": 1,
+    "w": 2,
     "l": 1,
     "p": 0,
-    "pending": 11,
-    "units": -0.18,
-    "roi": -9.0,
+    "pending": 10,
+    "units": 0.67,
+    "roi": 22.2,
     "clv": 0.0,
     "value": null,
     "beat_close": 0.0
@@ -2041,7 +2041,13 @@
    "hash": "4f570d191c8d00a7c94138bcc7a4418922e8f6a52fb587a531189d256dc8c48f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 83,
+   "away_score": 67,
+   "close": 150.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401911478-spread",
@@ -2061,7 +2067,13 @@
    "hash": "ebfa562b1dd09b3993a239e13e3e0d43ea7bed7ae899d71a672c6e7c864d57eb",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 83,
+   "away_score": 67,
+   "close": 8.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401911478-shop",
@@ -2081,7 +2093,14 @@
    "hash": "568321689229c42cf836869b3535bac08ac1db945c7497071f35f18f8e954766",
    "early": false,
    "rule": "shop",
-   "line": 151.5
+   "line": 151.5,
+   "home_score": 83,
+   "away_score": 67,
+   "close": 0.4759,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -0.54
   },
   {
    "id": "nhl-401892988-total",
@@ -2101,7 +2120,13 @@
    "hash": "5381628491213655a74948caa03b47a68a41fe565e3a9e64113c84f5d8717bf7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 6,
+   "away_score": 3,
+   "close": 5.5,
+   "result": "W",
+   "units": 0.8475,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892988-moneyline",
@@ -2121,7 +2146,13 @@
    "hash": "81fa5ee496b449ed4f59356e4f1c8b2c9b1b60a421062909c558cf43278f8db8",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 6,
+   "away_score": 3,
+   "close": 60.4,
+   "result": "L",
+   "units": -1.0,
+   "clv": -2.1
   },
   {
    "id": "nhl-401892987-total",
@@ -2524,7 +2555,13 @@
    "hash": "2d3724850165fb71669d1a991b10102314ed6322b998ccaa13ce82a282a47a22",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 73,
+   "away_score": 55,
+   "close": 132.5,
+   "result": "W",
+   "units": 0.8696,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401921751-spread",
@@ -2544,7 +2581,13 @@
    "hash": "e6ca85db694896cc50e5eaa4c2b36ec7b42308d6e1b03d7ff4c02d29fc0ba92a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 73,
+   "away_score": 55,
+   "close": 29.5,
+   "result": "W",
+   "units": 0.9615,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401921751-shop",
@@ -2564,7 +2607,14 @@
    "hash": "15d765cfbd4be6068663a55bd9a636fe0864da4b098de998a6e89d4f4fb69157",
    "early": false,
    "rule": "shop",
-   "line": -29.0
+   "line": -29.0,
+   "home_score": 73,
+   "away_score": 55,
+   "close": 0.507,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -3.21
   },
   {
    "id": "ncaab-401921147-total",
@@ -2584,7 +2634,13 @@
    "hash": "4fe78f4bfb6fe32f552faeaa4fa73132fffa8d2f7b09c9e4e93cda0ff2179e2e",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 77,
+   "away_score": 73,
+   "close": 146.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": 3.0
   },
   {
    "id": "ncaab-401921147-spread",
@@ -2604,7 +2660,13 @@
    "hash": "a706ca6c012ad6ab882790172e0e7adb7c9088408a48d79844011d08e7717a80",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 77,
+   "away_score": 73,
+   "close": 1.5,
+   "result": "W",
+   "units": 0.885,
+   "clv": 3.0
   },
   {
    "id": "ncaab-401921147-shop",
@@ -2624,7 +2686,14 @@
    "hash": "fb77ce2611e1ce59c83cf6520a65d891b1d54ebcb43b6a5936c706286b47d28b",
    "early": false,
    "rule": "shop",
-   "line": -1.0
+   "line": -1.0,
+   "home_score": 77,
+   "away_score": 73,
+   "close": 0.5187,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -0.98
   },
   {
    "id": "ncaab-401920314-total",
@@ -2644,7 +2713,13 @@
    "hash": "21ded1d15db7f2da384e9883b1e52dad49355dffbf5eac9a6544ab28b39ea3f7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 84,
+   "away_score": 74,
+   "close": 161.5,
+   "result": "W",
+   "units": 0.9434,
+   "clv": 4.0
   },
   {
    "id": "ncaab-401920314-spread",
@@ -2664,7 +2739,13 @@
    "hash": "0bdff346c82ce7ef2574e9dd27c1347ca518c5c5ea9cfae56813bd81be5b0414",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 84,
+   "away_score": 74,
+   "close": 9.5,
+   "result": "W",
+   "units": 0.9091,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401920314-shop",
@@ -2684,7 +2765,14 @@
    "hash": "3eebc3d0f7fae6a778ac1db1737829785ec4458f52453527d64407e4cc61557d",
    "early": false,
    "rule": "shop",
-   "line": 0
+   "line": 0,
+   "home_score": 84,
+   "away_score": 74,
+   "close": 0.8412,
+   "result": "W",
+   "units": 0.2045,
+   "clv": null,
+   "value": 1.32
   },
   {
    "id": "ncaab-401920208-total",
@@ -2704,7 +2792,13 @@
    "hash": "f5e2d660fab4db68b87acda867e090c3e27c2b7d9215e5b7387ca51c3dbfbc38",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 100,
+   "away_score": 71,
+   "close": 158.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -5.0
   },
   {
    "id": "ncaab-401920208-spread",
@@ -2724,7 +2818,13 @@
    "hash": "043a014d7fe9e8902247a634d7bc29f36f6569b4f666aad62f34ae877a1dbe90",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 100,
+   "away_score": 71,
+   "close": 35.5,
+   "result": "W",
+   "units": 0.8772,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401920208-shop",
@@ -2744,7 +2844,14 @@
    "hash": "67fb6ea2bb781a6162313a9c138a6a92475412315a8931a4954ec3d3e1b715f4",
    "early": false,
    "rule": "shop",
-   "line": -35.5
+   "line": -35.5,
+   "home_score": 100,
+   "away_score": 71,
+   "close": 0.4906,
+   "result": "W",
+   "units": 0.8264,
+   "clv": null,
+   "value": -10.39
   },
   {
    "id": "ncaab-401920082-total",
@@ -2764,7 +2871,13 @@
    "hash": "92b19407e0da0e620cd2f7385c2d3dbc589e0babd54a5b1b8860fb18be70d69c",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 77,
+   "away_score": 63,
+   "close": 134.5,
+   "result": "W",
+   "units": 0.8929,
+   "clv": 4.0
   },
   {
    "id": "ncaab-401920082-spread",
@@ -2784,7 +2897,13 @@
    "hash": "2a5e97fd75f02a91a88be841625ae4d8213e19764efef42d4fced165ad9ea6f9",
    "early": true,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 77,
+   "away_score": 63,
+   "close": 18.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401920082-shop",
@@ -2804,7 +2923,14 @@
    "hash": "67182a45ffdd946d7e2ea1ae5a106dd70dbc4a9a26f5abb995fa91506340c7f9",
    "early": false,
    "rule": "shop",
-   "line": 134.0
+   "line": 134.0,
+   "home_score": 77,
+   "away_score": 63,
+   "close": 0.4908,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -6.3
   },
   {
    "id": "ncaab-401919000-total",
@@ -2824,7 +2950,13 @@
    "hash": "b2506e97c1b59d900cc0ddfda3f621a79c592e1efd79de2d782b967ff943ab61",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 81,
+   "away_score": 86,
+   "close": 173.5,
+   "result": "W",
+   "units": 0.9091,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401919000-spread",
@@ -2844,7 +2976,13 @@
    "hash": "735e5cb4d217cdbe841b2fc047f783eba6efdf9358efaa1fcc07d99f4678ca1f",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 81,
+   "away_score": 86,
+   "close": -3.5,
+   "result": "W",
+   "units": 0.8772,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401917179-total",
@@ -2864,7 +3002,13 @@
    "hash": "4f1ed41fe38b7faa75a46085616eb83b8c8c21cacd340fb77bf9ca8bbd16bde1",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 55,
+   "away_score": 66,
+   "close": 147.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401917179-spread",
@@ -2884,7 +3028,13 @@
    "hash": "94aede22b3acbf7aa8a872cc2709c2ce1b2543a914d07e7aaa7fbe6a14670690",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 55,
+   "away_score": 66,
+   "close": -1.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401916295-total",
@@ -3087,7 +3237,13 @@
    "hash": "4ef0abfc0daac066f3ceb6794b56d51f86ce098febee4e8a6fea2029041504aa",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 70,
+   "away_score": 61,
+   "close": 161.5,
+   "result": "W",
+   "units": 0.9259,
+   "clv": -2.0
   },
   {
    "id": "ncaab-401911064-spread",
@@ -3107,7 +3263,13 @@
    "hash": "54b913876b057109a35235390e8c0b8a46ca5c7b26e4ace2ecc7c4ed1cb6970b",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 70,
+   "away_score": 61,
+   "close": 4.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401911063-total",
@@ -3127,7 +3289,13 @@
    "hash": "adc617538f24d1feb69f34faf7c1869ee1ef48666a6960d0ebe08b2cd7ccbad7",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 57,
+   "close": 154.5,
+   "result": "W",
+   "units": 0.8772,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401911063-spread",
@@ -3147,7 +3315,13 @@
    "hash": "d2236076b3065b7afed0fe96089fa427c9199858f6eb99f6e6c6d6488f163c7a",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 88,
+   "away_score": 57,
+   "close": 27.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401911063-shop",
@@ -3167,7 +3341,14 @@
    "hash": "43be71c33eee67115392ef15b14ffafd90e4a9b52f5a85fafc6bedc868693e35",
    "early": false,
    "rule": "shop",
-   "line": 156.5
+   "line": 156.5,
+   "home_score": 88,
+   "away_score": 57,
+   "close": 0.5397,
+   "result": "W",
+   "units": 0.9709,
+   "clv": null,
+   "value": 6.37
   },
   {
    "id": "ncaab-401909561-total",
