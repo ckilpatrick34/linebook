@@ -368,7 +368,7 @@ At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.
 - **No new test tonight**: the open question that matters is section 17, and it needs games.
 
 ### Bowl games, checked 2026-12-23 (a look back, not a test; no rule changes)
-The current college football ratings against the closing line, 2013 to 2026. Bowls in the data start in 2021.
+The current college football ratings against the closing line, 2013 to 2026. Bowls in the data start with the 2023 season (first written here as 2021, corrected the same day).
 | | Games | Our miss | Vegas's miss | Our side |
 |---|---|---|---|---|
 | Spreads, regular season | 9,906 | 12.75 | 12.25 | 4339-4352 |
