@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:59:59Z",
+ "updated": "2026-12-23T19:29:58Z",
  "trained": {
   "nfl": {
    "games": 7500,
@@ -30,7 +30,7 @@
    "through": "2026-10-21"
   },
   "wcbb": {
-   "games": 10918,
+   "games": 10920,
    "through": "2026-12-23"
   }
  },
@@ -72,14 +72,14 @@
     "qb": "Matthew Stafford"
    },
    {
-    "team": "MIN",
-    "rating": 3.7,
-    "qb": "Kirk Cousins"
-   },
-   {
     "team": "HOU",
     "rating": 3.7,
     "qb": "C.J. Stroud"
+   },
+   {
+    "team": "MIN",
+    "rating": 3.7,
+    "qb": "Kirk Cousins"
    },
    {
     "team": "DEN",
@@ -92,14 +92,14 @@
     "qb": "Jared Goff"
    },
    {
-    "team": "CIN",
-    "rating": 2.9,
-    "qb": "Joe Burrow"
-   },
-   {
     "team": "GB",
     "rating": 2.9,
     "qb": "Jordan Love"
+   },
+   {
+    "team": "CIN",
+    "rating": 2.9,
+    "qb": "Joe Burrow"
    },
    {
     "team": "DAL",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "NO",
-    "rating": -4.5,
-    "qb": "Spencer Rattler"
-   },
-   {
     "team": "ATL",
     "rating": -4.5,
     "qb": "Andy Dalton"
+   },
+   {
+    "team": "NO",
+    "rating": -4.5,
+    "qb": "Spencer Rattler"
    },
    {
     "team": "LV",
@@ -275,11 +275,11 @@
     "rating": 14.8
    },
    {
-    "team": "Louisville",
+    "team": "Nebraska",
     "rating": 13.8
    },
    {
-    "team": "Nebraska",
+    "team": "Louisville",
     "rating": 13.8
    },
    {
@@ -856,7 +856,7 @@
    },
    {
     "team": "Texas",
-    "rating": 37.9
+    "rating": 38.0
    },
    {
     "team": "USC",
@@ -900,11 +900,11 @@
    },
    {
     "team": "Oklahoma",
-    "rating": 26.5
+    "rating": 26.6
    },
    {
     "team": "TCU",
-    "rating": 25.0
+    "rating": 25.2
    },
    {
     "team": "Ohio State",
@@ -916,7 +916,7 @@
    },
    {
     "team": "Nebraska",
-    "rating": 24.3
+    "rating": 24.4
    },
    {
     "team": "Baylor",
@@ -932,11 +932,11 @@
    },
    {
     "team": "Washington",
-    "rating": 22.3
+    "rating": 22.4
    },
    {
     "team": "North Carolina",
-    "rating": 21.8
+    "rating": 21.9
    },
    {
     "team": "Oklahoma St",
@@ -948,7 +948,7 @@
    },
    {
     "team": "Ole Miss",
-    "rating": 20.5
+    "rating": 20.6
    },
    {
     "team": "Virginia Tech",
@@ -1059,158 +1059,6 @@
   }
  },
  "games": [
-  {
-   "league": "cfb",
-   "id": "401874412",
-   "kickoff": "2026-12-23T19:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 1,
-   "note": "AWM New Orleans Bowl",
-   "home": {
-    "abbr": "JXST",
-    "name": "Jax State",
-    "id": "55"
-   },
-   "away": {
-    "abbr": "UL",
-    "name": "Louisiana",
-    "id": "309"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": -1.6,
-    "total": 49.4
-   },
-   "book": "Draft Kings",
-   "winner": {
-    "side": "away",
-    "chance": 51.7
-   },
-   "markets": {
-    "spread": {
-     "ours": -1.6,
-     "vegas": -6.5,
-     "open": 1.5,
-     "gap": 4.9,
-     "side": "home",
-     "early": false,
-     "price": -110,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T13:14:51Z",
-      "side": "home",
-      "ours": -1.6,
-      "vegas": -3.5,
-      "gap": 1.9,
-      "price": -115,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 49.4,
-     "vegas": 48.5,
-     "open": 51.5,
-     "gap": 0.9,
-     "side": "over",
-     "early": false,
-     "price": -112,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T13:14:51Z",
-      "side": "over",
-      "ours": 49.4,
-      "vegas": 48.5,
-      "gap": 0.9,
-      "price": -115,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
-   "moves": {
-    "spread": {
-     "by": -0.1,
-     "bet": false
-    },
-    "total": {
-     "by": -0.27,
-     "bet": false
-    }
-   },
-   "league": "ncaab",
-   "id": "401928827",
-   "kickoff": "2026-12-23T19:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "RMU",
-    "name": "Robert Morris",
-    "id": "2523"
-   },
-   "away": {
-    "abbr": "OHIO",
-    "name": "Ohio",
-    "id": "195"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": -6.1,
-    "total": 147.6
-   },
-   "book": "Draft Kings",
-   "winner": {
-    "side": "away",
-    "chance": 72.7
-   },
-   "markets": {
-    "spread": {
-     "ours": -6.1,
-     "vegas": -6.5,
-     "open": -6.5,
-     "gap": 0.4,
-     "side": "home",
-     "early": false,
-     "price": -111,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T13:14:51Z",
-      "side": "home",
-      "ours": -6.1,
-      "vegas": -6.5,
-      "gap": 0.4,
-      "price": -116,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 147.6,
-     "vegas": 150.5,
-     "open": 147.5,
-     "gap": -2.9,
-     "side": "under",
-     "early": false,
-     "price": -113,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-23T13:14:51Z",
-      "side": "over",
-      "ours": 147.6,
-      "vegas": 147.5,
-      "gap": 0.1,
-      "price": -110,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
   {
    "moves": {
     "spread": {
@@ -1804,7 +1652,7 @@
      "gap": 5.9,
      "side": "over",
      "early": false,
-     "price": -115,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2026-12-23T04:02:32Z",
@@ -2235,12 +2083,12 @@
     },
     "total": {
      "ours": 223.0,
-     "vegas": 222.5,
+     "vegas": 224.5,
      "open": 226.5,
-     "gap": 0.5,
-     "side": "over",
+     "gap": -1.5,
+     "side": "under",
      "early": false,
-     "price": -112,
+     "price": -105,
      "flag": false,
      "locked": {
       "at": "2026-12-23T18:30:51Z",
@@ -2362,7 +2210,7 @@
      "gap": -3.0,
      "side": "away",
      "early": false,
-     "price": -103,
+     "price": -104,
      "flag": false,
      "locked": {
       "at": "2026-12-23T19:00:24Z",
@@ -2377,12 +2225,12 @@
     },
     "total": {
      "ours": 221.6,
-     "vegas": 216.5,
+     "vegas": 217.5,
      "open": 217.5,
-     "gap": 5.1,
+     "gap": 4.1,
      "side": "over",
      "early": false,
-     "price": -114,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2026-12-23T04:02:32Z",
@@ -2433,7 +2281,7 @@
      "gap": 0.7,
      "side": "home",
      "early": false,
-     "price": -114,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-23T19:00:24Z",
@@ -2448,9 +2296,9 @@
     },
     "total": {
      "ours": 228.9,
-     "vegas": 228.5,
+     "vegas": 227.5,
      "open": 230.5,
-     "gap": 0.4,
+     "gap": 1.4,
      "side": "over",
      "early": false,
      "price": -114,
@@ -2499,12 +2347,12 @@
    "markets": {
     "spread": {
      "ours": -4.5,
-     "vegas": -1.5,
+     "vegas": -2.5,
      "open": 1.5,
-     "gap": -3.0,
+     "gap": -2.0,
      "side": "away",
      "early": false,
-     "price": -116,
+     "price": -104,
      "flag": false,
      "locked": {
       "at": "2026-12-23T19:00:24Z",
@@ -2519,12 +2367,12 @@
     },
     "total": {
      "ours": 231.2,
-     "vegas": 225.5,
+     "vegas": 226.5,
      "open": 225.5,
-     "gap": 5.7,
+     "gap": 4.7,
      "side": "over",
      "early": false,
-     "price": -113,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-23T04:17:32Z",
@@ -3107,17 +2955,17 @@
      "gap": -0.8,
      "side": "away",
      "early": false,
-     "price": -112,
+     "price": -111,
      "flag": false
     },
     "total": {
      "ours": 39.4,
-     "vegas": 36.5,
+     "vegas": 35.5,
      "open": 41.5,
-     "gap": 2.9,
+     "gap": 3.9,
      "side": "over",
      "early": false,
-     "price": -103,
+     "price": -117,
      "flag": false
     }
    }
@@ -5039,7 +4887,7 @@
      "gap": 1.7,
      "side": "home",
      "early": false,
-     "price": -105,
+     "price": -108,
      "flag": false
     },
     "total": {
