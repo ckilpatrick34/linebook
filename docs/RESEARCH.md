@@ -263,3 +263,17 @@ Pinnacle's last price before the start later agrees with.
 ### How often (checked 2026-12-23, before the first bet)
 - Late evening, 502 Bovada and DraftKings prices could be compared: none was worth +1.5% by Kalshi, the best +1.3%, the average -4.6% (the bookmaker's margin).
 - Over 8.5 hours of the day before, three of section 9's Bovada prices would have qualified, in 57 games. So expect a few a day per book and weeks, not days, to reach 50 games.
+
+## 14. A model that picks winners on its own (written 2026-12-23, before scoring)
+- **Asked for**: a model that predicts who wins without help. Every other rating here also learns from old closing lines. This one never sees a price of any kind.
+- **Inputs**: final scores, home field, days of rest, and for the NFL starting quarterbacks and expected points added; for baseball the starting pitchers.
+- **Model**: section 1's Kalman ratings with the line signal switched off, giving an expected margin and how sure it is. A small logistic regression turns that, plus rest (days since last game,
+  second night in a row), into a win chance. Ratings learn after every result; the regression is refitted on every pass.
+- **Chosen on old seasons only** (by log loss, one setting at a time): NBA, men's and women's college basketball and NHL 2024 and 2025; MLB and WNBA 2024 and 2025; NFL 2010 to 2019; college football
+  2012 to 2019. Earlier games only warm the ratings up.
+- **Scored once on**: NBA, college basketball and NHL seasons 2026 and 2027 to date; MLB and WNBA 2026; NFL 2020 to 2026; college football 2020 to 2026. Those seasons have
+  been used for betting tests, never for this question. So this tests forecasting, not a claim of profit.
+- **Reported**: share of winners picked, log loss and calibration, beside always picking the home team and picking the closing favorite on the same games. Also, for information, the return from
+  betting every pick at the closing moneyline, and only those where our chance times the payout is over 1.05.
+- **What counts as good**: beats "always home" with 95% confidence, and is honest (games called 70% are won about 70% of the time). Expected: a little below the closing favorite. If it is not above
+  the favorite, the site must say so.
