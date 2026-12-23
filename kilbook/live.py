@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import college, daily, data, espn, follow, learn, ledger, post, ratings, shop
+from . import college, daily, data, espn, follow, learn, ledger, post, ratings, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -42,9 +42,9 @@ class League:
             for r in done[done.season >= self.season - 1].itertuples():
                 self.qb[r.home_team], self.qb[r.away_team] = r.home_qb, r.away_qb
 
-    def price(self, g):
-        """Our fair spread (positive = home favoured) and total for an ESPN game, or None if we do not rate a team."""
-        row = {"neutral": g["neutral"], "dome": 0, "home_qb": None, "away_qb": None}
+    def row(self, g):
+        """What the ratings need to know about an ESPN game, or None if we do not rate a team."""
+        row = {"day": g["day"], "season": self.season, "neutral": g["neutral"], "dome": 0, "home_qb": None, "away_qb": None}
         if self.name == "nfl":
             known = self.rows.get(g["id"], {})
             row["dome"], row["neutral"] = known.get("dome", 0), known.get("neutral", g["neutral"])
@@ -55,6 +55,12 @@ class League:
             if self.name == "nfl":
                 q = known.get(f"{s}_qb")
                 row[f"{s}_qb"] = q if q == q and q is not None else self.qb.get(row[f"{s}_team"])
+        return row
+
+    def price(self, g):
+        """Our fair spread (positive = home favoured) and total for an ESPN game, or None if we do not rate a team."""
+        if not (row := self.row(g)):
+            return None
         out = {m: round(f.predict(row, self.season)[0], 1) + 0.0 for m, f in self.f.items()}
         out["qbs"] = [self.qb_name.get(row[f"{s}_qb"]) for s in ("away", "home")] if self.name == "nfl" else None
         return out
@@ -136,6 +142,8 @@ def to_grade(rows, final, close, last=None):
             continue
         if g["status"] in VOID:
             out.append({"type": "grade", "id": r["id"], "home": None, "away": None, "close": None, "result": "V", "units": 0.0, "clv": None})
+        elif g["final"] and r.get("rule") == "winner":
+            out.append({"type": "grade", "id": r["id"], **winners.grade(r, g["home_score"], g["away_score"])})
         elif g["final"] and r.get("rule") in shop.RULES:
             out.append({"type": "grade", "id": r["id"], **shop.grade(r, g["home_score"], g["away_score"], last or {})})
         elif g["final"]:
@@ -163,12 +171,14 @@ def record(rows):
     keep = ("id", "at", "league", "kickoff", "home", "away", "market", "side", "ours", "vegas", "gap", "price", "flag", "book", "hash", "early", "rule", "line")
     picks = [{**{k: r.get(k, False) for k in keep}, **({"home_score": g[r["id"]]["home"], "away_score": g[r["id"]]["away"],
               **{k: g[r["id"]][k] for k in ("close", "result", "units", "clv", "value") if k in g[r["id"]]}} if r["id"] in g else {})} for r in rows if r["type"] == "lock"]
+    picks.sort(key=lambda p: (p["kickoff"], p["id"]), reverse=True)
+    called, picks = [p for p in picks if p["rule"] == "winner"], [p for p in picks if p["rule"] != "winner"]
     groups = [(lg, m) for lg in CONFIG for m in MARKETS[lg]]
     pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] not in shop.RULES and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
             **{k: summary([p for p in picks if p["rule"] == k]) for k in shop.RULES},
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
-            "picks": sorted(picks, key=lambda p: (p["kickoff"], p["id"]), reverse=True)}
+            "winners": winners.summary(called), "picks": picks}
 
 
 def write(path, obj):
@@ -203,6 +213,8 @@ def main():
             leagues[lg].add([g for g in games if g["league"] == lg], lambda i: espn.books(lg, i))
         soon = [g for g in games if g["state"] == "pre" and ledger.when(g["kickoff"]) > now]
         priced = [(g, p) for g in soon if (p := leagues[g["league"]].price(g))]
+        who = {lg: winners.resume(lg, v.done) if lg in daily.SD else winners.football(v.games, lg) for lg, v in leagues.items() if any(g["league"] == lg for g in soon)}
+        called = {(g["league"], g["id"]): x for g in soon if (x := winners.pick(leagues[g["league"]].row(g), who[g["league"]]))}
         lines = list(ex.map(lambda x: line_for(x[0]["league"], x[0]["id"]), priced))
 
     board = []
@@ -210,7 +222,7 @@ def main():
         side = lambda s: {"abbr": g[f"{s}_abbr"], "name": g[f"{s}_name"], "id": g[f"{s}_id"]}
         moves = leagues[g["league"]].move(g, line) if g["league"] in daily.SD else {}
         board.append({**({"moves": moves} if moves else {}), **{k: g[k] for k in ("league", "id", "kickoff", "tbd", "state", "neutral", "note")}, "home": side("home"), "away": side("away"),
-                      "qbs": ours["qbs"], "ours": {m: ours[m] for m in MARKETS[g["league"]]}, "book": line and line["book"], "markets": compare(g["league"], ours, line)})
+                      "qbs": ours["qbs"], "ours": {m: ours[m] for m in MARKETS[g["league"]]}, "book": line and line["book"], "winner": called.get((g["league"], g["id"])), "markets": compare(g["league"], ours, line)})
     board.sort(key=lambda g: (g["kickoff"], g["id"]))
 
     path = ROOT / "data" / "board.json"
@@ -235,6 +247,7 @@ def main():
     # The clock is read again here: fetching takes time, and a lock must beat kickoff.
     clock = datetime.now(timezone.utc)
     locks = to_lock(board, {r["id"] for r in rows if r["type"] == "lock"}, clock)
+    locks += winners.to_lock(soon, called, {r["id"] for r in rows if r["type"] == "lock"}, clock, LOCK_WINDOW, ledger.MARGIN)
     bought = [r for r in bought if ledger.when(r["kickoff"]) - clock > ledger.MARGIN]
     grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for, last)
     rows = ledger.append(locks + bought + grades, now=clock)
