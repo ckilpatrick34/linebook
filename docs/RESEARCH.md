@@ -293,3 +293,17 @@ Pinnacle's last price before the start later agrees with.
 - **Verdict**: a real forecaster in six sports. NHL and MLB do not clearly beat always picking the home team. Chances are close to honest, a little too sure in college.
 - **Not a betting edge**: the market's log loss is lower everywhere. Betting where we disagree most lost the most, so disagreement mostly means we are missing something.
 - Closest to the market: women's college basketball, where few games are priced (916) and we picked as many winners as the favorite.
+
+## 15. Deep model on player box scores, against the line (written 2026-12-23, before training)
+- **Idea**: every rating so far sees only final scores. Give modern models what actually happened: each player's box score in every game (free from SportsDataverse), for the NBA and men's and
+  women's college basketball, seasons 2023 to 2027.
+- **Models**: (1) a transformer that reads each team's last ten games and its ten likeliest players; (2) boosted trees on about 80 hand-made numbers (shooting, turnovers, rebounds, pace, who has been
+  missing, how rested, how concentrated the scoring is); (3) the Kalman ratings, with and without old lines. Each predicts margin and total. Only games before the day count, and nothing about who actually suited up.
+- **Against the line**: a small ridge regression learns, from predictions on seasons each model had not trained on (2024 and 2025), how much of each model's disagreement with the line comes true.
+  It bets when that makes the price worth over 2%.
+- **Cells**: 3 leagues x spread and total x opening and closing line = 12 looks at the data. One fixed design, no tuning on results after the first run.
+- **Rehearsal** on 2024 and 2025 (regression fitted on one, scored on the other). **Check** on 2026 and 2027 to date. Those seasons are spent by earlier basketball tests, so they can reject a cell but cannot prove one.
+  A cell goes on to a live paper test only if, on the check, 200+ bets have ROI above zero, the bets are worth more than zero at the closing line (opening bets) or ROI is above zero with z of 2.64 (closing
+  bets; 0.05 / 12), and the rehearsal was positive too.
+- **Also reported**: share of the line's own error explained by the models, which is what "knowing something Vegas does not" means.
+- **Expected**: no gain at the close. A 2026 study of 198,144 football matches found boosted trees added nothing to Pinnacle. The hope is the opening line and women's basketball.
