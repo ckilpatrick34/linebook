@@ -11,25 +11,25 @@
   "beat_close": 71.4
  },
  "all": {
-  "w": 113,
-  "l": 100,
+  "w": 114,
+  "l": 101,
   "p": 0,
-  "pending": 49,
-  "units": 5.52,
-  "roi": 2.6,
-  "clv": 0.2,
+  "pending": 50,
+  "units": 5.43,
+  "roi": 2.5,
+  "clv": 0.22,
   "value": null,
-  "beat_close": 31.9
+  "beat_close": 32.1
  },
  "shop": {
   "w": 26,
-  "l": 21,
+  "l": 22,
   "p": 0,
-  "pending": 17,
-  "units": 1.98,
-  "roi": 4.2,
+  "pending": 16,
+  "units": 0.98,
+  "roi": 2.0,
   "clv": null,
-  "value": -2.37,
+  "value": -2.45,
   "beat_close": null
  },
  "learned": {
@@ -166,7 +166,7 @@
     "w": 1,
     "l": 4,
     "p": 0,
-    "pending": 12,
+    "pending": 14,
     "units": -3.06,
     "roi": -61.1,
     "clv": -0.4,
@@ -192,7 +192,7 @@
     "w": 2,
     "l": 3,
     "p": 0,
-    "pending": 13,
+    "pending": 14,
     "units": -1.21,
     "roi": -24.1,
     "clv": -0.6,
@@ -216,14 +216,14 @@
    },
    "all": {
     "w": 40,
-    "l": 38,
+    "l": 39,
     "p": 0,
-    "pending": 8,
-    "units": -1.96,
-    "roi": -2.5,
+    "pending": 7,
+    "units": -2.96,
+    "roi": -3.7,
     "clv": 0.27,
     "value": null,
-    "beat_close": 29.5
+    "beat_close": 29.1
    }
   },
   {
@@ -241,15 +241,15 @@
     "beat_close": 100.0
    },
    "all": {
-    "w": 40,
+    "w": 41,
     "l": 39,
     "p": 0,
-    "pending": 8,
-    "units": -2.82,
-    "roi": -3.6,
-    "clv": 0.33,
+    "pending": 7,
+    "units": -1.91,
+    "roi": -2.4,
+    "clv": 0.36,
     "value": null,
-    "beat_close": 46.8
+    "beat_close": 47.5
    }
   },
   {
@@ -477,22 +477,22 @@
  },
  "winners": {
   "all": {
-   "right": 13,
+   "right": 14,
    "wrong": 4,
-   "pending": 25,
-   "pct": 76.5,
-   "expected": 78.5,
-   "both": 11,
-   "us": 90.9,
-   "favorite": 90.9,
-   "units": 3.2,
-   "priced": 11
+   "pending": 26,
+   "pct": 77.8,
+   "expected": 78.2,
+   "both": 12,
+   "us": 91.7,
+   "favorite": 91.7,
+   "units": 3.58,
+   "priced": 12
   },
   "leagues": {
    "nba": {
     "right": 1,
     "wrong": 0,
-    "pending": 12,
+    "pending": 14,
     "pct": 100.0,
     "expected": 51.8,
     "both": 1,
@@ -514,16 +514,16 @@
     "priced": 0
    },
    "ncaab": {
-    "right": 8,
+    "right": 9,
     "wrong": 0,
-    "pending": 9,
+    "pending": 8,
     "pct": 100.0,
-    "expected": 81.4,
-    "both": 8,
+    "expected": 80.5,
+    "both": 9,
     "us": 100.0,
     "favorite": 100.0,
-    "units": 2.6,
-    "priced": 8
+    "units": 2.97,
+    "priced": 9
    },
    "wcbb": {
     "right": 3,
@@ -551,6 +551,20 @@
    }
   },
   "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T19:00Z",
+    "home": "Robert Morris",
+    "away": "Ohio",
+    "side": "away",
+    "ours": 72.7,
+    "vegas": 30.4,
+    "home_score": 74,
+    "away_score": 92,
+    "result": "W",
+    "at": "2026-12-23T13:14:51Z",
+    "hash": "c46950d23749cc1fcb6be8abd7e0f602118814a6fa032f3508bc9ec212d2fdc4"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-23T18:00Z",
@@ -919,6 +933,27 @@
    "edge": false
   },
   {
+   "id": "nba-401910185-spread",
+   "at": "2026-12-23T21:14:50Z",
+   "league": "nba",
+   "kickoff": "2026-12-24T03:00Z",
+   "home": "Kings",
+   "away": "Mavericks",
+   "market": "spread",
+   "side": "away",
+   "ours": -10.0,
+   "vegas": -7.5,
+   "gap": -2.5,
+   "price": -115,
+   "flag": false,
+   "book": "Draft Kings",
+   "hash": "eef173b92968991339f5da288598aa5be8afc2fbe0e8c9d5b96e55aca47b2f3a",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
    "id": "nba-401910185-shop",
    "at": "2026-12-23T13:44:51Z",
    "league": "nba",
@@ -937,6 +972,48 @@
    "early": false,
    "rule": "shop",
    "line": 227.0,
+   "edge": false
+  },
+  {
+   "id": "nba-401910184-total",
+   "at": "2026-12-23T21:14:50Z",
+   "league": "nba",
+   "kickoff": "2026-12-24T03:00Z",
+   "home": "Lakers",
+   "away": "Nuggets",
+   "market": "total",
+   "side": "under",
+   "ours": 233.5,
+   "vegas": 234.5,
+   "gap": -1.0,
+   "price": -112,
+   "flag": false,
+   "book": "Draft Kings",
+   "hash": "81f424826b9e1a011a7dd0e5f7fa00e94e2d730e778471c0abe7a3c8448b7459",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
+   "id": "nba-401910184-spread",
+   "at": "2026-12-23T21:14:50Z",
+   "league": "nba",
+   "kickoff": "2026-12-24T03:00Z",
+   "home": "Lakers",
+   "away": "Nuggets",
+   "market": "spread",
+   "side": "away",
+   "ours": -0.6,
+   "vegas": 3.5,
+   "gap": -4.1,
+   "price": -109,
+   "flag": false,
+   "book": "Draft Kings",
+   "hash": "ee30b633da01b781e993b728f7be66a548457a67cd0931c8865f55e39f648a31",
+   "early": false,
+   "rule": false,
+   "line": false,
    "edge": false
   },
   {
@@ -2071,7 +2148,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 74,
+   "away_score": 92,
+   "close": 150.5,
+   "result": "W",
+   "units": 0.9091,
+   "clv": 3.0
   },
   {
    "id": "ncaab-401928827-spread",
@@ -2092,7 +2175,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 74,
+   "away_score": 92,
+   "close": -6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401928827-shop",
@@ -2113,7 +2202,14 @@
    "early": false,
    "rule": "shop",
    "line": 147.5,
-   "edge": false
+   "edge": false,
+   "home_score": 74,
+   "away_score": 92,
+   "close": 0.4482,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -6.33
   },
   {
    "id": "cfb-401874412-total",
