@@ -355,3 +355,14 @@ At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.
 
 - The edge reported for last season is gone this season. Held at the same price, every line together would have made about nothing; the ones somebody takes are the worse half, as in tests 10 and 11.
 - Offering to buy "yes" did no better (-0.28, -0.60, +0.12). Of 36 price bands and 22 series and sides looked at, the best were noise-sized. None goes further.
+
+### Nightly review, 2026-12-23 08:40 UTC
+- **Do we see lines in time for section 17?** Mostly. In 90 saved boards, 72 men's college lines appeared while we were watching: 86% of spreads and 92% of totals were still at ESPN's recorded opener
+  (average distance 0.14 and 0.19 points), about 20 hours before the game. Nothing says how long ESPN itself takes to show a line.
+- **Why test 15's rehearsal bets won but were worth nothing at the close** (partly answered). In 2025 nearly every opener was ESPN BET's, and its bets were worth about nothing in 2026 too (+0.1% on totals,
+  +0.5% on spreads); DraftKings openers were worth +4.5% and +3.9% that season. Women's openers equalled the close in 44% to 72% of games, at a wider margin. The 2024 men's openers were mostly DraftKings, and that stays unexplained.
+- **Warning**: this season so far (all DraftKings) the men's totals bets were worth only +0.5% (-0.7 to +1.7), against +4.5% last season; men's spreads +1.7% (0.6 to 2.8), women's spreads +5.7% (3.4 to 8.1).
+  The totals edge may be fading. These are looks at a sample already scored, so no rule changes: section 17 decides.
+- **Live so far**: no deep picks, as almost no college lines were posted overnight and there are no games until December 27. Winner model 9-1 (it expected 73%; the favorite also went 9-1). Price picks 26-21, +2.0 units, but worth -2.4%.
+  Posting test -4.0% over 31 games. Learner 316 prices from 71 games, not predicting yet. Following Kalshi: 2 bets, none graded. Too few new games to re-measure Kalshi's lead.
+- **No new test tonight**: the open question that matters is section 17, and it needs games.
