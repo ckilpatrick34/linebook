@@ -11,25 +11,25 @@
   "beat_close": 75.0
  },
  "all": {
-  "w": 96,
-  "l": 81,
+  "w": 97,
+  "l": 86,
   "p": 0,
-  "pending": 30,
-  "units": 9.47,
-  "roi": 5.3,
-  "clv": 0.2,
+  "pending": 24,
+  "units": 5.37,
+  "roi": 2.9,
+  "clv": 0.19,
   "value": null,
   "beat_close": 32.8
  },
  "shop": {
-  "w": 21,
-  "l": 18,
+  "w": 22,
+  "l": 20,
   "p": 0,
-  "pending": 12,
-  "units": -0.08,
-  "roi": -0.2,
+  "pending": 9,
+  "units": -1.17,
+  "roi": -2.8,
   "clv": null,
-  "value": -2.44,
+  "value": -2.32,
   "beat_close": null
  },
  "learned": {
@@ -216,14 +216,14 @@
    },
    "all": {
     "w": 38,
-    "l": 32,
+    "l": 35,
     "p": 0,
-    "pending": 9,
-    "units": 2.32,
-    "roi": 3.3,
-    "clv": 0.19,
+    "pending": 6,
+    "units": -0.68,
+    "roi": -0.9,
+    "clv": 0.21,
     "value": null,
-    "beat_close": 24.3
+    "beat_close": 26.0
    }
   },
   {
@@ -241,15 +241,15 @@
     "beat_close": 100.0
    },
    "all": {
-    "w": 36,
-    "l": 35,
+    "w": 37,
+    "l": 37,
     "p": 0,
-    "pending": 8,
-    "units": -2.42,
-    "roi": -3.4,
-    "clv": 0.35,
+    "pending": 5,
+    "units": -3.52,
+    "roi": -4.8,
+    "clv": 0.3,
     "value": null,
-    "beat_close": 49.3
+    "beat_close": 47.3
    }
   },
   {
@@ -477,29 +477,29 @@
  },
  "winners": {
   "all": {
-   "right": 0,
+   "right": 3,
    "wrong": 0,
-   "pending": 10,
-   "pct": null,
-   "expected": null,
-   "both": 0,
-   "us": null,
-   "favorite": null,
-   "units": 0,
-   "priced": 0
+   "pending": 7,
+   "pct": 100.0,
+   "expected": 74.9,
+   "both": 3,
+   "us": 100.0,
+   "favorite": 100.0,
+   "units": 1.29,
+   "priced": 3
   },
   "leagues": {
    "ncaab": {
-    "right": 0,
+    "right": 3,
     "wrong": 0,
-    "pending": 7,
-    "pct": null,
-    "expected": null,
-    "both": 0,
-    "us": null,
-    "favorite": null,
-    "units": 0,
-    "priced": 0
+    "pending": 4,
+    "pct": 100.0,
+    "expected": 74.9,
+    "both": 3,
+    "us": 100.0,
+    "favorite": 100.0,
+    "units": 1.29,
+    "priced": 3
    },
    "nba": {
     "right": 0,
@@ -526,7 +526,50 @@
     "priced": 0
    }
   },
-  "recent": []
+  "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T03:00Z",
+    "home": "CSU Northridge",
+    "away": "N Dakota St",
+    "side": "home",
+    "ours": 70.6,
+    "vegas": 68.9,
+    "home_score": 90,
+    "away_score": 74,
+    "result": "W",
+    "at": "2026-12-23T02:05:22Z",
+    "hash": "e7f29b65f622d8b10e7f6a39bbd06397308347f06738903d7695bb240cda6ae5"
+   },
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T03:00Z",
+    "home": "Sacramento St",
+    "away": "Pacific",
+    "side": "away",
+    "ours": 62.0,
+    "vegas": 48.0,
+    "home_score": 75,
+    "away_score": 83,
+    "result": "W",
+    "at": "2026-12-23T02:05:22Z",
+    "hash": "05ab9039578b1936e690d93bcc6677249c09886df4e3d17cc7a1eaab8ea7aa01"
+   },
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T03:00Z",
+    "home": "Seattle U",
+    "away": "UC Davis",
+    "side": "home",
+    "ours": 92.0,
+    "vegas": 91.3,
+    "home_score": 85,
+    "away_score": 71,
+    "result": "W",
+    "at": "2026-12-23T02:05:22Z",
+    "hash": "716c3a44be3348497c929ec675ceef0c2f99fdaf24628894ad9edce020b697ea"
+   }
+  ]
  },
  "picks": [
   {
@@ -1031,7 +1074,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 90,
+   "away_score": 74,
+   "close": 165.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401920303-spread",
@@ -1052,7 +1101,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 90,
+   "away_score": 74,
+   "close": 6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401920303-shop",
@@ -1073,7 +1128,14 @@
    "early": false,
    "rule": "shop",
    "line": 165.0,
-   "edge": false
+   "edge": false,
+   "home_score": 90,
+   "away_score": 74,
+   "close": 0.5365,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": 4.75
   },
   {
    "id": "ncaab-401920127-total",
@@ -1157,7 +1219,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 75,
+   "away_score": 83,
+   "close": 148.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -3.0
   },
   {
    "id": "ncaab-401917586-spread",
@@ -1178,7 +1246,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 75,
+   "away_score": 83,
+   "close": -1.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401917586-shop",
@@ -1199,7 +1273,14 @@
    "early": false,
    "rule": "shop",
    "line": 145.5,
-   "edge": false
+   "edge": false,
+   "home_score": 75,
+   "away_score": 83,
+   "close": null,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": null
   },
   {
    "id": "ncaab-401911529-total",
@@ -1220,7 +1301,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 71,
+   "close": 141.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401911529-spread",
@@ -1241,7 +1328,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 71,
+   "close": 16.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 2.0
   },
   {
    "id": "ncaab-401911529-shop",
@@ -1262,7 +1355,14 @@
    "early": false,
    "rule": "shop",
    "line": 142.0,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 71,
+   "close": 0.4977,
+   "result": "W",
+   "units": 0.9091,
+   "clv": null,
+   "value": -4.98
   },
   {
    "id": "nhl-401892992-total",
