@@ -89,6 +89,24 @@ def books(league, event):
     return out
 
 
+def draftkings(c):
+    """DraftKings' current prices on a scoreboard game: [(market, line, side, American price)]. ESPN calls the current price "close"."""
+    o, out = next((o for o in c.get("odds") or [] if o and (o.get("provider") or {}).get("name") == "DraftKings"), {}), []
+    for kind, field in (("moneyline", "moneyline"), ("spread", "pointSpread"), ("total", "total")):
+        for side, x in (o.get(field) or {}).items():
+            x = x.get("close") if side in ("home", "away", "over", "under") and isinstance(x, dict) else None
+            if not x:
+                continue
+            try:
+                line = 0.0 if kind == "moneyline" else float({"PK": "0", "EVEN": "0"}.get(x["line"].upper(), x["line"].lstrip("ouOU")))
+                price = 100 if x["odds"].upper() == "EVEN" else int(x["odds"])
+            except (KeyError, ValueError, AttributeError):  # OFF, or nothing posted
+                continue
+            if abs(price) >= 100:
+                out.append((kind, (-line if kind == "spread" and side == "away" else line) + 0.0, side, price))
+    return out
+
+
 def scoreboard(league, day):
     """Games on one US Eastern date (datetime.date)."""
     d = _json(SITE.format(*LEAGUE[league], day.strftime("%Y%m%d"), GROUPS.get(league, "")))
@@ -101,7 +119,7 @@ def scoreboard(league, day):
         s = c["status"]["type"]
         final = bool(s.get("completed")) and s.get("name") == "STATUS_FINAL"
         out.append({"id": e["id"], "kickoff": c.get("date") or e["date"], "tbd": c.get("timeValid") is False,
-                    "status": s.get("name"), "state": s["state"], "final": final, "neutral": int(bool(c.get("neutralSite"))),
+                    "status": s.get("name"), "state": s["state"], "final": final, "dk": draftkings(c), "neutral": int(bool(c.get("neutralSite"))),
                     "season": e["season"]["year"], "stype": e["season"].get("type"), "day": day.isoformat(), "note": ((c.get("notes") or [{}])[0]).get("headline", ""),
                     **{f"{k}_{f}": v for k in ("home", "away") for f, v in {
                         "id": t[k]["team"]["id"], "abbr": t[k]["team"].get("abbreviation"),

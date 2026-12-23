@@ -196,12 +196,15 @@ def offers(source, lg, games):
         return []
 
 
-def look(lg, games, posts=None):
-    """Every offer that can be checked against Pinnacle at the same number: game, market, line, side, book, price, edge."""
+def look(lg, games, posts=None, raw=None):
+    """raw, if given, collects Kalshi's middle prices and every slower book's offer, for follow.py. Every offer that can be checked against Pinnacle at the same number: game, market, line, side, book, price, edge."""
     games = [{**g, "when": utc(g["kickoff"])} for g in games]
     with ThreadPoolExecutor(3) as ex:
         ref, *found = [f.result() for f in [ex.submit(pinnacle, lg, games)] + [ex.submit(offers, s, lg, games) for s in (bovada, kalshi)]]
     out, mid = [], {}
+    if raw is not None:
+        raw["prices"] = [o for o in found[0]] + [(g["id"], kind, line, side, decimal(p), "DraftKings") for g in games for kind, line, side, p in g.get("dk", [])]
+        raw["mids"] = {(g, kind, line): (x if side in ("home", "over") else 1 - x,) for g, kind, line, side, x, book in found[1] if book == "middle"}
     for g, kind, line, side, x, book in found[1]:
         if book == "middle":
             mid[g, kind, line] = x if side in ("home", "over") else 1 - x
@@ -240,7 +243,7 @@ def stopped(rows):
     return len(v) >= 100 and -learn.low([-x for x in v], 1.96) < 0
 
 
-def run(games, rows, now, last, learner=None, poster=None):
+def run(games, rows, now, last, learner=None, poster=None, follower=None):
     """(new lock rows, latest Pinnacle chance for every open pick). games: ESPN games not started yet; last: the saved chances."""
     have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") in RULES}
     graded = {r["id"] for r in rows if r["type"] == "grade"}
@@ -251,7 +254,7 @@ def run(games, rows, now, last, learner=None, poster=None):
         if not soon:
             continue
         try:
-            found, ref = look(lg, soon.values(), posts := [])
+            found, ref = look(lg, soon.values(), posts := [], raw := {})
         except DOWN as e:  # no Pinnacle, no comparison; the rest of the pass goes on
             print(f"shop: {lg} skipped, {type(e).__name__}: {e}")
             continue
@@ -263,6 +266,8 @@ def run(games, rows, now, last, learner=None, poster=None):
         starts = {k: {**g, "start": utc(g["kickoff"])} for k, g in soon.items()}
         if poster:
             poster.see(lg, starts, posts, ref, now, chance)
+        if follower:
+            follower.see(lg, starts, raw["mids"], raw["prices"], ref, now, chance, american)
         if learner:
             learner.see(lg, starts, found, ref, now, chance)
     if learner:
