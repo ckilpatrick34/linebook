@@ -381,3 +381,18 @@ The current college football ratings against the closing line, 2013 to 2026. Bow
 - Bowl totals look better, but this is one of ten or so slices looked at after the fact. It is an idea for a live test, not a finding.
 - The site now says so on bowl games. College football carries no flags.
 - **Chaptiv** (a separate app) shows our line beside Vegas from `data/board.json` on `main`. A test now protects the parts it reads.
+
+## 18. A more accurate college football line, from play-by-play (written 2026-12-23, before downloading any past season)
+**Why**: our line misses by about 0.5 points a game more than Vegas in the regular season and 1.3 in bowls. The ratings learn only from scores and closing lines. Free play-by-play (ESPN via sportsdataverse, 2004 on, updated daily)
+also says how well each team really played and who threw the passes.
+**This is a test of accuracy, not of betting.** Our line never sees the closing line, or any line, of the game it is pricing. Beating the current line does not mean beating Vegas, and brings back no flags.
+**Seen so far**: only the column names of the 2026 file, and the current line's own accuracy in the bowl table above.
+**Candidates**, each using only games finished on an earlier day:
+- A: the current ratings, unchanged.
+- B: A plus two things the filter already supports for the NFL: a third signal after each game (its efficiency, turned into points) and a rating for each passer. The passer assumed for a game is the one with the most dropbacks in the team's
+  last game, because that is all we would know live. What the filter learns after the game uses who really played.
+- C: B's number corrected by a boosted-tree model on passing and rushing efficiency for and against, success rate, special teams, turnover luck, a change of passer, rest, week, neutral site and bowl.
+**Seasons**: settings chosen on 2008-2020. One candidate chosen on 2021-2023, separately for spreads and totals. Then 2024, 2025 and 2026 to date are scored once. Nothing is changed after that.
+**Pass**: average miss smaller than A's on the scored seasons, with the 95% range of the paired difference below zero, and smaller in at least two of the three seasons. Spreads and totals are judged separately.
+**Also reported**: the miss against Vegas on the same games, bowls alone, and the share of games on the right side of the closing line (interest only).
+**If it passes**: it becomes our college football line on the site, labelled from that day. Old ledger rows stay as they are. The winner model (section 14) and every live betting test are untouched.
