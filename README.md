@@ -48,6 +48,7 @@ sport has passed the test in `docs/GOAL.md` yet. Every test, including the failu
 
 NBA totals and college basketball flags lock as soon as a line is posted, as a live test. They are unproven.
 Football markets that failed their tests (NFL totals, college football) are priced but no longer flagged.
+Since December 23, 2026, college football spreads also learn from every play and passer (`kilbook/cfb.py`): 12.15 points off on average over 2,390 unseen games, against 12.29 before and 11.83 for Vegas.
 
 **Price picks** (`kilbook/shop.py`) are a separate live test. They compare Kalshi and Bovada with Pinnacle's no-vig price and lock a bet that is
 at least 1.5% cheap after fees. The rules are in [RESEARCH.md](docs/RESEARCH.md), section 8. Also unproven.

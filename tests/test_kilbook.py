@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import daily, deep, espn, follow, learn, ledger, live, post, ratings, shop, winners
+from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -646,3 +646,54 @@ def test_the_board_keeps_the_shape_chaptiv_reads():
         ledger.when(g["kickoff"])
         for m in g["markets"].keys() & {"spread", "total"}:
             assert {"ours", "vegas"} <= g["markets"][m].keys()
+
+
+def test_college_football_spreads_from_plays_expire(tmp_path):
+    p, now = tmp_path / "ours.json", datetime(2026, 12, 23, tzinfo=timezone.utc)
+    assert cfb.ours(p, now) == {}
+    for days, want in ((1, {"7": -3.5}), (4, {})):
+        p.write_text(json.dumps({"made": (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": {"7": -3.5}}))
+        assert cfb.ours(p, now) == want
+
+
+def test_college_football_model_reads_only_the_past():
+    rng = random.Random(2)
+    def row(i, h, a):
+        r = {"gameday": str(datetime(2012, 9, 1).date() + timedelta(days=i // 3)), "season": 2012 + (i >= 45), "week": i // 12, "home_team": h, "away_team": a, "neutral": 0, "dome": 0, "playoff": 0,
+             "result": rng.gauss(3, 14), "total": rng.gauss(55, 12), "spread_line": rng.gauss(3, 7), "total_line": 55.0}
+        for s, t in (("home", h), ("away", a)):
+            r |= {f"{s}_{c}": rng.uniform(1, 9) for c in ("epa", "clean", "sp", "turns", "ep", "er", "good")} | {f"{s}_n": 60.0, f"{s}_np": 30.0, f"{s}_nr": 30.0, f"{s}_qb": f"{t} {rng.randint(1, 2)}"}
+        return r
+    g = pd.DataFrame([row(i, *rng.sample("ABCDEFG", 2)) for i in range(90)])
+    day = g.gameday[60]
+    later = g.gameday >= day
+    changed = g.copy()
+    for c in ["result", "total", "spread_line", *(c for c in g if c[:5] in ("home_", "away_") and g[c].dtype.kind == "f")]:
+        changed.loc[later, c] = -5.0
+    changed.loc[later, ["home_qb", "away_qb"]] = "Somebody Else"
+    out = []
+    for d in (g, changed):  # the point values are fitted once on 2006-2020 and fixed, so both versions share them
+        s = cfb.signals(g).assign(**{c: d[c] for c in d})
+        fresh = cfb.signals(d)
+        s["home_guess"], s["away_guess"] = fresh.home_guess, fresh.away_guess
+        s.loc[later, ["epa_margin", "luck_margin", "epa_total", "luck_total"]] *= 1.0 if d is g else -3.0
+        b = cfb.base(s)
+        out.append(cfb.features(s, b["margin"], b["total"]))
+    upto = g.gameday <= day
+    assert (out[0][upto].d_clean != 0).any() and out[0][upto].equals(out[1][upto]) and not out[0].equals(out[1])
+
+
+def test_standing_orders_are_checked_in_requests_kalshi_accepts(tmp_path):
+    now = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+    p = post.Poster(tmp_path, None, now=now)
+    o = {"at": (now - timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"), "kickoff": "2026-12-24T00:00:00Z", "price": .4, "yes": True, "fair": .5}
+    p.open, asked = {str(i): {**o, "ticker": f"T{i}"} for i in range(120)}, []
+    def get(url):
+        q = dict(x.split("=") for x in url.split("?")[1].split("&"))
+        n = q["market_tickers"].split(",")
+        assert len(n) * (int(q["end_ts"]) - int(q["start_ts"])) / 60 <= 10000
+        asked.extend(n)
+        return {"markets": []}
+    p.get = get
+    p.check(now)
+    assert len(asked) == 120 and p.open == {}

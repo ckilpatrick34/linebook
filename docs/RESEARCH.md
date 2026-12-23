@@ -398,3 +398,24 @@ also says how well each team really played and who threw the passes.
 **If it passes**: it becomes our college football line on the site, labelled from that day. Old ledger rows stay as they are. The winner model (section 14) and every live betting test are untouched.
 **Amendment, before anything from 2024 on was scored**: three settings of B stopped at the edge of the range allowed, so the range was widened and tuning carried on from there, still on 2008-2020 only.
 First choice, for the record (average miss, 2021-2023): spreads A 12.680, B 12.576, C 12.558, Vegas 12.233; totals A 12.638, B 12.631, C 12.687, Vegas 12.408.
+Final choice after the wider tuning, frozen before scoring (average miss, 2021-2023): spreads B 12.554, C 12.535, so C; totals B 12.630, C 12.684, so B.
+
+### Results of test 18 (scored once, 2026-12-23): spreads pass, totals fail
+| | Games | Current line | New line | Vegas close | New minus current (95% range) |
+|---|---|---|---|---|---|
+| **Spreads, 2024-2026** | 2,390 | 12.295 | **12.148** | 11.828 | **-0.147 (-0.270 to -0.023)** |
+| 2024 | 798 | 12.686 | 12.458 | 12.068 | -0.228 (-0.446 to -0.010) |
+| 2025 | 808 | 12.167 | 11.969 | 11.823 | -0.198 (-0.408 to +0.011) |
+| 2026 to date | 784 | 12.028 | 12.017 | 11.590 | -0.010 (-0.226 to +0.205) |
+| Bowls | 101 | 11.511 | 11.205 | 10.488 | -0.306 (-0.864 to +0.253) |
+| **Totals, 2024-2026** | 2,390 | 12.611 | 12.633 | 12.483 | +0.022 (-0.031 to +0.074) |
+
+- **Spreads**: better on average and in all three seasons, so it goes live. About a third of the gap to Vegas is closed (0.47 to 0.32 points). This season's gain is almost nothing, so expect less than the average.
+- **Not a betting edge**: its side of the closing line went 1165-1180 (49.7%). College football still carries no flags.
+- **Totals**: no better, so the current totals stay.
+- **Bowls**: still 0.7 points a game worse than Vegas. Nothing here knows who is sitting out. That needs news about players, the next idea worth testing.
+- **Live** from the first update after this was merged on 2026-12-23: `kilbook/cfb.py` prices the coming games a few times a day into `data/cfb_ours.json`. If that file is missing or over three days old, the plain ratings are used.
+  The live code gives the tested 12.017 on this season's 784 games. Picks locked earlier keep the line they were locked with.
+
+**Bug fix to sections 11 and 12, 2026-12-23**: after a gap of about 100 minutes between looks, asking Kalshi about every standing order at once went over its limit of 10,000 prices, and would have kept failing. Requests are now sized to fit.
+No log checked shows this happening live; it turned up in a rehearsal. No rule changes.
