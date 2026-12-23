@@ -11,25 +11,25 @@
   "beat_close": 66.7
  },
  "all": {
-  "w": 46,
+  "w": 48,
   "l": 41,
   "p": 0,
-  "pending": 115,
-  "units": 1.79,
-  "roi": 2.1,
-  "clv": 0.17,
+  "pending": 113,
+  "units": 3.56,
+  "roi": 4.0,
+  "clv": 0.14,
   "value": null,
-  "beat_close": 31.0
+  "beat_close": 31.5
  },
  "shop": {
   "w": 13,
-  "l": 9,
+  "l": 10,
   "p": 0,
-  "pending": 26,
-  "units": 2.38,
-  "roi": 10.8,
+  "pending": 25,
+  "units": 1.38,
+  "roi": 6.0,
   "clv": null,
-  "value": -3.35,
+  "value": -3.45,
   "beat_close": null
  },
  "learned": {
@@ -111,13 +111,13 @@
     "beat_close": null
    },
    "all": {
-    "w": 1,
+    "w": 2,
     "l": 0,
     "p": 0,
-    "pending": 2,
-    "units": 0.93,
+    "pending": 1,
+    "units": 1.85,
     "roi": 92.6,
-    "clv": -1.5,
+    "clv": -2.25,
     "value": null,
     "beat_close": 0.0
    }
@@ -137,15 +137,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 1,
+    "w": 2,
     "l": 0,
     "p": 0,
-    "pending": 2,
-    "units": 0.87,
-    "roi": 87.0,
-    "clv": -1.0,
+    "pending": 1,
+    "units": 1.72,
+    "roi": 85.9,
+    "clv": 0.0,
     "value": null,
-    "beat_close": 0.0
+    "beat_close": 50.0
    }
   },
   {
@@ -4107,7 +4107,13 @@
    "hash": "f98695217947c11b2c04a7a6be3d686128cb442f886c7691223db54da15d0017",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 21,
+   "away_score": 13,
+   "close": 50.5,
+   "result": "W",
+   "units": 0.8475,
+   "clv": 1.0
   },
   {
    "id": "cfb-401874410-spread",
@@ -4127,7 +4133,13 @@
    "hash": "a451e4ed8086a44e9d0734636717043a1f252589ab4da9f1b355399aa2847b39",
    "early": false,
    "rule": false,
-   "line": false
+   "line": false,
+   "home_score": 21,
+   "away_score": 13,
+   "close": 13.5,
+   "result": "W",
+   "units": 0.9259,
+   "clv": -3.0
   },
   {
    "id": "cfb-401874410-shop",
@@ -4147,7 +4159,14 @@
    "hash": "5de75a9cb8ffef0f49c3992c5e00ef9a8a6c3f1c9dba2a3e5f98b8a9febf9f16",
    "early": false,
    "rule": "shop",
-   "line": 51.5
+   "line": 51.5,
+   "home_score": 21,
+   "away_score": 13,
+   "close": 0.47,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -5.53
   },
   {
    "id": "ncaab-401929376-total",
