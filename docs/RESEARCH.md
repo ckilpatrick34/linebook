@@ -366,3 +366,18 @@ At the closing line nothing passed: men's +1.3% and -2.1%, women's -2.0% and +3.
 - **Live so far**: no deep picks, as almost no college lines were posted overnight and there are no games until December 27. Winner model 9-1 (it expected 73%; the favorite also went 9-1). Price picks 26-21, +2.0 units, but worth -2.4%.
   Posting test -4.0% over 31 games. Learner 316 prices from 71 games, not predicting yet. Following Kalshi: 2 bets, none graded. Too few new games to re-measure Kalshi's lead.
 - **No new test tonight**: the open question that matters is section 17, and it needs games.
+
+### Bowl games, checked 2026-12-23 (a look back, not a test; no rule changes)
+The current college football ratings against the closing line, 2013 to 2026. Bowls in the data start in 2021.
+| | Games | Our miss | Vegas's miss | Our side |
+|---|---|---|---|---|
+| Spreads, regular season | 9,906 | 12.75 | 12.25 | 4339-4352 |
+| Spreads, bowls | 143 | 13.09 | 11.78 (1.31 better, 0.45 to 2.17) | 65-61 |
+| Spreads, bowls, 6 or more apart | 40 | 16.50 | 11.59 | 16-23 |
+| Totals, bowls | 143 | 13.09 | 13.32 | 74-54 |
+
+- The settings were chosen on part of these seasons, so our numbers are if anything flattering.
+- Likely reason (not tested): players sitting out, transfers and coaching changes, which the ratings cannot see. A big gap in a bowl mostly means we are missing something.
+- Bowl totals look better, but this is one of ten or so slices looked at after the fact. It is an idea for a live test, not a finding.
+- The site now says so on bowl games. College football carries no flags.
+- **Chaptiv** (a separate app) shows our line beside Vegas from `data/board.json` on `main`. A test now protects the parts it reads.

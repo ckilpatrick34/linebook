@@ -43,6 +43,7 @@ function renderBoard(b, filter) {
     <div class="top"><span>${g.tbd ? "Time to be set" : time(g.kickoff, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</span><span>${LEAGUE[g.league]}${g.note ? ` · ${esc(g.note)}` : ""}</span></div>
     <div class="teams">${esc(g.away.name)} ${g.neutral ? "vs." : "at"} ${esc(g.home.name)}</div>
     ${g.winner ? `<div class="call">Our winner: <b>${esc(g[g.winner.side].name)}, ${Math.round(g.winner.chance)}%</b></div>` : ""}
+    ${g.league === "cfb" && /bowl|playoff/i.test(g.note ?? "") ? `<div class="qbs">Our line can’t see players sitting out or coaches leaving. It misses bowl spreads by more than Vegas does.</div>` : ""}
     ${g.qbs ? `<div class="qbs">Assumes ${esc(g.qbs[0] ?? "unknown QB")} and ${esc(g.qbs[1] ?? "unknown QB")}</div>` : ""}
     ${Object.keys(b.flags[g.league]).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${number(m, g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
   </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games here right now."}</p>`;
