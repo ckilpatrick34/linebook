@@ -396,3 +396,5 @@ also says how well each team really played and who threw the passes.
 **Pass**: average miss smaller than A's on the scored seasons, with the 95% range of the paired difference below zero, and smaller in at least two of the three seasons. Spreads and totals are judged separately.
 **Also reported**: the miss against Vegas on the same games, bowls alone, and the share of games on the right side of the closing line (interest only).
 **If it passes**: it becomes our college football line on the site, labelled from that day. Old ledger rows stay as they are. The winner model (section 14) and every live betting test are untouched.
+**Amendment, before anything from 2024 on was scored**: three settings of B stopped at the edge of the range allowed, so the range was widened and tuning carried on from there, still on 2008-2020 only.
+First choice, for the record (average miss, 2021-2023): spreads A 12.680, B 12.576, C 12.558, Vegas 12.233; totals A 12.638, B 12.631, C 12.687, Vegas 12.408.

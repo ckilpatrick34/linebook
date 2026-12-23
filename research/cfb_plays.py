@@ -125,7 +125,7 @@ def run(g, kind, p, qbs=True, luck=0.0, stop=None):
     return out
 
 
-BOX = {"s_line": (3, 12), "s_score": (8, 40), "s_epa": (6, 40), "q_week": (0.02, 2), "q_season": (4, 60), "rho": (0.5, 0.95), "qb_var": (1, 60), "qb_mean": (-6, 0), "team_var": (60, 150)}
+BOX = {"s_line": (2, 12), "s_score": (4, 40), "s_epa": (6, 40), "q_week": (0.02, 12), "q_season": (4, 60), "rho": (0.5, 0.95), "qb_var": (1, 60), "qb_mean": (-6, 3), "team_var": (60, 400)}
 
 
 def tune(kind, trials=60, seed=0):
@@ -141,6 +141,8 @@ def tune(kind, trials=60, seed=0):
     p = {k: float(np.clip(now[k], *BOX[k])) if k != "s_epa" else 13.0 for k in BOX} | {"luck": 0.5, "qbs": seed % 2 == 0}
     if p["qbs"]:
         p["qb_var"], p["qb_mean"] = 10.0, -2.0
+    if seed >= 10:  # second round, wider limits: carry on from the first round's best
+        p = min((json.loads(f.read_text()) for f in CACHE.glob(f"b_{kind}_[0-9].json")), key=lambda r: r["b"])["p"]
     best = miss(p)
     for t in range(trials):
         q = dict(p)
