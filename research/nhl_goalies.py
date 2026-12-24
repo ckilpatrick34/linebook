@@ -29,7 +29,7 @@ def load(last):
     g["week"] = g.day // 7
     g = g.sort_values(["day", "id"]).reset_index(drop=True)
     years = [y for y in range(2019, last + 1)]
-    s = pd.concat([pd.read_parquet(CACHE / f"sched_{y}.parquet", columns=["game_id", "home_team_name", "away_team_name"]) for y in years]).drop_duplicates("game_id").set_index("game_id")
+    s = pd.concat([pd.read_parquet(CACHE / f"sched_{y}.parquet", columns=["game_id", "home_team_name", "home_team_abbr", "away_team_abbr"]) for y in years]).drop_duplicates("game_id").set_index("game_id")
     b = pd.concat([pd.read_parquet(CACHE / f"goalie_{y}.parquet") for y in years]).drop_duplicates(["game_id", "player_id"])
     b["day"] = (pd.to_datetime(b.game_date) - pd.Timestamp("2018-01-01")).dt.days
     box = {}
@@ -40,11 +40,10 @@ def load(last):
     where = defaultdict(list)
     for (gid, ha) in box:
         if ha == "home" and (gid, "away") in box and gid in s.index:
-            where[s.home_team_name[gid], s.away_team_name[gid]].append(gid)
-    names = {n for k in where for n in k}
-    full = {}
-    for n in set(g.hn) | set(g.an):
-        full[n] = [f for f in names if f.endswith(n) or n in f] or ([f for f in names if "Utah" in f] if "Utah" in n else [])
+            where[s.home_team_abbr[gid], s.away_team_abbr[gid]].append(gid)
+    # The league's file gives full team names up to 2025 and only cities after that; its abbreviations never change.
+    known = pd.concat([pd.read_parquet(CACHE / f"sched_{y}.parquet", columns=["home_team_name", "home_team_abbr"]) for y in range(2019, 2026)]).drop_duplicates()
+    full = {n: {a for f, a in known.itertuples(index=False) if f.endswith(n) or n in f or ("Utah" in f and ("Utah" in n or n == "Mammoth"))} for n in set(g.hn) | set(g.an)}
     def find(r):
         c = [(abs(box[i, "home"][2] - r.day), i) for a in full[r.hn] for b_ in full[r.an] for i in where.get((a, b_), [])]
         return min(c)[1] if c and min(c)[0] <= 1 else None
@@ -159,6 +158,8 @@ def final():
     g, box = load(2027)
     a, win = base(g), (g.y > 0).astype(float)
     ok = a.notna() & (g.y != 0) & g.close.notna()
+    share = g.game.notna()[ok].groupby(g.season).mean()
+    assert (share[share.index >= 2023] > 0.98).all(), share.to_dict()
     for name, swap in (("starter known", 0.0), ("10% swapped", 0.1)):
         q = chance(p["kind"], a, inputs(g, box, **p["cfg"], swap=swap, seed=1), p["w"])
         for n, m in (("2026-27", g.season >= 2026), ("2026", g.season == 2026), ("2027", g.season == 2027)):
