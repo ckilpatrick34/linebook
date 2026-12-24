@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:23:46Z",
+ "updated": "2026-12-24T13:53:46Z",
  "trained": {
   "nfl": {
    "games": 7500,
@@ -92,14 +92,14 @@
     "qb": "Jared Goff"
    },
    {
-    "team": "GB",
-    "rating": 2.9,
-    "qb": "Jordan Love"
-   },
-   {
     "team": "CIN",
     "rating": 2.9,
     "qb": "Joe Burrow"
+   },
+   {
+    "team": "GB",
+    "rating": 2.9,
+    "qb": "Jordan Love"
    },
    {
     "team": "DAL",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "PIT",
-    "rating": -1.0,
-    "qb": "Mason Rudolph"
-   },
-   {
     "team": "BAL",
     "rating": -1.0,
     "qb": "Jacoby Brissett"
+   },
+   {
+    "team": "PIT",
+    "rating": -1.0,
+    "qb": "Mason Rudolph"
    },
    {
     "team": "NE",
@@ -1095,18 +1095,38 @@
      "gap": 1.2,
      "side": "home",
      "early": false,
-     "price": -115,
-     "flag": false
+     "price": -120,
+     "flag": false,
+     "locked": {
+      "at": "2026-12-24T13:39:05Z",
+      "side": "home",
+      "ours": -0.3,
+      "vegas": -1.5,
+      "gap": 1.2,
+      "price": -115,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 41.4,
-     "vegas": 45.5,
+     "vegas": 46.5,
      "open": 45.5,
-     "gap": -4.1,
+     "gap": -5.1,
      "side": "under",
      "early": false,
-     "price": -108,
-     "flag": false
+     "price": -115,
+     "flag": false,
+     "locked": {
+      "at": "2026-12-24T13:39:05Z",
+      "side": "under",
+      "ours": 41.4,
+      "vegas": 45.5,
+      "gap": -4.1,
+      "price": -108,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1210,7 +1230,7 @@
      "gap": 3.9,
      "side": "over",
      "early": false,
-     "price": -112,
+     "price": -114,
      "flag": false
     }
    }
@@ -1410,7 +1430,7 @@
      "gap": 0.6,
      "side": "home",
      "early": false,
-     "price": -107,
+     "price": -102,
      "flag": false
     },
     "total": {
@@ -1512,7 +1532,7 @@
      "gap": -0.6,
      "side": "away",
      "early": false,
-     "price": -113,
+     "price": -112,
      "flag": false
     },
     "total": {
@@ -1522,7 +1542,7 @@
      "gap": -4.1,
      "side": "under",
      "early": false,
-     "price": -109,
+     "price": -107,
      "flag": false
     }
    }
@@ -3159,7 +3179,7 @@
      "gap": -1.0,
      "side": "away",
      "early": false,
-     "price": -112,
+     "price": -115,
      "flag": false
     },
     "total": {
@@ -3423,7 +3443,7 @@
      "gap": 0.3,
      "side": "home",
      "early": false,
-     "price": -107,
+     "price": -110,
      "flag": false
     },
     "total": {
