@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, nhl_edge, nhl_out, post, ratings, shop, winners
+from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, nhl_edge, nhl_out, post, ratings, refit, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -130,7 +130,7 @@ def to_lock(board, locked, now):
                 out.append({"type": "lock", "id": pid, "league": g["league"], "game": g["id"], "kickoff": g["kickoff"],
                             "home": g["home"]["name"], "away": g["away"]["name"], "market": m, "side": x["side"],
                             "ours": x["ours"], "vegas": x["vegas"], "gap": x["gap"], "price": x["price"], "flag": x["flag"], "early": x["early"], "book": g["book"],
-                            **({"move": g["moves"][m]["by"]} if x["early"] and m in g.get("moves", {}) else {})})
+                            **({"move": g["moves"][m]["by"]} if x["early"] and m in g.get("moves", {}) else {}), **({"settings": x["settings"]} if "settings" in x else {})})
     return out
 
 
@@ -252,6 +252,10 @@ def main():
     path = ROOT / "data" / "board.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     mark_early(board, old)
+    try:  # settings that beat ours on games they had never seen (refit.py); a problem there leaves the old lines up
+        refit.show(board, {(g["league"], g["id"]): (g, x) for (g, _), x in zip(priced, lines)}, leagues, CONFIG, compare)
+    except (OSError, ValueError, KeyError) as e:
+        print(f"refit: old settings shown, {type(e).__name__}: {e}")
 
     path_last = ROOT / "data" / "shop.json"
     last = json.loads(path_last.read_text()) if path_last.exists() else {}

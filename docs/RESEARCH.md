@@ -581,3 +581,14 @@ it is then kept as evidence and not flagged.
 ## 27. The new NHL chance goes on the site (2026-12-24)
 Test 23 passed its accuracy question, so from today the NHL win chance on the site is test 21's frozen chance: our rating, moved by goalies, shots and rest. If the form file is missing or over 40 hours old the plain rating is shown.
 Both are written down for every game (`data/nhl_out.jsonl`). **After the first 300 finished games the code compares them once and goes back to the plain rating by itself if the new one's log loss is not lower.** This replaces section 22's accuracy check at 500 games. Section 22's betting check is unchanged. Being as accurate as Vegas is not beating Vegas: NHL picks still say "no proven edge".
+
+## 28. Settings that refit themselves (written 2026-12-24, before any competitor had seen a game)
+**Why**: our ratings learn from every result, but how fast they move and how much one game counts were tuned once on old seasons and never again.
+**What**: `kilbook/refit.py`, at the start of every run. For NBA, college basketball (men and women), NHL totals, WNBA and baseball, two changed copies of the settings compete with the ones in use, market by market.
+- **Birth**: once 100 games with closing lines are recorded, 24 random changes to `s_line`, `s_score`, `q_week` and `q_season` are tried on them. The best one that beats the settings in use enters. That only picks which to try. **Its own record starts at zero, on later days only.**
+- **Score**: distance from the closing line, before the game, because results are too noisy to settle a tenth of a point. Games on one day count as one group.
+- **Taking over**: checked at every 100th game after its birth, over at least 14 days. It must be closer by the learner's bar (one-sided error 0.01 / (k(k+1) j(j+1)) for version k at check j, so under 1% for all versions of a market together) and must not be further from the results.
+- **Dropped** when clearly worse at a check (2 standard errors) or after 600 games without winning. When one wins, the others leave too, and new copies of the winner start.
+- **Running tests are not touched**: a flagged pick, the line-move model, the silent NBA and NHL comparisons and their baselines all keep the original settings. The plain NHL chance is left out. NFL and college football settings stay fixed: too few games are left this season, and NFL spreads are a live test.
+- Rows locked with new settings carry a `settings` version in the ledger, so records before and after can be told apart.
+- Closer lines are not profit. Nothing here earns a flag.

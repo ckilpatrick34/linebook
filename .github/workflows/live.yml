@@ -53,6 +53,15 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "Update college football spreads"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
+      - name: Refit the settings behind our lines # kilbook/refit.py; changed copies compete and the better one takes over
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          python -m kilbook.refit
+          git add data/refit.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update model settings"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 340

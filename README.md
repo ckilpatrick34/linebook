@@ -61,3 +61,6 @@ keeps six versions competing (and six more for posted offers), replacing the wea
 
 **Setting our own price** (`kilbook/post.py`) is a paper test of posting offers on Kalshi instead of taking them, using Pinnacle as the fair price. Rules in
 [RESEARCH.md](docs/RESEARCH.md), section 11.
+
+**Refitting** (`kilbook/refit.py`): changed copies of the settings behind the daily-sport lines compete on new games. One takes over only after being clearly closer to the closing
+line on games it had never seen. Rules in [RESEARCH.md](docs/RESEARCH.md), section 28; standings in `data/refit.json`.
