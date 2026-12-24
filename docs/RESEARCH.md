@@ -511,3 +511,27 @@ old and new both written down for every game, and undone if after 300 games the 
 Test 23 uses a book's prices only if the two chances add up to between 1.005 and 1.08, for the closing chance, for what the current rating learns from, and for bets.
 **It also explains an old result**: in section 3 the hockey moneylines made +10.4% on the old seasons and failed on the new ones. 99% of the 2024 prices used there were 60-minute prices, so that +10.4% was never real. The verdict (fail) stands. The seasons scored since (2026, 2027) and the prices the site sees now are
 all full-game prices, so tests 21 and 22 are not affected, except that 2023 and 2024 were used to fit test 21's weights with a slightly noisy closing chance.
+
+### Results of test 23 (scored once, 2026-12-24): accuracy passes, beating the closing price fails
+Coverage was checked first: 98.8%, 100% and 99.8% of games matched; at least 99.6% priced.
+| Season | Games | Current chance | New chance | Vegas close | New minus current (95% range) |
+|---|---|---|---|---|---|
+| **All three** | 3,562 | .6631 | **.6599** | .6592 | **-.0032 (-.0060 to -.0004)** |
+| 2020 | 1,210 | .6805 | .6800 | .6800 | -.0004 (-.0054 to +.0045) |
+| 2021 | 951 | .6619 | .6590 | .6558 | -.0029 (-.0075 to +.0017) |
+| 2022 | 1,401 | .6489 | .6431 | .6435 | -.0058 (-.0106 to -.0010) |
+- **Accuracy: pass**, lower in all three seasons, so the new chance goes on the site. It is level with the closing line: new minus Vegas +.0007 (-.0021 to +.0035).
+- **Beating the closing price: fail.** 1,785 bets at the middle price returned -0.1% (-5.4 to +5.2). At the best listed price, not judged, 2,366 bets returned +1.2% (-3.4 to +5.8). Being as good as Vegas does not pay for the bookmaker's cut.
+- **Looked at afterwards, not a test**: with Vegas's closing chance held fixed, how much does our shot share add? In probit units per shot: +.0125 (+-.0085) in 2020-22, +.0100 (+-.0073) in 2023-25, +.0135 (+-.0121) in 2026-27. Three separate stretches, the same size.
+  Playing the night after a game also hurts more than the price says (-.095 +-.079 outside the seasons it was fitted on). About half of our disagreement with the closing line comes true. So the price does miss something; the question is whether it misses enough.
+
+## 24. Shot quality on top of the closing line, NHL (written 2026-12-24, before downloading any play-by-play)
+**Idea**: the last finding used only shots on goal. Play-by-play says where every shot came from and the score at the time. Better measures of who controls play may add more to the closing chance than counting does.
+**How**: for each team, a running, opponent-adjusted difference per game in one of: shots on goal (as now); unblocked attempts at five-on-five; expected goals at five-on-five; expected goals in all situations; the last three also counted only while the score is within a goal.
+Three speeds of updating. The chance is Vegas's closing chance (middle of the sane books) moved by that measure and by rest, each times one number.
+**Choices**: measure, speed and the two numbers all come from 2023, 2024 and 2025, picking the lowest log loss when each season is predicted from the other two. One final version.
+**Scored once** on 2020, 2021, 2022, 2026 and 2027 to date together. These seasons have been used to look at shot counts, so they can reject this but a pass still needs new games.
+**Question 1, does it know something Vegas does not**: log loss below the closing chance's, with the 95% range below zero.
+**Question 2, does it pay**: a unit on any side it says is worth over 1% at the closing price. Pass: 200+ bets with the 95% range of the return above zero, at the middle price. The best listed price (2020 to 2024, when there were several) and the opening price (2026 and 2027) are reported, not judged.
+**If question 1 passes**: it runs silently in section 22's log from that day, with bets on paper at the first and last prices seen and at the best of the prices we can read (DraftKings, Bovada, Pinnacle, Kalshi with its fee).
+**Before scoring, separately**: at least 98% of games must have play-by-play.
