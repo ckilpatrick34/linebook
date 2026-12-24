@@ -1,35 +1,35 @@
 {
  "flagged": {
   "w": 13,
-  "l": 5,
+  "l": 6,
   "p": 0,
-  "pending": 3,
-  "units": 6.67,
-  "roi": 37.1,
-  "clv": 1.33,
+  "pending": 2,
+  "units": 5.67,
+  "roi": 29.9,
+  "clv": 1.32,
   "value": null,
-  "beat_close": 66.7
+  "beat_close": 68.4
  },
  "all": {
-  "w": 126,
-  "l": 111,
+  "w": 130,
+  "l": 119,
   "p": 0,
-  "pending": 30,
-  "units": 6.29,
-  "roi": 2.7,
-  "clv": 0.21,
+  "pending": 18,
+  "units": 1.8,
+  "roi": 0.7,
+  "clv": 0.2,
   "value": null,
-  "beat_close": 32.1
+  "beat_close": 32.9
  },
  "shop": {
-  "w": 33,
-  "l": 23,
+  "w": 34,
+  "l": 24,
   "p": 0,
-  "pending": 12,
-  "units": 4.99,
+  "pending": 11,
+  "units": 5.13,
   "roi": 8.9,
   "clv": null,
-  "value": -1.99,
+  "value": -2.16,
   "beat_close": null
  },
  "learned": {
@@ -163,15 +163,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 3,
-    "l": 6,
+    "w": 6,
+    "l": 8,
     "p": 0,
-    "pending": 11,
-    "units": -3.24,
-    "roi": -36.1,
-    "clv": -0.33,
+    "pending": 6,
+    "units": -2.64,
+    "roi": -18.8,
+    "clv": -0.07,
     "value": null,
-    "beat_close": 22.2
+    "beat_close": 28.6
    }
   },
   {
@@ -179,25 +179,25 @@
    "market": "total",
    "flagged": {
     "w": 3,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "pending": 3,
-    "units": 2.72,
-    "roi": 90.6,
-    "clv": -0.67,
+    "pending": 2,
+    "units": 1.72,
+    "roi": 43.0,
+    "clv": -0.25,
     "value": null,
-    "beat_close": 33.3
+    "beat_close": 50.0
    },
    "all": {
     "w": 4,
-    "l": 5,
+    "l": 10,
     "p": 0,
-    "pending": 11,
-    "units": -1.4,
-    "roi": -15.5,
-    "clv": -0.22,
+    "pending": 6,
+    "units": -6.4,
+    "roi": -45.7,
+    "clv": 0.0,
     "value": null,
-    "beat_close": 22.2
+    "beat_close": 42.9
    }
   },
   {
@@ -215,15 +215,15 @@
     "beat_close": 66.7
    },
    "all": {
-    "w": 43,
+    "w": 44,
     "l": 41,
     "p": 0,
-    "pending": 2,
-    "units": -2.23,
-    "roi": -2.7,
-    "clv": 0.26,
+    "pending": 1,
+    "units": -1.34,
+    "roi": -1.6,
+    "clv": 0.25,
     "value": null,
-    "beat_close": 28.6
+    "beat_close": 28.2
    }
   },
   {
@@ -242,14 +242,14 @@
    },
    "all": {
     "w": 45,
-    "l": 40,
+    "l": 41,
     "p": 0,
-    "pending": 2,
-    "units": 0.74,
-    "roi": 0.9,
-    "clv": 0.4,
+    "pending": 1,
+    "units": -0.26,
+    "roi": -0.3,
+    "clv": 0.37,
     "value": null,
-    "beat_close": 47.1
+    "beat_close": 46.5
    }
   },
   {
@@ -477,11 +477,11 @@
  },
  "winners": {
   "all": {
-   "right": 22,
-   "wrong": 8,
-   "pending": 15,
-   "pct": 73.3,
-   "expected": 74.1,
+   "right": 27,
+   "wrong": 9,
+   "pending": 9,
+   "pct": 75.0,
+   "expected": 74.3,
    "both": 15,
    "us": 93.3,
    "favorite": 93.3,
@@ -490,11 +490,11 @@
   },
   "leagues": {
    "nba": {
-    "right": 3,
-    "wrong": 2,
-    "pending": 11,
-    "pct": 60.0,
-    "expected": 59.9,
+    "right": 7,
+    "wrong": 3,
+    "pending": 6,
+    "pct": 70.0,
+    "expected": 66.3,
     "both": 1,
     "us": 100.0,
     "favorite": 100.0,
@@ -514,11 +514,11 @@
     "priced": 1
    },
    "ncaab": {
-    "right": 14,
+    "right": 15,
     "wrong": 1,
-    "pending": 2,
-    "pct": 93.3,
-    "expected": 79.1,
+    "pending": 1,
+    "pct": 93.8,
+    "expected": 79.8,
     "both": 11,
     "us": 100.0,
     "favorite": 100.0,
@@ -552,6 +552,62 @@
   },
   "recent": [
    {
+    "league": "ncaab",
+    "kickoff": "2026-12-24T01:00Z",
+    "home": "Arizona St",
+    "away": "Idaho",
+    "side": "home",
+    "ours": 89.4,
+    "vegas": null,
+    "home_score": 72,
+    "away_score": 60,
+    "result": "W",
+    "at": "2026-12-23T19:00:24Z",
+    "hash": "621ae093af3c7802bc1beebbca980146841fb88f9df624eb602611eab359f9dc"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T01:00Z",
+    "home": "Pelicans",
+    "away": "Thunder",
+    "side": "away",
+    "ours": 65.0,
+    "vegas": null,
+    "home_score": 98,
+    "away_score": 108,
+    "result": "W",
+    "at": "2026-12-23T19:00:24Z",
+    "hash": "4cd96bacab679f080ab7d52ec0ba4f293038d2c96760aa9c3f765000153ff7dc"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T00:30Z",
+    "home": "76ers",
+    "away": "Rockets",
+    "side": "away",
+    "ours": 68.7,
+    "vegas": null,
+    "home_score": 97,
+    "away_score": 124,
+    "result": "W",
+    "at": "2026-12-23T18:30:51Z",
+    "hash": "f29bd7c67e749512f21f26c7ddb4263f7c3222551192be18e76cd67daafac0d9"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T00:30Z",
+    "home": "Knicks",
+    "away": "Jazz",
+    "side": "home",
+    "ours": 78.3,
+    "vegas": null,
+    "home_score": 114,
+    "away_score": 127,
+    "result": "L",
+    "at": "2026-12-23T18:30:51Z",
+    "hash": "eb8971ce7a928942a82976fd52cd77a2c3f591725d344670a900bce26de650d2"
+   },
+   {
     "league": "nba",
     "kickoff": "2026-12-24T00:30Z",
     "home": "Heat",
@@ -564,6 +620,34 @@
     "result": "L",
     "at": "2026-12-23T18:30:51Z",
     "hash": "ade021590d667824ecfa7fce6298f096595bbb47b82cb236b3ec4c7a1de11f2c"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T00:30Z",
+    "home": "Nets",
+    "away": "Spurs",
+    "side": "away",
+    "ours": 81.2,
+    "vegas": null,
+    "home_score": 90,
+    "away_score": 94,
+    "result": "W",
+    "at": "2026-12-23T18:30:51Z",
+    "hash": "078cd414ef39af7b92719007527c3dcafc3948cd60520eda40b47e90e6e56757"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T00:30Z",
+    "home": "Celtics",
+    "away": "Trail Blazers",
+    "side": "home",
+    "ours": 70.4,
+    "vegas": null,
+    "home_score": 107,
+    "away_score": 104,
+    "result": "W",
+    "at": "2026-12-23T18:30:51Z",
+    "hash": "7d481be52750a0b753fdaa53265fb7069f699efabb3a8b2508d0ff00afa24e07"
    },
    {
     "league": "ncaab",
@@ -1017,6 +1101,27 @@
    "edge": false
   },
   {
+   "id": "nfl-401873147-shop",
+   "at": "2026-12-24T03:29:41Z",
+   "league": "nfl",
+   "kickoff": "2026-12-27T01:00Z",
+   "home": "Vikings",
+   "away": "Commanders",
+   "market": "total",
+   "side": "over",
+   "ours": 0.5347,
+   "vegas": 42.0,
+   "gap": 0.0208,
+   "price": -110,
+   "flag": true,
+   "book": "Bovada",
+   "hash": "1e10f49c1b261d934fb31ec2e614c2f3912af7d86711e0a6a39dae5597371526",
+   "early": false,
+   "rule": "shop",
+   "line": 42.0,
+   "edge": false
+  },
+  {
    "id": "nfl-401873145-shop",
    "at": "2026-12-23T16:15:52Z",
    "league": "nfl",
@@ -1371,7 +1476,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 72,
+   "away_score": 60,
+   "close": 143.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -2.0
   },
   {
    "id": "ncaab-401921738-spread",
@@ -1392,7 +1503,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 72,
+   "away_score": 60,
+   "close": 22.5,
+   "result": "W",
+   "units": 0.8929,
+   "clv": -1.0
   },
   {
    "id": "ncaab-401920577-total",
@@ -1476,7 +1593,13 @@
    "early": true,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 98,
+   "away_score": 108,
+   "close": 226.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "nba-401910182-spread",
@@ -1497,7 +1620,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 98,
+   "away_score": 108,
+   "close": -2.5,
+   "result": "W",
+   "units": 0.8621,
+   "clv": 1.0
   },
   {
    "id": "nba-401910182-shop",
@@ -1518,7 +1647,14 @@
    "early": false,
    "rule": "shop",
    "line": 1.5,
-   "edge": false
+   "edge": false,
+   "home_score": 98,
+   "away_score": 108,
+   "close": 0.4652,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -4.63
   },
   {
    "id": "nba-401910181-total",
@@ -1644,7 +1780,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 97,
+   "away_score": 124,
+   "close": 224.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 2.0
   },
   {
    "id": "nba-401910179-spread",
@@ -1665,7 +1807,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 97,
+   "away_score": 124,
+   "close": -6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "nba-401910178-total",
@@ -1686,7 +1834,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 114,
+   "away_score": 127,
+   "close": 226.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -3.0
   },
   {
    "id": "nba-401910178-spread",
@@ -1707,7 +1861,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 114,
+   "away_score": 127,
+   "close": 8.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 2.0
   },
   {
    "id": "nba-401910178-shop",
@@ -1728,7 +1888,14 @@
    "early": false,
    "rule": "shop",
    "line": -6.5,
-   "edge": false
+   "edge": false,
+   "home_score": 114,
+   "away_score": 127,
+   "close": 0.4278,
+   "result": "W",
+   "units": 1.14,
+   "clv": null,
+   "value": -8.45
   },
   {
    "id": "nba-401910177-total",
@@ -1803,7 +1970,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 90,
+   "away_score": 94,
+   "close": 216.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "nba-401910176-spread",
@@ -1824,7 +1997,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 90,
+   "away_score": 94,
+   "close": -11.5,
+   "result": "W",
+   "units": 0.885,
+   "clv": 0.0
   },
   {
    "id": "nba-401910175-total",
@@ -1845,7 +2024,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 107,
+   "away_score": 104,
+   "close": 216.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "nba-401910175-spread",
@@ -1866,7 +2051,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 107,
+   "away_score": 104,
+   "close": 10.5,
+   "result": "W",
+   "units": 0.8621,
+   "clv": -0.0
   },
   {
    "id": "cfb-401915245-total",
