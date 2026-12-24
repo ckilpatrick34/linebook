@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:29:20Z",
+ "updated": "2026-12-24T01:59:20Z",
  "trained": {
   "nfl": {
    "games": 7500,
@@ -14,7 +14,7 @@
    "through": "2026-12-22"
   },
   "ncaab": {
-   "games": 25432,
+   "games": 25434,
    "through": "2026-12-23"
   },
   "nhl": {
@@ -72,14 +72,14 @@
     "qb": "Matthew Stafford"
    },
    {
-    "team": "HOU",
-    "rating": 3.7,
-    "qb": "C.J. Stroud"
-   },
-   {
     "team": "MIN",
     "rating": 3.7,
     "qb": "Kirk Cousins"
+   },
+   {
+    "team": "HOU",
+    "rating": 3.7,
+    "qb": "C.J. Stroud"
    },
    {
     "team": "DEN",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "PIT",
-    "rating": -1.0,
-    "qb": "Mason Rudolph"
-   },
-   {
     "team": "BAL",
     "rating": -1.0,
     "qb": "Jacoby Brissett"
+   },
+   {
+    "team": "PIT",
+    "rating": -1.0,
+    "qb": "Mason Rudolph"
    },
    {
     "team": "NE",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "NO",
-    "rating": -4.5,
-    "qb": "Spencer Rattler"
-   },
-   {
     "team": "ATL",
     "rating": -4.5,
     "qb": "Andy Dalton"
+   },
+   {
+    "team": "NO",
+    "rating": -4.5,
+    "qb": "Spencer Rattler"
    },
    {
     "team": "LV",
@@ -436,7 +436,7 @@
    },
    {
     "team": "Florida",
-    "rating": 24.2
+    "rating": 24.3
    },
    {
     "team": "Vanderbilt",
@@ -444,7 +444,7 @@
    },
    {
     "team": "Arizona",
-    "rating": 22.8
+    "rating": 22.9
    },
    {
     "team": "UConn",
@@ -456,11 +456,11 @@
    },
    {
     "team": "Texas",
-    "rating": 22.4
+    "rating": 22.5
    },
    {
     "team": "Virginia",
-    "rating": 22.2
+    "rating": 22.3
    },
    {
     "team": "UCLA",
@@ -476,7 +476,7 @@
    },
    {
     "team": "Texas Tech",
-    "rating": 20.5
+    "rating": 20.6
    },
    {
     "team": "Iowa State",
@@ -492,14 +492,14 @@
    },
    {
     "team": "Nebraska",
-    "rating": 19.7
-   },
-   {
-    "team": "Marquette",
-    "rating": 19.5
+    "rating": 19.8
    },
    {
     "team": "Gonzaga",
+    "rating": 19.6
+   },
+   {
+    "team": "Marquette",
     "rating": 19.5
    },
    {
@@ -508,7 +508,7 @@
    },
    {
     "team": "Utah State",
-    "rating": 19.1
+    "rating": 19.2
    },
    {
     "team": "Louisville",
@@ -519,7 +519,7 @@
     "rating": 18.4
    },
    {
-    "team": "LSU",
+    "team": "Ole Miss",
     "rating": 18.3
    }
   ],
@@ -1090,9 +1090,9 @@
    "markets": {
     "spread": {
      "ours": 2.2,
-     "vegas": -3.0,
+     "vegas": -2.5,
      "open": -2.5,
-     "gap": 5.2,
+     "gap": 4.7,
      "side": "home",
      "early": false,
      "price": -112,
@@ -1161,12 +1161,12 @@
    "markets": {
     "spread": {
      "ours": -0.1,
-     "vegas": 1.5,
+     "vegas": 2.5,
      "open": 2.5,
-     "gap": -1.6,
+     "gap": -2.6,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -117,
      "flag": false,
      "locked": {
       "at": "2026-12-23T20:14:51Z",
@@ -1181,12 +1181,12 @@
     },
     "total": {
      "ours": 224.5,
-     "vegas": 224.5,
+     "vegas": 223.5,
      "open": 224.5,
-     "gap": 0.0,
-     "side": null,
+     "gap": 1.0,
+     "side": "over",
      "early": false,
-     "price": -110,
+     "price": -111,
      "flag": false,
      "locked": {
       "at": "2026-12-23T20:14:51Z",
@@ -1232,12 +1232,12 @@
    "markets": {
     "spread": {
      "ours": -0.6,
-     "vegas": 3.5,
+     "vegas": 2.5,
      "open": 4.5,
-     "gap": -4.1,
+     "gap": -3.1,
      "side": "away",
      "early": false,
-     "price": -109,
+     "price": -104,
      "flag": false,
      "locked": {
       "at": "2026-12-23T21:14:50Z",
@@ -1252,12 +1252,12 @@
     },
     "total": {
      "ours": 233.5,
-     "vegas": 233.5,
+     "vegas": 232.5,
      "open": 236.5,
-     "gap": 0.0,
-     "side": null,
+     "gap": 1.0,
+     "side": "over",
      "early": false,
-     "price": -110,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2026-12-23T21:14:50Z",
@@ -1485,7 +1485,7 @@
    },
    "qbs": null,
    "ours": {
-    "spread": -0.4,
+    "spread": -0.6,
     "total": 50.0
    },
    "book": "DraftKings",
@@ -1495,10 +1495,10 @@
    },
    "markets": {
     "spread": {
-     "ours": -0.4,
+     "ours": -0.6,
      "vegas": 3.0,
      "open": 1.5,
-     "gap": -3.4,
+     "gap": -3.6,
      "side": "away",
      "early": false,
      "price": -112,
@@ -2179,7 +2179,7 @@
      "gap": 0.1,
      "side": "home",
      "early": false,
-     "price": -107,
+     "price": -106,
      "flag": false
     },
     "total": {
