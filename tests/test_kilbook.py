@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, nhl_edge, nhl_out, post, ratings, shop, winners
+from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, nhl_edge, nhl_out, post, ratings, refit, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -800,3 +800,83 @@ def test_nhl_edge_keeps_the_best_price_and_grades_it(tmp_path):
         nhl_edge.Edge(tmp_path).close([{"id": "5", "home_score": 3, "away_score": 1}], now + timedelta(hours=16))
     rows = [json.loads(x) for x in (tmp_path / "nhl_edge.jsonl").read_text().splitlines()]
     assert len(rows) == 1 and nhl_edge.report(rows, "first") == [(pytest.approx(1.1), pytest.approx(.52 * 2.1 - 1))]
+
+
+def played(n=700, wild=1.0, seed=4):
+    """Finished games between teams with steady strengths, and closing lines that know them."""
+    rng = np.random.default_rng(seed)
+    r = {str(i): x for i, x in enumerate(rng.normal(0, 8, 12))}
+    out = []
+    for i in range(n):
+        h, a = rng.choice(12, 2, replace=False).astype(str)
+        d = datetime(2026, 12, 2) + timedelta(days=i // 10)
+        true = r[h] - r[a] + 2.5
+        y = round(true + wild * rng.normal(0, 13))
+        out.append({"id": str(i), "day": d.strftime("%Y-%m-%d"), "season": 2027, "week": i // 70, "neutral": 0, "dome": 0, "home_team": h, "away_team": a, "home_qb": None, "away_qb": None,
+                    "home_score": 200 + y, "away_score": 200, "lines": {"margin": true + rng.normal(0, 1), "total": None}})
+    return out
+
+
+def blank(tmp_path, p):
+    f = ratings.Filter("margin", p)
+    daily.save(tmp_path / "nba_margin.npz", f, season=2027, week=-1, names={}, through="2026-12-01", games=0)
+
+
+BAD = {**ratings.MARGIN, "s_line": 60.0, "s_score": 1.5, "q_week": 40.0, "mean": 225}  # believes every single score far too much
+
+
+def race(tmp_path, base, rows):
+    m, notes = {}, []
+    for n in range(150, len(rows) + 1, 50):
+        m, new = refit.step(m, "nba", "margin", base, rows[:n], tmp_path)
+        notes += new
+    return m, notes
+
+
+def test_better_settings_take_over_and_only_on_games_they_never_saw(tmp_path):
+    blank(tmp_path, BAD)
+    rows = played()
+    m, notes = race(tmp_path, BAD, rows)
+    won = [x for x in m["past"] if x["won"]]
+    assert won and m["version"] == won[-1]["version"] and "is now in use" in " ".join(notes)
+    assert all(x["games"] >= refit.EVERY for x in won)
+    before, after = (refit.walk("nba", "margin", p, rows, tmp_path) for p in (BAD, m["settings"]))
+    assert refit.compare(rows, "margin", before, after)[0] > 0
+    assert all(e["born"] >= m["since"] for e in m["entrants"])  # new competitors start from zero
+
+
+def test_equal_settings_never_take_over(monkeypatch, tmp_path):
+    blank(tmp_path, ratings.MARGIN)
+    monkeypatch.setattr(refit, "changed", lambda p, rng: {**p, "s_line": p["s_line"] * 1.0001})
+    m, _ = race(tmp_path, ratings.MARGIN, played(500))
+    assert m["version"] == 0 and m["settings"] is None
+
+
+def test_refit_never_reads_a_result_before_its_game(tmp_path):
+    blank(tmp_path, ratings.MARGIN)
+    rows = played(60)
+    a = refit.walk("nba", "margin", ratings.MARGIN, rows, tmp_path)
+    last = rows[-1]["day"]
+    b = refit.walk("nba", "margin", ratings.MARGIN, [r if r["day"] < last else {**r, "home_score": 900, "lines": {"margin": 99.0, "total": None}} for r in rows], tmp_path)
+    assert a == b
+
+
+def test_new_settings_reach_the_board_but_not_a_running_test(tmp_path, monkeypatch):
+    make = snapshot(tmp_path)
+    d = make()
+    d.names = {}
+    d.add([{"id": "9", "day": "2026-12-02", "season": 2027, "stype": 2, "final": True, "neutral": 0, "home_id": "1", "away_id": "2",
+            "home_name": "A", "away_name": "B", "home_score": 130, "away_score": 100, "home_sp": None, "away_sp": None}], lambda i: [BOOK])
+    raw = {"id": "1", "day": "2026-12-04", "season": 2027, "neutral": 0, "home_id": "1", "away_id": "2", "home_score": None, "away_score": None}
+    line = {"spread": 4.5, "total": 224.0, "open_spread": 3.5, "open_total": 224.0}
+    real = daily.Daily
+    monkeypatch.setattr(daily, "Daily", lambda lg, c, log: real(lg, c, tmp_path, log))
+    config = {"nba": {k: {"params": d.f[k].p} for k in ("margin", "total")}}
+    chosen = {f"nba-{k}": {"version": 3, "settings": {**d.f[k].p, "s_score": 1.0, "s_line": 99.0}} for k in ("margin", "total")}
+    ours = d.price(raw)
+    b = [{"league": "nba", "id": "1", "ours": {m: ours[m] for m in ("spread", "total")}, "markets": live.compare("nba", ours, line)}]
+    b[0]["markets"]["total"]["flag"] = True
+    refit.show(b, {("nba", "1"): (raw, line)}, {"nba": d}, config, live.compare, chosen)
+    x = b[0]["markets"]
+    assert x["spread"]["ours"] != ours["spread"] and x["spread"]["settings"] == 3 and x["spread"]["gap"] == round(x["spread"]["ours"] - 4.5, 1)
+    assert x["total"]["ours"] == ours["total"] and "settings" not in x["total"]
