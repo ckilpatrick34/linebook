@@ -507,3 +507,7 @@ old and new both written down for every game, and undone if after 300 games the 
 **Question 2, beating Vegas**: one unit on whichever side the new chance says is worth over 2% at the closing price. The price is the middle one of all books listed, so no shopping. Pass: 200+ bets and a return whose 95% range is above zero. One look, this rule only.
 **Also reported, not judged**: the new chance against the closing chance, the return at the best listed price, and each season.
 **Check before scoring, as a separate step**: at least 98% of games matched to box scores and at least 95% with closing prices, seen without looking at any result.
+**Cleaning rule, added before any scoring**: several books in ESPN's old hockey odds (DraftKings, Bet365, Unibet, Betfair, BetStars, Betradar) give prices whose two chances add up to about 0.8. Those are 60-minute prices, where a tie after regulation loses, not full-game moneylines.
+Test 23 uses a book's prices only if the two chances add up to between 1.005 and 1.08, for the closing chance, for what the current rating learns from, and for bets.
+**It also explains an old result**: in section 3 the hockey moneylines made +10.4% on the old seasons and failed on the new ones. 99% of the 2024 prices used there were 60-minute prices, so that +10.4% was never real. The verdict (fail) stands. The seasons scored since (2026, 2027) and the prices the site sees now are
+all full-game prices, so tests 21 and 22 are not affected, except that 2023 and 2024 were used to fit test 21's weights with a slightly noisy closing chance.
