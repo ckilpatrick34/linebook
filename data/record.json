@@ -11,15 +11,15 @@
   "beat_close": 71.4
  },
  "all": {
-  "w": 138,
+  "w": 140,
   "l": 127,
   "p": 0,
-  "pending": 2,
-  "units": 1.14,
-  "roi": 0.4,
-  "clv": 0.21,
+  "pending": 0,
+  "units": 2.97,
+  "roi": 1.1,
+  "clv": 0.2,
   "value": null,
-  "beat_close": 33.2
+  "beat_close": 33.0
  },
  "shop": {
   "w": 34,
@@ -163,15 +163,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 9,
+    "w": 10,
     "l": 10,
     "p": 0,
-    "pending": 1,
-    "units": -1.94,
-    "roi": -10.2,
-    "clv": 0.0,
+    "pending": 0,
+    "units": -1.06,
+    "roi": -5.3,
+    "clv": -0.05,
     "value": null,
-    "beat_close": 31.6
+    "beat_close": 30.0
    }
   },
   {
@@ -189,15 +189,15 @@
     "beat_close": 66.7
    },
    "all": {
-    "w": 6,
+    "w": 7,
     "l": 13,
     "p": 0,
-    "pending": 1,
-    "units": -7.55,
-    "roi": -39.7,
-    "clv": 0.37,
+    "pending": 0,
+    "units": -6.61,
+    "roi": -33.0,
+    "clv": 0.25,
     "value": null,
-    "beat_close": 47.4
+    "beat_close": 45.0
    }
   },
   {
@@ -478,28 +478,28 @@
  "winners": {
   "all": {
    "right": 32,
-   "wrong": 12,
-   "pending": 1,
-   "pct": 72.7,
-   "expected": 73.3,
-   "both": 15,
-   "us": 93.3,
-   "favorite": 93.3,
-   "units": 4.89,
-   "priced": 15
+   "wrong": 13,
+   "pending": 0,
+   "pct": 71.1,
+   "expected": 72.9,
+   "both": 16,
+   "us": 87.5,
+   "favorite": 87.5,
+   "units": 3.89,
+   "priced": 16
   },
   "leagues": {
    "nba": {
     "right": 10,
-    "wrong": 5,
-    "pending": 1,
-    "pct": 66.7,
-    "expected": 67.5,
-    "both": 1,
-    "us": 100.0,
-    "favorite": 100.0,
-    "units": 0.65,
-    "priced": 1
+    "wrong": 6,
+    "pending": 0,
+    "pct": 62.5,
+    "expected": 66.6,
+    "both": 2,
+    "us": 50.0,
+    "favorite": 50.0,
+    "units": -0.35,
+    "priced": 2
    },
    "cfb": {
     "right": 2,
@@ -551,6 +551,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T03:30Z",
+    "home": "Clippers",
+    "away": "Warriors",
+    "side": "away",
+    "ours": 52.8,
+    "vegas": 39.0,
+    "home_score": 114,
+    "away_score": 109,
+    "result": "L",
+    "at": "2026-12-23T21:44:57Z",
+    "hash": "75020c28ac6b1aa407806d86de70144c1994b32b705e581644bc34246da0a3c3"
+   },
    {
     "league": "nba",
     "kickoff": "2026-12-24T03:00Z",
@@ -1357,7 +1371,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 114,
+   "away_score": 109,
+   "close": 230.5,
+   "result": "W",
+   "units": 0.9434,
+   "clv": -2.0
   },
   {
    "id": "nba-401910186-spread",
@@ -1378,7 +1398,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 114,
+   "away_score": 109,
+   "close": -5.5,
+   "result": "W",
+   "units": 0.885,
+   "clv": -1.0
   },
   {
    "id": "nba-401910185-total",
