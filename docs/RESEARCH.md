@@ -496,3 +496,14 @@ With 10% of the starters swapped it is the same to the fourth decimal.
 Replayed over the scored seasons it is within half a percent of the tested chance in 99.7% of games. Nothing is shown on the site or bet.
 **Accuracy, decided once at 500 finished games** (last look): it replaces our NHL chance if its average log loss is lower and its average distance from the closing chance is smaller with the 95% range of the difference below zero. Otherwise it is dropped.
 **Betting, decided once at 300 paper bets**: one unit at the first price seen on the side it says is worth over 2%, never two on a game. It earns flags only by the rules in docs/GOAL.md: return above zero, and worth at the closing line above zero with its 95% range. Winning while worth nothing at the close does not count.
+
+## 23. The frozen NHL chance on three seasons nobody here has used (written 2026-12-24, before downloading them)
+**Why**: test 21 passed only on a second look, and its betting numbers were looked at after the fact. ESPN still has closing prices from many sportsbooks for the seasons ending 2020, 2021 and 2022. We have never downloaded or scored those. (No opening prices exist that far back; three probes of a few
+games each only counted how many books are listed.)
+**What**: test 21's model exactly as frozen: same settings, same four weights, same current rating (A) with the settings used on the site today. Season 2019 only warms up the ratings and the goalie and shot form, from scores and box scores. Its goalie is the one who started.
+The weights were fitted on later seasons (2023 and 2024), so this asks whether the pattern holds at another time, not whether it could have been known then.
+**Question 1, accuracy**: average log loss of the new chance minus the current one, all three seasons together. Pass: the 95% range is below zero, and it is lower in at least two of the three seasons. If it passes, the new chance goes on the site by section 21's original terms:
+old and new both written down for every game, and undone if after 300 games the new one is not ahead. Section 22 keeps running for that, and for its betting question.
+**Question 2, beating Vegas**: one unit on whichever side the new chance says is worth over 2% at the closing price. The price is the middle one of all books listed, so no shopping. Pass: 200+ bets and a return whose 95% range is above zero. One look, this rule only.
+**Also reported, not judged**: the new chance against the closing chance, the return at the best listed price, and each season.
+**Check before scoring, as a separate step**: at least 98% of games matched to box scores and at least 95% with closing prices, seen without looking at any result.
