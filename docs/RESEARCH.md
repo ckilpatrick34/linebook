@@ -471,3 +471,8 @@ the goalies his team's rating has been learning from.
 **Pass**: average log loss below A's with the 95% range of the difference below zero, and below A's in both scored seasons, using the goalie who started; and again with a random 10% of the starters replaced by the team's other goalie,
 because the expected starter is not always the one who plays.
 **If it passes**: it goes live as our NHL chance, using ESPN's expected starters, with old and new both written down for every game and the change undone if after 300 games the new one is not ahead. If only the first part passes, it runs silently first, like section 20.
+
+**Test 21, a broken first scoring (2026-12-24)**: the choice was C, frozen in `research/nhl_goalies.json` (log loss on 2025: A .66534, C .65900, Vegas .65688). It was then scored on 2026 and 2027 while none of those games had been matched to a goalie or shot record,
+so C ran on the old rating and rest alone: .6744 against A's .6755 (-.0011, -.0047 to +.0025) on 1,979 games. The missing match was printed before the score, and I ran the score anyway in the same command. That is my mistake, and it means these seasons have now been looked at once.
+**What happens next, written before the cause is known**: the matching is fixed without looking at any result, and the frozen C is scored again exactly as it is, with no new choices. Both scores are reported. Because it is a second look,
+passing now only earns a silent live run, not a place on the site.
