@@ -496,3 +496,88 @@ With 10% of the starters swapped it is the same to the fourth decimal.
 Replayed over the scored seasons it is within half a percent of the tested chance in 99.7% of games. Nothing is shown on the site or bet.
 **Accuracy, decided once at 500 finished games** (last look): it replaces our NHL chance if its average log loss is lower and its average distance from the closing chance is smaller with the 95% range of the difference below zero. Otherwise it is dropped.
 **Betting, decided once at 300 paper bets**: one unit at the first price seen on the side it says is worth over 2%, never two on a game. It earns flags only by the rules in docs/GOAL.md: return above zero, and worth at the closing line above zero with its 95% range. Winning while worth nothing at the close does not count.
+
+## 23. The frozen NHL chance on three seasons nobody here has used (written 2026-12-24, before downloading them)
+**Why**: test 21 passed only on a second look, and its betting numbers were looked at after the fact. ESPN still has closing prices from many sportsbooks for the seasons ending 2020, 2021 and 2022. We have never downloaded or scored those. (No opening prices exist that far back; three probes of a few
+games each only counted how many books are listed.)
+**What**: test 21's model exactly as frozen: same settings, same four weights, same current rating (A) with the settings used on the site today. Season 2019 only warms up the ratings and the goalie and shot form, from scores and box scores. Its goalie is the one who started.
+The weights were fitted on later seasons (2023 and 2024), so this asks whether the pattern holds at another time, not whether it could have been known then.
+**Question 1, accuracy**: average log loss of the new chance minus the current one, all three seasons together. Pass: the 95% range is below zero, and it is lower in at least two of the three seasons. If it passes, the new chance goes on the site by section 21's original terms:
+old and new both written down for every game, and undone if after 300 games the new one is not ahead. Section 22 keeps running for that, and for its betting question.
+**Question 2, beating Vegas**: one unit on whichever side the new chance says is worth over 2% at the closing price. The price is the middle one of all books listed, so no shopping. Pass: 200+ bets and a return whose 95% range is above zero. One look, this rule only.
+**Also reported, not judged**: the new chance against the closing chance, the return at the best listed price, and each season.
+**Check before scoring, as a separate step**: at least 98% of games matched to box scores and at least 95% with closing prices, seen without looking at any result.
+**Cleaning rule, added before any scoring**: several books in ESPN's old hockey odds (DraftKings, Bet365, Unibet, Betfair, BetStars, Betradar) give prices whose two chances add up to about 0.8. Those are 60-minute prices, where a tie after regulation loses, not full-game moneylines.
+Test 23 uses a book's prices only if the two chances add up to between 1.005 and 1.08, for the closing chance, for what the current rating learns from, and for bets.
+**It also explains an old result**: in section 3 the hockey moneylines made +10.4% on the old seasons and failed on the new ones. 99% of the 2024 prices used there were 60-minute prices, so that +10.4% was never real. The verdict (fail) stands. The seasons scored since (2026, 2027) and the prices the site sees now are
+all full-game prices, so tests 21 and 22 are not affected, except that 2023 and 2024 were used to fit test 21's weights with a slightly noisy closing chance.
+
+### Results of test 23 (scored once, 2026-12-24): accuracy passes, beating the closing price fails
+Coverage was checked first: 98.8%, 100% and 99.8% of games matched; at least 99.6% priced.
+| Season | Games | Current chance | New chance | Vegas close | New minus current (95% range) |
+|---|---|---|---|---|---|
+| **All three** | 3,562 | .6631 | **.6599** | .6592 | **-.0032 (-.0060 to -.0004)** |
+| 2020 | 1,210 | .6805 | .6800 | .6800 | -.0004 (-.0054 to +.0045) |
+| 2021 | 951 | .6619 | .6590 | .6558 | -.0029 (-.0075 to +.0017) |
+| 2022 | 1,401 | .6489 | .6431 | .6435 | -.0058 (-.0106 to -.0010) |
+- **Accuracy: pass**, lower in all three seasons, so the new chance goes on the site. It is level with the closing line: new minus Vegas +.0007 (-.0021 to +.0035).
+- **Beating the closing price: fail.** 1,785 bets at the middle price returned -0.1% (-5.4 to +5.2). At the best listed price, not judged, 2,366 bets returned +1.2% (-3.4 to +5.8). Being as good as Vegas does not pay for the bookmaker's cut.
+- **Looked at afterwards, not a test**: with Vegas's closing chance held fixed, how much does our shot share add? In probit units per shot: +.0125 (+-.0085) in 2020-22, +.0100 (+-.0073) in 2023-25, +.0135 (+-.0121) in 2026-27. Three separate stretches, the same size.
+  Playing the night after a game also hurts more than the price says (-.095 +-.079 outside the seasons it was fitted on). About half of our disagreement with the closing line comes true. So the price does miss something; the question is whether it misses enough.
+
+## 24. Shot quality on top of the closing line, NHL (written 2026-12-24, before downloading any play-by-play)
+**Idea**: the last finding used only shots on goal. Play-by-play says where every shot came from and the score at the time. Better measures of who controls play may add more to the closing chance than counting does.
+**How**: for each team, a running, opponent-adjusted difference per game in one of: shots on goal (as now); unblocked attempts at five-on-five; expected goals at five-on-five; expected goals in all situations; the last three also counted only while the score is within a goal.
+Three speeds of updating. The chance is Vegas's closing chance (middle of the sane books) moved by that measure and by rest, each times one number.
+**Choices**: measure, speed and the two numbers all come from 2023, 2024 and 2025, picking the lowest log loss when each season is predicted from the other two. One final version.
+**Scored once** on 2020, 2021, 2022, 2026 and 2027 to date together. These seasons have been used to look at shot counts, so they can reject this but a pass still needs new games.
+**Question 1, does it know something Vegas does not**: log loss below the closing chance's, with the 95% range below zero.
+**Question 2, does it pay**: a unit on any side it says is worth over 1% at the closing price. Pass: 200+ bets with the 95% range of the return above zero, at the middle price. The best listed price (2020 to 2024, when there were several) and the opening price (2026 and 2027) are reported, not judged.
+**If question 1 passes**: it runs silently in section 22's log from that day, with bets on paper at the first and last prices seen and at the best of the prices we can read (DraftKings, Bovada, Pinnacle, Kalshi with its fee).
+**Before scoring, separately**: at least 98% of games must have play-by-play.
+
+### Results of test 24 (scored once, 2026-12-24): both questions pass, on seasons that were not fully clean
+Chosen on 2023-25: expected goals in all situations, the fastest of the three speeds, .0955 per expected goal and -.1237 for playing the night after a game. Every game has play-by-play in all scored seasons but 1.2% of 2020's.
+- **Question 1, does it know something Vegas does not: pass.** 5,541 games: log loss .6621 against the closing chance's .6638, -.00168 (-.00317 to -.00019). Better in 2021, 2022 and 2027; slightly worse in 2020 and 2026.
+- **Question 2, does it pay: pass.** 1,546 bets at the middle closing price returned **+4.8% (+0.6 to +9.1)**: +0.0%, +10.9%, +6.7%, +1.8% and +10.5% by season. At the best listed price, 1,877 bets, +3.8% (-0.3 to +7.9).
+- **Thrown out**: the script also printed +7.6% at opening prices. It used the closing chance, which nobody has when the market opens. That number means nothing.
+- **Tried to break it**: scrambling every shot from a day on changes nothing before it. All seven measures beat the closing chance and returned +3.8% to +6.0%. With the sign flipped the bets lose 13.9%. The seasons it was chosen on returned +5.7%. Betting every home team loses 5.3%, every away team 2.9%.
+- **Doubts**: bigger predicted edges did not earn more (over 2%: +3.0%; over 5%: +1.0%); resampling puts a 1.3% chance on a true return of zero or less; and shot counts had already been seen to matter in these same seasons.
+- **Not yet "expected to be profitable"** by docs/GOAL.md, because of that last point.
+
+## 25. The same frozen bet on eight seasons that are completely new (written 2026-12-24, before joining any result or downloading their play-by-play)
+**Data**: a public archive of sportsbookreview.com odds (MIT licence) has opening and closing hockey moneylines for the seasons ending 2012 to 2022. Only its columns, game counts and how the two prices add up (1.02 to 1.05, so full-game prices) have been looked at. The seasons ending 2012 to 2019 have never been used
+here for anything. Play-by-play for them comes from the same source as test 24; the season ending 2011 warms up the shot form.
+**The bet**: test 24's, frozen: same measure, speed and two numbers, a unit when it says a side is worth over 1%.
+**Judged, all eight seasons together**:
+1. Log loss below the closing chance's, 95% range below zero.
+2. The return at the **closing** price, 95% range above zero. This is the main question.
+3. The return at the **opening** price, with the opening chance in place of the closing one, since that is all one would know then. 95% range above zero, and worth above zero at the closing chance with its 95% range, as docs/GOAL.md asks of opening bets.
+**What a pass means**: 1 and 2 together meet docs/GOAL.md's "expected to be profitable" for hockey moneylines at the close, and the picks go on the site labelled as that, with a live record. 3 alone does the same for opening bets. A fail on 2 and 3 means test 24 was luck or has faded, and nothing is flagged.
+**Before scoring, separately**: at least 98% of games matched to play-by-play in each season, prices on at least 98%, and final scores that agree with the play-by-play's own.
+
+### Results of test 25 (scored once, 2026-12-24): fails, so nothing is flagged
+Coverage was checked first: at least 99.8% of games matched and priced in every season, and every final score agreed between the two sources. 10,104 games.
+| | Result | 95% range | Verdict |
+|---|---|---|---|
+| 1. Log loss against the closing chance (.6724 to .6719) | -.00044 | -.00159 to +.00071 | **fail** |
+| 2. Return at the closing price, 3,377 bets | +2.5% | -0.5% to +5.5% | **fail** |
+| 3. Return at the opening price, 3,233 bets | +4.5% | +1.4% to +7.7% | passes on return |
+| 3. Worth of those opening bets at the closing chance | -1.0% | -1.2% to -0.8% | **fail** |
+
+By season, closing price: 2012 +11.5%, 2013 -2.9%, 2014 -0.0%, 2015 +1.8%, 2016 +2.9%, 2017 -5.0%, 2018 +4.4%, 2019 +4.2%. Opening price: +14.8%, -1.5%, +1.0%, +6.0%, +7.8%, -4.2%, +4.1%, +4.9%.
+- **What it means**: the effect in the closing chance is about a quarter of test 24's size, so test 24 was partly luck. The betting return kept its sign (betting blind loses 3 to 5%) but the range includes zero, and the test was fixed in advance, so it is a fail.
+  Shot quality does add to the opening chance (-.0015, -.0026 to -.0004); the market has found most of that by the close.
+- **Looked at afterwards, not a test**: the same games paid at the closing chance less a smaller bookmaker's cut give +2.5% (+0.2 to +4.7) at a 1% cut, +3.4% (+0.6 to +6.2) at 3% and +0.8% (-2.5 to +4.1) at 4.3%. No clear pattern in the cut, and these are the same results counted again.
+
+## 26. Shot quality at the best live price, silent (written 2026-12-24, before its first game)
+**Why it runs at all**: section 24 promised a silent run if its first question passed, and it did. Section 25 says it earns no flags. New games at real prices are the only fair way left to ask.
+**What**: `kilbook/nhl_edge.py` takes Pinnacle's chance with the cut removed, moves it by test 24's frozen numbers (.0955 per expected goal, -.1237 for playing the night after a game), and writes it down with the best price on each side among Pinnacle, DraftKings, Bovada and Kalshi (fee included).
+Once when we first see a price and again in the game's last hour. Nothing is shown on the site and nothing is bet.
+**Two paper bets, kept apart**: "first" and "last", a unit on the side worth over 1% at that look's best price.
+**Decided once, each at 300 bets**, by docs/GOAL.md. "First": return above zero, and worth at Pinnacle's last chance before the game above zero with its 95% range. "Last": 95% range of the return above zero. With 300 bets that takes a return near +11%, so "last" will probably end undecided;
+it is then kept as evidence and not flagged.
+
+## 27. The new NHL chance goes on the site (2026-12-24)
+Test 23 passed its accuracy question, so from today the NHL win chance on the site is test 21's frozen chance: our rating, moved by goalies, shots and rest. If the form file is missing or over 40 hours old the plain rating is shown.
+Both are written down for every game (`data/nhl_out.jsonl`). **After the first 300 finished games the code compares them once and goes back to the plain rating by itself if the new one's log loss is not lower.** This replaces section 22's accuracy check at 500 games. Section 22's betting check is unchanged. Being as accurate as Vegas is not beating Vegas: NHL picks still say "no proven edge".

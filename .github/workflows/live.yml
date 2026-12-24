@@ -36,7 +36,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "Update deep model predictions"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
-      - name: NBA rotations and NHL form for the silent tests # kilbook/nba_out.py and nhl_out.py
+      - name: NBA rotations for a silent test, and NHL form for the site's hockey chance # kilbook/nba_out.py, nhl_out.py, nhl_edge.py
         continue-on-error: true
         run: |
           python -m kilbook.nba_out || echo "nba rosters: failed"

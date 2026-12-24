@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, nhl_out, post, ratings, shop, winners
+from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, nhl_edge, nhl_out, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -760,3 +760,43 @@ def test_nhl_chance_knows_shots_goalies_and_rest(tmp_path):
     look(now + timedelta(hours=17), 0, over, ())
     rows = [json.loads(x) for x in (tmp_path / "nhl_out.jsonl").read_text().splitlines()]
     assert len(rows) == 1 and rows[0]["margin"] == 2 and 50 < rows[0]["close"] < 65
+
+
+def test_nhl_site_chance_falls_back_and_undoes_itself(tmp_path):
+    now = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+    g = {"id": "5", "home_abbr": "AAA", "away_abbr": "BBB", "day": "2026-12-26"}
+    team = {"ref": 0.0, "shots": 10.0, "day": 0}
+    shown = lambda at=now: nhl_out.shown([g], {"5": 50.0}, tmp_path, at)
+    assert shown() == {}  # no form file: the plain rating stays
+    (tmp_path / "nhl_form.json").write_text(json.dumps({"made": "2026-12-26T06:00:00Z", "teams": {"AAA": team, "BBB": team | {"shots": 0.0}}, "goalies": {}}))
+    assert shown()["5"] > 55 and shown(now + timedelta(hours=40)) == {}
+    log = lambda new, n: (tmp_path / "nhl_out.jsonl").write_text((json.dumps({"id": "1", "margin": 1, "last": {"old": 55, "new": new}}) + "\n") * n)
+    for new, n, on in ((50, 299, True), (50, 300, False), (60, 300, True)):
+        log(new, n)
+        assert bool(shown()) is on
+    log(60, 300)
+    with open(tmp_path / "nhl_out.jsonl", "a") as f:  # decided once, on the first 300
+        f.write((json.dumps({"id": "2", "margin": -1, "last": {"old": 55, "new": 99}}) + "\n") * 50)
+    assert shown()
+
+
+def test_nhl_edge_keeps_the_best_price_and_grades_it(tmp_path):
+    r = nhl_edge.form([(2026, "AAA", "BBB", 3.0)] * 30 + [(2027, "BBB", "AAA", nhl_edge.HFA)])
+    assert r["AAA"] == -r["BBB"] > 0.5
+    now, start = datetime(2026, 12, 26, 12, tzinfo=timezone.utc), datetime(2026, 12, 27, 0, tzinfo=timezone.utc)
+    (tmp_path / "nhl_form.json").write_text(json.dumps({"made": "2026-12-26T06:00:00Z", "teams": {t: {"day": 0} for t in ("AAA", "BBB")}, "xg": {"AAA": 1.0, "BBB": -1.0}}))
+    g = {"id": "5", "start": start, "tbd": False, "home_abbr": "AAA", "away_abbr": "BBB", "day": "2026-12-26"}
+    def see(at, fair, offers=()):
+        e = nhl_edge.Edge(tmp_path)
+        e.see({"5": g}, offers, {("5", "moneyline", 0): (fair, 1 - fair, -105, -105, True)}, at, shop.decimal)
+        e.close([], at)
+        return e.open["5"]
+    o = see(now, .50, [("5", "home", 2.1, "Bovada"), ("5", "home", 2.0, "Kalshi"), ("6", "away", 9.0, "Kalshi")])
+    assert o["first"]["home"] == [2.1, "Bovada"] and o["first"]["away"][1] == "Pinnacle" and .55 < o["first"]["new"] < .6 and "last" not in o
+    see(now + timedelta(hours=11, minutes=30), .52)
+    o = see(now + timedelta(hours=13), .9)  # started: nothing changes
+    assert o["close"] == .52 and o["last"]["fair"] == .52 and o["first"]["fair"] == .5
+    for _ in range(2):
+        nhl_edge.Edge(tmp_path).close([{"id": "5", "home_score": 3, "away_score": 1}], now + timedelta(hours=16))
+    rows = [json.loads(x) for x in (tmp_path / "nhl_edge.jsonl").read_text().splitlines()]
+    assert len(rows) == 1 and nhl_edge.report(rows, "first") == [(pytest.approx(1.1), pytest.approx(.52 * 2.1 - 1))]

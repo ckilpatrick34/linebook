@@ -243,7 +243,7 @@ def stopped(rows):
     return len(v) >= 100 and -learn.low([-x for x in v], 1.96) < 0
 
 
-def run(games, rows, now, last, learner=None, poster=None, follower=None):
+def run(games, rows, now, last, learner=None, poster=None, follower=None, edge=None):
     """(new lock rows, latest Pinnacle chance for every open pick). games: ESPN games not started yet; last: the saved chances."""
     have = {r["id"]: r for r in rows if r["type"] == "lock" and r.get("rule") in RULES}
     graded = {r["id"] for r in rows if r["type"] == "grade"}
@@ -268,6 +268,11 @@ def run(games, rows, now, last, learner=None, poster=None, follower=None):
             poster.see(lg, starts, posts, ref, now, chance)
         if follower:
             follower.see(lg, starts, raw["mids"], raw["prices"], ref, now, chance, american)
+        if edge and lg == "nhl":
+            try:
+                edge.see(starts, [(g, side, pay, b) for g, m, _, side, pay, b in raw["prices"] if m == "moneyline"] + [(o["game"], o["side"], decimal(o["price"]), o["book"]) for o in found if o["market"] == "moneyline"], ref, now, decimal)
+            except (ValueError, KeyError) as e:
+                print(f"nhl edge: skipped, {type(e).__name__}: {e}")
         if learner:
             learner.see(lg, starts, found, ref, now, chance)
     if learner:

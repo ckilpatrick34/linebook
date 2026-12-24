@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, nhl_out, post, ratings, shop, winners
+from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, nhl_edge, nhl_out, post, ratings, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -222,6 +222,15 @@ def main():
         called = {(g["league"], g["id"]): x for g in soon if (x := winners.pick(leagues[g["league"]].row(g), who[g["league"]]))}
         lines = list(ex.map(lambda x: line_for(x[0]["league"], x[0]["id"]), priced))
 
+    plain = {g["id"]: p["moneyline"] for g, p in priced if g["league"] == "nhl"}
+    try:  # the NHL chance that knows goalies, shots and rest; the plain rating stays where it has none (nhl_out.py)
+        better = nhl_out.shown([g for g, _ in priced if g["league"] == "nhl"], plain, ROOT / "data", now)
+        for g, p in priced:
+            if g["league"] == "nhl":
+                p["moneyline"] = better.get(g["id"], p["moneyline"])
+    except (OSError, ValueError, KeyError) as e:
+        print(f"nhl chance: plain rating shown, {type(e).__name__}: {e}")
+
     board = []
     for (g, ours), line in zip(priced, lines):
         side = lambda s: {"abbr": g[f"{s}_abbr"], "name": g[f"{s}_name"], "id": g[f"{s}_id"]}
@@ -234,9 +243,9 @@ def main():
         nba_out.watch([g for g in soon if g["league"] == "nba"], {g["id"]: p["spread"] for g, p in priced if g["league"] == "nba"}, leagues["nba"].done, ROOT / "data", now)
     except (OSError, ValueError, KeyError) as e:
         print(f"nba out: skipped, {type(e).__name__}: {e}")
-    try:  # and a second NHL chance, with the prices on offer (nhl_out.py)
+    try:  # write down both NHL chances, with the prices on offer (nhl_out.py)
         ice = [(g, p, x) for (g, p), x in zip(priced, lines) if g["league"] == "nhl"]
-        nhl_out.watch([g for g, _, _ in ice], {g["id"]: p["moneyline"] for g, p, _ in ice}, {g["id"]: x for g, _, x in ice}, leagues["nhl"].done, ROOT / "data", now)
+        nhl_out.watch([g for g, _, _ in ice], plain, {g["id"]: x for g, _, x in ice}, leagues["nhl"].done, ROOT / "data", now)
     except (OSError, ValueError, KeyError) as e:
         print(f"nhl out: skipped, {type(e).__name__}: {e}")
 
@@ -254,7 +263,9 @@ def main():
         print(f"post: could not check {len(poster.open)} orders, {type(e).__name__}: {e}")
         poster.open = {}
     follower = follow.Follower(ROOT / "data")
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster, follower)
+    edge = nhl_edge.Edge(ROOT / "data")
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster, follower, edge)
+    edge.close(leagues["nhl"].done, now)
     follower.close(datetime.now(timezone.utc), {(g["league"], g["id"]): g for g in games})
     write(ROOT / "data" / "learning.json", learner.report() | {"posting": poster.report(), "following": follower.report()})
     write(path_last, kept)

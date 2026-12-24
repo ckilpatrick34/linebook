@@ -43,7 +43,7 @@ Data: [nflverse](https://github.com/nflverse), [SportsDataverse](https://github.
 
 ## Betting early, and other sports
 
-NBA, college basketball, NHL, MLB and WNBA are priced from ESPN's results and sportsbook lines (`kilbook/daily.py`). No market in any
+NBA, college basketball, NHL, MLB and WNBA are priced from ESPN's results and sportsbook lines (`kilbook/daily.py`). NHL win chances are then adjusted for goalies, shots and rest (`kilbook/nhl_out.py`): on three unused seasons that made them about as accurate as the closing line, which is not enough to beat its price. No market in any
 sport has passed the test in `docs/GOAL.md` yet. Every test, including the failures, is in `docs/RESEARCH.md`.
 
 NBA totals and college basketball flags lock as soon as a line is posted, as a live test. They are unproven.
