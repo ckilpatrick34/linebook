@@ -452,3 +452,22 @@ Nothing is shown on the site and nothing is bet on it. The model is frozen; the 
 **Decision, once, at 300 finished games**: it replaces our NBA spread if its average miss is smaller than the real line's and its average distance from the closing line is smaller with the 95% range of the difference below zero. The distance is used because
 300 results are too noisy to settle a tenth of a point, and in every season checked the closing line was closer than ours. Otherwise it is dropped.
 **Also reported**: the share of rotation players who sat out that were on the list.
+
+### Nightly review, 2026-12-24 08:45 UTC
+- **Health**: 54 updates in 24 hours, longest gap 30 minutes; every job step works; no past game missing a box score.
+- **Kalshi leads Pinnacle, seen again on new games** (section 13's finding, re-measured only on prices since 2026-12-23 01:25 UTC: 25 games, 125 numbers): Pinnacle then moved 0.96 of the gap towards Kalshi (0.64 to 1.16); first time 1.04.
+  Following it at slower books, on paper: Bovada 20 bets on 9 games, worth +4.2%; DraftKings 12 on 5, worth -0.1%. Far too few to judge; the check is at 50 games each.
+- **Silent NBA line, first night**: all 15 games written down before tip-off and finished. Average distance from the closing line 1.37 points against 2.31 for our real line; average miss 16.4 against 16.5 on a wild night. 285 games to go.
+- **Others**: deep model 2-0, worth +1.7%, almost no new college lines over the holiday. Winner model 32-13 (71.1%, it expected 72.9%); on the 16 games with a price it and the favorite were both right 87.5% of the time. Price picks 34-28, +1.1 units, but worth -2.2%.
+  Posting test 53 games, worth -3.5%. Learner 587 prices from 96 games, 4 games short of starting to predict. Flags 15-6, average closing line value +1.5: a good start on far too few games.
+
+## 21. Goalies and shots in the NHL line (written 2026-12-24, before downloading any past goalie or skater box score)
+**Why**: our hockey chances are the weakest against Vegas of any sport we rate, and the ratings know neither tonight's goalies nor who has been outshooting whom. ESPN lists each team's expected starting goalie before the game.
+**Accuracy, not betting**, as in sections 18 and 19. What is judged is the chance shown for each NHL game. No flags come back.
+**How**: from public box scores, each goalie's saves above average per shot, pulled towards average when he has faced few, and older games counting less; and each team's share of the shots, adjusted for opponents. What counts for a goalie is the difference from
+the goalies his team's rating has been learning from.
+**Candidates**: A, the current chance. B, A plus the goalie difference times one number. C, a logistic regression on A, the goalie difference, the shot-share difference and rest.
+**Seasons** (named by the year they end): everything is chosen on seasons before 2026 with odds in our history, the last of them kept to choose between B and C. Then 2026 and 2027 to date are scored once. They were used for betting tests before.
+**Pass**: average log loss below A's with the 95% range of the difference below zero, and below A's in both scored seasons, using the goalie who started; and again with a random 10% of the starters replaced by the team's other goalie,
+because the expected starter is not always the one who plays.
+**If it passes**: it goes live as our NHL chance, using ESPN's expected starters, with old and new both written down for every game and the change undone if after 300 games the new one is not ahead. If only the first part passes, it runs silently first, like section 20.
