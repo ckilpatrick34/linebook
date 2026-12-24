@@ -555,3 +555,29 @@ here for anything. Play-by-play for them comes from the same source as test 24; 
 3. The return at the **opening** price, with the opening chance in place of the closing one, since that is all one would know then. 95% range above zero, and worth above zero at the closing chance with its 95% range, as docs/GOAL.md asks of opening bets.
 **What a pass means**: 1 and 2 together meet docs/GOAL.md's "expected to be profitable" for hockey moneylines at the close, and the picks go on the site labelled as that, with a live record. 3 alone does the same for opening bets. A fail on 2 and 3 means test 24 was luck or has faded, and nothing is flagged.
 **Before scoring, separately**: at least 98% of games matched to play-by-play in each season, prices on at least 98%, and final scores that agree with the play-by-play's own.
+
+### Results of test 25 (scored once, 2026-12-24): fails, so nothing is flagged
+Coverage was checked first: at least 99.8% of games matched and priced in every season, and every final score agreed between the two sources. 10,104 games.
+| | Result | 95% range | Verdict |
+|---|---|---|---|
+| 1. Log loss against the closing chance (.6724 to .6719) | -.00044 | -.00159 to +.00071 | **fail** |
+| 2. Return at the closing price, 3,377 bets | +2.5% | -0.5% to +5.5% | **fail** |
+| 3. Return at the opening price, 3,233 bets | +4.5% | +1.4% to +7.7% | passes on return |
+| 3. Worth of those opening bets at the closing chance | -1.0% | -1.2% to -0.8% | **fail** |
+
+By season, closing price: 2012 +11.5%, 2013 -2.9%, 2014 -0.0%, 2015 +1.8%, 2016 +2.9%, 2017 -5.0%, 2018 +4.4%, 2019 +4.2%. Opening price: +14.8%, -1.5%, +1.0%, +6.0%, +7.8%, -4.2%, +4.1%, +4.9%.
+- **What it means**: the effect in the closing chance is about a quarter of test 24's size, so test 24 was partly luck. The betting return kept its sign (betting blind loses 3 to 5%) but the range includes zero, and the test was fixed in advance, so it is a fail.
+  Shot quality does add to the opening chance (-.0015, -.0026 to -.0004); the market has found most of that by the close.
+- **Looked at afterwards, not a test**: the same games paid at the closing chance less a smaller bookmaker's cut give +2.5% (+0.2 to +4.7) at a 1% cut, +3.4% (+0.6 to +6.2) at 3% and +0.8% (-2.5 to +4.1) at 4.3%. No clear pattern in the cut, and these are the same results counted again.
+
+## 26. Shot quality at the best live price, silent (written 2026-12-24, before its first game)
+**Why it runs at all**: section 24 promised a silent run if its first question passed, and it did. Section 25 says it earns no flags. New games at real prices are the only fair way left to ask.
+**What**: `kilbook/nhl_edge.py` takes Pinnacle's chance with the cut removed, moves it by test 24's frozen numbers (.0955 per expected goal, -.1237 for playing the night after a game), and writes it down with the best price on each side among Pinnacle, DraftKings, Bovada and Kalshi (fee included).
+Once when we first see a price and again in the game's last hour. Nothing is shown on the site and nothing is bet.
+**Two paper bets, kept apart**: "first" and "last", a unit on the side worth over 1% at that look's best price.
+**Decided once, each at 300 bets**, by docs/GOAL.md. "First": return above zero, and worth at Pinnacle's last chance before the game above zero with its 95% range. "Last": 95% range of the return above zero. With 300 bets that takes a return near +11%, so "last" will probably end undecided;
+it is then kept as evidence and not flagged.
+
+## 27. The new NHL chance goes on the site (2026-12-24)
+Test 23 passed its accuracy question, so from today the NHL win chance on the site is test 21's frozen chance: our rating, moved by goalies, shots and rest. If the form file is missing or over 40 hours old the plain rating is shown.
+Both are written down for every game (`data/nhl_out.jsonl`). **After the first 300 finished games the code compares them once and goes back to the plain rating by itself if the new one's log loss is not lower.** This replaces section 22's accuracy check at 500 games. Section 22's betting check is unchanged. Being as accurate as Vegas is not beating Vegas: NHL picks still say "no proven edge".
