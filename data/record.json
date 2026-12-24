@@ -11,15 +11,15 @@
   "beat_close": 70.0
  },
  "all": {
-  "w": 134,
-  "l": 121,
+  "w": 135,
+  "l": 124,
   "p": 0,
-  "pending": 12,
-  "units": 3.48,
-  "roi": 1.4,
-  "clv": 0.19,
+  "pending": 8,
+  "units": 1.38,
+  "roi": 0.5,
+  "clv": 0.18,
   "value": null,
-  "beat_close": 32.9
+  "beat_close": 32.4
  },
  "shop": {
   "w": 34,
@@ -112,14 +112,14 @@
    },
    "all": {
     "w": 2,
-    "l": 3,
+    "l": 4,
     "p": 0,
-    "pending": 2,
-    "units": -1.15,
-    "roi": -23.0,
-    "clv": -1.4,
+    "pending": 1,
+    "units": -2.15,
+    "roi": -35.8,
+    "clv": -1.17,
     "value": null,
-    "beat_close": 20.0
+    "beat_close": 16.7
    }
   },
   {
@@ -138,14 +138,14 @@
    },
    "all": {
     "w": 4,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 2,
-    "units": 2.51,
-    "roi": 50.3,
-    "clv": -0.2,
+    "pending": 1,
+    "units": 1.51,
+    "roi": 25.2,
+    "clv": -0.33,
     "value": null,
-    "beat_close": 20.0
+    "beat_close": 16.7
    }
   },
   {
@@ -163,15 +163,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 7,
+    "w": 8,
     "l": 9,
     "p": 0,
-    "pending": 4,
-    "units": -2.76,
-    "roi": -17.2,
+    "pending": 3,
+    "units": -1.86,
+    "roi": -10.9,
     "clv": -0.06,
     "value": null,
-    "beat_close": 31.2
+    "beat_close": 29.4
    }
   },
   {
@@ -190,14 +190,14 @@
    },
    "all": {
     "w": 5,
-    "l": 11,
+    "l": 12,
     "p": 0,
-    "pending": 4,
-    "units": -6.49,
-    "roi": -40.5,
+    "pending": 3,
+    "units": -7.49,
+    "roi": -44.0,
     "clv": 0.0,
     "value": null,
-    "beat_close": 43.8
+    "beat_close": 41.2
    }
   },
   {
@@ -478,10 +478,10 @@
  "winners": {
   "all": {
    "right": 30,
-   "wrong": 9,
-   "pending": 6,
-   "pct": 76.9,
-   "expected": 74.1,
+   "wrong": 11,
+   "pending": 4,
+   "pct": 73.2,
+   "expected": 73.8,
    "both": 15,
    "us": 93.3,
    "favorite": 93.3,
@@ -491,10 +491,10 @@
   "leagues": {
    "nba": {
     "right": 9,
-    "wrong": 3,
-    "pending": 4,
-    "pct": 75.0,
-    "expected": 67.8,
+    "wrong": 4,
+    "pending": 3,
+    "pct": 69.2,
+    "expected": 67.1,
     "both": 1,
     "us": 100.0,
     "favorite": 100.0,
@@ -503,10 +503,10 @@
    },
    "cfb": {
     "right": 1,
-    "wrong": 1,
-    "pending": 2,
-    "pct": 50.0,
-    "expected": 52.5,
+    "wrong": 2,
+    "pending": 1,
+    "pct": 33.3,
+    "expected": 59.8,
     "both": 1,
     "us": 100.0,
     "favorite": 100.0,
@@ -551,6 +551,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nba",
+    "kickoff": "2026-12-24T02:00Z",
+    "home": "Suns",
+    "away": "Pacers",
+    "side": "home",
+    "ours": 59.4,
+    "vegas": null,
+    "home_score": 82,
+    "away_score": 111,
+    "result": "L",
+    "at": "2026-12-23T20:14:51Z",
+    "hash": "ce0faaaf907cbff7ec1611fcc9c96add36a8b3eb8d154b38508585b4b070ad2a"
+   },
    {
     "league": "ncaab",
     "kickoff": "2026-12-24T01:00Z",
@@ -690,6 +704,20 @@
     "result": "W",
     "at": "2026-12-23T18:30:51Z",
     "hash": "7d481be52750a0b753fdaa53265fb7069f699efabb3a8b2508d0ff00afa24e07"
+   },
+   {
+    "league": "cfb",
+    "kickoff": "2026-12-24T00:30Z",
+    "home": "Oregon St",
+    "away": "Stanford",
+    "side": "home",
+    "ours": 74.2,
+    "vegas": null,
+    "home_score": 35,
+    "away_score": 50,
+    "result": "L",
+    "at": "2026-12-23T18:30:51Z",
+    "hash": "68548666fa2f8173b6008801ac7b4fdbc41bc2ad8cd2d1badefba5e6212179bb"
    },
    {
     "league": "ncaab",
@@ -1413,7 +1441,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 82,
+   "away_score": 111,
+   "close": 223.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nba-401910183-spread",
@@ -1434,7 +1468,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 82,
+   "away_score": 111,
+   "close": 2.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": -0.0
   },
   {
    "id": "cfb-401874414-total",
@@ -2170,7 +2210,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 35,
+   "away_score": 50,
+   "close": 65.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "cfb-401915245-spread",
@@ -2191,7 +2237,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 35,
+   "away_score": 50,
+   "close": 1.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "ncaab-401911194-total",
