@@ -36,13 +36,14 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "Update deep model predictions"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
-      - name: NBA rotations for the silent spread test # kilbook/nba_out.py
+      - name: NBA rotations and NHL form for the silent tests # kilbook/nba_out.py and nhl_out.py
         continue-on-error: true
         run: |
-          python -m kilbook.nba_out
-          git add data/nba_rosters.json
+          python -m kilbook.nba_out || echo "nba rosters: failed"
+          python -m kilbook.nhl_out || echo "nhl form: failed"
+          git add data/nba_rosters.json data/nhl_form.json
           git diff --cached --quiet && exit 0
-          git commit -qm "Update NBA rotations"
+          git commit -qm "Update NBA rotations and NHL form"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
       - name: College football spreads from play-by-play # kilbook/cfb.py; without it the site uses the plain ratings
         continue-on-error: true

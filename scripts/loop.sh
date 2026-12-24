@@ -11,7 +11,7 @@ pass() {
     { [ ! -d /tmp/keep ] || cp /tmp/keep/* data/; } && # passes since the last publish; the reset above dropped them
     { python -m kilbook.ledger /tmp/before.jsonl >/dev/null || cp /tmp/before.jsonl data/ledger.jsonl; } && # what is published always wins
     timeout 600 python -m kilbook.live &&
-    mkdir -p /tmp/keep && cp data/ledger.jsonl data/shop.json data/watch.json data/learned.jsonl data/versions.json data/posts.json data/posted.jsonl data/posters.json data/follow.json data/followed.jsonl data/deep_seen.json data/nba_out.json data/nba_out.jsonl /tmp/keep/ &&
+    mkdir -p /tmp/keep && cp data/ledger.jsonl data/shop.json data/watch.json data/learned.jsonl data/versions.json data/posts.json data/posted.jsonl data/posters.json data/follow.json data/followed.jsonl data/deep_seen.json data/nba_out.json data/nba_out.jsonl data/nhl_out.json data/nhl_out.jsonl /tmp/keep/ &&
     python -m kilbook.ledger /tmp/before.jsonl && # the ledger may only grow
     git add data || return 1
   git diff --cached --quiet && return 0

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, post, ratings, shop, winners
+from kilbook import cfb, daily, deep, espn, follow, learn, ledger, live, nba_out, nhl_out, post, ratings, shop, winners
 
 NOW = datetime(2026, 12, 27, 15, 0, tzinfo=timezone.utc)
 iso = live.utc
@@ -729,3 +729,34 @@ def test_nba_line_knows_who_is_out(tmp_path):
         watch([], over, now + timedelta(hours=4))
     rows = [json.loads(x) for x in (tmp_path / "nba_out.jsonl").read_text().splitlines()]
     assert len(rows) == 1 and rows[0]["margin"] == 10 and rows[0]["close"] == 4.5 and rows[0]["new"] == kept["new"]
+
+
+def test_nhl_chance_knows_shots_goalies_and_rest(tmp_path):
+    assert nhl_out.key("Jacob Markström") == nhl_out.key("J. Markstrom") != nhl_out.key("Jake Allen")
+    f = nhl_out.Form()
+    for d in range(1, 40, 2):  # A outshoots B every time; its goalie stops more
+        f.learn(d, 2027, [(0, {"home": ("AAA", "g one", [("g one", 20.0, 19.0)]), "away": ("BBB", "h two", [("h two", 36.0, 32.0)])})])
+    o = f.out()
+    p = lambda h="G. One", a="H. Two", day=45, home="AAA", away="BBB": nhl_out.chance(.5, o, home, away, (h, a), day)
+    assert p() > .5 > p(home="BBB", away="AAA", h="H. Two", a="G. One")
+    assert p(h=None, a=None) == pytest.approx(p(), abs=.01)  # not announced: his team's usual goaltending
+    assert p(h="Nobody Known") < p()
+    o["teams"]["AAA"]["day"] = 44
+    assert p() < nhl_out.chance(.5, f.out(), "AAA", "BBB", ("G. One", "H. Two"), 45)  # played yesterday
+
+    now = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+    (tmp_path / "nhl_form.json").write_text(json.dumps({"made": "2026-12-26T06:00:00Z", **f.out()}))
+    g = {"id": "5", "kickoff": "2026-12-27T00:00Z", "tbd": False, "home_abbr": "AAA", "away_abbr": "BBB", "home_sp_name": None, "away_sp_name": None, "day": "2026-12-26"}
+    look = lambda at, price, done=(), games=(g,): nhl_out.watch(games, {"5": 50.0}, {"5": {"home_price": price, "away_price": 100}}, done, tmp_path, at)
+    read = lambda: json.loads((tmp_path / "nhl_out.json").read_text())["5"]
+    look(now, -110)
+    look(now + timedelta(hours=6), -150)
+    assert read()["first"]["home"] == -110 and "last" not in read()
+    look(now + timedelta(hours=11, minutes=30), -130)
+    look(now + timedelta(hours=12, minutes=5), -999)  # started
+    assert read()["first"]["home"] == -110 and read()["last"]["home"] == -130
+    over = [{"id": "5", "home_score": 3, "away_score": 1, "lines": {"margin": 0.5}}]
+    look(now + timedelta(hours=16), 0, over, ())
+    look(now + timedelta(hours=17), 0, over, ())
+    rows = [json.loads(x) for x in (tmp_path / "nhl_out.jsonl").read_text().splitlines()]
+    assert len(rows) == 1 and rows[0]["margin"] == 2 and 50 < rows[0]["close"] < 65
