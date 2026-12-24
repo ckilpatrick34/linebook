@@ -110,7 +110,7 @@ def draftkings(c):
 def scoreboard(league, day):
     """Games on one US Eastern date (datetime.date)."""
     d = _json(SITE.format(*LEAGUE[league], day.strftime("%Y%m%d"), GROUPS.get(league, "")))
-    out = []
+    out, sp = [], lambda x: (x.get("probables") or [{}])[0].get("athlete") or {}
     for e in d.get("events", []):
         c = e["competitions"][0]
         t = {x["homeAway"]: x for x in c["competitors"]}
@@ -126,5 +126,5 @@ def scoreboard(league, day):
                         "name": t[k]["team"].get("shortDisplayName") or t[k]["team"]["displayName"],
                         "names": [t[k]["team"].get(f) for f in ("location", "displayName", "shortDisplayName", "name", "abbreviation")],
                         "score": int(t[k]["score"]) if final else None,
-                        "sp": ((t[k].get("probables") or [{}])[0].get("athlete") or {}).get("id")}.items()}})
+                        "sp": sp(t[k]).get("id"), "sp_name": sp(t[k]).get("displayName")}.items()}})
     return out

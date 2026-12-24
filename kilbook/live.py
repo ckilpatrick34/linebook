@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, post, ratings, shop, winners
+from . import cfb, college, daily, data, deep, espn, follow, learn, ledger, nba_out, nhl_out, post, ratings, shop, winners
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "kilbook" / "config.json").read_text())
@@ -234,6 +234,11 @@ def main():
         nba_out.watch([g for g in soon if g["league"] == "nba"], {g["id"]: p["spread"] for g, p in priced if g["league"] == "nba"}, leagues["nba"].done, ROOT / "data", now)
     except (OSError, ValueError, KeyError) as e:
         print(f"nba out: skipped, {type(e).__name__}: {e}")
+    try:  # and a second NHL chance, with the prices on offer (nhl_out.py)
+        ice = [(g, p, x) for (g, p), x in zip(priced, lines) if g["league"] == "nhl"]
+        nhl_out.watch([g for g, _, _ in ice], {g["id"]: p["moneyline"] for g, p, _ in ice}, {g["id"]: x for g, _, x in ice}, leagues["nhl"].done, ROOT / "data", now)
+    except (OSError, ValueError, KeyError) as e:
+        print(f"nhl out: skipped, {type(e).__name__}: {e}")
 
     path = ROOT / "data" / "board.json"
     old = json.loads(path.read_text()) if path.exists() else {}
