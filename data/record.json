@@ -11,25 +11,25 @@
   "beat_close": 68.8
  },
  "all": {
-  "w": 117,
-  "l": 104,
+  "w": 120,
+  "l": 105,
   "p": 0,
-  "pending": 46,
-  "units": 5.13,
-  "roi": 2.3,
-  "clv": 0.22,
+  "pending": 42,
+  "units": 6.88,
+  "roi": 3.1,
+  "clv": 0.21,
   "value": null,
-  "beat_close": 31.7
+  "beat_close": 31.6
  },
  "shop": {
-  "w": 27,
+  "w": 29,
   "l": 23,
   "p": 0,
-  "pending": 17,
-  "units": 0.68,
-  "roi": 1.4,
+  "pending": 15,
+  "units": 1.91,
+  "roi": 3.7,
   "clv": null,
-  "value": -2.48,
+  "value": -2.4,
   "beat_close": null
  },
  "learned": {
@@ -215,15 +215,15 @@
     "beat_close": 66.7
    },
    "all": {
-    "w": 41,
-    "l": 40,
+    "w": 42,
+    "l": 41,
     "p": 0,
-    "pending": 5,
-    "units": -3.01,
+    "pending": 3,
+    "units": -3.09,
     "roi": -3.7,
-    "clv": 0.25,
+    "clv": 0.24,
     "value": null,
-    "beat_close": 28.4
+    "beat_close": 27.7
    }
   },
   {
@@ -241,13 +241,13 @@
     "beat_close": 100.0
    },
    "all": {
-    "w": 42,
+    "w": 44,
     "l": 40,
     "p": 0,
-    "pending": 5,
-    "units": -2.03,
-    "roi": -2.5,
-    "clv": 0.43,
+    "pending": 3,
+    "units": -0.2,
+    "roi": -0.2,
+    "clv": 0.4,
     "value": null,
     "beat_close": 47.6
    }
@@ -477,11 +477,11 @@
  },
  "winners": {
   "all": {
-   "right": 17,
-   "wrong": 4,
-   "pending": 24,
-   "pct": 81.0,
-   "expected": 76.4,
+   "right": 18,
+   "wrong": 5,
+   "pending": 22,
+   "pct": 78.3,
+   "expected": 75.3,
    "both": 15,
    "us": 93.3,
    "favorite": 93.3,
@@ -514,11 +514,11 @@
     "priced": 1
    },
    "ncaab": {
-    "right": 11,
-    "wrong": 0,
-    "pending": 6,
-    "pct": 100.0,
-    "expected": 79.0,
+    "right": 12,
+    "wrong": 1,
+    "pending": 4,
+    "pct": 92.3,
+    "expected": 76.7,
     "both": 11,
     "us": 100.0,
     "favorite": 100.0,
@@ -551,6 +551,34 @@
    }
   },
   "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T23:00Z",
+    "home": "Butler",
+    "away": "Marquette",
+    "side": "away",
+    "ours": 76.5,
+    "vegas": null,
+    "home_score": 77,
+    "away_score": 80,
+    "result": "W",
+    "at": "2026-12-23T17:00:54Z",
+    "hash": "a82aaa8e741effea1cf218f80dc25d6269dbdf78a939e25d5f8b52279327111d"
+   },
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-23T23:00Z",
+    "home": "Oregon St",
+    "away": "Santa Clara",
+    "side": "home",
+    "ours": 51.0,
+    "vegas": null,
+    "home_score": 85,
+    "away_score": 100,
+    "result": "L",
+    "at": "2026-12-23T17:00:54Z",
+    "hash": "cb8c08ddec966807b160223581074a6d17c1dbf4e5b6401c3f890ec55cbd7eb6"
+   },
    {
     "league": "ncaab",
     "kickoff": "2026-12-23T20:30Z",
@@ -2001,7 +2029,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 77,
+   "away_score": 80,
+   "close": 144.5,
+   "result": "W",
+   "units": 0.9091,
+   "clv": -2.0
   },
   {
    "id": "ncaab-401920576-spread",
@@ -2022,7 +2056,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 77,
+   "away_score": 80,
+   "close": -7.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401920576-shop",
@@ -2043,7 +2083,14 @@
    "early": false,
    "rule": "shop",
    "line": 0,
-   "edge": false
+   "edge": false,
+   "home_score": 77,
+   "away_score": 80,
+   "close": 0.7661,
+   "result": "W",
+   "units": 0.3226,
+   "clv": null,
+   "value": 1.32
   },
   {
    "id": "ncaab-401917589-total",
@@ -2064,7 +2111,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 100,
+   "close": 168.5,
+   "result": "W",
+   "units": 0.9259,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401917589-spread",
@@ -2085,7 +2138,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 100,
+   "close": 2.5,
+   "result": "W",
+   "units": 0.9174,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401917589-shop",
@@ -2106,7 +2165,14 @@
    "early": false,
    "rule": "shop",
    "line": 167.5,
-   "edge": false
+   "edge": false,
+   "home_score": 85,
+   "away_score": 100,
+   "close": null,
+   "result": "W",
+   "units": 0.9091,
+   "clv": null,
+   "value": null
   },
   {
    "id": "cfb-401874413-total",
