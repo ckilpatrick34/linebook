@@ -627,3 +627,20 @@ Coverage was checked first: after two fixes to names and dates (Philadelphia's s
 **If it holds up**: it runs live on paper from that day, at the first price we see, decided once at 300 bets by docs/GOAL.md. **If not**: the edge belonged to an older market, and it is dropped.
 **Before scoring, separately**: at least 98% of games matched to a box score, and opening prices on at least 90% of games in each season.
 **Changed after the coverage check, before any scoring**: 2025 had both an opening spread and an opening total on 89.8% of games, under the 90% asked for. The spread, which is what is bet, is there on 95.1%; the rest are alternate lines, rightly left out. The total is only an input. So the 90% applies to the opening spread, and a game without an opening total stays in with that input blank.
+
+### Results of test 30 (scored once, 2026-12-25): the edge is not there on today's openers, dropped
+| Season | Bets | Return | Worth at the close |
+|---|---|---|---|
+| **All** | 547 (309-236-2) | +8.5% (+0.6 to +16.4) | **-0.0% (-1.3 to +1.3)** |
+| 2024 | 193 | +14.0% | +1.2% |
+| 2025 | 155 | +12.4% | -0.0% |
+| 2026 | 161 | -4.8% | -1.4% |
+| 2027 to date | 38 | +21.1% | +0.2% |
+
+- **Fails by the rule set beforehand**: worth had to be above zero with its whole range. The model still points the right way (+0.73 points gained a bet, correlation .16 with the real move, down from about .39 in tuning), but today's openers move for other reasons and the gain only just covers the cut.
+- **The +8.5% is not a reason to keep it.** The best of the four seasons carries it, and a real edge at the opener should show at the close. Changing the rule to the number that looks good is what docs/GOAL.md forbids.
+- **What it teaches**: test 29's pass was real on old lines and is gone on new ones. A pass on old seasons has to be repeated on current prices before anything is built on it.
+- NBA spread and total openers for 2012 to 2022 are now spent. Left unused in the archive: NFL (2012 to 2022) and MLB.
+
+**Nightly notes, 2026-12-25**: published all night, longest gap 60 minutes. Pinnacle refused its college basketball page (401) for three passes from 05:36 UTC and was normal again by 08:50; it lists no college games for today. Refused passes only cost that league's price checks. Records: flagged 15-6, price picks 36-28 with 13 waiting (worth -2.1%), deep model 2-0,
+winners 34-14 (70.8% against 72.0% expected), posting 56 games (worth -3.6%), following Kalshi 9 games at Bovada (+4.2%) and 5 at DraftKings (-0.1%). Too few of any to decide. The first NHL games of sections 26 and 27 are on 2026-12-26; all 11 are written down.
