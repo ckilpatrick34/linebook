@@ -606,3 +606,23 @@ games in the last seven days; the value of regulars who missed their team's last
 **A pass does not go live as flags.** Those seasons are old and the first price we see can be late. It would run on paper at the first price we see, and be decided there.
 **Also reported, not judged**: bets at the closing number when the same model is trained on result minus closing line, and each season.
 **Before scoring, separately**: at least 98% of games matched to box scores with the same final score; opening and closing lines both present and sane (spread under 30, total 150 to 280) on at least 88% of games in each season, with the share dropped reported; and the closing spread agreeing with the closing moneyline about who is favored.
+
+### Results of test 29 (scored once, 2026-12-25): spreads pass the written bar, totals fail
+Coverage was checked first: after two fixes to names and dates (Philadelphia's spelling; the 2020 bubble dated a year early) at least 99.4% of games matched and 99.8% of scores agreed. Lines were usable on 91 to 96% of games. Choices: spreads, trees at 0.75 points (tuning worth +2.2%, return +0.7%); totals, ridge at 1.5 points (+0.7%, +7.7%). No input for a day changes when that day or later ones are scrambled.
+| 2018 to 2022, opening number at -110 | Bets | Return (97.5% range) | Worth at the close (97.5% range) | Points gained |
+|---|---|---|---|---|
+| **Spreads** | 836 | +0.8% (-6.6 to +8.1) | **+2.4% (+1.6 to +3.1)** | +1.10 |
+| Totals | 2,853 | +0.9% (-3.1 to +4.9) | -1.5% (-2.0 to -1.0) | +0.74 |
+
+- **Spreads: pass.** Worth above zero in all five seasons (+1.6%, +1.9%, +2.7%, +2.6%, +3.0%); returns swung from -11.7% to +10.1%.
+- **Totals: fail.** They gain points, not enough to cover the cut.
+- Closing numbers, not judged: spreads -3.4%, totals +2.0%, both within luck.
+- **Why this is not yet something to bet**: -110 was assumed, not seen; an archive's opener may have lasted minutes or taken small bets only; a return of +0.8% proves nothing by itself; and tests 3 and 15 found nothing in NBA spread openers since 2023.
+
+## 30. The same NBA model on today's openers (written 2026-12-25, before downloading the newer team box scores or scoring anything)
+**Question**: does test 29's edge still exist, at the opening prices ESPN records from DraftKings and ESPN BET?
+**What**: test 29's spread recipe unchanged (same inputs, trees, 0.75 points), trained once on 2012 to 2022, bet at the first listed book's real opening number and price (DraftKings, else ESPN BET). Closing line: the middle of the books listed.
+**Scored once** on the seasons ending 2024, 2025, 2026 and 2027 to date. Other NBA ideas have used these seasons, this model has not. A pass here still only earns the paper test below, because of that.
+**Holds up if** worth at the close is above zero with its 95% range, on 200+ bets. The return and each season are reported.
+**If it holds up**: it runs live on paper from that day, at the first price we see, decided once at 300 bets by docs/GOAL.md. **If not**: the edge belonged to an older market, and it is dropped.
+**Before scoring, separately**: at least 98% of games matched to a box score, and opening prices on at least 90% of games in each season.

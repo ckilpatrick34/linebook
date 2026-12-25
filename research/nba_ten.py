@@ -12,6 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE, OUT, N = ROOT / ".cache", Path(__file__).with_suffix(".json"), NormalDist()
+YEARS = range(2011, 2023)
 TUNE, SCORE, CUTS = range(2012, 2018), range(2018, 2023), (0.5, 0.75, 1.0, 1.5, 2.0)
 SD, PAY = {"spread": 12.0, "total": 18.0}, 100 / 110
 NAME = {"LAClippers": "LAC", "LALakers": "LAL", "OklahomaCity": "OKC", "GoldenState": "GS", "NewYork": "NY", "NewOrleans": "NO", "SanAntonio": "SA"}  # the rest go by city
@@ -39,7 +40,7 @@ def lines():
 
 def boxes():
     """One row per team and game, with what the next line should know."""
-    t = pd.concat([pd.read_parquet(CACHE / "nba" / f"team_box_{y}.parquet") for y in range(2011, 2023)])
+    t = pd.concat([pd.read_parquet(CACHE / "nba" / f"team_box_{y}.parquet") for y in YEARS])
     t = t[t.season_type.isin([2, 3])].drop_duplicates(["game_id", "team_id"])
     ab = lambda c: t[c].replace(FIX)
     b = pd.DataFrame({"game": t.game_id, "season": t.season, "day": pd.to_datetime(t.game_date).map(lambda v: v.toordinal()), "home": t.team_home_away == "home", "team": ab("team_abbreviation"), "opp": ab("opponent_team_abbreviation"),
@@ -52,7 +53,7 @@ def boxes():
 
 def absent():
     """{(game, team): value of the regulars who did not play in it}. Value: a player's running points, boards, assists and so on per game, above a bench player's."""
-    p = pd.concat([pd.read_parquet(CACHE / "nba" / f"player_box_{y}.parquet") for y in range(2011, 2023)])
+    p = pd.concat([pd.read_parquet(CACHE / "nba" / f"player_box_{y}.parquet") for y in YEARS])
     p = p[p.season_type.isin([2, 3])].drop_duplicates(["game_id", "athlete_id"])
     f = lambda c: p[c].fillna(0).astype(float)
     p = pd.DataFrame({"game": p.game_id, "season": p.season, "day": pd.to_datetime(p.game_date).map(lambda v: v.toordinal()), "team": p.team_abbreviation.replace(FIX), "who": p.athlete_id, "min": f("minutes"),
@@ -71,7 +72,7 @@ def absent():
 FORMS = ("margin", "calm", "points", "calm_points", "pace", "efg", "tov", "orb", "ftr")
 
 
-def table():
+def table(everything=False):
     """Every archived game joined to its box score, with each team's form before it."""
     b, gone = boxes(), absent()
     avg = b.groupby("season")[["tm", "ta", "fm", "fa"]].sum()
@@ -118,7 +119,7 @@ def table():
     j = j[["game", "off", "same", "o_spread", "c_spread", "o_total", "c_total", "hml", "aml"]]
     ok = lambda o, c, lo, hi: j[o].between(lo, hi) & j[c].between(lo, hi)
     j = j.assign(ok_spread=ok("o_spread", "c_spread", -30, 30), ok_total=ok("o_total", "c_total", 150, 280))
-    return j.merge(g, on="game"), q
+    return (j.merge(g, on="game"), q, g) if everything else (j.merge(g, on="game"), q)
 
 
 def check():
