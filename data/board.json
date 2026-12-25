@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:32:02Z",
+ "updated": "2026-12-25T11:02:01Z",
  "trained": {
   "nfl": {
    "games": 7501,
@@ -92,14 +92,14 @@
     "qb": "Jared Goff"
    },
    {
-    "team": "CIN",
-    "rating": 2.9,
-    "qb": "Joe Burrow"
-   },
-   {
     "team": "GB",
     "rating": 2.9,
     "qb": "Jordan Love"
+   },
+   {
+    "team": "CIN",
+    "rating": 2.9,
+    "qb": "Joe Burrow"
    },
    {
     "team": "DAL",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "BAL",
-    "rating": -1.1,
-    "qb": "Jacoby Brissett"
-   },
-   {
     "team": "PIT",
     "rating": -1.1,
     "qb": "Mason Rudolph"
+   },
+   {
+    "team": "BAL",
+    "rating": -1.1,
+    "qb": "Jacoby Brissett"
    },
    {
     "team": "NE",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "ATL",
-    "rating": -4.5,
-    "qb": "Andy Dalton"
-   },
-   {
     "team": "NO",
     "rating": -4.5,
     "qb": "Spencer Rattler"
+   },
+   {
+    "team": "ATL",
+    "rating": -4.5,
+    "qb": "Andy Dalton"
    },
    {
     "team": "LV",
@@ -177,14 +177,14 @@
     "qb": "Cam Ward"
    },
    {
-    "team": "IND",
-    "rating": -5.3,
-    "qb": "Anthony Richardson"
-   },
-   {
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
+   },
+   {
+    "team": "IND",
+    "rating": -5.3,
+    "qb": "Anthony Richardson"
    },
    {
     "team": "ARI",
@@ -1096,7 +1096,17 @@
      "side": "home",
      "early": false,
      "price": -114,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-25T11:02:23Z",
+      "side": "home",
+      "ours": -0.5,
+      "vegas": -5.5,
+      "gap": 5.0,
+      "price": -114,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 212.2,
@@ -1106,7 +1116,17 @@
      "side": "under",
      "early": false,
      "price": -107,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-25T11:02:23Z",
+      "side": "under",
+      "ours": 212.2,
+      "vegas": 212.5,
+      "gap": -0.3,
+      "price": -107,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -4481,7 +4501,7 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 6.4,
+    "spread": 6.3,
     "total": 51.4
    },
    "book": "Draft Kings",
@@ -4491,10 +4511,10 @@
    },
    "markets": {
     "spread": {
-     "ours": 6.4,
+     "ours": 6.3,
      "vegas": 3.0,
      "open": 7.0,
-     "gap": 3.4,
+     "gap": 3.3,
      "side": "home",
      "early": false,
      "price": -108,
