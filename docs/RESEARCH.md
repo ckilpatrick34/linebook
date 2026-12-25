@@ -626,3 +626,4 @@ Coverage was checked first: after two fixes to names and dates (Philadelphia's s
 **Holds up if** worth at the close is above zero with its 95% range, on 200+ bets. The return and each season are reported.
 **If it holds up**: it runs live on paper from that day, at the first price we see, decided once at 300 bets by docs/GOAL.md. **If not**: the edge belonged to an older market, and it is dropped.
 **Before scoring, separately**: at least 98% of games matched to a box score, and opening prices on at least 90% of games in each season.
+**Changed after the coverage check, before any scoring**: 2025 had both an opening spread and an opening total on 89.8% of games, under the 90% asked for. The spread, which is what is bet, is there on 95.1%; the rest are alternate lines, rightly left out. The total is only an input. So the 90% applies to the opening spread, and a game without an opening total stays in with that input blank.

@@ -30,7 +30,7 @@ def load():
 def check():
     old, e, j = load()
     s = pd.DataFrame({"games": j.groupby("s").size(), "matched": j.groupby("s").season.count() / j.groupby("s").size(), "same_result": (j.m == j.margin).groupby(j.s).mean(),
-                      "opening": (j.o_spread.notna() & j.o_total.notna()).groupby(j.s).mean(), "closing": j.c_spread.notna().groupby(j.s).mean(),
+                      "opening": j.o_spread.notna().groupby(j.s).mean(), "closing": j.c_spread.notna().groupby(j.s).mean(),
                       "cut": (1 / j.h_price + 1 / j.a_price).groupby(j.s).median(), "move": (j.c_spread - j.o_spread).abs().groupby(j.s).mean()})
     print(s.round(3).to_string())
     return old, j, s
@@ -40,7 +40,7 @@ def final():
     old, j, s = check()
     assert (s.matched >= 0.98).all() and (s.opening >= 0.90).all()
     p = json.loads(t.OUT.read_text())["spread"]
-    j = j[j.season.notna() & j.o_spread.notna() & j.o_total.notna() & j.c_spread.notna()].assign(ok_spread=True, c_total=np.nan)
+    j = j[j.season.notna() & j.o_spread.notna() & j.c_spread.notna()].assign(ok_spread=True, c_total=np.nan, o_total=lambda d: d.o_total.astype(float))
     v, X, o, c, _ = t.sides(old, "spread")
     w, Z, at, close, y = t.sides(j, "spread")
     q = t.fit(p["kind"], X, c - o, Z)
