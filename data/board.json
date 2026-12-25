@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:02:01Z",
+ "updated": "2026-12-25T13:32:01Z",
  "trained": {
   "nfl": {
    "games": 7501,
@@ -77,14 +77,14 @@
     "qb": "Kirk Cousins"
    },
    {
-    "team": "HOU",
-    "rating": 3.4,
-    "qb": "C.J. Stroud"
-   },
-   {
     "team": "DEN",
     "rating": 3.4,
     "qb": "Bo Nix"
+   },
+   {
+    "team": "HOU",
+    "rating": 3.4,
+    "qb": "C.J. Stroud"
    },
    {
     "team": "DET",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "PIT",
-    "rating": -1.1,
-    "qb": "Mason Rudolph"
-   },
-   {
     "team": "BAL",
     "rating": -1.1,
     "qb": "Jacoby Brissett"
+   },
+   {
+    "team": "PIT",
+    "rating": -1.1,
+    "qb": "Mason Rudolph"
    },
    {
     "team": "NE",
@@ -172,11 +172,6 @@
     "qb": "Fernando Mendoza"
    },
    {
-    "team": "TEN",
-    "rating": -5.3,
-    "qb": "Cam Ward"
-   },
-   {
     "team": "IND",
     "rating": -5.3,
     "qb": "Anthony Richardson"
@@ -185,6 +180,11 @@
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
+   },
+   {
+    "team": "TEN",
+    "rating": -5.3,
+    "qb": "Cam Ward"
    },
    {
     "team": "ARI",
@@ -1251,7 +1251,17 @@
      "side": "under",
      "early": false,
      "price": -111,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-25T13:32:23Z",
+      "side": "under",
+      "ours": 223.4,
+      "vegas": 226.5,
+      "gap": -3.1,
+      "price": -111,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1294,7 +1304,7 @@
      "gap": 0.7,
      "side": "home",
      "early": false,
-     "price": -102,
+     "price": 100,
      "flag": false
     },
     "total": {
@@ -1763,12 +1773,12 @@
    "markets": {
     "spread": {
      "ours": -6.8,
-     "vegas": -7.5,
+     "vegas": -8.5,
      "open": -1.5,
-     "gap": 0.7,
+     "gap": 1.7,
      "side": "home",
      "early": false,
-     "price": -104,
+     "price": -116,
      "flag": false
     },
     "total": {
@@ -3786,12 +3796,12 @@
     },
     "total": {
      "ours": 51.7,
-     "vegas": 55.5,
+     "vegas": 54.5,
      "open": 51.5,
-     "gap": -3.8,
+     "gap": -2.8,
      "side": "under",
      "early": false,
-     "price": -117,
+     "price": -102,
      "flag": false
     }
    }

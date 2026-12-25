@@ -14,7 +14,7 @@
   "w": 140,
   "l": 133,
   "p": 0,
-  "pending": 4,
+  "pending": 5,
   "units": -3.03,
   "roi": -1.1,
   "clv": 0.18,
@@ -192,7 +192,7 @@
     "w": 7,
     "l": 13,
     "p": 0,
-    "pending": 1,
+    "pending": 2,
     "units": -6.61,
     "roi": -33.0,
     "clv": 0.25,
@@ -479,7 +479,7 @@
   "all": {
    "right": 34,
    "wrong": 14,
-   "pending": 2,
+   "pending": 3,
    "pct": 70.8,
    "expected": 72.0,
    "both": 18,
@@ -489,6 +489,18 @@
    "priced": 18
   },
   "leagues": {
+   "nba": {
+    "right": 10,
+    "wrong": 6,
+    "pending": 2,
+    "pct": 62.5,
+    "expected": 66.6,
+    "both": 2,
+    "us": 50.0,
+    "favorite": 50.0,
+    "units": -0.35,
+    "priced": 2
+   },
    "nfl": {
     "right": 1,
     "wrong": 0,
@@ -500,18 +512,6 @@
     "favorite": null,
     "units": 0,
     "priced": 0
-   },
-   "nba": {
-    "right": 10,
-    "wrong": 6,
-    "pending": 1,
-    "pct": 62.5,
-    "expected": 66.6,
-    "both": 2,
-    "us": 50.0,
-    "favorite": 50.0,
-    "units": -0.35,
-    "priced": 2
    },
    "cfb": {
     "right": 3,
@@ -1467,6 +1467,27 @@
    "early": false,
    "rule": "shop",
    "line": 59.5,
+   "edge": false
+  },
+  {
+   "id": "nba-401909098-total",
+   "at": "2026-12-25T13:32:23Z",
+   "league": "nba",
+   "kickoff": "2026-12-25T19:30Z",
+   "home": "Celtics",
+   "away": "Heat",
+   "market": "total",
+   "side": "under",
+   "ours": 223.4,
+   "vegas": 226.5,
+   "gap": -3.1,
+   "price": -111,
+   "flag": false,
+   "book": "Draft Kings",
+   "hash": "511395566bd5603aae331b13593140ad8b0a80fe5ac5831d12c1c89f8662db50",
+   "early": false,
+   "rule": false,
+   "line": false,
    "edge": false
   },
   {
