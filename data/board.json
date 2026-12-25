@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:14:02Z",
+ "updated": "2026-12-25T19:44:02Z",
  "trained": {
   "nfl": {
    "games": 7501,
@@ -157,19 +157,24 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "ATL",
-    "rating": -4.5,
-    "qb": "Andy Dalton"
-   },
-   {
     "team": "NO",
     "rating": -4.5,
     "qb": "Spencer Rattler"
    },
    {
+    "team": "ATL",
+    "rating": -4.5,
+    "qb": "Andy Dalton"
+   },
+   {
     "team": "LV",
     "rating": -4.7,
     "qb": "Fernando Mendoza"
+   },
+   {
+    "team": "IND",
+    "rating": -5.3,
+    "qb": "Anthony Richardson"
    },
    {
     "team": "TEN",
@@ -180,11 +185,6 @@
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
-   },
-   {
-    "team": "IND",
-    "rating": -5.3,
-    "qb": "Anthony Richardson"
    },
    {
     "team": "ARI",
@@ -1060,67 +1060,6 @@
  },
  "games": [
   {
-   "league": "nba",
-   "id": "401909098",
-   "kickoff": "2026-12-25T19:30Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "BOS",
-    "name": "Celtics",
-    "id": "2"
-   },
-   "away": {
-    "abbr": "MIA",
-    "name": "Heat",
-    "id": "14"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": 6.5,
-    "total": 223.4
-   },
-   "book": "DraftKings",
-   "winner": {
-    "side": "home",
-    "chance": 71.7
-   },
-   "markets": {
-    "spread": {
-     "ours": 6.5,
-     "vegas": 6.5,
-     "open": 5.5,
-     "gap": 0.0,
-     "side": null,
-     "early": false,
-     "price": -110,
-     "flag": false
-    },
-    "total": {
-     "ours": 223.4,
-     "vegas": 226.5,
-     "open": 229.5,
-     "gap": -3.1,
-     "side": "under",
-     "early": false,
-     "price": -115,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-25T13:32:23Z",
-      "side": "under",
-      "ours": 223.4,
-      "vegas": 226.5,
-      "gap": -3.1,
-      "price": -111,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
    "league": "nfl",
    "id": "401873142",
    "kickoff": "2026-12-25T21:30Z",
@@ -1376,7 +1315,17 @@
      "side": "home",
      "early": false,
      "price": -110,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-25T19:29:22Z",
+      "side": "home",
+      "ours": 4.0,
+      "vegas": 3.5,
+      "gap": 0.5,
+      "price": -110,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 40.5,
@@ -1385,8 +1334,18 @@
      "gap": 2.0,
      "side": "over",
      "early": false,
-     "price": -105,
-     "flag": false
+     "price": -104,
+     "flag": false,
+     "locked": {
+      "at": "2026-12-25T19:29:22Z",
+      "side": "over",
+      "ours": 40.5,
+      "vegas": 37.5,
+      "gap": 3.0,
+      "price": -115,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1568,7 +1527,7 @@
      "gap": 1.5,
      "side": "over",
      "early": false,
-     "price": -118,
+     "price": -115,
      "flag": false
     }
    }
