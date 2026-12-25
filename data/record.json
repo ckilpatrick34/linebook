@@ -12,24 +12,24 @@
  },
  "all": {
   "w": 142,
-  "l": 133,
+  "l": 135,
   "p": 0,
-  "pending": 11,
-  "units": -1.22,
-  "roi": -0.4,
+  "pending": 9,
+  "units": -3.22,
+  "roi": -1.2,
   "clv": 0.19,
   "value": null,
-  "beat_close": 32.7
+  "beat_close": 32.5
  },
  "shop": {
-  "w": 36,
+  "w": 37,
   "l": 29,
   "p": 0,
-  "pending": 12,
-  "units": 2.41,
-  "roi": 3.7,
+  "pending": 11,
+  "units": 3.14,
+  "roi": 4.8,
   "clv": null,
-  "value": -2.26,
+  "value": -2.12,
   "beat_close": null
  },
  "learned": {
@@ -60,12 +60,12 @@
    },
    "all": {
     "w": 1,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 3,
-    "units": -0.08,
-    "roi": -4.1,
-    "clv": -0.5,
+    "pending": 2,
+    "units": -1.08,
+    "roi": -36.1,
+    "clv": -0.33,
     "value": null,
     "beat_close": 0.0
    }
@@ -86,14 +86,14 @@
    },
    "all": {
     "w": 1,
-    "l": 1,
+    "l": 2,
     "p": 0,
-    "pending": 3,
-    "units": -0.19,
-    "roi": -9.7,
-    "clv": 0.5,
+    "pending": 2,
+    "units": -1.19,
+    "roi": -39.8,
+    "clv": 0.33,
     "value": null,
-    "beat_close": 50.0
+    "beat_close": 33.3
    }
   },
   {
@@ -477,11 +477,11 @@
  },
  "winners": {
   "all": {
-   "right": 35,
+   "right": 36,
    "wrong": 14,
-   "pending": 6,
-   "pct": 71.4,
-   "expected": 71.8,
+   "pending": 5,
+   "pct": 72.0,
+   "expected": 71.6,
    "both": 18,
    "us": 83.3,
    "favorite": 88.9,
@@ -490,11 +490,11 @@
   },
   "leagues": {
    "nfl": {
-    "right": 1,
+    "right": 2,
     "wrong": 0,
-    "pending": 3,
+    "pending": 2,
     "pct": 100.0,
-    "expected": 67.8,
+    "expected": 64.3,
     "both": 0,
     "us": null,
     "favorite": null,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nfl",
+    "kickoff": "2026-12-25T18:00Z",
+    "home": "Bears",
+    "away": "Packers",
+    "side": "home",
+    "ours": 60.9,
+    "vegas": null,
+    "home_score": 21,
+    "away_score": 19,
+    "result": "W",
+    "at": "2026-12-25T12:02:22Z",
+    "hash": "e090829c45a5d9537a041511f063d4e8797d7d9944e914248502fb4c828cb719"
+   },
    {
     "league": "nba",
     "kickoff": "2026-12-25T17:00Z",
@@ -1691,7 +1705,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 21,
+   "away_score": 19,
+   "close": 47.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nfl-401873141-spread",
@@ -1712,7 +1732,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 21,
+   "away_score": 19,
+   "close": 3.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nfl-401873141-shop",
@@ -1733,7 +1759,14 @@
    "early": false,
    "rule": "shop",
    "line": 50.5,
-   "edge": false
+   "edge": false,
+   "home_score": 21,
+   "away_score": 19,
+   "close": 0.6135,
+   "result": "W",
+   "units": 0.7299,
+   "clv": null,
+   "value": 6.13
   },
   {
    "id": "nba-401909097-total",
