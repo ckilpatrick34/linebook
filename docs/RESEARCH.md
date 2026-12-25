@@ -592,3 +592,17 @@ Both are written down for every game (`data/nhl_out.jsonl`). **After the first 3
 - **Running tests are not touched**: a flagged pick, the line-move model, the silent NBA and NHL comparisons and their baselines all keep the original settings. The plain NHL chance is left out. NFL and college football settings stay fixed: too few games are left this season, and NFL spreads are a live test.
 - Rows locked with new settings carry a `settings` version in the ledger, so records before and after can be told apart.
 - Closer lines are not profit. Nothing here earns a flag.
+
+## 29. NBA opening lines on ten clean seasons (written 2026-12-25, before downloading any box score or joining any result)
+**Data**: the same public archive as test 25 has opening and closing NBA spreads and totals for the seasons ending 2012 to 2022. Only its columns, game counts and how often a line is missing or impossible have been looked at. Nothing here has used an NBA season before 2023.
+Player and team box scores come from SportsDataverse. The archive has no spread or total prices, so every bet is assumed to be at -110, which was the usual price.
+**Idea**: earlier tests bet openers with ratings built from scores and lines. Box scores hold what scores hide: hot or cold three-point and free-throw shooting that will not last, turnovers and rebounds, rest, and which regulars missed the last game. All of it is known when a line opens.
+**Inputs**, home less away for spreads and added up for totals, using only games on earlier days: running opponent-adjusted forms, slow and fast, of the margin and of the margin with three-point and free-throw percentages set to the season's average; the same for total points and pace; effective shooting, turnovers, offensive rebounds and free throws; one day or less of rest,
+games in the last seven days; the value of regulars who missed their team's last game; the opening spread and total.
+**Target**: how far the closing line moves from the opening one. It carries far less noise than the result. A bet is made when the model expects a move of at least T points, on that side at the opening number.
+**Choices, all from the seasons ending 2012 to 2017**, each predicted from the others: a ridge regression or LightGBM, and T from 0.5, 0.75, 1, 1.5 and 2 points. The choice is the highest average return at -110 according to the closing line ("worth", as in the earlier tests) among those with at least 100 bets a season. One version each for spreads and totals.
+**Scored once** on the seasons ending 2018 to 2022. Two markets, so 97.5% ranges in place of 95%.
+**Pass, for a market**: 200+ bets; worth above zero with its whole range; return above zero; and worth above zero in the tuning seasons too. That is docs/GOAL.md's bar for opening bets, with the return's range also shown.
+**A pass does not go live as flags.** Those seasons are old and the first price we see can be late. It would run on paper at the first price we see, and be decided there.
+**Also reported, not judged**: bets at the closing number when the same model is trained on result minus closing line, and each season.
+**Before scoring, separately**: at least 98% of games matched to box scores with the same final score; opening and closing lines both present and sane (spread under 30, total 150 to 280) on at least 88% of games in each season, with the share dropped reported; and the closing spread agreeing with the closing moneyline about who is favored.
