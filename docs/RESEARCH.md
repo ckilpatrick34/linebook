@@ -592,3 +592,55 @@ Both are written down for every game (`data/nhl_out.jsonl`). **After the first 3
 - **Running tests are not touched**: a flagged pick, the line-move model, the silent NBA and NHL comparisons and their baselines all keep the original settings. The plain NHL chance is left out. NFL and college football settings stay fixed: too few games are left this season, and NFL spreads are a live test.
 - Rows locked with new settings carry a `settings` version in the ledger, so records before and after can be told apart.
 - Closer lines are not profit. Nothing here earns a flag.
+
+## 29. NBA opening lines on ten clean seasons (written 2026-12-25, before downloading any box score or joining any result)
+**Data**: the same public archive as test 25 has opening and closing NBA spreads and totals for the seasons ending 2012 to 2022. Only its columns, game counts and how often a line is missing or impossible have been looked at. Nothing here has used an NBA season before 2023.
+Player and team box scores come from SportsDataverse. The archive has no spread or total prices, so every bet is assumed to be at -110, which was the usual price.
+**Idea**: earlier tests bet openers with ratings built from scores and lines. Box scores hold what scores hide: hot or cold three-point and free-throw shooting that will not last, turnovers and rebounds, rest, and which regulars missed the last game. All of it is known when a line opens.
+**Inputs**, home less away for spreads and added up for totals, using only games on earlier days: running opponent-adjusted forms, slow and fast, of the margin and of the margin with three-point and free-throw percentages set to the season's average; the same for total points and pace; effective shooting, turnovers, offensive rebounds and free throws; one day or less of rest,
+games in the last seven days; the value of regulars who missed their team's last game; the opening spread and total.
+**Target**: how far the closing line moves from the opening one. It carries far less noise than the result. A bet is made when the model expects a move of at least T points, on that side at the opening number.
+**Choices, all from the seasons ending 2012 to 2017**, each predicted from the others: a ridge regression or LightGBM, and T from 0.5, 0.75, 1, 1.5 and 2 points. The choice is the highest average return at -110 according to the closing line ("worth", as in the earlier tests) among those with at least 100 bets a season. One version each for spreads and totals.
+**Scored once** on the seasons ending 2018 to 2022. Two markets, so 97.5% ranges in place of 95%.
+**Pass, for a market**: 200+ bets; worth above zero with its whole range; return above zero; and worth above zero in the tuning seasons too. That is docs/GOAL.md's bar for opening bets, with the return's range also shown.
+**A pass does not go live as flags.** Those seasons are old and the first price we see can be late. It would run on paper at the first price we see, and be decided there.
+**Also reported, not judged**: bets at the closing number when the same model is trained on result minus closing line, and each season.
+**Before scoring, separately**: at least 98% of games matched to box scores with the same final score; opening and closing lines both present and sane (spread under 30, total 150 to 280) on at least 88% of games in each season, with the share dropped reported; and the closing spread agreeing with the closing moneyline about who is favored.
+
+### Results of test 29 (scored once, 2026-12-25): spreads pass the written bar, totals fail
+Coverage was checked first: after two fixes to names and dates (Philadelphia's spelling; the 2020 bubble dated a year early) at least 99.4% of games matched and 99.8% of scores agreed. Lines were usable on 91 to 96% of games. Choices: spreads, trees at 0.75 points (tuning worth +2.2%, return +0.7%); totals, ridge at 1.5 points (+0.7%, +7.7%). No input for a day changes when that day or later ones are scrambled.
+| 2018 to 2022, opening number at -110 | Bets | Return (97.5% range) | Worth at the close (97.5% range) | Points gained |
+|---|---|---|---|---|
+| **Spreads** | 836 | +0.8% (-6.6 to +8.1) | **+2.4% (+1.6 to +3.1)** | +1.10 |
+| Totals | 2,853 | +0.9% (-3.1 to +4.9) | -1.5% (-2.0 to -1.0) | +0.74 |
+
+- **Spreads: pass.** Worth above zero in all five seasons (+1.6%, +1.9%, +2.7%, +2.6%, +3.0%); returns swung from -11.7% to +10.1%.
+- **Totals: fail.** They gain points, not enough to cover the cut.
+- Closing numbers, not judged: spreads -3.4%, totals +2.0%, both within luck.
+- **Why this is not yet something to bet**: -110 was assumed, not seen; an archive's opener may have lasted minutes or taken small bets only; a return of +0.8% proves nothing by itself; and tests 3 and 15 found nothing in NBA spread openers since 2023.
+
+## 30. The same NBA model on today's openers (written 2026-12-25, before downloading the newer team box scores or scoring anything)
+**Question**: does test 29's edge still exist, at the opening prices ESPN records from DraftKings and ESPN BET?
+**What**: test 29's spread recipe unchanged (same inputs, trees, 0.75 points), trained once on 2012 to 2022, bet at the first listed book's real opening number and price (DraftKings, else ESPN BET). Closing line: the middle of the books listed.
+**Scored once** on the seasons ending 2024, 2025, 2026 and 2027 to date. Other NBA ideas have used these seasons, this model has not. A pass here still only earns the paper test below, because of that.
+**Holds up if** worth at the close is above zero with its 95% range, on 200+ bets. The return and each season are reported.
+**If it holds up**: it runs live on paper from that day, at the first price we see, decided once at 300 bets by docs/GOAL.md. **If not**: the edge belonged to an older market, and it is dropped.
+**Before scoring, separately**: at least 98% of games matched to a box score, and opening prices on at least 90% of games in each season.
+**Changed after the coverage check, before any scoring**: 2025 had both an opening spread and an opening total on 89.8% of games, under the 90% asked for. The spread, which is what is bet, is there on 95.1%; the rest are alternate lines, rightly left out. The total is only an input. So the 90% applies to the opening spread, and a game without an opening total stays in with that input blank.
+
+### Results of test 30 (scored once, 2026-12-25): the edge is not there on today's openers, dropped
+| Season | Bets | Return | Worth at the close |
+|---|---|---|---|
+| **All** | 547 (309-236-2) | +8.5% (+0.6 to +16.4) | **-0.0% (-1.3 to +1.3)** |
+| 2024 | 193 | +14.0% | +1.2% |
+| 2025 | 155 | +12.4% | -0.0% |
+| 2026 | 161 | -4.8% | -1.4% |
+| 2027 to date | 38 | +21.1% | +0.2% |
+
+- **Fails by the rule set beforehand**: worth had to be above zero with its whole range. The model still points the right way (+0.73 points gained a bet, correlation .16 with the real move, down from about .39 in tuning), but today's openers move for other reasons and the gain only just covers the cut.
+- **The +8.5% is not a reason to keep it.** The best of the four seasons carries it, and a real edge at the opener should show at the close. Changing the rule to the number that looks good is what docs/GOAL.md forbids.
+- **What it teaches**: test 29's pass was real on old lines and is gone on new ones. A pass on old seasons has to be repeated on current prices before anything is built on it.
+- NBA spread and total openers for 2012 to 2022 are now spent. Left unused in the archive: NFL (2012 to 2022) and MLB.
+
+**Nightly notes, 2026-12-25**: published all night, longest gap 60 minutes. Pinnacle refused its college basketball page (401) for three passes from 05:36 UTC and was normal again by 08:50; it lists no college games for today. Refused passes only cost that league's price checks. Records: flagged 15-6, price picks 36-28 with 13 waiting (worth -2.1%), deep model 2-0,
+winners 34-14 (70.8% against 72.0% expected), posting 56 games (worth -3.6%), following Kalshi 9 games at Bovada (+4.2%) and 5 at DraftKings (-0.1%). Too few of any to decide. The first NHL games of sections 26 and 27 are on 2026-12-26; all 11 are written down.
