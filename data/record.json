@@ -11,15 +11,15 @@
   "beat_close": 71.4
  },
  "all": {
-  "w": 142,
+  "w": 143,
   "l": 135,
   "p": 0,
-  "pending": 11,
-  "units": -3.22,
-  "roi": -1.2,
-  "clv": 0.19,
+  "pending": 10,
+  "units": -2.32,
+  "roi": -0.8,
+  "clv": 0.18,
   "value": null,
-  "beat_close": 32.5
+  "beat_close": 32.4
  },
  "shop": {
   "w": 37,
@@ -189,15 +189,15 @@
     "beat_close": 66.7
    },
    "all": {
-    "w": 8,
+    "w": 9,
     "l": 13,
     "p": 0,
-    "pending": 4,
-    "units": -5.67,
-    "roi": -27.0,
-    "clv": 0.29,
+    "pending": 3,
+    "units": -4.77,
+    "roi": -21.7,
+    "clv": 0.27,
     "value": null,
-    "beat_close": 47.6
+    "beat_close": 45.5
    }
   },
   {
@@ -477,10 +477,10 @@
  },
  "winners": {
   "all": {
-   "right": 36,
+   "right": 37,
    "wrong": 14,
-   "pending": 6,
-   "pct": 72.0,
+   "pending": 5,
+   "pct": 72.5,
    "expected": 71.6,
    "both": 18,
    "us": 83.3,
@@ -490,11 +490,11 @@
   },
   "leagues": {
    "nba": {
-    "right": 11,
+    "right": 12,
     "wrong": 6,
-    "pending": 4,
-    "pct": 64.7,
-    "expected": 66.6,
+    "pending": 3,
+    "pct": 66.7,
+    "expected": 66.9,
     "both": 2,
     "us": 50.0,
     "favorite": 50.0,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nba",
+    "kickoff": "2026-12-25T19:30Z",
+    "home": "Celtics",
+    "away": "Heat",
+    "side": "home",
+    "ours": 71.7,
+    "vegas": null,
+    "home_score": 131,
+    "away_score": 85,
+    "result": "W",
+    "at": "2026-12-25T13:32:23Z",
+    "hash": "13971fd4cdbd160eb90be5382beb72b18310a7a4b67ec1fce178069e0049e2e8"
+   },
    {
     "league": "nfl",
     "kickoff": "2026-12-25T18:00Z",
@@ -1726,7 +1740,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 131,
+   "away_score": 85,
+   "close": 226.5,
+   "result": "W",
+   "units": 0.9009,
+   "clv": -0.0
   },
   {
    "id": "nfl-401873141-total",
