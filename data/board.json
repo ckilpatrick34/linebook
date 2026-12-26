@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:29:09Z",
+ "updated": "2026-12-26T14:44:08Z",
  "trained": {
   "nfl": {
    "games": 7504,
@@ -52,14 +52,14 @@
     "qb": "Sam Darnold"
    },
    {
-    "team": "CHI",
-    "rating": 5.8,
-    "qb": "Caleb Williams"
-   },
-   {
     "team": "KC",
     "rating": 5.8,
     "qb": "Patrick Mahomes"
+   },
+   {
+    "team": "CHI",
+    "rating": 5.8,
+    "qb": "Caleb Williams"
    },
    {
     "team": "JAX",
@@ -117,14 +117,14 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "BAL",
-    "rating": -1.1,
-    "qb": "Jacoby Brissett"
-   },
-   {
     "team": "NE",
     "rating": -1.1,
     "qb": "Tommy DeVito"
+   },
+   {
+    "team": "BAL",
+    "rating": -1.1,
+    "qb": "Jacoby Brissett"
    },
    {
     "team": "PIT",
@@ -1090,12 +1090,12 @@
    "markets": {
     "spread": {
      "ours": 1.2,
-     "vegas": 3.0,
+     "vegas": 1.5,
      "open": 1.5,
-     "gap": -1.8,
+     "gap": -0.3,
      "side": "away",
      "early": false,
-     "price": -115,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-26T11:14:32Z",
@@ -1161,12 +1161,12 @@
    "markets": {
     "spread": {
      "ours": -6.6,
-     "vegas": -6.5,
+     "vegas": -5.5,
      "open": -5.5,
-     "gap": -0.1,
+     "gap": -1.1,
      "side": "away",
      "early": false,
-     "price": -104,
+     "price": -117,
      "flag": false,
      "locked": {
       "at": "2026-12-26T12:14:32Z",
@@ -1252,12 +1252,12 @@
     },
     "total": {
      "ours": 52.0,
-     "vegas": 50.5,
+     "vegas": 49.5,
      "open": 53.5,
-     "gap": 1.5,
+     "gap": 2.5,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-26T13:14:32Z",
@@ -1309,7 +1309,17 @@
      "side": "away",
      "early": false,
      "price": -112,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T14:44:32Z",
+      "side": "away",
+      "ours": 2.8,
+      "vegas": 7.5,
+      "gap": -4.7,
+      "price": -112,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 49.5,
@@ -1319,7 +1329,17 @@
      "side": "over",
      "early": false,
      "price": -108,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T14:44:32Z",
+      "side": "over",
+      "ours": 49.5,
+      "vegas": 46.5,
+      "gap": 3.0,
+      "price": -108,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1360,7 +1380,17 @@
      "side": "away",
      "early": false,
      "price": -110,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T14:44:32Z",
+      "side": "away",
+      "ours": 5.2,
+      "vegas": 5.5,
+      "gap": -0.3,
+      "price": -110,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 217.2,
@@ -1370,7 +1400,17 @@
      "side": "over",
      "early": false,
      "price": -110,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T14:44:32Z",
+      "side": "over",
+      "ours": 217.2,
+      "vegas": 214.5,
+      "gap": 2.7,
+      "price": -110,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
