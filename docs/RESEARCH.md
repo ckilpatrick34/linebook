@@ -658,3 +658,15 @@ Box scores come from Retrosheet. (The information used here was obtained free of
 **Pass**: 200+ bets; worth at the closing chance above zero with its whole 95% range; return above zero; worth above zero in tuning. As test 30 taught, a pass then has to be repeated at once on ESPN's real opening prices for 2024 to 2026, same recipe trained on 2012 to 2021, worth above zero with its 95% range. Only both together earn a paper test when the season starts.
 **Reported, not judged**: the version that knows the real starter, to show how much the trap was worth; each season.
 **Before scoring, separately**: after the repair at least 97% of games with prices adding up to 1.00 to 1.07 at both ends, at least 97% matched to Retrosheet, and at least 99% of matched scores agreeing.
+
+### Results of test 31 (2026-12-26): fails in tuning, so the unseen seasons were not scored
+- **The archive's repair works**: once shifted by one team, at least 98.1% of games in every season have prices adding up to 1.00 to 1.07 (16 to 26% before), at least 99.7% match Retrosheet and at least 99.7% of the scores agree. Doubleheaders are matched by score, and 2020 games played in the visitor's park are turned round.
+  Anyone using that archive's baseball file without the repair is reading prices of two different games as one.
+- **The model**: predicted and real moves of the line correlate at .16 on 2012 to 2016, for ridge and trees alike. The largest set of bets was 151 in five seasons, worth -1.8% at the close. No version reached 100 bets a season, so there was nothing to choose.
+- Its returns there were +3.1% to +37.5% on 151 bets or fewer. They are luck: the same bets were worth less than they cost.
+- **Verdict**: strikeouts, walks, home runs, hitting and bullpen use, with the expected starter, are already in baseball's opening price. Baseball 2017 to 2021 has not been scored and stays clean for another idea; 2012 to 2016 has been used for tuning.
+- Tests 29 to 31 were three more ideas in two nights. One passed on old lines and failed on new ones, two failed outright.
+
+**Nightly notes, 2026-12-26**: 55 publishes, longest gap 30 minutes. Records: flagged 15-6 with two NBA totals waiting; price picks 41-30 (+5.9 units, worth -2.0%); every line 149-139 (-0.8 units); winners 40-16 (71.4% against 70.8% expected; on 23 games with a favorite, 78% against 87% for the favorite); posting 63 games (worth -3.0%);
+following Kalshi 13 games at Bovada (+3.2%, -3.3 units) and 10 at DraftKings (-0.1%). The learner has 107 games with prices and has not put a version live. The deep model has 60 games predicted and no bets yet: no book had posted lines for the college games from December 27 on. One college football price check was refused (401) and worked on the next pass.
+One request for the site's data file got a web page instead of the file; the next two were right.
