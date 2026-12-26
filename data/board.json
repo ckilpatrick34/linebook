@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:41:42Z",
+ "updated": "2026-12-26T02:11:42Z",
  "trained": {
   "nfl": {
    "games": 7503,
@@ -82,6 +82,11 @@
     "qb": "C.J. Stroud"
    },
    {
+    "team": "DET",
+    "rating": 3.2,
+    "qb": "Jared Goff"
+   },
+   {
     "team": "DEN",
     "rating": 3.2,
     "qb": "Bo Nix"
@@ -90,11 +95,6 @@
     "team": "GB",
     "rating": 3.2,
     "qb": "Jordan Love"
-   },
-   {
-    "team": "DET",
-    "rating": 3.2,
-    "qb": "Jared Goff"
    },
    {
     "team": "CIN",
@@ -122,14 +122,14 @@
     "qb": "Tommy DeVito"
    },
    {
-    "team": "PIT",
-    "rating": -1.1,
-    "qb": "Mason Rudolph"
-   },
-   {
     "team": "BAL",
     "rating": -1.1,
     "qb": "Jacoby Brissett"
+   },
+   {
+    "team": "PIT",
+    "rating": -1.1,
+    "qb": "Mason Rudolph"
    },
    {
     "team": "WAS",
@@ -172,14 +172,14 @@
     "qb": "Fernando Mendoza"
    },
    {
-    "team": "IND",
-    "rating": -5.3,
-    "qb": "Anthony Richardson"
-   },
-   {
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
+   },
+   {
+    "team": "IND",
+    "rating": -5.3,
+    "qb": "Anthony Richardson"
    },
    {
     "team": "TEN",
@@ -1090,10 +1090,10 @@
    "markets": {
     "spread": {
      "ours": -4.4,
-     "vegas": -4.5,
+     "vegas": -3.5,
      "open": -2.5,
-     "gap": 0.1,
-     "side": "home",
+     "gap": -0.9,
+     "side": "away",
      "early": false,
      "price": -110,
      "flag": false,
@@ -1110,12 +1110,12 @@
     },
     "total": {
      "ours": 234.3,
-     "vegas": 235.5,
+     "vegas": 237.5,
      "open": 233.5,
-     "gap": -1.2,
+     "gap": -3.2,
      "side": "under",
      "early": false,
-     "price": -106,
+     "price": -114,
      "flag": false,
      "locked": {
       "at": "2026-12-25T21:44:22Z",
@@ -1204,12 +1204,33 @@
     "spread": -6.6,
     "total": 224.0
    },
-   "book": null,
+   "book": "DraftKings",
    "winner": {
     "side": "away",
     "chance": 71.4
    },
-   "markets": {}
+   "markets": {
+    "spread": {
+     "ours": -6.6,
+     "vegas": -5.5,
+     "open": -5.5,
+     "gap": -1.1,
+     "side": "away",
+     "early": false,
+     "price": -106,
+     "flag": false
+    },
+    "total": {
+     "ours": 224.0,
+     "vegas": 223.5,
+     "open": 223.5,
+     "gap": 0.5,
+     "side": "over",
+     "early": false,
+     "price": -110,
+     "flag": false
+    }
+   }
   },
   {
    "league": "cfb",
@@ -1298,7 +1319,7 @@
      "gap": -4.2,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -102,
      "flag": false
     },
     "total": {
@@ -1336,12 +1357,33 @@
     "spread": 5.1,
     "total": 217.3
    },
-   "book": null,
+   "book": "DraftKings",
    "winner": {
     "side": "home",
     "chance": 62.1
    },
-   "markets": {}
+   "markets": {
+    "spread": {
+     "ours": 5.1,
+     "vegas": 4.5,
+     "open": 4.5,
+     "gap": 0.6,
+     "side": "home",
+     "early": false,
+     "price": -109,
+     "flag": false
+    },
+    "total": {
+     "ours": 217.3,
+     "vegas": 214.5,
+     "open": 215.5,
+     "gap": 2.8,
+     "side": "over",
+     "early": false,
+     "price": -115,
+     "flag": false
+    }
+   }
   },
   {
    "league": "nfl",
@@ -1552,12 +1594,33 @@
     "spread": -1.1,
     "total": 228.0
    },
-   "book": null,
+   "book": "DraftKings",
    "winner": {
     "side": "home",
     "chance": 59.3
    },
-   "markets": {}
+   "markets": {
+    "spread": {
+     "ours": -1.1,
+     "vegas": 2.5,
+     "open": 2.5,
+     "gap": -3.6,
+     "side": "away",
+     "early": false,
+     "price": -105,
+     "flag": false
+    },
+    "total": {
+     "ours": 228.0,
+     "vegas": 225.5,
+     "open": 225.5,
+     "gap": 2.5,
+     "side": "over",
+     "early": false,
+     "price": -109,
+     "flag": false
+    }
+   }
   },
   {
    "league": "nhl",
@@ -1743,12 +1806,12 @@
    "markets": {
     "moneyline": {
      "ours": 76.0,
-     "vegas": 73.4,
+     "vegas": 74.4,
      "open": 71.8,
-     "gap": 2.6,
+     "gap": 1.6,
      "side": "home",
      "early": false,
-     "price": -325,
+     "price": -345,
      "flag": false
     },
     "total": {
