@@ -644,3 +644,29 @@ Coverage was checked first: after two fixes to names and dates (Philadelphia's s
 
 **Nightly notes, 2026-12-25**: published all night, longest gap 60 minutes. Pinnacle refused its college basketball page (401) for three passes from 05:36 UTC and was normal again by 08:50; it lists no college games for today. Refused passes only cost that league's price checks. Records: flagged 15-6, price picks 36-28 with 13 waiting (worth -2.1%), deep model 2-0,
 winners 34-14 (70.8% against 72.0% expected), posting 56 games (worth -3.6%), following Kalshi 9 games at Bovada (+4.2%) and 5 at DraftKings (-0.1%). Too few of any to decide. The first NHL games of sections 26 and 27 are on 2026-12-26; all 11 are written down.
+
+## 31. Baseball opening moneylines from box scores (written 2026-12-26, before downloading any box score or joining any result)
+**Data**: the same archive has opening and closing baseball moneylines for 2011 to 2021. Only its columns and how the two prices add up have been looked at, and that showed a fault: just 16 to 26% of games add up to a normal 1.00 to 1.07. Its rows are shifted by one team, so each pairs one game's home team with the next game's visitor.
+The repair, fixed here: a game is row n's "away" team (really the home team) and row n-1's "home" team (really the visitor). It must be proved before scoring, by the prices adding up and by the scores agreeing with Retrosheet.
+Box scores come from Retrosheet. (The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.)
+**Idea**: as in tests 24 and 29, box scores show what runs hide: strikeouts, walks and home runs by starters and by bullpens, hitting quality apart from the luck of when hits came, and how tired a bullpen is.
+**A trap**: a scratched starter moves the line, and the box score knows who really pitched. So the judged version never uses tonight's real starter. It uses the one a fan would have expected: of the pitchers who started for the team in its last seven games, the one with the longest rest of at least four days.
+**Inputs**, all from earlier days, home and away: the expected starter's strikeouts, walks and home runs per batter, pulled towards average, and his rest; the same for the bullpen, and its pitches or batters faced in the last three days; slow and fast forms of runs, and of runs expected from hits, walks and total bases; days since the last game; the opening chance.
+**Target**: the closing chance less the opening chance, in probit units, cuts removed. A side is bet at its opening price when the predicted closing chance makes it worth over T.
+**Choices from 2012 to 2016**, each season predicted from the others: ridge or trees (the same settings as test 29), and T from 0, 1, 2 and 3%. The best average worth at the closing chance with at least 100 bets a season wins.
+**Scored once** on 2017 to 2021.
+**Pass**: 200+ bets; worth at the closing chance above zero with its whole 95% range; return above zero; worth above zero in tuning. As test 30 taught, a pass then has to be repeated at once on ESPN's real opening prices for 2024 to 2026, same recipe trained on 2012 to 2021, worth above zero with its 95% range. Only both together earn a paper test when the season starts.
+**Reported, not judged**: the version that knows the real starter, to show how much the trap was worth; each season.
+**Before scoring, separately**: after the repair at least 97% of games with prices adding up to 1.00 to 1.07 at both ends, at least 97% matched to Retrosheet, and at least 99% of matched scores agreeing.
+
+### Results of test 31 (2026-12-26): fails in tuning, so the unseen seasons were not scored
+- **The archive's repair works**: once shifted by one team, at least 98.1% of games in every season have prices adding up to 1.00 to 1.07 (16 to 26% before), at least 99.7% match Retrosheet and at least 99.7% of the scores agree. Doubleheaders are matched by score, and 2020 games played in the visitor's park are turned round.
+  Anyone using that archive's baseball file without the repair is reading prices of two different games as one.
+- **The model**: predicted and real moves of the line correlate at .16 on 2012 to 2016, for ridge and trees alike. The largest set of bets was 151 in five seasons, worth -1.8% at the close. No version reached 100 bets a season, so there was nothing to choose.
+- Its returns there were +3.1% to +37.5% on 151 bets or fewer. They are luck: the same bets were worth less than they cost.
+- **Verdict**: strikeouts, walks, home runs, hitting and bullpen use, with the expected starter, are already in baseball's opening price. Baseball 2017 to 2021 has not been scored and stays clean for another idea; 2012 to 2016 has been used for tuning.
+- Tests 29 to 31 were three more ideas in two nights. One passed on old lines and failed on new ones, two failed outright.
+
+**Nightly notes, 2026-12-26**: 55 publishes, longest gap 30 minutes. Records: flagged 15-6 with two NBA totals waiting; price picks 41-30 (+5.9 units, worth -2.0%); every line 149-139 (-0.8 units); winners 40-16 (71.4% against 70.8% expected; on 23 games with a favorite, 78% against 87% for the favorite); posting 63 games (worth -3.0%);
+following Kalshi 13 games at Bovada (+3.2%, -3.3 units) and 10 at DraftKings (-0.1%). The learner has 107 games with prices and has not put a version live. The deep model has 60 games predicted and no bets yet: no book had posted lines for the college games from December 27 on. One college football price check was refused (401) and worked on the next pass.
+One request for the site's data file got a web page instead of the file; the next two were right.
