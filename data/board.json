@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:11:42Z",
+ "updated": "2026-12-26T01:41:42Z",
  "trained": {
   "nfl": {
    "games": 7503,
@@ -82,11 +82,6 @@
     "qb": "C.J. Stroud"
    },
    {
-    "team": "DET",
-    "rating": 3.2,
-    "qb": "Jared Goff"
-   },
-   {
     "team": "DEN",
     "rating": 3.2,
     "qb": "Bo Nix"
@@ -95,6 +90,11 @@
     "team": "GB",
     "rating": 3.2,
     "qb": "Jordan Love"
+   },
+   {
+    "team": "DET",
+    "rating": 3.2,
+    "qb": "Jared Goff"
    },
    {
     "team": "CIN",
@@ -117,9 +117,9 @@
     "qb": "Baker Mayfield"
    },
    {
-    "team": "BAL",
+    "team": "NE",
     "rating": -1.1,
-    "qb": "Jacoby Brissett"
+    "qb": "Tommy DeVito"
    },
    {
     "team": "PIT",
@@ -127,9 +127,9 @@
     "qb": "Mason Rudolph"
    },
    {
-    "team": "NE",
+    "team": "BAL",
     "rating": -1.1,
-    "qb": "Tommy DeVito"
+    "qb": "Jacoby Brissett"
    },
    {
     "team": "WAS",
@@ -172,6 +172,11 @@
     "qb": "Fernando Mendoza"
    },
    {
+    "team": "IND",
+    "rating": -5.3,
+    "qb": "Anthony Richardson"
+   },
+   {
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
@@ -180,11 +185,6 @@
     "team": "TEN",
     "rating": -5.3,
     "qb": "Cam Ward"
-   },
-   {
-    "team": "IND",
-    "rating": -5.3,
-    "qb": "Anthony Richardson"
    },
    {
     "team": "ARI",
@@ -1060,80 +1060,6 @@
  },
  "games": [
   {
-   "league": "nfl",
-   "id": "401873143",
-   "kickoff": "2026-12-26T01:15Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "SEA",
-    "name": "Seahawks",
-    "id": "26"
-   },
-   "away": {
-    "abbr": "LAR",
-    "name": "Rams",
-    "id": "14"
-   },
-   "qbs": [
-    "Matthew Stafford",
-    "Sam Darnold"
-   ],
-   "ours": {
-    "spread": 4.0,
-    "total": 40.6
-   },
-   "book": "DraftKings",
-   "winner": {
-    "side": "home",
-    "chance": 66.0
-   },
-   "markets": {
-    "spread": {
-     "ours": 4.0,
-     "vegas": 3.5,
-     "open": 1.5,
-     "gap": 0.5,
-     "side": "home",
-     "early": false,
-     "price": -118,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-25T19:29:22Z",
-      "side": "home",
-      "ours": 4.0,
-      "vegas": 3.5,
-      "gap": 0.5,
-      "price": -110,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 40.6,
-     "vegas": 38.5,
-     "open": 47.5,
-     "gap": 2.1,
-     "side": "over",
-     "early": false,
-     "price": -105,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-25T19:29:22Z",
-      "side": "over",
-      "ours": 40.5,
-      "vegas": 37.5,
-      "gap": 3.0,
-      "price": -115,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
    "league": "nba",
    "id": "401909101",
    "kickoff": "2026-12-26T03:30Z",
@@ -1189,7 +1115,7 @@
      "gap": -1.2,
      "side": "under",
      "early": false,
-     "price": -107,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-25T21:44:22Z",
