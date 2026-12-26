@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:59:08Z",
+ "updated": "2026-12-26T12:29:09Z",
  "trained": {
   "nfl": {
    "games": 7504,
@@ -52,14 +52,14 @@
     "qb": "Sam Darnold"
    },
    {
-    "team": "KC",
-    "rating": 5.8,
-    "qb": "Patrick Mahomes"
-   },
-   {
     "team": "CHI",
     "rating": 5.8,
     "qb": "Caleb Williams"
+   },
+   {
+    "team": "KC",
+    "rating": 5.8,
+    "qb": "Patrick Mahomes"
    },
    {
     "team": "JAX",
@@ -117,6 +117,11 @@
     "qb": "Baker Mayfield"
    },
    {
+    "team": "NE",
+    "rating": -1.1,
+    "qb": "Tommy DeVito"
+   },
+   {
     "team": "PIT",
     "rating": -1.1,
     "qb": "Mason Rudolph"
@@ -125,11 +130,6 @@
     "team": "BAL",
     "rating": -1.1,
     "qb": "Jacoby Brissett"
-   },
-   {
-    "team": "NE",
-    "rating": -1.1,
-    "qb": "Tommy DeVito"
    },
    {
     "team": "WAS",
@@ -172,11 +172,6 @@
     "qb": "Fernando Mendoza"
    },
    {
-    "team": "TEN",
-    "rating": -5.3,
-    "qb": "Cam Ward"
-   },
-   {
     "team": "IND",
     "rating": -5.3,
     "qb": "Anthony Richardson"
@@ -185,6 +180,11 @@
     "team": "PHI",
     "rating": -5.3,
     "qb": "Joe Milton III"
+   },
+   {
+    "team": "TEN",
+    "rating": -5.3,
+    "qb": "Cam Ward"
    },
    {
     "team": "ARI",
@@ -1167,7 +1167,17 @@
      "side": "away",
      "early": false,
      "price": -112,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T12:14:32Z",
+      "side": "away",
+      "ours": -6.6,
+      "vegas": -5.5,
+      "gap": -1.1,
+      "price": -112,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 224.0,
@@ -1177,7 +1187,17 @@
      "side": "over",
      "early": false,
      "price": -106,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-26T12:14:32Z",
+      "side": "over",
+      "ours": 224.0,
+      "vegas": 223.5,
+      "gap": 0.5,
+      "price": -106,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1368,12 +1388,12 @@
    "markets": {
     "spread": {
      "ours": -6.8,
-     "vegas": -8.5,
+     "vegas": -9.5,
      "open": -1.5,
-     "gap": 1.7,
+     "gap": 2.7,
      "side": "home",
      "early": false,
-     "price": -102,
+     "price": -112,
      "flag": false
     },
     "total": {
@@ -1424,7 +1444,7 @@
      "gap": 2.3,
      "side": "home",
      "early": false,
-     "price": -117,
+     "price": -112,
      "flag": false
     },
     "total": {
