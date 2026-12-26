@@ -12,24 +12,24 @@
  },
  "all": {
   "w": 150,
-  "l": 142,
+  "l": 144,
   "p": 0,
-  "pending": 51,
-  "units": -2.88,
-  "roi": -1.0,
-  "clv": 0.2,
+  "pending": 49,
+  "units": -4.88,
+  "roi": -1.7,
+  "clv": 0.17,
   "value": null,
-  "beat_close": 32.2
+  "beat_close": 32.0
  },
  "shop": {
   "w": 42,
-  "l": 30,
+  "l": 31,
   "p": 0,
-  "pending": 15,
-  "units": 6.79,
-  "roi": 9.4,
+  "pending": 14,
+  "units": 5.79,
+  "roi": 7.9,
   "clv": null,
-  "value": -2.25,
+  "value": -2.46,
   "beat_close": null
  },
  "learned": {
@@ -112,14 +112,14 @@
    },
    "all": {
     "w": 3,
-    "l": 7,
+    "l": 8,
     "p": 0,
-    "pending": 4,
-    "units": -4.24,
-    "roi": -42.4,
-    "clv": -0.35,
+    "pending": 3,
+    "units": -5.24,
+    "roi": -47.6,
+    "clv": -0.73,
     "value": null,
-    "beat_close": 30.0
+    "beat_close": 27.3
    }
   },
   {
@@ -138,14 +138,14 @@
    },
    "all": {
     "w": 4,
-    "l": 6,
+    "l": 7,
     "p": 0,
-    "pending": 4,
-    "units": -2.49,
-    "roi": -24.9,
-    "clv": 0.0,
+    "pending": 3,
+    "units": -3.49,
+    "roi": -31.7,
+    "clv": -0.27,
     "value": null,
-    "beat_close": 20.0
+    "beat_close": 18.2
    }
   },
   {
@@ -465,7 +465,7 @@
   "w": 2,
   "l": 0,
   "p": 0,
-  "pending": 2,
+  "pending": 3,
   "units": 1.83,
   "roi": 91.8,
   "clv": 1.0,
@@ -477,16 +477,16 @@
  },
  "winners": {
   "all": {
-   "right": 41,
+   "right": 42,
    "wrong": 17,
-   "pending": 24,
-   "pct": 70.7,
-   "expected": 70.8,
-   "both": 25,
-   "us": 76.0,
-   "favorite": 84.0,
-   "units": 2.67,
-   "priced": 25
+   "pending": 23,
+   "pct": 71.2,
+   "expected": 70.7,
+   "both": 26,
+   "us": 76.9,
+   "favorite": 84.6,
+   "units": 3.03,
+   "priced": 26
   },
   "leagues": {
    "nba": {
@@ -526,16 +526,16 @@
     "priced": 2
    },
    "cfb": {
-    "right": 4,
+    "right": 5,
     "wrong": 3,
-    "pending": 4,
-    "pct": 57.1,
-    "expected": 59.5,
-    "both": 4,
-    "us": 75.0,
+    "pending": 3,
+    "pct": 62.5,
+    "expected": 60.3,
+    "both": 5,
+    "us": 80.0,
     "favorite": 100.0,
-    "units": 0.77,
-    "priced": 4
+    "units": 1.13,
+    "priced": 5
    },
    "ncaab": {
     "right": 16,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "cfb",
+    "kickoff": "2026-12-26T19:00Z",
+    "home": "Pitt",
+    "away": "James Madison",
+    "side": "away",
+    "ours": 66.3,
+    "vegas": 29.5,
+    "home_score": 17,
+    "away_score": 31,
+    "result": "W",
+    "at": "2026-12-26T13:14:32Z",
+    "hash": "5d814fcd3c9e3daacc4ee165016af69923d2cd4c8d357fdf654a50a4d2c36828"
+   },
    {
     "league": "nba",
     "kickoff": "2026-12-26T18:00Z",
@@ -1503,6 +1517,27 @@
    "rule": false,
    "line": false,
    "edge": false
+  },
+  {
+   "id": "ncaab-401906814-spread-deep",
+   "at": "2026-12-26T22:35:50Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-29T01:00Z",
+   "home": "Oklahoma",
+   "away": "UL Monroe",
+   "market": "spread",
+   "side": "home",
+   "ours": 26.0,
+   "vegas": 24.5,
+   "gap": 1.5,
+   "price": -115,
+   "flag": true,
+   "book": "DraftKings",
+   "hash": "987e7b8c552f140c728c6a9db678a1454b4d24b9e89a11eea5a42043bc96897f",
+   "early": true,
+   "rule": "deep",
+   "line": false,
+   "edge": 0.033
   },
   {
    "id": "ncaab-401906814-spread",
@@ -2762,7 +2797,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 17,
+   "away_score": 31,
+   "close": 47.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -3.0
   },
   {
    "id": "cfb-401874418-spread",
@@ -2783,7 +2824,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 17,
+   "away_score": 31,
+   "close": -11.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -4.5
   },
   {
    "id": "cfb-401874418-shop",
@@ -2804,7 +2851,14 @@
    "early": false,
    "rule": "shop",
    "line": 6.5,
-   "edge": false
+   "edge": false,
+   "home_score": 17,
+   "away_score": 31,
+   "close": 0.4074,
+   "result": "L",
+   "units": -1.0,
+   "clv": null,
+   "value": -16.48
   },
   {
    "id": "nba-401910187-total",
