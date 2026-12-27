@@ -39,14 +39,21 @@ function renderBoard(b, filter) {
   const games = b.games.filter((g) => new Date(g.kickoff) > now && (filter === "all" || g.league === filter || (filter === "flag" && Object.values(g.markets).some((x) => (x.locked ?? x).flag))));
   const days = Map.groupBy ? Map.groupBy(games, (g) => time(g.kickoff, { weekday: "long", month: "long", day: "numeric" }))
     : games.reduce((m, g) => { const k = time(g.kickoff, { weekday: "long", month: "long", day: "numeric" }); return m.set(k, [...(m.get(k) ?? []), g]); }, new Map());
-  $("#games").innerHTML = [...days].map(([d, gs]) => `<h2 class="day">${d}</h2><div class="grid">${gs.map((g) => `<article class="game">
+  const missing = (b.unpriced ?? []).filter((g) => new Date(g.kickoff) > now && (filter === "all" || filter === g.league));
+  const priced = [...days].map(([d, gs]) => `<h2 class="day">${d}</h2><div class="grid">${gs.map((g) => `<article class="game">
     <div class="top"><span>${g.tbd ? "Time to be set" : time(g.kickoff, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</span><span>${LEAGUE[g.league]}${g.note ? ` · ${esc(g.note)}` : ""}</span></div>
     <div class="teams">${esc(g.away.name)} ${g.neutral ? "vs." : "at"} ${esc(g.home.name)}</div>
     ${g.winner ? `<div class="call">Our winner: <b>${esc(g[g.winner.side].name)}, ${Math.round(g.winner.chance)}%</b></div>` : ""}
     ${g.league === "cfb" && /bowl|playoff/i.test(g.note ?? "") ? `<div class="qbs">Our line can’t see players sitting out or coaches leaving. It misses bowl spreads by more than Vegas does.</div>` : ""}
     ${g.qbs ? `<div class="qbs">Assumes ${esc(g.qbs[0] ?? "unknown QB")} and ${esc(g.qbs[1] ?? "unknown QB")}</div>` : ""}
     ${Object.keys(b.flags[g.league]).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${number(m, g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
-  </article>`).join("")}</div>`).join("") || `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games here right now."}</p>`;
+  </article>`).join("")}</div>`).join("") || (missing.length ? "" : `<p class="empty">${filter === "flag" ? "No flagged games right now." : "No games here right now."}</p>`);
+  const gaps = missing.map((g) => {
+    const start = time(g.kickoff, g.tbd ? {month: "short", day: "numeric"} :
+      {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"});
+    return `<li>${esc(LEAGUE[g.league])} · ${start}${g.tbd ? " (time TBD)" : ""} · ${esc(g.away_name)} ${g.neutral ? "vs." : "at"} ${esc(g.home_name)}</li>`;
+  });
+  $("#games").innerHTML = priced + (gaps.length ? `<details><summary>Model lines unavailable (${gaps.length})</summary><ul>${gaps.join("")}</ul></details>` : "");
 }
 
 const bet = (p) => ticket(p.market, p.side, p.vegas, esc(p.home), esc(p.away));
@@ -150,7 +157,8 @@ get("board").then(async (b) => {
   const hours = (Date.now() - new Date(b.updated)) / 36e5;
   if (hours > 8) { $("#stale").hidden = false; $("#stale").textContent = `These lines are ${Math.round(hours)} hours old. The updater may be stuck.`; }
   const draw = (f) => renderBoard(b, f);
-  const names = Object.keys(b.flags).filter((lg) => b.games.some((g) => g.league === lg && new Date(g.kickoff) > Date.now()));
+  const observed = b.games.concat(b.unpriced ?? []);
+  const names = Object.keys(b.flags).filter((lg) => observed.some((g) => g.league === lg && new Date(g.kickoff) > Date.now()));
   $("#filters").innerHTML = [["all", "All"], ...names.map((lg) => [lg, LEAGUE[lg]]), ["flag", "Flagged only"]].map(([f, n]) => `<button data-f="${f}" aria-pressed="${f === "all"}">${n}</button>`).join("");
   draw("all"); renderRatings(b);
   document.querySelectorAll("[data-f]").forEach((x) => x.addEventListener("click", () => { document.querySelectorAll("[data-f]").forEach((y) => y.setAttribute("aria-pressed", y === x)); draw(x.dataset.f); }));

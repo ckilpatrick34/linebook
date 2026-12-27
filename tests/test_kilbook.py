@@ -880,3 +880,18 @@ def test_new_settings_reach_the_board_but_not_a_running_test(tmp_path, monkeypat
     x = b[0]["markets"]
     assert x["spread"]["ours"] != ours["spread"] and x["spread"]["settings"] == 3 and x["spread"]["gap"] == round(x["spread"]["ours"] - 4.5, 1)
     assert x["total"]["ours"] == ours["total"] and "settings" not in x["total"]
+
+
+def test_unpriced_keeps_schedule_separate():
+    game = dict(league="ncaab", id="1", kickoff="2026-12-27T13:00:00-06:00", neutral=False,
+                home_name="Home", away_name="Away", tbd=False, dk=None)
+    corrected = dict(game, home_name="Corrected")
+    earlier = dict(game, id="2", kickoff="2026-12-27T18:00:00Z")
+    board = [dict(game, league="wcbb", book=None)]
+    snapshot = json.dumps(board)
+    gaps = live.unpriced([game, earlier, corrected, *board], board)
+    assert [g["id"] for g in gaps] == ["2", "1"]
+    assert gaps[1]["home_name"] == "Corrected"
+    assert set(gaps[1]) == set(game) - {"dk"}
+    assert json.dumps(board) == snapshot
+    assert live.unpriced([], []) == live.unpriced(board, board) == []

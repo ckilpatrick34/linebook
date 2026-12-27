@@ -190,6 +190,14 @@ def write(path, obj):
     path.write_text(json.dumps(obj, indent=1) + "\n")
 
 
+def unpriced(soon, board):
+    """Observed upcoming games without model lines. Winner calls are independent."""
+    priced = {(g["league"], g["id"]) for g in board}
+    missing = {(g["league"], g["id"]): g for g in soon if (g["league"], g["id"]) not in priced}
+    fields = ("league", "id", "kickoff", "tbd", "neutral", "home_name", "away_name")
+    return [{k: g[k] for k in fields} for g in sorted(missing.values(), key=lambda g: ledger.when(g["kickoff"]))]
+
+
 def main():
     now = datetime.now(timezone.utc)
     college.collect_lines(refresh=True)
@@ -296,7 +304,7 @@ def main():
                 x["locked"] = {k: r[k] for k in ("at", "side", "ours", "vegas", "gap", "price", "flag", "early") if k in r}
 
     out = {"trained": {k: v.trained for k, v in leagues.items()}, "ratings": {k: v.table() for k, v in leagues.items()},
-           "flags": {lg: {m: {"gap": CONFIG[lg][KIND[m]]["flag"], "early": CONFIG[lg][KIND[m]].get("early_flag"), "edge": CONFIG[lg][KIND[m]]["edge"]} for m in MARKETS[lg]} for lg in leagues}, "games": board}
+           "flags": {lg: {m: {"gap": CONFIG[lg][KIND[m]]["flag"], "early": CONFIG[lg][KIND[m]].get("early_flag"), "edge": CONFIG[lg][KIND[m]]["edge"]} for m in MARKETS[lg]} for lg in leagues}, "games": board, "unpriced": unpriced(soon, board)}
     at = old.pop("updated", None)
     if old != json.loads(json.dumps(out)) or now - ledger.when(at) > REPUBLISH:  # skip commits that change nothing
         write(path, {"updated": utc(now), **out})
