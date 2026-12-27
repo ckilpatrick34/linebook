@@ -11,25 +11,25 @@
   "beat_close": 72.7
  },
  "all": {
-  "w": 161,
-  "l": 153,
+  "w": 165,
+  "l": 157,
   "p": 0,
-  "pending": 35,
-  "units": -4.26,
-  "roi": -1.4,
+  "pending": 27,
+  "units": -5.34,
+  "roi": -1.7,
   "clv": 0.13,
   "value": null,
-  "beat_close": 31.8
+  "beat_close": 31.7
  },
  "shop": {
-  "w": 42,
+  "w": 43,
   "l": 34,
   "p": 0,
-  "pending": 16,
-  "units": 2.79,
-  "roi": 3.7,
+  "pending": 15,
+  "units": 3.44,
+  "roi": 4.5,
   "clv": null,
-  "value": -2.68,
+  "value": -2.76,
   "beat_close": null
  },
  "learned": {
@@ -267,15 +267,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 12,
-    "l": 4,
+    "w": 13,
+    "l": 7,
     "p": 0,
-    "pending": 8,
-    "units": 10.67,
-    "roi": 66.7,
-    "clv": -0.4,
+    "pending": 4,
+    "units": 8.32,
+    "roi": 41.6,
+    "clv": -0.2,
     "value": null,
-    "beat_close": 18.8
+    "beat_close": 25.0
    }
   },
   {
@@ -293,15 +293,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 8,
-    "l": 8,
+    "w": 11,
+    "l": 9,
     "p": 0,
-    "pending": 8,
-    "units": -1.37,
-    "roi": -8.6,
-    "clv": 0.12,
+    "pending": 4,
+    "units": -0.09,
+    "roi": -0.4,
+    "clv": 0.1,
     "value": null,
-    "beat_close": 12.5
+    "beat_close": 10.0
    }
   },
   {
@@ -477,16 +477,16 @@
  },
  "winners": {
   "all": {
-   "right": 48,
-   "wrong": 21,
-   "pending": 13,
-   "pct": 69.6,
-   "expected": 68.9,
-   "both": 36,
-   "us": 72.2,
-   "favorite": 80.6,
-   "units": 2.43,
-   "priced": 36
+   "right": 51,
+   "wrong": 22,
+   "pending": 9,
+   "pct": 69.9,
+   "expected": 68.2,
+   "both": 40,
+   "us": 72.5,
+   "favorite": 80.0,
+   "units": 3.58,
+   "priced": 40
   },
   "leagues": {
    "nba": {
@@ -502,16 +502,16 @@
     "priced": 10
    },
    "nhl": {
-    "right": 3,
-    "wrong": 2,
-    "pending": 8,
-    "pct": 60.0,
-    "expected": 56.5,
-    "both": 5,
-    "us": 60.0,
-    "favorite": 60.0,
-    "units": 0.1,
-    "priced": 5
+    "right": 6,
+    "wrong": 3,
+    "pending": 4,
+    "pct": 66.7,
+    "expected": 56.2,
+    "both": 9,
+    "us": 66.7,
+    "favorite": 66.7,
+    "units": 1.25,
+    "priced": 9
    },
    "nfl": {
     "right": 5,
@@ -566,6 +566,34 @@
    {
     "league": "nhl",
     "kickoff": "2026-12-27T00:00Z",
+    "home": "Wild",
+    "away": "Jets",
+    "side": "home",
+    "ours": 57.5,
+    "vegas": 65.7,
+    "home_score": 2,
+    "away_score": 3,
+    "result": "L",
+    "at": "2026-12-26T18:11:33Z",
+    "hash": "e40eadc00c2bfefed8d34536c82180115247a5d44be97860f98b2100c9a3fe38"
+   },
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T00:00Z",
+    "home": "Predators",
+    "away": "Red Wings",
+    "side": "home",
+    "ours": 55.2,
+    "vegas": 55.1,
+    "home_score": 3,
+    "away_score": 1,
+    "result": "W",
+    "at": "2026-12-26T18:11:33Z",
+    "hash": "8dcfdab49a95a5020dade7bc22e408f84fb5fe7c128ebccc4755fd18dd24d916"
+   },
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T00:00Z",
     "home": "Hurricanes",
     "away": "Penguins",
     "side": "home",
@@ -580,6 +608,20 @@
    {
     "league": "nhl",
     "kickoff": "2026-12-27T00:00Z",
+    "home": "Canadiens",
+    "away": "Maple Leafs",
+    "side": "home",
+    "ours": 58.2,
+    "vegas": 58.3,
+    "home_score": 3,
+    "away_score": 2,
+    "result": "W",
+    "at": "2026-12-26T18:11:33Z",
+    "hash": "ba4ba57e19e5f1a5b9445bed023ff3b5f8e4daf9147e25243c683ff2021a5b1d"
+   },
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T00:00Z",
     "home": "Sabres",
     "away": "Devils",
     "side": "away",
@@ -590,6 +632,20 @@
     "result": "L",
     "at": "2026-12-26T18:11:33Z",
     "hash": "bcfbd3be5d1351a74fef5b9ff0ce2ff3254174b03a5a7252ae9804bfbcb5023f"
+   },
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T00:00Z",
+    "home": "Bruins",
+    "away": "Islanders",
+    "side": "home",
+    "ours": 52.2,
+    "vegas": 54.3,
+    "home_score": 5,
+    "away_score": 2,
+    "result": "W",
+    "at": "2026-12-26T18:11:33Z",
+    "hash": "6c87030193f1b4f7d4dc0804d56745e9a25c18ff1af357419c62b9286f51c031"
    },
    {
     "league": "nba",
@@ -1346,62 +1402,6 @@
     "result": "W",
     "at": "2026-12-23T12:14:52Z",
     "hash": "044c4c2e2df7b5557fa3dc66e72663f098f4a54d4891e422604964ef6de9c08f"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2026-12-23T17:00Z",
-    "home": "Seton Hall",
-    "away": "Xavier",
-    "side": "home",
-    "ours": 80.4,
-    "vegas": null,
-    "home_score": 71,
-    "away_score": 75,
-    "result": "L",
-    "at": "2026-12-23T11:14:51Z",
-    "hash": "175f76de5abde8e0ab41b94eac296a25a5017ba92571daa7b846eabe8114553a"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2026-12-23T17:00Z",
-    "home": "Georgetown",
-    "away": "Providence",
-    "side": "home",
-    "ours": 85.2,
-    "vegas": null,
-    "home_score": 70,
-    "away_score": 58,
-    "result": "W",
-    "at": "2026-12-23T11:14:51Z",
-    "hash": "2b3f6f681df7912c16c79062a2dd3294e0bd3b61b4825e3cef1031d0503649fd"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2026-12-23T17:00Z",
-    "home": "High Point",
-    "away": "Norfolk St",
-    "side": "home",
-    "ours": 90.9,
-    "vegas": null,
-    "home_score": 55,
-    "away_score": 57,
-    "result": "L",
-    "at": "2026-12-23T11:14:51Z",
-    "hash": "f66d7b6d59cb2550f7a8a4e3491cc867ad2e268f077f34f95eac59a8e6845b5b"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-23T04:59Z",
-    "home": "Hawai'i",
-    "away": "Alabama St",
-    "side": "home",
-    "ours": 95.4,
-    "vegas": 96.1,
-    "home_score": 79,
-    "away_score": 67,
-    "result": "W",
-    "at": "2026-12-23T02:05:22Z",
-    "hash": "66787cb133524981178f633d0b24949ddd8acb3bdb6ef480283edd8a1e7850c2"
    }
   ]
  },
@@ -2475,7 +2475,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 2,
+   "away_score": 3,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.7692,
+   "clv": -0.0
   },
   {
    "id": "nhl-401893001-moneyline",
@@ -2496,7 +2502,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 2,
+   "away_score": 3,
+   "close": 68.1,
+   "result": "L",
+   "units": -1.0,
+   "clv": 2.4
   },
   {
    "id": "nhl-401893000-total",
@@ -2517,7 +2529,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 1,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.7407,
+   "clv": -0.0
   },
   {
    "id": "nhl-401893000-moneyline",
@@ -2538,7 +2556,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 1,
+   "close": 53.2,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.9
   },
   {
    "id": "nhl-401892999-total",
@@ -2613,7 +2637,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.7692,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892997-shop",
@@ -2634,7 +2664,14 @@
    "early": false,
    "rule": "shop",
    "line": 0,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 0.5548,
+   "result": "W",
+   "units": 0.6494,
+   "clv": null,
+   "value": -8.49
   },
   {
    "id": "nhl-401892997-moneyline",
@@ -2655,7 +2692,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 56.3,
+   "result": "W",
+   "units": 0.6452,
+   "clv": -2.0
   },
   {
    "id": "nhl-401892996-total",
@@ -2730,7 +2773,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 5,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892995-moneyline",
@@ -2751,7 +2800,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 5,
+   "away_score": 2,
+   "close": 54.3,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nba-401910191-total",
