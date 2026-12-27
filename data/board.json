@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:17:02Z",
+ "updated": "2026-12-27T15:47:01Z",
  "trained": {
   "nfl": {
    "games": 7506,
@@ -82,24 +82,24 @@
     "qb": "C.J. Stroud"
    },
    {
-    "team": "GB",
-    "rating": 3.3,
-    "qb": "Jordan Love"
-   },
-   {
     "team": "MIN",
     "rating": 3.3,
     "qb": "Kirk Cousins"
    },
    {
-    "team": "DET",
-    "rating": 3.1,
-    "qb": "Jared Goff"
+    "team": "GB",
+    "rating": 3.3,
+    "qb": "Jordan Love"
    },
    {
     "team": "DEN",
     "rating": 3.1,
     "qb": "Bo Nix"
+   },
+   {
+    "team": "DET",
+    "rating": 3.1,
+    "qb": "Jared Goff"
    },
    {
     "team": "DAL",
@@ -122,6 +122,11 @@
     "qb": "Jayden Daniels"
    },
    {
+    "team": "BAL",
+    "rating": -1.1,
+    "qb": "Jacoby Brissett"
+   },
+   {
     "team": "PIT",
     "rating": -1.1,
     "qb": "Mason Rudolph"
@@ -130,11 +135,6 @@
     "team": "NE",
     "rating": -1.1,
     "qb": "Tommy DeVito"
-   },
-   {
-    "team": "BAL",
-    "rating": -1.1,
-    "qb": "Jacoby Brissett"
    },
    {
     "team": "NYG",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "NO",
-    "rating": -4.4,
-    "qb": "Spencer Rattler"
-   },
-   {
     "team": "ATL",
     "rating": -4.4,
     "qb": "Andy Dalton"
+   },
+   {
+    "team": "NO",
+    "rating": -4.4,
+    "qb": "Spencer Rattler"
    },
    {
     "team": "LV",
@@ -219,11 +219,11 @@
     "rating": 22.2
    },
    {
-    "team": "Miami",
+    "team": "LSU",
     "rating": 21.6
    },
    {
-    "team": "LSU",
+    "team": "Miami",
     "rating": 21.6
    },
    {
@@ -1098,7 +1098,7 @@
      "gap": 1.6,
      "side": "home",
      "early": false,
-     "price": -118,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-27T12:09:48Z",
@@ -1266,7 +1266,7 @@
      "gap": 1.0,
      "side": "over",
      "early": false,
-     "price": -115,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2026-12-27T12:09:48Z",
@@ -1468,7 +1468,7 @@
      "gap": -1.9,
      "side": "away",
      "early": false,
-     "price": -108,
+     "price": -111,
      "flag": false,
      "locked": {
       "at": "2026-12-27T12:09:48Z",
@@ -1635,12 +1635,12 @@
    "markets": {
     "spread": {
      "ours": 64.1,
-     "vegas": 78.5,
+     "vegas": 80.5,
      "open": 77.5,
-     "gap": -14.4,
+     "gap": -16.4,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2026-12-27T14:47:28Z",
@@ -1660,7 +1660,7 @@
      "gap": -5.5,
      "side": "under",
      "early": false,
-     "price": -108,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2026-12-27T14:47:28Z",
@@ -1802,7 +1802,7 @@
      "gap": 5.8,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2026-12-26T22:20:50Z",
@@ -1991,7 +1991,17 @@
      "side": "home",
      "early": false,
      "price": -104,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-27T15:32:27Z",
+      "side": "home",
+      "ours": -0.4,
+      "vegas": -2.5,
+      "gap": 2.1,
+      "price": -104,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 47.2,
@@ -2001,7 +2011,17 @@
      "side": "under",
      "early": false,
      "price": -109,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-27T15:32:27Z",
+      "side": "under",
+      "ours": 47.2,
+      "vegas": 47.5,
+      "gap": -0.3,
+      "price": -109,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -2097,10 +2117,10 @@
     },
     "total": {
      "ours": 6.2,
-     "vegas": 5.5,
+     "vegas": 6.5,
      "open": 6.5,
-     "gap": 0.7,
-     "side": "over",
+     "gap": -0.3,
+     "side": "under",
      "early": false,
      "price": -135,
      "flag": false
@@ -2546,22 +2566,22 @@
    "markets": {
     "spread": {
      "ours": 0.9,
-     "vegas": 3.5,
+     "vegas": 2.5,
      "open": 3.5,
-     "gap": -2.6,
+     "gap": -1.6,
      "side": "away",
      "early": false,
-     "price": -116,
+     "price": -117,
      "flag": false
     },
     "total": {
      "ours": 217.8,
-     "vegas": 217.5,
+     "vegas": 218.5,
      "open": 218.5,
-     "gap": 0.3,
-     "side": "over",
+     "gap": -0.7,
+     "side": "under",
      "early": false,
-     "price": -115,
+     "price": -111,
      "flag": false
     }
    }
@@ -2714,7 +2734,7 @@
      "gap": 1.9,
      "side": "over",
      "early": false,
-     "price": -112,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2026-12-27T02:05:50Z",
@@ -3047,12 +3067,12 @@
     },
     "total": {
      "ours": 48.8,
-     "vegas": 45.5,
+     "vegas": 44.5,
      "open": 50.5,
-     "gap": 3.3,
+     "gap": 4.3,
      "side": "over",
      "early": false,
-     "price": -108,
+     "price": -110,
      "flag": false
     }
    }
@@ -4122,6 +4142,36 @@
    "markets": {}
   },
   {
+   "league": "ncaab",
+   "id": "401930569",
+   "kickoff": "2026-12-29T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "USA",
+    "name": "South Alabama",
+    "id": "6"
+   },
+   "away": {
+    "abbr": "MOBL",
+    "name": "Mobile",
+    "id": "2920"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.9,
+    "total": 140.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 94.3
+   },
+   "markets": {}
+  },
+  {
    "moves": {
     "spread": {
      "by": 0.48,
@@ -4658,11 +4708,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.81,
+     "by": 0.83,
      "bet": true
     },
     "total": {
-     "by": 1.1,
+     "by": 0.87,
      "bet": false
     }
    },
@@ -4721,7 +4771,7 @@
      "gap": 0.9,
      "side": "over",
      "early": false,
-     "price": -116,
+     "price": -112,
      "flag": false
     }
    }
@@ -4814,36 +4864,6 @@
    "winner": {
     "side": "home",
     "chance": 99.2
-   },
-   "markets": {}
-  },
-  {
-   "league": "ncaab",
-   "id": "401930569",
-   "kickoff": "2026-12-29T01:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "USA",
-    "name": "South Alabama",
-    "id": "6"
-   },
-   "away": {
-    "abbr": "MOBL",
-    "name": "Mobile",
-    "id": "2920"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": 6.9,
-    "total": 140.6
-   },
-   "book": null,
-   "winner": {
-    "side": "home",
-    "chance": 94.3
    },
    "markets": {}
   },
@@ -5035,11 +5055,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.89,
+     "by": 0.68,
      "bet": false
     },
     "total": {
-     "by": -0.29,
+     "by": -0.32,
      "bet": false
     }
    },
@@ -5073,12 +5093,12 @@
    "markets": {
     "spread": {
      "ours": 14.1,
-     "vegas": 13.5,
+     "vegas": 14.5,
      "open": 12.5,
-     "gap": 0.6,
-     "side": "home",
+     "gap": -0.4,
+     "side": "away",
      "early": false,
-     "price": -116,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -7630,11 +7650,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.82,
+     "by": 0.84,
      "bet": true
     },
     "total": {
-     "by": -0.37,
+     "by": -0.54,
      "bet": false
     }
    },
@@ -7678,12 +7698,12 @@
     },
     "total": {
      "ours": 154.9,
-     "vegas": 156.5,
+     "vegas": 155.5,
      "open": 156.5,
-     "gap": -1.6,
+     "gap": -0.6,
      "side": "under",
      "early": false,
-     "price": -107,
+     "price": -110,
      "flag": false
     }
    }
@@ -9526,7 +9546,7 @@
      "gap": 0.1,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -105,
      "flag": false
     }
    }
