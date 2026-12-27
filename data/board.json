@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:09:22Z",
+ "updated": "2026-12-27T09:39:22Z",
  "trained": {
   "nfl": {
    "games": 7506,
@@ -82,24 +82,24 @@
     "qb": "C.J. Stroud"
    },
    {
-    "team": "GB",
-    "rating": 3.3,
-    "qb": "Jordan Love"
-   },
-   {
     "team": "MIN",
     "rating": 3.3,
     "qb": "Kirk Cousins"
    },
    {
-    "team": "DET",
-    "rating": 3.1,
-    "qb": "Jared Goff"
+    "team": "GB",
+    "rating": 3.3,
+    "qb": "Jordan Love"
    },
    {
     "team": "DEN",
     "rating": 3.1,
     "qb": "Bo Nix"
+   },
+   {
+    "team": "DET",
+    "rating": 3.1,
+    "qb": "Jared Goff"
    },
    {
     "team": "DAL",
@@ -122,9 +122,9 @@
     "qb": "Jayden Daniels"
    },
    {
-    "team": "NE",
+    "team": "BAL",
     "rating": -1.1,
-    "qb": "Tommy DeVito"
+    "qb": "Jacoby Brissett"
    },
    {
     "team": "PIT",
@@ -132,9 +132,9 @@
     "qb": "Mason Rudolph"
    },
    {
-    "team": "BAL",
+    "team": "NE",
     "rating": -1.1,
-    "qb": "Jacoby Brissett"
+    "qb": "Tommy DeVito"
    },
    {
     "team": "NYG",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "ATL",
-    "rating": -4.4,
-    "qb": "Andy Dalton"
-   },
-   {
     "team": "NO",
     "rating": -4.4,
     "qb": "Spencer Rattler"
+   },
+   {
+    "team": "ATL",
+    "rating": -4.4,
+    "qb": "Andy Dalton"
    },
    {
     "team": "LV",
@@ -1147,12 +1147,12 @@
    "markets": {
     "spread": {
      "ours": -1.8,
-     "vegas": -3.0,
+     "vegas": -3.5,
      "open": -1.5,
-     "gap": 1.2,
+     "gap": 1.7,
      "side": "home",
      "early": false,
-     "price": -102,
+     "price": -115,
      "flag": false
     },
     "total": {
@@ -1162,7 +1162,7 @@
      "gap": 2.8,
      "side": "over",
      "early": false,
-     "price": -116,
+     "price": -117,
      "flag": false
     }
    }
@@ -1824,7 +1824,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 46.2,
+    "moneyline": 39.0,
     "total": 6.2
    },
    "book": "DraftKings",
@@ -1834,13 +1834,13 @@
    },
    "markets": {
     "moneyline": {
-     "ours": 46.2,
+     "ours": 39.0,
      "vegas": 39.1,
      "open": 40.7,
-     "gap": 7.1,
-     "side": "home",
+     "gap": -0.1,
+     "side": "away",
      "early": false,
-     "price": 145,
+     "price": -175,
      "flag": false
     },
     "total": {
@@ -2130,7 +2130,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 48.1,
+    "moneyline": 40.0,
     "total": 5.7
    },
    "book": "DraftKings",
@@ -2140,10 +2140,10 @@
    },
    "markets": {
     "moneyline": {
-     "ours": 48.1,
+     "ours": 40.0,
      "vegas": 48.9,
      "open": 48.3,
-     "gap": -0.8,
+     "gap": -8.9,
      "side": "away",
      "early": false,
      "price": -115,
@@ -2232,7 +2232,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 44.7,
+    "moneyline": 37.4,
     "total": 5.7
    },
    "book": "DraftKings",
@@ -2242,10 +2242,10 @@
    },
    "markets": {
     "moneyline": {
-     "ours": 44.7,
+     "ours": 37.4,
      "vegas": 36.3,
      "open": 41.7,
-     "gap": 8.4,
+     "gap": 1.1,
      "side": "home",
      "early": false,
      "price": 164,
@@ -2355,12 +2355,12 @@
     },
     "total": {
      "ours": 219.7,
-     "vegas": 220.5,
+     "vegas": 221.5,
      "open": 218.5,
-     "gap": -0.8,
+     "gap": -1.8,
      "side": "under",
      "early": false,
-     "price": -114,
+     "price": -115,
      "flag": false
     }
    }
@@ -2567,17 +2567,17 @@
      "gap": -1.5,
      "side": "away",
      "early": false,
-     "price": -113,
+     "price": -108,
      "flag": false
     },
     "total": {
      "ours": 226.0,
-     "vegas": 226.5,
+     "vegas": 225.5,
      "open": 223.5,
-     "gap": -0.5,
-     "side": "under",
+     "gap": 0.5,
+     "side": "over",
      "early": false,
-     "price": -111,
+     "price": -112,
      "flag": false
     }
    }
@@ -2825,7 +2825,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 57.0,
+    "moneyline": 56.5,
     "total": 6.3
    },
    "book": null,
@@ -3427,7 +3427,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 45.8,
+    "moneyline": 47.4,
     "total": 6.2
    },
    "book": null,
@@ -3457,7 +3457,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 56.5,
+    "moneyline": 56.6,
     "total": 6.2
    },
    "book": null,
@@ -3487,7 +3487,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 58.1,
+    "moneyline": 57.9,
     "total": 6.5
    },
    "book": null,
@@ -3517,7 +3517,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 66.5,
+    "moneyline": 68.0,
     "total": 6.3
    },
    "book": null,
@@ -3530,11 +3530,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.26,
+     "by": 0.32,
      "bet": false
     },
     "total": {
-     "by": 0.62,
+     "by": 0.05,
      "bet": false
     }
    },
@@ -3583,7 +3583,7 @@
      "gap": -1.0,
      "side": "under",
      "early": false,
-     "price": -105,
+     "price": -115,
      "flag": false
     }
    }
@@ -4171,7 +4171,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 54.1,
+    "moneyline": 54.6,
     "total": 6.5
    },
    "book": null,
@@ -4739,7 +4739,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 34.3,
+    "moneyline": 34.6,
     "total": 6.3
    },
    "book": null,
@@ -6074,7 +6074,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 57.2,
+    "moneyline": 56.4,
     "total": 6.1
    },
    "book": null,
@@ -6134,7 +6134,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 58.9,
+    "moneyline": 55.8,
     "total": 6.1
    },
    "book": null,
@@ -6164,7 +6164,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 43.3,
+    "moneyline": 44.8,
     "total": 5.8
    },
    "book": null,
@@ -7034,7 +7034,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 50.2,
+    "moneyline": 50.1,
     "total": 6.3
    },
    "book": null,
@@ -7866,7 +7866,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 47.2,
+    "moneyline": 47.7,
     "total": 6.5
    },
    "book": null,
@@ -8136,7 +8136,7 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 58.1,
+    "moneyline": 57.5,
     "total": 6.7
    },
    "book": null,
