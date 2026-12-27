@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:45:23Z",
+ "updated": "2026-12-27T08:15:23Z",
  "trained": {
   "nfl": {
    "games": 7506,
@@ -82,24 +82,24 @@
     "qb": "C.J. Stroud"
    },
    {
-    "team": "MIN",
-    "rating": 3.3,
-    "qb": "Kirk Cousins"
-   },
-   {
     "team": "GB",
     "rating": 3.3,
     "qb": "Jordan Love"
    },
    {
-    "team": "DEN",
-    "rating": 3.1,
-    "qb": "Bo Nix"
+    "team": "MIN",
+    "rating": 3.3,
+    "qb": "Kirk Cousins"
    },
    {
     "team": "DET",
     "rating": 3.1,
     "qb": "Jared Goff"
+   },
+   {
+    "team": "DEN",
+    "rating": 3.1,
+    "qb": "Bo Nix"
    },
    {
     "team": "DAL",
@@ -122,6 +122,11 @@
     "qb": "Jayden Daniels"
    },
    {
+    "team": "BAL",
+    "rating": -1.1,
+    "qb": "Jacoby Brissett"
+   },
+   {
     "team": "NE",
     "rating": -1.1,
     "qb": "Tommy DeVito"
@@ -130,11 +135,6 @@
     "team": "PIT",
     "rating": -1.1,
     "qb": "Mason Rudolph"
-   },
-   {
-    "team": "BAL",
-    "rating": -1.1,
-    "qb": "Jacoby Brissett"
    },
    {
     "team": "NYG",
@@ -219,11 +219,11 @@
     "rating": 22.3
    },
    {
-    "team": "Miami",
+    "team": "LSU",
     "rating": 21.6
    },
    {
-    "team": "LSU",
+    "team": "Miami",
     "rating": 21.6
    },
    {
@@ -251,11 +251,11 @@
     "rating": 17.0
    },
    {
-    "team": "Oklahoma",
+    "team": "Texas Tech",
     "rating": 16.4
    },
    {
-    "team": "Texas Tech",
+    "team": "Oklahoma",
     "rating": 16.4
    },
    {
@@ -1947,10 +1947,10 @@
     },
     "total": {
      "ours": 219.2,
-     "vegas": 218.5,
+     "vegas": 219.5,
      "open": 220.5,
-     "gap": 0.7,
-     "side": "over",
+     "gap": -0.3,
+     "side": "under",
      "early": false,
      "price": -113,
      "flag": false
@@ -2095,7 +2095,7 @@
      "gap": -1.0,
      "side": "away",
      "early": false,
-     "price": -108,
+     "price": -103,
      "flag": false
     },
     "total": {
@@ -2567,7 +2567,7 @@
      "gap": -1.5,
      "side": "away",
      "early": false,
-     "price": -109,
+     "price": -113,
      "flag": false
     },
     "total": {
@@ -2623,10 +2623,10 @@
     },
     "total": {
      "ours": 221.0,
-     "vegas": 221.5,
+     "vegas": 220.5,
      "open": 219.5,
-     "gap": -0.5,
-     "side": "under",
+     "gap": 0.5,
+     "side": "over",
      "early": false,
      "price": -115,
      "flag": false
