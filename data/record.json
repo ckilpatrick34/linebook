@@ -11,15 +11,15 @@
   "beat_close": 72.7
  },
  "all": {
-  "w": 159,
+  "w": 161,
   "l": 153,
   "p": 0,
-  "pending": 37,
-  "units": -5.52,
-  "roi": -1.8,
+  "pending": 35,
+  "units": -4.26,
+  "roi": -1.4,
   "clv": 0.13,
   "value": null,
-  "beat_close": 31.7
+  "beat_close": 31.8
  },
  "shop": {
   "w": 42,
@@ -267,15 +267,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 11,
+    "w": 12,
     "l": 4,
     "p": 0,
-    "pending": 9,
-    "units": 10.4,
-    "roi": 69.3,
-    "clv": -0.47,
+    "pending": 8,
+    "units": 10.67,
+    "roi": 66.7,
+    "clv": -0.4,
     "value": null,
-    "beat_close": 13.3
+    "beat_close": 18.8
    }
   },
   {
@@ -293,15 +293,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 7,
+    "w": 8,
     "l": 8,
     "p": 0,
-    "pending": 9,
-    "units": -2.35,
-    "roi": -15.7,
-    "clv": 0.13,
+    "pending": 8,
+    "units": -1.37,
+    "roi": -8.6,
+    "clv": 0.12,
     "value": null,
-    "beat_close": 13.3
+    "beat_close": 12.5
    }
   },
   {
@@ -477,16 +477,16 @@
  },
  "winners": {
   "all": {
-   "right": 47,
+   "right": 48,
    "wrong": 21,
-   "pending": 14,
-   "pct": 69.1,
+   "pending": 13,
+   "pct": 69.6,
    "expected": 68.9,
-   "both": 35,
-   "us": 71.4,
-   "favorite": 80.0,
-   "units": 2.15,
-   "priced": 35
+   "both": 36,
+   "us": 72.2,
+   "favorite": 80.6,
+   "units": 2.43,
+   "priced": 36
   },
   "leagues": {
    "nba": {
@@ -502,16 +502,16 @@
     "priced": 10
    },
    "nhl": {
-    "right": 2,
+    "right": 3,
     "wrong": 2,
-    "pending": 9,
-    "pct": 50.0,
-    "expected": 53.3,
-    "both": 4,
-    "us": 50.0,
-    "favorite": 50.0,
-    "units": -0.18,
-    "priced": 4
+    "pending": 8,
+    "pct": 60.0,
+    "expected": 56.5,
+    "both": 5,
+    "us": 60.0,
+    "favorite": 60.0,
+    "units": 0.1,
+    "priced": 5
    },
    "nfl": {
     "right": 5,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T00:00Z",
+    "home": "Hurricanes",
+    "away": "Penguins",
+    "side": "home",
+    "ours": 69.4,
+    "vegas": 75.1,
+    "home_score": 8,
+    "away_score": 2,
+    "result": "W",
+    "at": "2026-12-26T18:11:33Z",
+    "hash": "aeeaea4d09e4769248fb30cb2eb2e3f684df4853f92b8b652813edc709fdfe27"
+   },
    {
     "league": "nhl",
     "kickoff": "2026-12-27T00:00Z",
@@ -1388,20 +1402,6 @@
     "result": "W",
     "at": "2026-12-23T02:05:22Z",
     "hash": "66787cb133524981178f633d0b24949ddd8acb3bdb6ef480283edd8a1e7850c2"
-   },
-   {
-    "league": "nba",
-    "kickoff": "2026-12-23T03:30Z",
-    "home": "Warriors",
-    "away": "Mavericks",
-    "side": "away",
-    "ours": 51.8,
-    "vegas": 41.9,
-    "home_score": 118,
-    "away_score": 128,
-    "result": "W",
-    "at": "2026-12-23T02:05:22Z",
-    "hash": "6b1bf5d0d67d88206eb2d49c3d62f9832562b73de63e6ec3c27fd9c427ba9d1b"
    }
   ]
  },
@@ -2559,7 +2559,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 8,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.9804,
+   "clv": 0.0
   },
   {
    "id": "nhl-401892999-moneyline",
@@ -2580,7 +2586,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 8,
+   "away_score": 2,
+   "close": 75.7,
+   "result": "W",
+   "units": 0.2778,
+   "clv": 0.6
   },
   {
    "id": "nhl-401892997-total",
