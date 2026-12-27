@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:36:30Z",
+ "updated": "2026-12-27T05:45:23Z",
  "trained": {
   "nfl": {
    "games": 7506,
@@ -18,7 +18,7 @@
    "through": "2026-12-23"
   },
   "nhl": {
-   "games": 6208,
+   "games": 6210,
    "through": "2026-12-26"
   },
   "mlb": {
@@ -82,14 +82,14 @@
     "qb": "C.J. Stroud"
    },
    {
-    "team": "MIN",
-    "rating": 3.3,
-    "qb": "Kirk Cousins"
-   },
-   {
     "team": "GB",
     "rating": 3.3,
     "qb": "Jordan Love"
+   },
+   {
+    "team": "MIN",
+    "rating": 3.3,
+    "qb": "Kirk Cousins"
    },
    {
     "team": "DEN",
@@ -122,6 +122,11 @@
     "qb": "Jayden Daniels"
    },
    {
+    "team": "BAL",
+    "rating": -1.1,
+    "qb": "Jacoby Brissett"
+   },
+   {
     "team": "PIT",
     "rating": -1.1,
     "qb": "Mason Rudolph"
@@ -130,11 +135,6 @@
     "team": "NE",
     "rating": -1.1,
     "qb": "Tommy DeVito"
-   },
-   {
-    "team": "BAL",
-    "rating": -1.1,
-    "qb": "Jacoby Brissett"
    },
    {
     "team": "NYG",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "ATL",
-    "rating": -4.4,
-    "qb": "Andy Dalton"
-   },
-   {
     "team": "NO",
     "rating": -4.4,
     "qb": "Spencer Rattler"
+   },
+   {
+    "team": "ATL",
+    "rating": -4.4,
+    "qb": "Andy Dalton"
    },
    {
     "team": "LV",
@@ -219,11 +219,11 @@
     "rating": 22.3
    },
    {
-    "team": "LSU",
+    "team": "Miami",
     "rating": 21.6
    },
    {
-    "team": "Miami",
+    "team": "LSU",
     "rating": 21.6
    },
    {
@@ -251,11 +251,11 @@
     "rating": 17.0
    },
    {
-    "team": "Texas Tech",
+    "team": "Oklahoma",
     "rating": 16.4
    },
    {
-    "team": "Oklahoma",
+    "team": "Texas Tech",
     "rating": 16.4
    },
    {
@@ -526,7 +526,7 @@
   "nhl": [
    {
     "team": "Hurricanes",
-    "rating": 1.29
+    "rating": 1.28
    },
    {
     "team": "Avalanche",
@@ -534,7 +534,7 @@
    },
    {
     "team": "Wild",
-    "rating": 0.66
+    "rating": 0.65
    },
    {
     "team": "Devils",
@@ -549,12 +549,12 @@
     "rating": 0.42
    },
    {
-    "team": "Golden Knights",
+    "team": "Capitals",
     "rating": 0.4
    },
    {
-    "team": "Capitals",
-    "rating": 0.4
+    "team": "Golden Knights",
+    "rating": 0.36
    },
    {
     "team": "Stars",
@@ -574,7 +574,7 @@
    },
    {
     "team": "Mammoth",
-    "rating": 0.16
+    "rating": 0.18
    },
    {
     "team": "Predators",
@@ -590,11 +590,11 @@
    },
    {
     "team": "Sabres",
-    "rating": -0.02
+    "rating": -0.03
    },
    {
     "team": "Kings",
-    "rating": -0.06
+    "rating": -0.07
    },
    {
     "team": "Maple Leafs",
@@ -602,7 +602,7 @@
    },
    {
     "team": "Bruins",
-    "rating": -0.12
+    "rating": -0.13
    },
    {
     "team": "Flyers",
@@ -634,11 +634,11 @@
    },
    {
     "team": "Sharks",
-    "rating": -0.5
+    "rating": -0.46
    },
    {
     "team": "Flames",
-    "rating": -0.68
+    "rating": -0.67
    },
    {
     "team": "Kraken",
@@ -1403,20 +1403,20 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 37.3,
+    "moneyline": 37.4,
     "total": 5.8
    },
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 57.4
+    "chance": 57.1
    },
    "markets": {
     "moneyline": {
-     "ours": 37.3,
+     "ours": 37.4,
      "vegas": 41.7,
      "open": 41.7,
-     "gap": -4.4,
+     "gap": -4.3,
      "side": "away",
      "early": false,
      "price": -155,
@@ -1773,20 +1773,20 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 48.8,
+    "moneyline": 48.9,
     "total": 6.0
    },
    "book": "Draft Kings",
    "winner": {
     "side": "home",
-    "chance": 55.3
+    "chance": 55.5
    },
    "markets": {
     "moneyline": {
-     "ours": 48.8,
+     "ours": 48.9,
      "vegas": 54.3,
      "open": 55.1,
-     "gap": -5.5,
+     "gap": -5.4,
      "side": "away",
      "early": false,
      "price": 110,
@@ -1830,7 +1830,7 @@
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 69.9
+    "chance": 69.6
    },
    "markets": {
     "moneyline": {
@@ -2136,7 +2136,7 @@
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 62.9
+    "chance": 62.6
    },
    "markets": {
     "moneyline": {
@@ -2187,7 +2187,7 @@
    "book": "Draft Kings",
    "winner": {
     "side": "home",
-    "chance": 57.1
+    "chance": 57.3
    },
    "markets": {
     "moneyline": {
@@ -2238,7 +2238,7 @@
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 66.0
+    "chance": 65.7
    },
    "markets": {
     "moneyline": {
@@ -2391,7 +2391,7 @@
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 63.9
+    "chance": 63.5
    },
    "markets": {
     "moneyline": {
@@ -2825,13 +2825,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 56.6,
+    "moneyline": 57.0,
     "total": 6.3
    },
    "book": null,
    "winner": {
-    "side": "away",
-    "chance": 50.8
+    "side": "home",
+    "chance": 54.1
    },
    "markets": {}
   },
@@ -3433,7 +3433,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 58.8
+    "chance": 59.1
    },
    "markets": {}
   },
@@ -3463,7 +3463,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 54.4
+    "chance": 54.7
    },
    "markets": {}
   },
@@ -3493,7 +3493,7 @@
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 56.6
+    "chance": 56.3
    },
    "markets": {}
   },
@@ -3523,7 +3523,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 65.4
+    "chance": 65.6
    },
    "markets": {}
   },
@@ -4171,13 +4171,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 54.6,
+    "moneyline": 54.1,
     "total": 6.5
    },
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 56.8
+    "chance": 60.9
    },
    "markets": {}
   },
@@ -4739,13 +4739,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 34.0,
-    "total": 6.4
+    "moneyline": 34.3,
+    "total": 6.3
    },
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 65.9
+    "chance": 62.4
    },
    "markets": {}
   },
@@ -6080,7 +6080,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 55.8
+    "chance": 56.1
    },
    "markets": {}
   },
@@ -6110,7 +6110,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 51.4
+    "chance": 51.6
    },
    "markets": {}
   },
@@ -6135,12 +6135,12 @@
    "qbs": null,
    "ours": {
     "moneyline": 58.9,
-    "total": 6.2
+    "total": 6.1
    },
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 54.6
+    "chance": 54.9
    },
    "markets": {}
   },
@@ -6170,7 +6170,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 57.7
+    "chance": 57.9
    },
    "markets": {}
   },
@@ -6195,12 +6195,12 @@
    "qbs": null,
    "ours": {
     "moneyline": 26.2,
-    "total": 6.7
+    "total": 6.6
    },
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 67.7
+    "chance": 67.4
    },
    "markets": {}
   },
@@ -7004,13 +7004,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 28.4,
+    "moneyline": 28.7,
     "total": 6.3
    },
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 64.8
+    "chance": 60.2
    },
    "markets": {}
   },
@@ -7034,13 +7034,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 50.6,
+    "moneyline": 50.2,
     "total": 6.3
    },
    "book": null,
    "winner": {
-    "side": "away",
-    "chance": 53.6
+    "side": "home",
+    "chance": 50.7
    },
    "markets": {}
   },
@@ -7842,7 +7842,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 62.7
+    "chance": 62.9
    },
    "markets": {}
   },
@@ -7866,13 +7866,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 47.0,
+    "moneyline": 47.2,
     "total": 6.5
    },
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 50.9
+    "chance": 55.6
    },
    "markets": {}
   },
@@ -8106,13 +8106,13 @@
    },
    "qbs": null,
    "ours": {
-    "moneyline": 39.5,
+    "moneyline": 39.6,
     "total": 6.2
    },
    "book": null,
    "winner": {
-    "side": "away",
-    "chance": 50.2
+    "side": "home",
+    "chance": 50.1
    },
    "markets": {}
   },
@@ -8142,7 +8142,7 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 60.2
+    "chance": 60.4
    },
    "markets": {}
   },
