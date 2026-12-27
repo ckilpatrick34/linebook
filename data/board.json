@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:09:22Z",
+ "updated": "2026-12-27T13:17:02Z",
  "trained": {
   "nfl": {
    "games": 7506,
@@ -92,14 +92,14 @@
     "qb": "Jordan Love"
    },
    {
-    "team": "DET",
-    "rating": 3.1,
-    "qb": "Jared Goff"
-   },
-   {
     "team": "DEN",
     "rating": 3.1,
     "qb": "Bo Nix"
+   },
+   {
+    "team": "DET",
+    "rating": 3.1,
+    "qb": "Jared Goff"
    },
    {
     "team": "DAL",
@@ -122,6 +122,11 @@
     "qb": "Jayden Daniels"
    },
    {
+    "team": "PIT",
+    "rating": -1.1,
+    "qb": "Mason Rudolph"
+   },
+   {
     "team": "NE",
     "rating": -1.1,
     "qb": "Tommy DeVito"
@@ -130,11 +135,6 @@
     "team": "BAL",
     "rating": -1.1,
     "qb": "Jacoby Brissett"
-   },
-   {
-    "team": "PIT",
-    "rating": -1.1,
-    "qb": "Mason Rudolph"
    },
    {
     "team": "NYG",
@@ -157,14 +157,14 @@
     "qb": "Justin Herbert"
    },
    {
-    "team": "ATL",
-    "rating": -4.4,
-    "qb": "Andy Dalton"
-   },
-   {
     "team": "NO",
     "rating": -4.4,
     "qb": "Spencer Rattler"
+   },
+   {
+    "team": "ATL",
+    "rating": -4.4,
+    "qb": "Andy Dalton"
    },
    {
     "team": "LV",
@@ -219,11 +219,11 @@
     "rating": 22.2
    },
    {
-    "team": "Miami",
+    "team": "LSU",
     "rating": 21.6
    },
    {
-    "team": "LSU",
+    "team": "Miami",
     "rating": 21.6
    },
    {
@@ -1534,12 +1534,12 @@
    "markets": {
     "moneyline": {
      "ours": 37.4,
-     "vegas": 41.7,
+     "vegas": 44.9,
      "open": 41.7,
-     "gap": -4.3,
+     "gap": -7.5,
      "side": "away",
      "early": false,
-     "price": -155,
+     "price": -135,
      "flag": false
     },
     "total": {
@@ -2636,17 +2636,17 @@
      "gap": 1.2,
      "side": "home",
      "early": false,
-     "price": -101,
+     "price": 100,
      "flag": false
     },
     "total": {
      "ours": 51.9,
-     "vegas": 54.5,
+     "vegas": 55.5,
      "open": 51.5,
-     "gap": -2.6,
+     "gap": -3.6,
      "side": "under",
      "early": false,
-     "price": -103,
+     "price": -116,
      "flag": false
     }
    }
@@ -2905,12 +2905,12 @@
    "markets": {
     "spread": {
      "ours": 7.3,
-     "vegas": -1.5,
+     "vegas": 1.5,
      "open": 3.5,
-     "gap": 8.8,
+     "gap": 5.8,
      "side": "home",
      "early": false,
-     "price": -120,
+     "price": -102,
      "flag": false
     },
     "total": {
