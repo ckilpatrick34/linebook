@@ -11,15 +11,15 @@
   "beat_close": 73.9
  },
  "all": {
-  "w": 169,
-  "l": 163,
+  "w": 170,
+  "l": 164,
   "p": 0,
-  "pending": 17,
-  "units": -8.03,
+  "pending": 15,
+  "units": -8.16,
   "roi": -2.4,
   "clv": 0.13,
   "value": null,
-  "beat_close": 31.3
+  "beat_close": 31.1
  },
  "shop": {
   "w": 44,
@@ -268,14 +268,14 @@
    },
    "all": {
     "w": 14,
-    "l": 7,
+    "l": 8,
     "p": 0,
-    "pending": 3,
-    "units": 8.84,
-    "roi": 42.1,
-    "clv": -0.24,
+    "pending": 2,
+    "units": 7.84,
+    "roi": 35.6,
+    "clv": -0.23,
     "value": null,
-    "beat_close": 23.8
+    "beat_close": 22.7
    }
   },
   {
@@ -293,15 +293,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 11,
+    "w": 12,
     "l": 10,
     "p": 0,
-    "pending": 3,
-    "units": -1.09,
-    "roi": -5.2,
-    "clv": 0.1,
+    "pending": 2,
+    "units": -0.22,
+    "roi": -1.0,
+    "clv": 0.09,
     "value": null,
-    "beat_close": 9.5
+    "beat_close": 9.1
    }
   },
   {
@@ -477,16 +477,16 @@
  },
  "winners": {
   "all": {
-   "right": 55,
+   "right": 56,
    "wrong": 23,
-   "pending": 4,
-   "pct": 70.5,
-   "expected": 67.7,
-   "both": 45,
-   "us": 73.3,
-   "favorite": 80.0,
-   "units": 4.9,
-   "priced": 45
+   "pending": 3,
+   "pct": 70.9,
+   "expected": 67.5,
+   "both": 46,
+   "us": 73.9,
+   "favorite": 80.4,
+   "units": 5.45,
+   "priced": 46
   },
   "leagues": {
    "nba": {
@@ -502,16 +502,16 @@
     "priced": 12
    },
    "nhl": {
-    "right": 7,
+    "right": 8,
     "wrong": 3,
-    "pending": 3,
-    "pct": 70.0,
-    "expected": 56.4,
-    "both": 10,
-    "us": 70.0,
-    "favorite": 70.0,
-    "units": 1.78,
-    "priced": 10
+    "pending": 2,
+    "pct": 72.7,
+    "expected": 56.3,
+    "both": 11,
+    "us": 72.7,
+    "favorite": 72.7,
+    "units": 2.33,
+    "priced": 11
    },
    "nfl": {
     "right": 5,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nhl",
+    "kickoff": "2026-12-27T03:00Z",
+    "home": "Flames",
+    "away": "Canucks",
+    "side": "home",
+    "ours": 55.7,
+    "vegas": 61.6,
+    "home_score": 2,
+    "away_score": 1,
+    "result": "W",
+    "at": "2026-12-26T21:11:33Z",
+    "hash": "ae540685990c8fb94d8c4024d9f363cdb749dba5a5d2e391e45302e06a220f8e"
+   },
    {
     "league": "nhl",
     "kickoff": "2026-12-27T01:00Z",
@@ -1388,20 +1402,6 @@
     "result": "W",
     "at": "2026-12-23T14:14:51Z",
     "hash": "6e3dae2dd55be4a2ea33582a4bdd96a363ab50216b122e014e4d8428a9a3144d"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-23T19:00Z",
-    "home": "Robert Morris",
-    "away": "Ohio",
-    "side": "away",
-    "ours": 72.7,
-    "vegas": 30.4,
-    "home_score": 74,
-    "away_score": 92,
-    "result": "W",
-    "at": "2026-12-23T13:14:51Z",
-    "hash": "c46950d23749cc1fcb6be8abd7e0f602118814a6fa032f3508bc9ec212d2fdc4"
    }
   ]
  },
@@ -2181,7 +2181,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 2,
+   "away_score": 1,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.8696,
+   "clv": -0.0
   },
   {
    "id": "nhl-401893002-moneyline",
@@ -2202,7 +2208,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 2,
+   "away_score": 1,
+   "close": 61.6,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nhl-401892998-total",
