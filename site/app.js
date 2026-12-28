@@ -14,6 +14,7 @@ const time = (d, o) => new Date(d).toLocaleString([], o);
 
 // Lines are stored from the home side: positive means the home team is favoured.
 const favourite = (v, home, away) => (v === 0 ? "PK" : v > 0 ? `${home} ${signed(-v)}` : `${away} ${signed(v)}`);
+const winnerPercent = (v) => v >= 99.5 ? ">99%" : `${Math.round(v)}%`;
 const chance = (v, home, away) => (v >= 50 ? `${home} ${Math.round(v)}%` : `${away} ${Math.round(100 - v)}%`);
 const number = (m, v, home, away) => (m === "total" ? num(v) : m === "moneyline" ? chance(v, home, away) : favourite(v, home, away));
 const ticket = (m, side, v, home, away) =>
@@ -43,7 +44,7 @@ function renderBoard(b, filter) {
   const priced = [...days].map(([d, gs]) => `<h2 class="day">${d}</h2><div class="grid">${gs.map((g) => `<article class="game">
     <div class="top"><span>${g.tbd ? "Time to be set" : time(g.kickoff, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</span><span>${LEAGUE[g.league]}${g.note ? ` · ${esc(g.note)}` : ""}</span></div>
     <div class="teams">${esc(g.away.name)} ${g.neutral ? "vs." : "at"} ${esc(g.home.name)}</div>
-    ${g.winner ? `<div class="call">Our winner: <b>${esc(g[g.winner.side].name)}, ${Math.round(g.winner.chance)}%</b></div>` : ""}
+    ${g.winner ? `<div class="call">Our winner: <b>${esc(g[g.winner.side].name)}, ${winnerPercent(g.winner.chance)}</b></div>` : ""}
     ${g.league === "cfb" && /bowl|playoff/i.test(g.note ?? "") ? `<div class="qbs">Our line can’t see players sitting out or coaches leaving. It misses bowl spreads by more than Vegas does.</div>` : ""}
     ${g.qbs ? `<div class="qbs">Assumes ${esc(g.qbs[0] ?? "unknown QB")} and ${esc(g.qbs[1] ?? "unknown QB")}</div>` : ""}
     ${Object.keys(b.flags[g.league]).map((m) => (g.markets[m] ? market(m, g.markets[m], g, b.flags) : `<div class="mk"><div class="nums"><span>${NAME[m]}</span><span class="us">Us <b>${number(m, g.ours[m], esc(g.home.abbr), esc(g.away.abbr))}</b></span><span>No Vegas line yet</span></div></div>`)).join("")}
@@ -79,7 +80,7 @@ function renderWinners(r, test) {
   const all = LEAGUE, no = test.filter((t) => t.over_home[0] <= 0).map((t) => all[t.league]);
   $("#tested").innerHTML = `<h3>Tested on games it had never seen</h3><p class="sub">It picks winners far better than guessing in most sports, but in most of them the Vegas favorite is a little better still. So use it to call games, not to beat the odds: backing every pick at the closing price lost money in every sport we could check.${no.length ? ` In ${no.join(" and ")}, it was not clearly better than always picking the home team.` : ""}</p>
   <div class="scroll"><table><thead><tr><th>Sport</th><th class="n">Games</th><th class="n">We got right</th><th class="n">Always home</th><th class="n">Same games: us</th><th class="n">Vegas favorite</th><th class="n">Return on every pick</th><th class="n">Live so far</th></tr></thead><tbody>${test.map((t) => { const l = w.leagues[t.league]; return `<tr><td>${all[t.league]}</td><td class="n">${t.games.toLocaleString()}</td><td class="n"><b>${t.right}%</b></td><td class="n">${t.home}%</td><td class="n">${t.vs.us}%</td><td class="n">${t.vs.favorite}%</td><td class="n">${t.every ? `${plus(t.every.roi)}%` : "–"}</td><td class="n">${l ? `${l.right}-${l.wrong}` : "–"}</td></tr>`; }).join("")}</tbody></table></div>`;
-  $("#called").innerHTML = w.recent.length ? `<details><summary>Latest calls</summary><div class="scroll"><table><thead><tr><th>Game</th><th>We called</th><th class="n">Chance</th><th>Final</th><th>Result</th></tr></thead><tbody>${w.recent.map((p) => `<tr><td>${esc(p.away)} at ${esc(p.home)}</td><td title="${esc(p.hash)}">${esc(p[p.side])}</td><td class="n">${Math.round(p.ours)}%</td><td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result}">${{ W: "Right", L: "Wrong", P: "Tie", V: "Void" }[p.result]}</td></tr>`).join("")}</tbody></table></div></details>` : "";
+  $("#called").innerHTML = w.recent.length ? `<details><summary>Latest calls</summary><div class="scroll"><table><thead><tr><th>Game</th><th>We called</th><th class="n">Chance</th><th>Final</th><th>Result</th></tr></thead><tbody>${w.recent.map((p) => `<tr><td>${esc(p.away)} at ${esc(p.home)}</td><td title="${esc(p.hash)}">${esc(p[p.side])}</td><td class="n">${winnerPercent(p.ours)}</td><td>${p.home_score == null ? "–" : `${p.away_score}–${p.home_score}`}</td><td class="${p.result}">${{ W: "Right", L: "Wrong", P: "Tie", V: "Void" }[p.result]}</td></tr>`).join("")}</tbody></table></div></details>` : "";
 }
 
 const wlp = (r) => `${r.w}-${r.l}-${r.p}`;

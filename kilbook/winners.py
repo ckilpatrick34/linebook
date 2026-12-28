@@ -1,5 +1,6 @@
 """Who wins? A model that never sees a price: ratings from results alone, turned into a win chance (docs/RESEARCH.md, section 14)."""
 import json
+import math
 from datetime import date
 from pathlib import Path
 
@@ -112,9 +113,12 @@ def resume(name, done, path=None):
 
 
 def pick(row, w):
-    """{side, chance} for one game, chance in percent, or None if we do not know a team."""
+    """Retain the home probability for scoring alongside the rounded winner percent."""
     c = w.chance(row) if row else None
-    return None if c is None else {"side": "home" if c >= .5 else "away", "chance": round(100 * max(c, 1 - c), 1)}
+    if c is None or not math.isfinite(c) or not 0 < c < 1:
+        return None
+    return {"side": "home" if c >= .5 else "away", "chance": round(100 * max(c, 1 - c), 1),
+            "home_probability": float(c)}
 
 
 def vegas(g):
@@ -130,8 +134,10 @@ def to_lock(games, picks, locked, now, window, margin):
         pid, x = f"{g['league']}-{g['id']}-winner", picks.get((g["league"], g["id"]))
         if x and pid not in locked and not g["tbd"] and margin < when(g["kickoff"]) - now <= window:
             ml = vegas(g)
+            # Legacy calls have only a rounded percentage. Never reconstruct their probability.
+            precision = {"home_probability": x["home_probability"]} if "home_probability" in x else {}
             out.append({"type": "lock", "id": pid, "rule": "winner", "league": g["league"], "game": g["id"], "kickoff": g["kickoff"], "home": g["home_name"], "away": g["away_name"], "market": "moneyline",
-                        "side": x["side"], "ours": x["chance"], "vegas": round(100 * daily.fair(*ml), 1) if ml else None, "price": ml[x["side"] == "away"] if ml else None, "flag": False, "early": False})
+                        "side": x["side"], "ours": x["chance"], **precision, "vegas": round(100 * daily.fair(*ml), 1) if ml else None, "price": ml[x["side"] == "away"] if ml else None, "flag": False, "early": False})
     return out
 
 
