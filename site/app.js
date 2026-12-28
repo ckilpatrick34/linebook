@@ -51,7 +51,7 @@ function renderBoard(b, filter) {
   const gaps = missing.map((g) => {
     const start = time(g.kickoff, g.tbd ? {month: "short", day: "numeric"} :
       {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"});
-    return `<li>${esc(LEAGUE[g.league])} · ${start}${g.tbd ? " (time TBD)" : ""} · ${esc(g.away_name)} ${g.neutral ? "vs." : "at"} ${esc(g.home_name)}</li>`;
+    return `<li>${esc(LEAGUE[g.league])} · ${start}${g.reason ? " · " + esc(g.reason) : g.tbd ? " (time TBD)" : ""} · ${esc(g.away_name)} ${g.neutral ? "vs." : "at"} ${esc(g.home_name)}</li>`;
   });
   $("#games").innerHTML = priced + (gaps.length ? `<details><summary>Model lines unavailable (${gaps.length})</summary><ul>${gaps.join("")}</ul></details>` : "");
 }

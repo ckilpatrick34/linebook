@@ -190,12 +190,49 @@ def write(path, obj):
     path.write_text(json.dumps(obj, indent=1) + "\n")
 
 
+def nhl_schedule_holds(games, today):
+    """Keep disputed starts out of every new forecast path, including early locks."""
+    ice = [g for g in games if g["league"] == "nhl"]
+    if not ice:
+        return {}
+    try:
+        week = espn._json(f"https://api-web.nhle.com/v1/schedule/{today}", tries=1)
+        fixtures = [(day["date"], r) for day in week["gameWeek"] for r in day["games"]]
+        ids = [r["id"] for _, r in fixtures]
+        if len(set(ids)) != len(ids) or not all(ids):
+            raise ValueError("duplicate or missing NHL ID")
+        schedule = {}
+        for day, r in fixtures:
+            key = (day, r["homeTeam"]["abbrev"], r["awayTeam"]["abbrev"])
+            schedule.setdefault(key, []).append(r)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(f"NHL schedule unavailable: {type(exc).__name__}")
+        return {g["id"]: "Schedule unavailable" for g in ice}
+
+    holds = {}
+    for g in ice:
+        home, away = (nhl_out.ABBR.get(g[k], g[k]) for k in ("home_abbr", "away_abbr"))
+        rows = schedule.get((g["day"], home, away), [])
+        if len(rows) != 1 or home == away:
+            holds[g["id"]] = "Schedule match uncertain"
+            continue
+        row = rows[0]
+        try:
+            start = ledger.when(row["startTimeUTC"])
+            agreed = start.tzinfo is not None and start == ledger.when(g["kickoff"])
+        except (AttributeError, KeyError, TypeError, ValueError):
+            agreed = False
+        if not agreed or g["tbd"] or row.get("gameState") not in ("FUT", "PRE") or row.get("gameScheduleState") != "OK":
+            holds[g["id"]] = "Start time unconfirmed"
+    return holds
+
+
 def unpriced(soon, board):
     """Observed upcoming games without model lines. Winner calls are independent."""
     priced = {(g["league"], g["id"]) for g in board}
     missing = {(g["league"], g["id"]): g for g in soon if (g["league"], g["id"]) not in priced}
     fields = ("league", "id", "kickoff", "tbd", "neutral", "home_name", "away_name")
-    return [{k: g[k] for k in fields} for g in sorted(missing.values(), key=lambda g: ledger.when(g["kickoff"]))]
+    return [{k: g[k] for k in (*fields, "reason") if k in g} for g in sorted(missing.values(), key=lambda g: ledger.when(g["kickoff"]))]
 
 
 def main():
@@ -225,6 +262,10 @@ def main():
         for lg in daily.SD.keys() & leagues.keys():
             leagues[lg].add([g for g in games if g["league"] == lg], lambda i: espn.books(lg, i))
         soon = [g for g in games if g["state"] == "pre" and ledger.when(g["kickoff"]) > now]
+        holds = nhl_schedule_holds(soon, today)
+        held = [dict(g, tbd=True, reason=holds[g["id"]]) for g in soon
+                if g["league"] == "nhl" and g["id"] in holds]
+        soon = [g for g in soon if g["league"] != "nhl" or g["id"] not in holds]
         priced = [(g, p) for g in soon if (p := leagues[g["league"]].price(g))]
         who = {lg: winners.resume(lg, v.done) if lg in daily.SD else winners.football(v.games, lg) for lg, v in leagues.items() if any(g["league"] == lg for g in soon)}
         called = {(g["league"], g["id"]): x for g in soon if (x := winners.pick(leagues[g["league"]].row(g), who[g["league"]]))}
@@ -304,7 +345,7 @@ def main():
                 x["locked"] = {k: r[k] for k in ("at", "side", "ours", "vegas", "gap", "price", "flag", "early") if k in r}
 
     out = {"trained": {k: v.trained for k, v in leagues.items()}, "ratings": {k: v.table() for k, v in leagues.items()},
-           "flags": {lg: {m: {"gap": CONFIG[lg][KIND[m]]["flag"], "early": CONFIG[lg][KIND[m]].get("early_flag"), "edge": CONFIG[lg][KIND[m]]["edge"]} for m in MARKETS[lg]} for lg in leagues}, "games": board, "unpriced": unpriced(soon, board)}
+           "flags": {lg: {m: {"gap": CONFIG[lg][KIND[m]]["flag"], "early": CONFIG[lg][KIND[m]].get("early_flag"), "edge": CONFIG[lg][KIND[m]]["edge"]} for m in MARKETS[lg]} for lg in leagues}, "games": board, "unpriced": unpriced(soon + held, board)}
     at = old.pop("updated", None)
     if old != json.loads(json.dumps(out)) or now - ledger.when(at) > REPUBLISH:  # skip commits that change nothing
         write(path, {"updated": utc(now), **out})

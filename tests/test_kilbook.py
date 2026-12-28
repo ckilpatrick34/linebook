@@ -895,3 +895,29 @@ def test_unpriced_keeps_schedule_separate():
     assert set(gaps[1]) == set(game) - {"dk"}
     assert json.dumps(board) == snapshot
     assert live.unpriced([], []) == live.unpriced(board, board) == []
+
+
+def test_nhl_schedule_holds(monkeypatch):
+    game = dict(league="nhl", id="1", day="2026-12-28", home_abbr="WPG", away_abbr="SJ",
+                kickoff="2026-12-28T18:00:00-06:00", tbd=False)
+    row = dict(id=2, homeTeam={"abbrev": "WPG"}, awayTeam={"abbrev": "SJS"},
+               startTimeUTC="2026-12-29T00:00Z", gameState="FUT", gameScheduleState="OK")
+
+    def check(*rows):
+        monkeypatch.setattr(espn, "_json", lambda *a, **kw: {"gameWeek": [{"date": game["day"], "games": rows}]})
+        return live.nhl_schedule_holds([game, {"league": "nba"}], game["day"])
+
+    assert check(row) == {}
+    assert check(row, row) and check(row, dict(row, id=3)) and check()
+    for change in [dict(startTimeUTC=None), dict(startTimeUTC="2026-12-29T00:00"),
+                   dict(startTimeUTC="2026-12-29T01:00Z"), dict(gameState="LIVE"),
+                   dict(gameScheduleState="PPD"), dict(awayTeam={"abbrev": "SEA"})]:
+        assert check(dict(row, **change)) == {"1": "Start time unconfirmed" if "awayTeam" not in change else "Schedule match uncertain"}
+    monkeypatch.setattr(espn, "_json", lambda *a, **kw: pytest.fail("unexpected fetch"))
+    assert live.nhl_schedule_holds([{"league": "nba"}], game["day"]) == {}
+
+    def down(*args, **kwargs):
+        raise TimeoutError
+
+    monkeypatch.setattr(espn, "_json", down)
+    assert live.nhl_schedule_holds([game], game["day"]) == {"1": "Schedule unavailable"}
