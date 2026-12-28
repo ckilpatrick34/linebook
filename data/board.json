@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28T04:36:02Z",
+ "updated": "2026-12-28T05:06:03Z",
  "trained": {
   "nfl": {
-   "games": 7514,
+   "games": 7515,
    "through": "2026-12-27"
   },
   "cfb": {
@@ -37,14 +37,14 @@
  "ratings": {
   "nfl": [
    {
-    "team": "SF",
-    "rating": 7.5,
-    "qb": "Brock Purdy"
-   },
-   {
     "team": "BUF",
     "rating": 7.5,
     "qb": "Josh Allen"
+   },
+   {
+    "team": "SF",
+    "rating": 7.5,
+    "qb": "Brock Purdy"
    },
    {
     "team": "SEA",
@@ -53,7 +53,7 @@
    },
    {
     "team": "CHI",
-    "rating": 5.9,
+    "rating": 6.0,
     "qb": "Caleb Williams"
    },
    {
@@ -63,12 +63,12 @@
    },
    {
     "team": "JAX",
-    "rating": 4.5,
+    "rating": 4.8,
     "qb": "Trevor Lawrence"
    },
    {
     "team": "LA",
-    "rating": 4.4,
+    "rating": 4.3,
     "qb": "Matthew Stafford"
    },
    {
@@ -83,7 +83,7 @@
    },
    {
     "team": "HOU",
-    "rating": 3.3,
+    "rating": 3.4,
     "qb": "C.J. Stroud"
    },
    {
@@ -98,7 +98,7 @@
    },
    {
     "team": "DET",
-    "rating": 3.0,
+    "rating": 3.1,
     "qb": "Jared Goff"
    },
    {
@@ -108,7 +108,7 @@
    },
    {
     "team": "DAL",
-    "rating": 1.2,
+    "rating": 0.8,
     "qb": "Dak Prescott"
    },
    {
@@ -123,7 +123,7 @@
    },
    {
     "team": "BAL",
-    "rating": -1.2,
+    "rating": -1.1,
     "qb": "Jacoby Brissett"
    },
    {
@@ -1155,7 +1155,7 @@
      "gap": 10.8,
      "side": "home",
      "early": false,
-     "price": -115,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -1165,7 +1165,7 @@
      "gap": 5.3,
      "side": "over",
      "early": false,
-     "price": -112,
+     "price": -110,
      "flag": false
     }
    }
@@ -2605,11 +2605,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.36,
+     "by": 1.35,
      "bet": true
     },
     "total": {
-     "by": 0.55,
+     "by": 0.66,
      "bet": false
     }
    },
@@ -2663,12 +2663,12 @@
     },
     "total": {
      "ours": 135.2,
-     "vegas": 133.5,
+     "vegas": 132.5,
      "open": 135.5,
-     "gap": 1.7,
+     "gap": 2.7,
      "side": "over",
      "early": false,
-     "price": -107,
+     "price": -109,
      "flag": false
     }
    }
@@ -2787,11 +2787,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.45,
+     "by": 1.49,
      "bet": true
     },
     "total": {
-     "by": 1.22,
+     "by": 0.82,
      "bet": false
     }
    },
@@ -2845,12 +2845,12 @@
     },
     "total": {
      "ours": 145.6,
-     "vegas": 142.5,
+     "vegas": 143.5,
      "open": 144.5,
-     "gap": 3.1,
+     "gap": 2.1,
      "side": "over",
      "early": false,
-     "price": -113,
+     "price": -106,
      "flag": false
     }
    }
@@ -2901,7 +2901,7 @@
      "gap": -0.2,
      "side": "under",
      "early": false,
-     "price": -105,
+     "price": -109,
      "flag": false
     }
    }
@@ -3120,8 +3120,8 @@
     "Jared Goff"
    ],
    "ours": {
-    "spread": 6.1,
-    "total": 51.6
+    "spread": 6.2,
+    "total": 51.7
    },
    "book": "Draft Kings",
    "winner": {
@@ -3130,20 +3130,20 @@
    },
    "markets": {
     "spread": {
-     "ours": 6.1,
+     "ours": 6.2,
      "vegas": 6.5,
      "open": 5.5,
-     "gap": -0.4,
+     "gap": -0.3,
      "side": "away",
      "early": false,
      "price": -105,
      "flag": false
     },
     "total": {
-     "ours": 51.6,
+     "ours": 51.7,
      "vegas": 50.5,
      "open": 48.5,
-     "gap": 1.1,
+     "gap": 1.2,
      "side": "over",
      "early": false,
      "price": -111,
@@ -3245,12 +3245,43 @@
     "spread": -0.4,
     "total": 225.3
    },
-   "book": null,
+   "book": "Draft Kings",
    "winner": {
     "side": "home",
     "chance": 64.2
    },
-   "markets": {}
+   "markets": {
+    "spread": {
+     "ours": -0.4,
+     "vegas": 9.5,
+     "open": 8.5,
+     "gap": -9.9,
+     "side": "away",
+     "early": false,
+     "price": -115,
+     "flag": false
+    },
+    "total": {
+     "ours": 225.3,
+     "vegas": 218.5,
+     "open": 218.5,
+     "gap": 6.8,
+     "side": "over",
+     "early": true,
+     "price": -110,
+     "flag": true,
+     "locked": {
+      "at": "2026-12-28T04:51:33Z",
+      "side": "over",
+      "ours": 225.3,
+      "vegas": 218.5,
+      "gap": 6.8,
+      "price": -110,
+      "flag": true,
+      "early": true
+     }
+    }
+   }
   },
   {
    "league": "nhl",
@@ -7083,6 +7114,456 @@
    }
   },
   {
+   "league": "ncaab",
+   "id": "401925736",
+   "kickoff": "2026-12-30T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MICH",
+    "name": "Michigan",
+    "id": "130"
+   },
+   "away": {
+    "abbr": "TOL",
+    "name": "Toledo",
+    "id": "2649"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 22.8,
+    "total": 164.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928875",
+   "kickoff": "2026-12-30T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GMU",
+    "name": "George Mason",
+    "id": "2244"
+   },
+   "away": {
+    "abbr": "DAY",
+    "name": "Dayton",
+    "id": "2168"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 11.5,
+    "total": 132.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 82.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911837",
+   "kickoff": "2026-12-30T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WCU",
+    "name": "W Carolina",
+    "id": "2717"
+   },
+   "away": {
+    "abbr": "UTC",
+    "name": "Chattanooga",
+    "id": "236"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.9,
+    "total": 147.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 70.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923026",
+   "kickoff": "2026-12-30T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "HALL",
+    "name": "Seton Hall",
+    "id": "2550"
+   },
+   "away": {
+    "abbr": "CREI",
+    "name": "Creighton",
+    "id": "156"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.7,
+    "total": 129.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.3
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401926090",
+   "kickoff": "2026-12-30T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LAF",
+    "name": "Lafayette",
+    "id": "322"
+   },
+   "away": {
+    "abbr": "NAVY",
+    "name": "Navy",
+    "id": "2426"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.0,
+    "total": 138.6
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 81.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927628",
+   "kickoff": "2026-12-30T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TEM",
+    "name": "Temple",
+    "id": "218"
+   },
+   "away": {
+    "abbr": "CLT",
+    "name": "Charlotte",
+    "id": "2429"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.4,
+    "total": 135.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 90.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401918097",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ND",
+    "name": "Notre Dame",
+    "id": "87"
+   },
+   "away": {
+    "abbr": "STAN",
+    "name": "Stanford",
+    "id": "24"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.7,
+    "total": 140.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 71.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919471",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LEH",
+    "name": "Lehigh",
+    "id": "2329"
+   },
+   "away": {
+    "abbr": "AMER",
+    "name": "American",
+    "id": "44"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 13.3,
+    "total": 133.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919540",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "COLG",
+    "name": "Colgate",
+    "id": "2142"
+   },
+   "away": {
+    "abbr": "BUCK",
+    "name": "Bucknell",
+    "id": "2083"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 8.3,
+    "total": 118.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 80.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921271",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "L-MD",
+    "name": "Loyola MD",
+    "id": "2352"
+   },
+   "away": {
+    "abbr": "BU",
+    "name": "Boston U",
+    "id": "104"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -9.2,
+    "total": 140.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 82.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921291",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "HC",
+    "name": "Holy Cross",
+    "id": "107"
+   },
+   "away": {
+    "abbr": "ARMY",
+    "name": "Army",
+    "id": "349"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.3,
+    "total": 143.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 57.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923832",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LONG",
+    "name": "Longwood",
+    "id": "2344"
+   },
+   "away": {
+    "abbr": "PRES",
+    "name": "Presbyterian",
+    "id": "2506"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.2,
+    "total": 130.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 94.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401926066",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NEB",
+    "name": "Nebraska",
+    "id": "158"
+   },
+   "away": {
+    "abbr": "NHVN",
+    "name": "New Haven",
+    "id": "2441"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 38.8,
+    "total": 137.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 99.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927750",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RICE",
+    "name": "Rice",
+    "id": "242"
+   },
+   "away": {
+    "abbr": "TEM",
+    "name": "Temple",
+    "id": "218"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.2,
+    "total": 153.6
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927986",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DEL",
+    "name": "Delaware",
+    "id": "48"
+   },
+   "away": {
+    "abbr": "SFPA",
+    "name": "Saint Francis",
+    "id": "2598"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 35.4,
+    "total": 115.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 99.8
+   },
+   "markets": {}
+  },
+  {
    "league": "cfb",
    "id": "401874428",
    "kickoff": "2026-12-30T20:00Z",
@@ -7134,6 +7615,1596 @@
    }
   },
   {
+   "league": "nhl",
+   "id": "401893030",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NYI",
+    "name": "Islanders",
+    "id": "12"
+   },
+   "away": {
+    "abbr": "WSH",
+    "name": "Capitals",
+    "id": "23"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 39.9,
+    "total": 6.1
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401918096",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNC",
+    "name": "North Carolina",
+    "id": "153"
+   },
+   "away": {
+    "abbr": "CAL",
+    "name": "California",
+    "id": "25"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.9,
+    "total": 152.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 65.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920580",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DEP",
+    "name": "DePaul",
+    "id": "305"
+   },
+   "away": {
+    "abbr": "HALL",
+    "name": "Seton Hall",
+    "id": "2550"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.8,
+    "total": 125.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 61.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921248",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NAVY",
+    "name": "Navy",
+    "id": "2426"
+   },
+   "away": {
+    "abbr": "LAF",
+    "name": "Lafayette",
+    "id": "322"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.1,
+    "total": 134.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 55.4
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921891",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OSU",
+    "name": "Ohio State",
+    "id": "194"
+   },
+   "away": {
+    "abbr": "ORE",
+    "name": "Oregon",
+    "id": "2483"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 8.4,
+    "total": 157.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 78.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922064",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MD",
+    "name": "Maryland",
+    "id": "120"
+   },
+   "away": {
+    "abbr": "MINN",
+    "name": "Minnesota",
+    "id": "135"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.1,
+    "total": 145.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 67.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922867",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UTAH",
+    "name": "Utah",
+    "id": "254"
+   },
+   "away": {
+    "abbr": "HOU",
+    "name": "Houston",
+    "id": "248"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.9,
+    "total": 140.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 86.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924926",
+   "kickoff": "2026-12-30T21:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LEH",
+    "name": "Lehigh",
+    "id": "2329"
+   },
+   "away": {
+    "abbr": "AMER",
+    "name": "American",
+    "id": "44"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.9,
+    "total": 141.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 54.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401917194",
+   "kickoff": "2026-12-30T22:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "YALE",
+    "name": "Yale",
+    "id": "43"
+   },
+   "away": {
+    "abbr": "NHVN",
+    "name": "New Haven",
+    "id": "2441"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.9,
+    "total": 131.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 90.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911835",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MER",
+    "name": "Mercer",
+    "id": "2382"
+   },
+   "away": {
+    "abbr": "ETSU",
+    "name": "ETSU",
+    "id": "2193"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.4,
+    "total": 152.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 67.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911836",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VMI",
+    "name": "VMI",
+    "id": "2678"
+   },
+   "away": {
+    "abbr": "FUR",
+    "name": "Furman",
+    "id": "231"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -6.2,
+    "total": 152.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 74.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911838",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WOF",
+    "name": "Wofford",
+    "id": "2747"
+   },
+   "away": {
+    "abbr": "TNTC",
+    "name": "Tennessee Tech",
+    "id": "2635"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -7.4,
+    "total": 176.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 86.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919216",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "Holiday Hoops Classic",
+   "home": {
+    "abbr": "YSU",
+    "name": "Youngstown St",
+    "id": "2754"
+   },
+   "away": {
+    "abbr": "NIU",
+    "name": "N Illinois",
+    "id": "2459"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -0.7,
+    "total": 145.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 51.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919337",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SIUE",
+    "name": "SIUE",
+    "id": "2565"
+   },
+   "away": {
+    "abbr": "LIN",
+    "name": "Lindenwood",
+    "id": "2815"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.1,
+    "total": 140.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 58.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919498",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ARMY",
+    "name": "Army",
+    "id": "349"
+   },
+   "away": {
+    "abbr": "HC",
+    "name": "Holy Cross",
+    "id": "107"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.2,
+    "total": 114.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 83.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919521",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BU",
+    "name": "Boston U",
+    "id": "104"
+   },
+   "away": {
+    "abbr": "L-MD",
+    "name": "Loyola MD",
+    "id": "2352"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.6,
+    "total": 122.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 54.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920581",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "PROV",
+    "name": "Providence",
+    "id": "2507"
+   },
+   "away": {
+    "abbr": "SJU",
+    "name": "St John's",
+    "id": "2599"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.5,
+    "total": 153.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 72.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921892",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "PUR",
+    "name": "Purdue",
+    "id": "2509"
+   },
+   "away": {
+    "abbr": "USC",
+    "name": "USC",
+    "id": "30"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.1,
+    "total": 146.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 57.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923028",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BTLR",
+    "name": "Butler",
+    "id": "2086"
+   },
+   "away": {
+    "abbr": "SJU",
+    "name": "St John's",
+    "id": "2599"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.5,
+    "total": 132.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923831",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WIN",
+    "name": "Winthrop",
+    "id": "2737"
+   },
+   "away": {
+    "abbr": "HPU",
+    "name": "High Point",
+    "id": "2272"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.9,
+    "total": 130.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 79.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927629",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ECU",
+    "name": "East Carolina",
+    "id": "151"
+   },
+   "away": {
+    "abbr": "RICE",
+    "name": "Rice",
+    "id": "242"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.8,
+    "total": 126.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 91.4
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928876",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RICH",
+    "name": "Richmond",
+    "id": "257"
+   },
+   "away": {
+    "abbr": "DUQ",
+    "name": "Duquesne",
+    "id": "2184"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.4,
+    "total": 130.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 89.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928877",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "URI",
+    "name": "Rhode Island",
+    "id": "227"
+   },
+   "away": {
+    "abbr": "FOR",
+    "name": "Fordham",
+    "id": "2230"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 25.2,
+    "total": 130.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 98.4
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928881",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VCU",
+    "name": "VCU",
+    "id": "2670"
+   },
+   "away": {
+    "abbr": "SBU",
+    "name": "St Bonaventure",
+    "id": "179"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.9,
+    "total": 125.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 76.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919338",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UTM",
+    "name": "UT Martin",
+    "id": "2630"
+   },
+   "away": {
+    "abbr": "MORE",
+    "name": "Morehead St",
+    "id": "2413"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 16.1,
+    "total": 138.9
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 51.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922866",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CIN",
+    "name": "Cincinnati",
+    "id": "2132"
+   },
+   "away": {
+    "abbr": "UCF",
+    "name": "UCF",
+    "id": "2116"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.9,
+    "total": 137.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 81.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923833",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UPST",
+    "name": "SC Upstate",
+    "id": "2908"
+   },
+   "away": {
+    "abbr": "UNCA",
+    "name": "UNC Asheville",
+    "id": "2427"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.2,
+    "total": 134.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 93.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928285",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BALL",
+    "name": "Ball State",
+    "id": "2050"
+   },
+   "away": {
+    "abbr": "FRES",
+    "name": "Fresno St",
+    "id": "278"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.2,
+    "total": 133.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 50.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928878",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LAS",
+    "name": "La Salle",
+    "id": "2325"
+   },
+   "away": {
+    "abbr": "GW",
+    "name": "G Washington",
+    "id": "45"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -6.4,
+    "total": 131.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 51.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893031",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "FLA",
+    "name": "Panthers",
+    "id": "26"
+   },
+   "away": {
+    "abbr": "BUF",
+    "name": "Sabres",
+    "id": "2"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 60.0,
+    "total": 6.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 52.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910220",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DET",
+    "name": "Pistons",
+    "id": "8"
+   },
+   "away": {
+    "abbr": "NO",
+    "name": "Pelicans",
+    "id": "3"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.1,
+    "total": 223.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 80.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911834",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNCG",
+    "name": "UNC Greensboro",
+    "id": "2430"
+   },
+   "away": {
+    "abbr": "CIT",
+    "name": "The Citadel",
+    "id": "2643"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.7,
+    "total": 143.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 78.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912083",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TROY",
+    "name": "Troy",
+    "id": "2653"
+   },
+   "away": {
+    "abbr": "MRSH",
+    "name": "Marshall",
+    "id": "276"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.3,
+    "total": 149.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 72.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919214",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OAK",
+    "name": "Oakland",
+    "id": "2473"
+   },
+   "away": {
+    "abbr": "GB",
+    "name": "Green Bay",
+    "id": "2739"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.8,
+    "total": 151.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 54.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919215",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DETM",
+    "name": "Detroit Mercy",
+    "id": "2174"
+   },
+   "away": {
+    "abbr": "MILW",
+    "name": "Milwaukee",
+    "id": "270"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.2,
+    "total": 151.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 58.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919217",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NKU",
+    "name": "N Kentucky",
+    "id": "94"
+   },
+   "away": {
+    "abbr": "IUIN",
+    "name": "IU Indy",
+    "id": "85"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 2.9,
+    "total": 161.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 58.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919218",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CLE",
+    "name": "Cleveland St",
+    "id": "325"
+   },
+   "away": {
+    "abbr": "WRST",
+    "name": "Wright St",
+    "id": "2750"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -11.4,
+    "total": 150.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 85.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919219",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "PFW",
+    "name": "Purdue FW",
+    "id": "2870"
+   },
+   "away": {
+    "abbr": "RMU",
+    "name": "Robert Morris",
+    "id": "2523"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.9,
+    "total": 137.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 72.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920780",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BUCK",
+    "name": "Bucknell",
+    "id": "2083"
+   },
+   "away": {
+    "abbr": "COLG",
+    "name": "Colgate",
+    "id": "2142"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.6,
+    "total": 139.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 66.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922385",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BRAD",
+    "name": "Bradley",
+    "id": "71"
+   },
+   "away": {
+    "abbr": "DRKE",
+    "name": "Drake",
+    "id": "2181"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 8.0,
+    "total": 130.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 71.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922864",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OKST",
+    "name": "Oklahoma St",
+    "id": "197"
+   },
+   "away": {
+    "abbr": "ARIZ",
+    "name": "Arizona",
+    "id": "12"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 21.3,
+    "total": 146.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922868",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WVU",
+    "name": "West Virginia",
+    "id": "277"
+   },
+   "away": {
+    "abbr": "KU",
+    "name": "Kansas",
+    "id": "2305"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 13.3,
+    "total": 140.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 91.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922871",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BAY",
+    "name": "Baylor",
+    "id": "239"
+   },
+   "away": {
+    "abbr": "TTU",
+    "name": "Texas Tech",
+    "id": "2641"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 15.7,
+    "total": 138.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 88.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923027",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VILL",
+    "name": "Villanova",
+    "id": "222"
+   },
+   "away": {
+    "abbr": "GTWN",
+    "name": "Georgetown",
+    "id": "46"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.3,
+    "total": 137.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 83.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923830",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RAD",
+    "name": "Radford",
+    "id": "2515"
+   },
+   "away": {
+    "abbr": "GWEB",
+    "name": "Gardner-Webb",
+    "id": "2241"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 15.7,
+    "total": 119.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 98.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401925644",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "AAMU",
+    "name": "Alabama A&M",
+    "id": "2010"
+   },
+   "away": {
+    "abbr": "WILC",
+    "name": "William Carey",
+    "id": "2730"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.0,
+    "total": 144.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 88.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927334",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DUQ",
+    "name": "Duquesne",
+    "id": "2184"
+   },
+   "away": {
+    "abbr": "DAV",
+    "name": "Davidson",
+    "id": "2166"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.8,
+    "total": 136.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 73.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927336",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DAY",
+    "name": "Dayton",
+    "id": "2168"
+   },
+   "away": {
+    "abbr": "LAS",
+    "name": "La Salle",
+    "id": "2325"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.1,
+    "total": 145.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927337",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "JOES",
+    "name": "Saint Joseph's",
+    "id": "2603"
+   },
+   "away": {
+    "abbr": "URI",
+    "name": "Rhode Island",
+    "id": "227"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.3,
+    "total": 141.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 73.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927338",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GMU",
+    "name": "George Mason",
+    "id": "2244"
+   },
+   "away": {
+    "abbr": "RICH",
+    "name": "Richmond",
+    "id": "257"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.5,
+    "total": 143.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 82.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927339",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "FOR",
+    "name": "Fordham",
+    "id": "2230"
+   },
+   "away": {
+    "abbr": "SLU",
+    "name": "Saint Louis",
+    "id": "139"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -7.6,
+    "total": 157.9
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 68.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927630",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "FAU",
+    "name": "FAU",
+    "id": "2226"
+   },
+   "away": {
+    "abbr": "UTSA",
+    "name": "UTSA",
+    "id": "2636"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.7,
+    "total": 119.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 65.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928879",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DAV",
+    "name": "Davidson",
+    "id": "2166"
+   },
+   "away": {
+    "abbr": "LUC",
+    "name": "Loyola Chicago",
+    "id": "2350"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 18.0,
+    "total": 118.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 94.8
+   },
+   "markets": {}
+  },
+  {
    "league": "cfb",
    "id": "401874299",
    "kickoff": "2026-12-31T00:30Z",
@@ -7183,6 +9254,1086 @@
      "flag": false
     }
    }
+  },
+  {
+   "league": "nhl",
+   "id": "401893032",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BOS",
+    "name": "Bruins",
+    "id": "1"
+   },
+   "away": {
+    "abbr": "EDM",
+    "name": "Oilers",
+    "id": "6"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 43.9,
+    "total": 6.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910221",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TOR",
+    "name": "Raptors",
+    "id": "28"
+   },
+   "away": {
+    "abbr": "WSH",
+    "name": "Wizards",
+    "id": "27"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.5,
+    "total": 221.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 66.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401918098",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GT",
+    "name": "Georgia Tech",
+    "id": "59"
+   },
+   "away": {
+    "abbr": "DUKE",
+    "name": "Duke",
+    "id": "150"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -20.7,
+    "total": 154.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 95.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922870",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ISU",
+    "name": "Iowa State",
+    "id": "66"
+   },
+   "away": {
+    "abbr": "TCU",
+    "name": "TCU",
+    "id": "2628"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -9.0,
+    "total": 132.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 81.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927631",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNT",
+    "name": "North Texas",
+    "id": "249"
+   },
+   "away": {
+    "abbr": "USF",
+    "name": "South Florida",
+    "id": "58"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.3,
+    "total": 138.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 60.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927632",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TULN",
+    "name": "Tulane",
+    "id": "2655"
+   },
+   "away": {
+    "abbr": "WICH",
+    "name": "Wichita St",
+    "id": "2724"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 17.8,
+    "total": 132.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 87.3
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927748",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UAB",
+    "name": "UAB",
+    "id": "5"
+   },
+   "away": {
+    "abbr": "TULN",
+    "name": "Tulane",
+    "id": "2655"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.0,
+    "total": 153.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.4
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910222",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CHI",
+    "name": "Bulls",
+    "id": "4"
+   },
+   "away": {
+    "abbr": "BOS",
+    "name": "Celtics",
+    "id": "2"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -10.4,
+    "total": 223.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 76.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401911668",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TXST",
+    "name": "Texas St",
+    "id": "326"
+   },
+   "away": {
+    "abbr": "BRWN",
+    "name": "Brown",
+    "id": "225"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.2,
+    "total": 126.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 81.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912082",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ARST",
+    "name": "Arkansas St",
+    "id": "2032"
+   },
+   "away": {
+    "abbr": "JMU",
+    "name": "James Madison",
+    "id": "256"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -11.9,
+    "total": 137.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 83.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401918099",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VT",
+    "name": "Virginia Tech",
+    "id": "259"
+   },
+   "away": {
+    "abbr": "LOU",
+    "name": "Louisville",
+    "id": "97"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.2,
+    "total": 147.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 56.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920579",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GTWN",
+    "name": "Georgetown",
+    "id": "46"
+   },
+   "away": {
+    "abbr": "XAV",
+    "name": "Xavier",
+    "id": "2752"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.4,
+    "total": 158.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 56.4
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920899",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WIS",
+    "name": "Wisconsin",
+    "id": "275"
+   },
+   "away": {
+    "abbr": "CSU",
+    "name": "Colorado St",
+    "id": "36"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.8,
+    "total": 148.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 82.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401922245",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LR",
+    "name": "Little Rock",
+    "id": "2031"
+   },
+   "away": {
+    "abbr": "STET",
+    "name": "Stetson",
+    "id": "56"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.6,
+    "total": 157.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 65.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922865",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "COLO",
+    "name": "Colorado",
+    "id": "38"
+   },
+   "away": {
+    "abbr": "ASU",
+    "name": "Arizona St",
+    "id": "9"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.9,
+    "total": 122.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 51.2
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927335",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LUC",
+    "name": "Loyola Chicago",
+    "id": "2350"
+   },
+   "away": {
+    "abbr": "GW",
+    "name": "G Washington",
+    "id": "45"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.6,
+    "total": 144.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 63.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927340",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SBU",
+    "name": "St Bonaventure",
+    "id": "179"
+   },
+   "away": {
+    "abbr": "VCU",
+    "name": "VCU",
+    "id": "2670"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -6.8,
+    "total": 147.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 66.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927751",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TLSA",
+    "name": "Tulsa",
+    "id": "202"
+   },
+   "away": {
+    "abbr": "USF",
+    "name": "South Florida",
+    "id": "58"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.0,
+    "total": 157.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 70.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928880",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SLU",
+    "name": "Saint Louis",
+    "id": "139"
+   },
+   "away": {
+    "abbr": "JOES",
+    "name": "Saint Joseph's",
+    "id": "2603"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -5.6,
+    "total": 126.1
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 80.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928449",
+   "kickoff": "2026-12-31T01:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "AF",
+    "name": "Air Force",
+    "id": "2005"
+   },
+   "away": {
+    "abbr": "WYO",
+    "name": "Wyoming",
+    "id": "2751"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.8,
+    "total": 130.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 83.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910223",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "PHX",
+    "name": "Suns",
+    "id": "21"
+   },
+   "away": {
+    "abbr": "PHI",
+    "name": "76ers",
+    "id": "20"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.0,
+    "total": 218.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 53.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910224",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UTAH",
+    "name": "Jazz",
+    "id": "26"
+   },
+   "away": {
+    "abbr": "NY",
+    "name": "Knicks",
+    "id": "18"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -6.8,
+    "total": 224.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 69.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911563",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "Holiday Hoops Classic",
+   "home": {
+    "abbr": "SIUE",
+    "name": "SIUE",
+    "id": "2565"
+   },
+   "away": {
+    "abbr": "LIN",
+    "name": "Lindenwood",
+    "id": "2815"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.9,
+    "total": 138.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401911577",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UTM",
+    "name": "UT Martin",
+    "id": "2630"
+   },
+   "away": {
+    "abbr": "MORE",
+    "name": "Morehead St",
+    "id": "2413"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.0,
+    "total": 145.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 75.0
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922065",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UCLA",
+    "name": "UCLA",
+    "id": "26"
+   },
+   "away": {
+    "abbr": "NU",
+    "name": "Northwestern",
+    "id": "77"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 32.8,
+    "total": 131.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 99.1
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922869",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BYU",
+    "name": "BYU",
+    "id": "252"
+   },
+   "away": {
+    "abbr": "KSU",
+    "name": "Kansas St",
+    "id": "2306"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.5,
+    "total": 133.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 71.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928091",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNM",
+    "name": "New Mexico",
+    "id": "167"
+   },
+   "away": {
+    "abbr": "UTEP",
+    "name": "UTEP",
+    "id": "2638"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.1,
+    "total": 138.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 81.3
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928300",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GONZ",
+    "name": "Gonzaga",
+    "id": "2250"
+   },
+   "away": {
+    "abbr": "SDST",
+    "name": "S Dakota St",
+    "id": "2571"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.0,
+    "total": 141.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 53.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893033",
+   "kickoff": "2026-12-31T02:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VAN",
+    "name": "Canucks",
+    "id": "22"
+   },
+   "away": {
+    "abbr": "SEA",
+    "name": "Kraken",
+    "id": "124292"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 49.5,
+    "total": 6.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 62.3
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401920473",
+   "kickoff": "2026-12-31T02:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNLV",
+    "name": "UNLV",
+    "id": "2439"
+   },
+   "away": {
+    "abbr": "UCD",
+    "name": "UC Davis",
+    "id": "302"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.3,
+    "total": 136.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 90.5
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927749",
+   "kickoff": "2026-12-31T02:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MEM",
+    "name": "Memphis",
+    "id": "235"
+   },
+   "away": {
+    "abbr": "ECU",
+    "name": "East Carolina",
+    "id": "151"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 19.0,
+    "total": 159.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.3
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893034",
+   "kickoff": "2026-12-31T03:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LA",
+    "name": "Kings",
+    "id": "8"
+   },
+   "away": {
+    "abbr": "TOR",
+    "name": "Maple Leafs",
+    "id": "21"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 56.0,
+    "total": 6.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 56.7
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910225",
+   "kickoff": "2026-12-31T03:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GS",
+    "name": "Warriors",
+    "id": "9"
+   },
+   "away": {
+    "abbr": "HOU",
+    "name": "Rockets",
+    "id": "10"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -8.9,
+    "total": 227.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 69.8
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928028",
+   "kickoff": "2026-12-31T03:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SJSU",
+    "name": "San Jos\u00e9 St",
+    "id": "23"
+   },
+   "away": {
+    "abbr": "GCU",
+    "name": "Grand Canyon",
+    "id": "2253"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -7.2,
+    "total": 134.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 76.9
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401929195",
+   "kickoff": "2026-12-31T03:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ORST",
+    "name": "Oregon St",
+    "id": "204"
+   },
+   "away": {
+    "abbr": "WORU",
+    "name": "West Oregon",
+    "id": "2848"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 22.6,
+    "total": 164.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 98.6
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928070",
+   "kickoff": "2026-12-31T04:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "HAW",
+    "name": "Hawai'i",
+    "id": "62"
+   },
+   "away": {
+    "abbr": "NEV",
+    "name": "Nevada",
+    "id": "2440"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.8,
+    "total": 124.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.2
+   },
+   "markets": {}
   },
   {
    "league": "cfb",
@@ -7412,7 +10563,7 @@
    ],
    "ours": {
     "spread": 6.6,
-    "total": 53.1
+    "total": 53.2
    },
    "book": "Draft Kings",
    "winner": {
@@ -7431,13 +10582,13 @@
      "flag": false
     },
     "total": {
-     "ours": 53.1,
-     "vegas": 50.5,
+     "ours": 53.2,
+     "vegas": 51.5,
      "open": 51.5,
-     "gap": 2.6,
+     "gap": 1.7,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -104,
      "flag": false
     }
    }
@@ -7720,30 +10871,30 @@
     "Trevor Lawrence"
    ],
    "ours": {
-    "spread": 7.1,
-    "total": 44.0
+    "spread": 7.4,
+    "total": 44.9
    },
    "book": "Draft Kings",
    "winner": {
     "side": "home",
-    "chance": 77.2
+    "chance": 75.8
    },
    "markets": {
     "spread": {
-     "ours": 7.1,
+     "ours": 7.4,
      "vegas": 7.5,
      "open": 3.5,
-     "gap": -0.4,
+     "gap": -0.1,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -115,
      "flag": false
     },
     "total": {
-     "ours": 44.0,
+     "ours": 44.9,
      "vegas": 46.5,
      "open": 48.5,
-     "gap": -2.5,
+     "gap": -1.6,
      "side": "under",
      "early": false,
      "price": -110,
@@ -7892,7 +11043,7 @@
      "gap": -0.2,
      "side": "away",
      "early": false,
-     "price": -116,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -7902,7 +11053,7 @@
      "gap": -0.6,
      "side": "under",
      "early": false,
-     "price": -103,
+     "price": -104,
      "flag": false
     }
    }
@@ -7930,8 +11081,8 @@
     "Baker Mayfield"
    ],
    "ours": {
-    "spread": -2.6,
-    "total": 40.4
+    "spread": -2.5,
+    "total": 40.3
    },
    "book": "Draft Kings",
    "winner": {
@@ -7940,20 +11091,20 @@
    },
    "markets": {
     "spread": {
-     "ours": -2.6,
+     "ours": -2.5,
      "vegas": -4.5,
      "open": -3.5,
-     "gap": 1.9,
+     "gap": 2.0,
      "side": "home",
      "early": false,
      "price": -116,
      "flag": false
     },
     "total": {
-     "ours": 40.4,
+     "ours": 40.3,
      "vegas": 40.5,
      "open": 48.5,
-     "gap": -0.1,
+     "gap": -0.2,
      "side": "under",
      "early": false,
      "price": -110,
@@ -8039,7 +11190,7 @@
    ],
    "ours": {
     "spread": 4.9,
-    "total": 39.3
+    "total": 39.4
    },
    "book": "Draft Kings",
    "winner": {
@@ -8058,10 +11209,10 @@
      "flag": false
     },
     "total": {
-     "ours": 39.3,
+     "ours": 39.4,
      "vegas": 40.5,
      "open": 43.5,
-     "gap": -1.2,
+     "gap": -1.1,
      "side": "under",
      "early": false,
      "price": -115,
@@ -8200,8 +11351,8 @@
     "Dak Prescott"
    ],
    "ours": {
-    "spread": 4.3,
-    "total": 52.0
+    "spread": 3.9,
+    "total": 52.9
    },
    "book": "Draft Kings",
    "winner": {
@@ -8210,23 +11361,23 @@
    },
    "markets": {
     "spread": {
-     "ours": 4.3,
+     "ours": 3.9,
      "vegas": 2.5,
      "open": 4.5,
-     "gap": 1.8,
+     "gap": 1.4,
      "side": "home",
      "early": false,
-     "price": -110,
+     "price": -115,
      "flag": false
     },
     "total": {
-     "ours": 52.0,
+     "ours": 52.9,
      "vegas": 52.5,
      "open": 49.5,
-     "gap": -0.5,
-     "side": "under",
+     "gap": 0.4,
+     "side": "over",
      "early": false,
-     "price": -110,
+     "price": -115,
      "flag": false
     }
    }
@@ -8255,12 +11406,12 @@
    ],
    "ours": {
     "spread": -0.9,
-    "total": 39.7
+    "total": 39.6
    },
    "book": "Draft Kings",
    "winner": {
     "side": "away",
-    "chance": 53.9
+    "chance": 54.0
    },
    "markets": {
     "spread": {
@@ -8274,10 +11425,10 @@
      "flag": false
     },
     "total": {
-     "ours": 39.7,
+     "ours": 39.6,
      "vegas": 38.5,
      "open": 42.5,
-     "gap": 1.2,
+     "gap": 1.1,
      "side": "over",
      "early": false,
      "price": -109,
@@ -8308,7 +11459,7 @@
     "Bryce Young"
    ],
    "ours": {
-    "spread": -4.2,
+    "spread": -4.1,
     "total": 44.6
    },
    "book": "Draft Kings",
@@ -8318,10 +11469,10 @@
    },
    "markets": {
     "spread": {
-     "ours": -4.2,
+     "ours": -4.1,
      "vegas": -3.5,
      "open": -5.5,
-     "gap": -0.7,
+     "gap": -0.6,
      "side": "away",
      "early": false,
      "price": -110,
@@ -8363,7 +11514,7 @@
    ],
    "ours": {
     "spread": -3.8,
-    "total": 44.1
+    "total": 44.2
    },
    "book": "Draft Kings",
    "winner": {
@@ -8382,10 +11533,10 @@
      "flag": false
     },
     "total": {
-     "ours": 44.1,
+     "ours": 44.2,
      "vegas": 46.5,
      "open": 42.5,
-     "gap": -2.4,
+     "gap": -2.3,
      "side": "under",
      "early": false,
      "price": -110,
@@ -8579,7 +11730,7 @@
    ],
    "ours": {
     "spread": 1.6,
-    "total": 42.8
+    "total": 42.7
    },
    "book": "Draft Kings",
    "winner": {
@@ -8598,10 +11749,10 @@
      "flag": false
     },
     "total": {
-     "ours": 42.8,
+     "ours": 42.7,
      "vegas": 45.5,
      "open": 42.5,
-     "gap": -2.7,
+     "gap": -2.8,
      "side": "under",
      "early": false,
      "price": -110,
@@ -9087,6 +12238,159 @@
    "neutral": 0,
    "home_name": "San Diego St",
    "away_name": "Point Loma"
+  },
+  {
+   "league": "ncaab",
+   "id": "401929052",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "W Illinois",
+   "away_name": "Culver Stock"
+  },
+  {
+   "league": "wcbb",
+   "id": "401919963",
+   "kickoff": "2026-12-30T19:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Wagner",
+   "away_name": "SUNY New Paltz"
+  },
+  {
+   "league": "wcbb",
+   "id": "401928265",
+   "kickoff": "2026-12-30T20:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Colorado St",
+   "away_name": "SD Mines"
+  },
+  {
+   "league": "wcbb",
+   "id": "401931637",
+   "kickoff": "2026-12-30T21:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Florida A&M",
+   "away_name": "Ft Lauderdale"
+  },
+  {
+   "league": "wcbb",
+   "id": "401929324",
+   "kickoff": "2026-12-30T21:30Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "W Illinois",
+   "away_name": "Culver Stock"
+  },
+  {
+   "league": "ncaab",
+   "id": "401925667",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Alabama St",
+   "away_name": "Talladega"
+  },
+  {
+   "league": "wcbb",
+   "id": "401919920",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Le Moyne",
+   "away_name": "Marywood"
+  },
+  {
+   "league": "wcbb",
+   "id": "401918804",
+   "kickoff": "2026-12-30T23:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "N Dakota St",
+   "away_name": "Dordt"
+  },
+  {
+   "league": "wcbb",
+   "id": "401918827",
+   "kickoff": "2026-12-30T23:30Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Kansas City",
+   "away_name": "St Mary (KS)"
+  },
+  {
+   "league": "ncaab",
+   "id": "401929422",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Florida A&M",
+   "away_name": "Thomas"
+  },
+  {
+   "league": "wcbb",
+   "id": "401918814",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "North Dakota",
+   "away_name": "Buena Vista"
+  },
+  {
+   "league": "ncaab",
+   "id": "401926160",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Samford",
+   "away_name": "Covenant"
+  },
+  {
+   "league": "wcbb",
+   "id": "401918793",
+   "kickoff": "2026-12-31T00:30Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Omaha",
+   "away_name": "Mount Marty"
+  },
+  {
+   "league": "wcbb",
+   "id": "401918779",
+   "kickoff": "2026-12-31T01:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Oral Roberts",
+   "away_name": "OK Wesleyan"
+  },
+  {
+   "league": "ncaab",
+   "id": "401921017",
+   "kickoff": "2026-12-31T01:30Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Kansas City",
+   "away_name": "Lincoln (MO)"
+  },
+  {
+   "league": "ncaab",
+   "id": "401929414",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "North Dakota",
+   "away_name": "Minn Morris"
+  },
+  {
+   "league": "wcbb",
+   "id": "401903567",
+   "kickoff": "2026-12-31T02:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Washington St",
+   "away_name": "Cal State LA"
   }
  ]
 }
