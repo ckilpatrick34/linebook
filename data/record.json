@@ -11,15 +11,15 @@
   "beat_close": 70.8
  },
  "all": {
-  "w": 182,
+  "w": 184,
   "l": 179,
   "p": 1,
-  "pending": 44,
-  "units": -12.08,
-  "roi": -3.3,
+  "pending": 42,
+  "units": -10.2,
+  "roi": -2.8,
   "clv": 0.1,
   "value": null,
-  "beat_close": 30.1
+  "beat_close": 30.2
  },
  "shop": {
   "w": 47,
@@ -59,15 +59,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 3,
+    "w": 4,
     "l": 10,
     "p": 1,
-    "pending": 2,
-    "units": -7.22,
-    "roi": -51.6,
-    "clv": 0.04,
+    "pending": 1,
+    "units": -6.26,
+    "roi": -41.7,
+    "clv": 0.1,
     "value": null,
-    "beat_close": 21.4
+    "beat_close": 26.7
    }
   },
   {
@@ -85,15 +85,15 @@
     "beat_close": 100.0
    },
    "all": {
-    "w": 7,
+    "w": 8,
     "l": 7,
     "p": 0,
-    "pending": 2,
-    "units": -0.61,
-    "roi": -4.4,
+    "pending": 1,
+    "units": 0.31,
+    "roi": 2.0,
     "clv": -0.07,
     "value": null,
-    "beat_close": 28.6
+    "beat_close": 26.7
    }
   },
   {
@@ -478,15 +478,15 @@
  "winners": {
   "all": {
    "right": 69,
-   "wrong": 28,
-   "pending": 19,
-   "pct": 71.1,
-   "expected": 68.5,
-   "both": 58,
-   "us": 70.7,
-   "favorite": 77.6,
-   "units": 4.0,
-   "priced": 58
+   "wrong": 29,
+   "pending": 18,
+   "pct": 70.4,
+   "expected": 68.3,
+   "both": 59,
+   "us": 69.5,
+   "favorite": 76.3,
+   "units": 3.0,
+   "priced": 59
   },
   "leagues": {
    "nba": {
@@ -503,15 +503,15 @@
    },
    "nfl": {
     "right": 11,
-    "wrong": 2,
-    "pending": 2,
-    "pct": 84.6,
-    "expected": 60.5,
-    "both": 11,
-    "us": 81.8,
-    "favorite": 90.9,
-    "units": 2.56,
-    "priced": 11
+    "wrong": 3,
+    "pending": 1,
+    "pct": 78.6,
+    "expected": 60.0,
+    "both": 12,
+    "us": 75.0,
+    "favorite": 83.3,
+    "units": 1.56,
+    "priced": 12
    },
    "nhl": {
     "right": 8,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nfl",
+    "kickoff": "2026-12-27T21:25Z",
+    "home": "Chiefs",
+    "away": "49ers",
+    "side": "away",
+    "ours": 52.7,
+    "vegas": 42.5,
+    "home_score": 20,
+    "away_score": 9,
+    "result": "L",
+    "at": "2026-12-27T15:32:27Z",
+    "hash": "0dd1071c07c393f69ae0ada07bbd71c3abcb6358737846b22ad62c57fc4a5255"
+   },
    {
     "league": "nfl",
     "kickoff": "2026-12-27T21:05Z",
@@ -1388,20 +1402,6 @@
     "result": "W",
     "at": "2026-12-23T19:00:24Z",
     "hash": "5ed03791a8cdb3c296ce6ec30a6a8f0b64f42b74e33405fa8a249a5f292ed3bb"
-   },
-   {
-    "league": "nba",
-    "kickoff": "2026-12-24T01:00Z",
-    "home": "Pelicans",
-    "away": "Thunder",
-    "side": "away",
-    "ours": 65.0,
-    "vegas": null,
-    "home_score": 98,
-    "away_score": 108,
-    "result": "W",
-    "at": "2026-12-23T19:00:24Z",
-    "hash": "4cd96bacab679f080ab7d52ec0ba4f293038d2c96760aa9c3f765000153ff7dc"
    }
   ]
  },
@@ -2790,7 +2790,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 20,
+   "away_score": 9,
+   "close": 47.5,
+   "result": "W",
+   "units": 0.9174,
+   "clv": -0.0
   },
   {
    "id": "nfl-401873153-spread",
@@ -2811,7 +2817,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 20,
+   "away_score": 9,
+   "close": -1.5,
+   "result": "W",
+   "units": 0.9615,
+   "clv": 1.0
   },
   {
    "id": "nfl-401873152-total",
