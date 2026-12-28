@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:52:06Z",
+ "updated": "2026-12-28T06:05:23Z",
  "trained": {
   "nfl": {
    "games": 7515,
@@ -37,14 +37,14 @@
  "ratings": {
   "nfl": [
    {
-    "team": "SF",
-    "rating": 7.5,
-    "qb": "Brock Purdy"
-   },
-   {
     "team": "BUF",
     "rating": 7.5,
     "qb": "Josh Allen"
+   },
+   {
+    "team": "SF",
+    "rating": 7.5,
+    "qb": "Brock Purdy"
    },
    {
     "team": "SEA",
@@ -92,14 +92,14 @@
     "qb": "Bo Nix"
    },
    {
-    "team": "MIN",
-    "rating": 3.1,
-    "qb": "Kirk Cousins"
-   },
-   {
     "team": "DET",
     "rating": 3.1,
     "qb": "Jared Goff"
+   },
+   {
+    "team": "MIN",
+    "rating": 3.1,
+    "qb": "Kirk Cousins"
    },
    {
     "team": "CAR",
@@ -1628,7 +1628,7 @@
      "gap": -4.4,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -108,
      "flag": false
     },
     "total": {
@@ -2605,11 +2605,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.56,
+     "by": 1.42,
      "bet": true
     },
     "total": {
-     "by": 0.69,
+     "by": 0.67,
      "bet": false
     }
    },
@@ -2643,12 +2643,12 @@
    "markets": {
     "spread": {
      "ours": 38.7,
-     "vegas": 38.5,
+     "vegas": 37.5,
      "open": 36.5,
-     "gap": 0.2,
+     "gap": 1.2,
      "side": "home",
      "early": false,
-     "price": -110,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2026-12-27T02:05:50Z",
@@ -2702,57 +2702,6 @@
     "chance": 99.0
    },
    "markets": {}
-  },
-  {
-   "league": "nhl",
-   "id": "401893017",
-   "kickoff": "2026-12-29T01:00Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "WPG",
-    "name": "Jets",
-    "id": "28"
-   },
-   "away": {
-    "abbr": "SJ",
-    "name": "Sharks",
-    "id": "18"
-   },
-   "qbs": null,
-   "ours": {
-    "moneyline": 54.6,
-    "total": 6.4
-   },
-   "book": "DraftKings",
-   "winner": {
-    "side": "home",
-    "chance": 60.8
-   },
-   "markets": {
-    "moneyline": {
-     "ours": 54.6,
-     "vegas": 57.2,
-     "open": 56.3,
-     "gap": -2.6,
-     "side": "away",
-     "early": false,
-     "price": 124,
-     "flag": false
-    },
-    "total": {
-     "ours": 6.4,
-     "vegas": 6.5,
-     "open": 6.5,
-     "gap": -0.1,
-     "side": "under",
-     "early": false,
-     "price": -108,
-     "flag": false
-    }
-   }
   },
   {
    "league": "wcbb",
@@ -3426,12 +3375,12 @@
    "markets": {
     "spread": {
      "ours": 6.1,
-     "vegas": 5.5,
+     "vegas": 4.5,
      "open": 5.5,
-     "gap": 0.6,
+     "gap": 1.6,
      "side": "home",
      "early": false,
-     "price": -102,
+     "price": -109,
      "flag": false
     },
     "total": {
@@ -10903,12 +10852,12 @@
    "markets": {
     "spread": {
      "ours": 7.5,
-     "vegas": 7.5,
+     "vegas": 7.0,
      "open": 3.5,
-     "gap": 0.0,
-     "side": null,
+     "gap": 0.5,
+     "side": "home",
      "early": false,
-     "price": -110,
+     "price": -111,
      "flag": false
     },
     "total": {
@@ -11113,12 +11062,12 @@
    "markets": {
     "spread": {
      "ours": -2.5,
-     "vegas": -3.5,
+     "vegas": -4.5,
      "open": -3.5,
-     "gap": 1.0,
+     "gap": 2.0,
      "side": "home",
      "early": false,
-     "price": -110,
+     "price": -116,
      "flag": false
     },
     "total": {
@@ -11707,12 +11656,12 @@
    "markets": {
     "spread": {
      "ours": -4.5,
-     "vegas": -3.5,
+     "vegas": -3.0,
      "open": 2.5,
-     "gap": -1.0,
+     "gap": -1.5,
      "side": "away",
      "early": false,
-     "price": -103,
+     "price": -112,
      "flag": false
     },
     "total": {
@@ -11980,6 +11929,16 @@
    "neutral": 0,
    "home_name": "N Arizona",
    "away_name": "B'tine Mesa"
+  },
+  {
+   "league": "nhl",
+   "id": "401893017",
+   "kickoff": "2026-12-29T01:00Z",
+   "tbd": true,
+   "neutral": 0,
+   "home_name": "Jets",
+   "away_name": "Sharks",
+   "reason": "Start time unconfirmed"
   },
   {
    "league": "ncaab",
