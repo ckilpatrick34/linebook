@@ -690,3 +690,19 @@ Tonight's quarterback is not used at all: a change would move the line for a rea
 **Choices from 2012 to 2016**, each season predicted from the others, highest average worth at the close with at least 30 bets a season. **Scored once** on 2017 to 2021.
 **Pass**: 200+ bets, worth above zero with its 95% range, return above zero, worth above zero in tuning; and then, at once, the same on ESPN's real openers since 2023. If tuning finds nothing worth more than it costs, the later seasons are not scored.
 **Before scoring, separately**: at least 98% of games matched with the same final score.
+
+### Results of test 32 (2026-12-28): fails in tuning, so the later seasons were not scored
+At least 98.5% of games matched in every season and 99.6% of the scores agreed. On 2012 to 2016 predicted and real moves correlate at .28 (ridge) and .20 (trees). The best version with 30 bets a season: 269 bets at half a point, gaining 0.79 points each, worth **-0.1%** at the close (return +5.5%, which proves nothing).
+At 0.75 points ridge was worth +0.6%, on 76 bets, under half the minimum. The minimum was set beforehand and stays.
+- **Verdict**: recent closing lines and efficiency do say something about where an NFL opener will go, just not enough to cover the cut. 2017 to 2021 has not been scored and stays clean.
+- The same pattern in tests 29 to 32 (NBA, baseball, NFL): box scores predict line moves a little, about enough to pay for half to all of the bookmaker's cut. Only college openers, with models that know the players, have shown more.
+
+**Nightly notes, 2026-12-28**: 58 publishes, longest gap 30 minutes, no errors in the logs.
+- **Two changes came from another session**: games without model lines are now listed apart (QG135), and an NHL game is held back when the league's own schedule disagrees with ESPN about its start (QG156). The hold depends only on the schedule, so it does not favor any result in sections 22, 26 and 27.
+  If the league's site cannot be reached, all NHL games are held for that pass. Watch that this does not cost games their last-hour look: so far all 18 finished games have both looks.
+- **Deep model**: 3-1 (+1.7 units), eight waiting. All 12 picks were made at ESPN's opener. Since then 7 lines moved our way, 4 against and 1 not at all, +0.75 points on average. Two women's games with spreads over 65 points moved against us by 1 and 3, so the four graded picks are worth -7.4% on average at the close. Far too few to read.
+- **Flagged**: 17-9 (+6.3 units, +1.38 points of closing value). All three NBA overs on Sunday lost, though two of their lines had moved our way.
+- **Price picks**: 54-39-1 (+8.1 units, worth -2.3%), six graded picks from their check at 100.
+- **NHL**, 18 games: log loss .7376 for the new chance, .7051 for the plain one, .7434 for the close; distance from the close 2.84 against 3.55. The new chance follows the close better, and the close has done badly in those games. Shot quality on paper: 10 first-look bets, -5.6 units, worth +0.5%.
+- **Silent NBA line**, 40 games: average miss 13.34 against 13.09, distance from the close 1.56 against 2.19.
+- **Others**: every line 205-194-1 (-3.9 units); winners 80-36 (69.0% against 67.9% expected; on 73 games with a favorite, 68% against 74% for the favorite); posting 89 games (worth -3.4%); following Kalshi 25 games at Bovada (+3.4%, -9.9 units) and 27 at DraftKings (+2.8%, -8.8 units); learner 158 games, 39 of 1,274 prices dropped.
