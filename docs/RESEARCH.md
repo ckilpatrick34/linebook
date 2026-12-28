@@ -680,3 +680,13 @@ One request for the site's data file got a web page instead of the file; the nex
 - **Records**: flagged 17-6 (+9.3 units, +1.48 points of closing value); price picks 44-35 (+3.4 units, worth -2.7%, 21 graded picks from their check at 100); every line 174-166 (-6.5 units); winners 57-25 (69.5% against 67.3% expected; on 49 games with a favorite, 71% against 78% for the favorite);
   posting 76 games (worth -3.4%); following Kalshi 16 games at Bovada (+3.5%, -1.6 units) and 16 at DraftKings (+1.7%, -8.4 units); learner 131 games, 37 of 955 prices dropped, no version live.
 - **No new idea was tested.** Three were tried in the two nights before. Trying more makes a lucky pass more likely, and the best lead has just started to collect real picks.
+
+## 32. NFL opening spreads (written 2026-12-28, before joining the opening lines to anything)
+**Data**: opening spreads for 2011 to 2021 from the archive of tests 25, 29 and 31. Only its columns, counts and sane ranges have been looked at. Closing spreads, results and team efficiency (expected points added) come from nflverse. Our NFL ratings have used those seasons' closing lines and results, never their openers.
+**Idea**: the opener is posted by a few people a week ahead. How the market closed on both teams in recent weeks, and how efficient they have been apart from the score, may say where it will go.
+**Inputs**, home less away: slow and fast opponent-adjusted forms of the margin, passing and rushing efficiency, interceptions and the closing spread; days of rest, division game, neutral field, dome, week; the opening spread and total. **Only games at least seven days before kickoff count**, because an opener can be posted before Monday's game ends.
+Tonight's quarterback is not used at all: a change would move the line for a reason not known at the opener.
+**Target, model and bet**: as in test 29: the move from opening to closing spread; ridge or trees; a bet at the opening number at -110 when the expected move is at least T, from 0.5, 0.75, 1 and 1.5 points.
+**Choices from 2012 to 2016**, each season predicted from the others, highest average worth at the close with at least 30 bets a season. **Scored once** on 2017 to 2021.
+**Pass**: 200+ bets, worth above zero with its 95% range, return above zero, worth above zero in tuning; and then, at once, the same on ESPN's real openers since 2023. If tuning finds nothing worth more than it costs, the later seasons are not scored.
+**Before scoring, separately**: at least 98% of games matched with the same final score.
