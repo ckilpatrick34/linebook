@@ -14,7 +14,7 @@
   "w": 206,
   "l": 195,
   "p": 1,
-  "pending": 57,
+  "pending": 59,
   "units": -3.96,
   "roi": -1.0,
   "clv": 0.1,
@@ -166,7 +166,7 @@
     "w": 23,
     "l": 21,
     "p": 0,
-    "pending": 3,
+    "pending": 4,
     "units": -0.25,
     "roi": -0.6,
     "clv": -0.07,
@@ -192,7 +192,7 @@
     "w": 23,
     "l": 22,
     "p": 0,
-    "pending": 3,
+    "pending": 4,
     "units": -1.04,
     "roi": -2.3,
     "clv": 0.13,
@@ -477,11 +477,11 @@
  },
  "winners": {
   "all": {
-   "right": 94,
+   "right": 95,
    "wrong": 36,
    "pending": 64,
-   "pct": 72.3,
-   "expected": 70.6,
+   "pct": 72.5,
+   "expected": 70.7,
    "both": 73,
    "us": 68.5,
    "favorite": 74.0,
@@ -489,6 +489,18 @@
    "priced": 73
   },
   "leagues": {
+   "nba": {
+    "right": 28,
+    "wrong": 13,
+    "pending": 4,
+    "pct": 68.3,
+    "expected": 65.8,
+    "both": 23,
+    "us": 69.6,
+    "favorite": 73.9,
+    "units": 1.37,
+    "priced": 23
+   },
    "ncaab": {
     "right": 27,
     "wrong": 1,
@@ -513,18 +525,6 @@
     "units": -4.11,
     "priced": 19
    },
-   "nba": {
-    "right": 28,
-    "wrong": 13,
-    "pending": 3,
-    "pct": 68.3,
-    "expected": 65.8,
-    "both": 23,
-    "us": 69.6,
-    "favorite": 73.9,
-    "units": 1.37,
-    "priced": 23
-   },
    "nfl": {
     "right": 12,
     "wrong": 3,
@@ -538,11 +538,11 @@
     "priced": 12
    },
    "wcbb": {
-    "right": 12,
+    "right": 13,
     "wrong": 3,
-    "pending": 24,
-    "pct": 80.0,
-    "expected": 91.4,
+    "pending": 23,
+    "pct": 81.2,
+    "expected": 90.9,
     "both": 0,
     "us": null,
     "favorite": null,
@@ -563,6 +563,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-28T19:30Z",
+    "home": "Drexel",
+    "away": "NJIT",
+    "side": "home",
+    "ours": 83.7,
+    "vegas": null,
+    "home_score": 69,
+    "away_score": 47,
+    "result": "W",
+    "at": "2026-12-28T13:30:58Z",
+    "hash": "0fddefc384d90a1f163d17a024d626cda2d58f3df36b9eabfca6fe8af79055f6"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-28T19:00Z",
@@ -1388,20 +1402,6 @@
     "result": "W",
     "at": "2026-12-26T18:11:33Z",
     "hash": "8dcfdab49a95a5020dade7bc22e408f84fb5fe7c128ebccc4755fd18dd24d916"
-   },
-   {
-    "league": "nhl",
-    "kickoff": "2026-12-27T00:00Z",
-    "home": "Hurricanes",
-    "away": "Penguins",
-    "side": "home",
-    "ours": 69.4,
-    "vegas": 75.1,
-    "home_score": 8,
-    "away_score": 2,
-    "result": "W",
-    "at": "2026-12-26T18:11:33Z",
-    "hash": "aeeaea4d09e4769248fb30cb2eb2e3f684df4853f92b8b652813edc709fdfe27"
    }
   ]
  },
@@ -1867,6 +1867,48 @@
    "rule": "deep",
    "line": false,
    "edge": 0.0424
+  },
+  {
+   "id": "nba-401910210-total",
+   "at": "2026-12-28T21:35:25Z",
+   "league": "nba",
+   "kickoff": "2026-12-29T03:30Z",
+   "home": "Nuggets",
+   "away": "Timberwolves",
+   "market": "total",
+   "side": "over",
+   "ours": 230.3,
+   "vegas": 229.5,
+   "gap": 0.8,
+   "price": -115,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "76157844fa83b7885e8e9751f67b772cf27f57392c936b6ccede377b0ba82033",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
+   "id": "nba-401910210-spread",
+   "at": "2026-12-28T21:35:25Z",
+   "league": "nba",
+   "kickoff": "2026-12-29T03:30Z",
+   "home": "Nuggets",
+   "away": "Timberwolves",
+   "market": "spread",
+   "side": "home",
+   "ours": 6.1,
+   "vegas": 5.5,
+   "gap": 0.6,
+   "price": -114,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "bccca3e7b2d45ffe40c4302307cb0e25bd81d11b5013dac8be09b8ceb90407b0",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
   },
   {
    "id": "nba-401910210-shop",
