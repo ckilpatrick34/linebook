@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:14:01Z",
+ "updated": "2026-12-29T03:44:45Z",
  "trained": {
   "nfl": {
    "games": 7515,
@@ -10,7 +10,7 @@
    "through": "2026-12-26"
   },
   "nba": {
-   "games": 5740,
+   "games": 5741,
    "through": "2026-12-28"
   },
   "ncaab": {
@@ -37,14 +37,14 @@
  "ratings": {
   "nfl": [
    {
-    "team": "BUF",
-    "rating": 7.5,
-    "qb": "Josh Allen"
-   },
-   {
     "team": "SF",
     "rating": 7.5,
     "qb": "Brock Purdy"
+   },
+   {
+    "team": "BUF",
+    "rating": 7.5,
+    "qb": "Josh Allen"
    },
    {
     "team": "SEA",
@@ -306,7 +306,7 @@
    },
    {
     "team": "Celtics",
-    "rating": 8.1
+    "rating": 9.6
    },
    {
     "team": "Nuggets",
@@ -318,7 +318,7 @@
    },
    {
     "team": "Heat",
-    "rating": 4.4
+    "rating": 4.5
    },
    {
     "team": "76ers",
@@ -330,11 +330,7 @@
    },
    {
     "team": "Knicks",
-    "rating": 3.3
-   },
-   {
-    "team": "Cavaliers",
-    "rating": 3.1
+    "rating": 3.2
    },
    {
     "team": "Grizzlies",
@@ -342,7 +338,7 @@
    },
    {
     "team": "Timberwolves",
-    "rating": 2.3
+    "rating": 2.4
    },
    {
     "team": "Trail Blazers",
@@ -350,7 +346,11 @@
    },
    {
     "team": "Pistons",
-    "rating": 2.0
+    "rating": 2.1
+   },
+   {
+    "team": "Cavaliers",
+    "rating": 2.1
    },
    {
     "team": "Hawks",
@@ -374,7 +374,7 @@
    },
    {
     "team": "Thunder",
-    "rating": -1.7
+    "rating": -1.6
    },
    {
     "team": "Pacers",
@@ -386,11 +386,11 @@
    },
    {
     "team": "Hornets",
-    "rating": -2.9
+    "rating": -2.8
    },
    {
     "team": "Bulls",
-    "rating": -3.9
+    "rating": -3.8
    },
    {
     "team": "Jazz",
@@ -402,11 +402,11 @@
    },
    {
     "team": "Nets",
-    "rating": -5.9
+    "rating": -6.0
    },
    {
     "team": "Wizards",
-    "rating": -6.2
+    "rating": -6.5
    },
    {
     "team": "Bucks",
@@ -418,13 +418,13 @@
    },
    {
     "team": "Kings",
-    "rating": -9.8
+    "rating": -9.9
    }
   ],
   "ncaab": [
    {
     "team": "Illinois",
-    "rating": 30.3
+    "rating": 30.2
    },
    {
     "team": "Houston",
@@ -444,23 +444,23 @@
    },
    {
     "team": "Arizona",
-    "rating": 22.7
+    "rating": 22.6
    },
    {
     "team": "Miami",
-    "rating": 22.5
+    "rating": 22.4
    },
    {
     "team": "UConn",
-    "rating": 22.5
+    "rating": 22.4
    },
    {
     "team": "Texas",
-    "rating": 22.3
+    "rating": 22.2
    },
    {
     "team": "Virginia",
-    "rating": 22.1
+    "rating": 22.0
    },
    {
     "team": "UCLA",
@@ -468,7 +468,7 @@
    },
    {
     "team": "Kansas",
-    "rating": 21.4
+    "rating": 21.3
    },
    {
     "team": "St John's",
@@ -480,19 +480,19 @@
    },
    {
     "team": "Texas Tech",
-    "rating": 20.2
-   },
-   {
-    "team": "Nebraska",
-    "rating": 19.9
+    "rating": 20.1
    },
    {
     "team": "Michigan St",
     "rating": 19.9
    },
    {
+    "team": "Nebraska",
+    "rating": 19.8
+   },
+   {
     "team": "BYU",
-    "rating": 19.9
+    "rating": 19.8
    },
    {
     "team": "Indiana",
@@ -500,7 +500,7 @@
    },
    {
     "team": "Marquette",
-    "rating": 19.4
+    "rating": 19.3
    },
    {
     "team": "Gonzaga",
@@ -1060,85 +1060,13 @@
  },
  "games": [
   {
-   "league": "nba",
-   "id": "401910210",
-   "kickoff": "2026-12-29T03:30Z",
-   "tbd": false,
-   "state": "pre",
-   "neutral": 0,
-   "note": "",
-   "home": {
-    "abbr": "DEN",
-    "name": "Nuggets",
-    "id": "7"
-   },
-   "away": {
-    "abbr": "MIN",
-    "name": "Timberwolves",
-    "id": "16"
-   },
-   "qbs": null,
-   "ours": {
-    "spread": 6.1,
-    "total": 230.3
-   },
-   "book": "DraftKings",
-   "winner": {
-    "side": "home",
-    "chance": 51.7,
-    "home_probability": 0.5172106407383161
-   },
-   "markets": {
-    "spread": {
-     "ours": 6.1,
-     "vegas": 6.5,
-     "open": 5.5,
-     "gap": -0.4,
-     "side": "away",
-     "early": false,
-     "price": -107,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-28T21:35:25Z",
-      "side": "home",
-      "ours": 6.1,
-      "vegas": 5.5,
-      "gap": 0.6,
-      "price": -114,
-      "flag": false,
-      "early": false
-     }
-    },
-    "total": {
-     "ours": 230.3,
-     "vegas": 230.5,
-     "open": 230.5,
-     "gap": -0.2,
-     "side": "under",
-     "early": false,
-     "price": -115,
-     "flag": false,
-     "locked": {
-      "at": "2026-12-28T21:35:25Z",
-      "side": "over",
-      "ours": 230.3,
-      "vegas": 229.5,
-      "gap": 0.8,
-      "price": -115,
-      "flag": false,
-      "early": false
-     }
-    }
-   }
-  },
-  {
    "moves": {
     "spread": {
-     "by": 0.21,
+     "by": 0.19,
      "bet": false
     },
     "total": {
-     "by": -0.31,
+     "by": -0.02,
      "bet": false
     }
    },
@@ -1188,7 +1116,7 @@
      "gap": -0.9,
      "side": "under",
      "early": false,
-     "price": -115,
+     "price": -110,
      "flag": false
     }
    }
@@ -1341,11 +1269,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.51,
+     "by": 0.35,
      "bet": false
     },
     "total": {
-     "by": -0.35,
+     "by": -0.37,
      "bet": false
     }
    },
@@ -1385,7 +1313,7 @@
      "gap": 0.3,
      "side": "home",
      "early": false,
-     "price": -108,
+     "price": -104,
      "flag": false,
      "locked": {
       "at": "2026-12-28T22:44:25Z",
@@ -1661,11 +1589,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.1,
+     "by": -0.31,
      "bet": false
     },
     "total": {
-     "by": -0.05,
+     "by": -0.14,
      "bet": false
     }
    },
@@ -1705,17 +1633,17 @@
      "gap": -2.8,
      "side": "away",
      "early": false,
-     "price": -109,
+     "price": -115,
      "flag": false
     },
     "total": {
      "ours": 136.3,
-     "vegas": 137.5,
+     "vegas": 138.5,
      "open": 138.5,
-     "gap": -1.2,
+     "gap": -2.2,
      "side": "under",
      "early": false,
-     "price": -109,
+     "price": -110,
      "flag": false
     }
    }
@@ -1816,11 +1744,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.24,
+     "by": -0.4,
      "bet": false
     },
     "total": {
-     "by": 1.29,
+     "by": 0.92,
      "bet": false
     }
    },
@@ -1855,22 +1783,22 @@
    "markets": {
     "spread": {
      "ours": 22.3,
-     "vegas": 23.5,
+     "vegas": 24.5,
      "open": 24.5,
-     "gap": -1.2,
+     "gap": -2.2,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -110,
      "flag": false
     },
     "total": {
      "ours": 146.3,
-     "vegas": 147.5,
+     "vegas": 148.5,
      "open": 145.5,
-     "gap": -1.2,
+     "gap": -2.2,
      "side": "under",
      "early": false,
-     "price": -105,
+     "price": -111,
      "flag": false
     }
    }
@@ -2033,11 +1961,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.5,
+     "by": -0.47,
      "bet": false
     },
     "total": {
-     "by": -0.06,
+     "by": -0.4,
      "bet": false
     }
    },
@@ -2087,7 +2015,7 @@
      "gap": -0.9,
      "side": "under",
      "early": false,
-     "price": -109,
+     "price": -115,
      "flag": false
     }
    }
@@ -2405,11 +2333,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.97,
-     "bet": false
+     "by": 0.69,
+     "bet": true
     },
     "total": {
-     "by": 0.69,
+     "by": 0.65,
      "bet": false
     }
    },
@@ -2444,10 +2372,10 @@
    "markets": {
     "spread": {
      "ours": 24.7,
-     "vegas": 24.5,
+     "vegas": 25.5,
      "open": 23.5,
-     "gap": 0.2,
-     "side": "home",
+     "gap": -0.8,
+     "side": "away",
      "early": false,
      "price": -114,
      "flag": false
@@ -2529,11 +2457,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.31,
+     "by": 0.1,
      "bet": false
     },
     "total": {
-     "by": 1.04,
+     "by": 1.01,
      "bet": false
     }
    },
@@ -2568,12 +2496,12 @@
    "markets": {
     "spread": {
      "ours": 27.0,
-     "vegas": 27.5,
+     "vegas": 28.5,
      "open": 27.5,
-     "gap": -0.5,
+     "gap": -1.5,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -116,
      "flag": false
     },
     "total": {
@@ -2847,12 +2775,12 @@
    "markets": {
     "moneyline": {
      "ours": 57.7,
-     "vegas": 58.3,
+     "vegas": 57.2,
      "open": 57.2,
-     "gap": -0.6,
-     "side": "away",
+     "gap": 0.5,
+     "side": "home",
      "early": false,
-     "price": 130,
+     "price": -148,
      "flag": false
     },
     "total": {
@@ -3140,11 +3068,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.0,
+     "by": 0.93,
      "bet": true
     },
     "total": {
-     "by": 1.26,
+     "by": 1.25,
      "bet": true
     }
    },
@@ -3179,12 +3107,12 @@
    "markets": {
     "spread": {
      "ours": 31.5,
-     "vegas": 32.5,
+     "vegas": 31.5,
      "open": 30.5,
-     "gap": -1.0,
-     "side": "away",
+     "gap": 0.0,
+     "side": null,
      "early": false,
-     "price": -111,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2026-12-29T02:14:26Z",
@@ -3222,11 +3150,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.0,
+     "by": -0.22,
      "bet": false
     },
     "total": {
-     "by": 0.37,
+     "by": 0.34,
      "bet": false
     }
    },
@@ -3261,12 +3189,12 @@
    "markets": {
     "spread": {
      "ours": 34.8,
-     "vegas": 36.5,
+     "vegas": 37.5,
      "open": 37.5,
-     "gap": -1.7,
+     "gap": -2.7,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -111,
      "flag": false
     },
     "total": {
@@ -3302,13 +3230,13 @@
    "qbs": null,
    "ours": {
     "spread": 6.9,
-    "total": 230.4
+    "total": 230.3
    },
    "book": "DraftKings",
    "winner": {
     "side": "home",
     "chance": 65.7,
-    "home_probability": 0.6566516962168707
+    "home_probability": 0.6573409387777926
    },
    "markets": {
     "spread": {
@@ -3322,10 +3250,10 @@
      "flag": false
     },
     "total": {
-     "ours": 230.4,
+     "ours": 230.3,
      "vegas": 231.5,
      "open": 231.5,
-     "gap": -1.1,
+     "gap": -1.2,
      "side": "under",
      "early": false,
      "price": -110,
@@ -3353,21 +3281,21 @@
    },
    "qbs": null,
    "ours": {
-    "spread": -1.5,
+    "spread": -1.4,
     "total": 205.0
    },
    "book": "DraftKings",
    "winner": {
     "side": "home",
     "chance": 52.9,
-    "home_probability": 0.5287070978149522
+    "home_probability": 0.5292387208219057
    },
    "markets": {
     "spread": {
-     "ours": -1.5,
+     "ours": -1.4,
      "vegas": 1.5,
      "open": -1.5,
-     "gap": -3.0,
+     "gap": -2.9,
      "side": "away",
      "early": false,
      "price": -117,
@@ -3412,7 +3340,7 @@
    "winner": {
     "side": "home",
     "chance": 68.2,
-    "home_probability": 0.6820232679406283
+    "home_probability": 0.6820337623499749
    },
    "markets": {
     "spread": {
@@ -3471,11 +3399,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.06,
+     "by": -0.01,
      "bet": false
     },
     "total": {
-     "by": -0.88,
+     "by": -0.89,
      "bet": false
     }
    },
@@ -3510,12 +3438,12 @@
    "markets": {
     "spread": {
      "ours": 25.9,
-     "vegas": 27.5,
+     "vegas": 28.5,
      "open": 27.5,
-     "gap": -1.6,
+     "gap": -2.6,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -112,
      "flag": false
     },
     "total": {
@@ -4494,11 +4422,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.94,
+     "by": 0.95,
      "bet": false
     },
     "total": {
-     "by": -0.12,
+     "by": -0.27,
      "bet": false
     }
    },
@@ -4760,13 +4688,13 @@
    "qbs": null,
    "ours": {
     "spread": -2.5,
-    "total": 229.4
+    "total": 229.5
    },
    "book": "DraftKings",
    "winner": {
     "side": "home",
-    "chance": 58.3,
-    "home_probability": 0.5834594687876243
+    "chance": 58.4,
+    "home_probability": 0.5841841406208897
    },
    "markets": {
     "spread": {
@@ -4780,10 +4708,10 @@
      "flag": false
     },
     "total": {
-     "ours": 229.4,
+     "ours": 229.5,
      "vegas": 231.5,
      "open": 230.5,
-     "gap": -2.1,
+     "gap": -2.0,
      "side": "under",
      "early": false,
      "price": -110,
@@ -4818,7 +4746,7 @@
    "winner": {
     "side": "away",
     "chance": 65.7,
-    "home_probability": 0.34325523478650194
+    "home_probability": 0.34317387468670135
    },
    "markets": {
     "spread": {
@@ -4869,8 +4797,8 @@
    "book": "DraftKings",
    "winner": {
     "side": "home",
-    "chance": 85.9,
-    "home_probability": 0.8594850538771248
+    "chance": 86.0,
+    "home_probability": 0.8595638271338418
    },
    "markets": {
     "spread": {
@@ -5125,11 +5053,11 @@
   {
    "moves": {
     "spread": {
-     "by": 2.03,
+     "by": 1.75,
      "bet": true
     },
     "total": {
-     "by": -0.4,
+     "by": -0.43,
      "bet": false
     }
    },
@@ -5164,12 +5092,12 @@
    "markets": {
     "spread": {
      "ours": 18.0,
-     "vegas": 15.5,
+     "vegas": 17.5,
      "open": 13.5,
-     "gap": 2.5,
+     "gap": 0.5,
      "side": "home",
      "early": false,
-     "price": -115,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2026-12-29T02:14:26Z",
@@ -5269,11 +5197,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.76,
-     "bet": true
+     "by": 0.83,
+     "bet": false
     },
     "total": {
-     "by": 1.35,
+     "by": 1.68,
      "bet": true
     }
    },
@@ -5313,7 +5241,7 @@
      "gap": -1.1,
      "side": "away",
      "early": false,
-     "price": -111,
+     "price": -108,
      "flag": false
     },
     "total": {
@@ -5380,9 +5308,9 @@
     },
     "total": {
      "ours": 161.1,
-     "vegas": 165.5,
+     "vegas": 166.5,
      "open": 165.5,
-     "gap": -4.4,
+     "gap": -5.4,
      "side": "under",
      "early": false,
      "price": -112,
@@ -5661,11 +5589,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.44,
+     "by": 1.16,
      "bet": true
     },
     "total": {
-     "by": 2.37,
+     "by": 2.33,
      "bet": true
     }
    },
@@ -5700,12 +5628,12 @@
    "markets": {
     "spread": {
      "ours": 25.2,
-     "vegas": 22.5,
+     "vegas": 23.5,
      "open": 22.5,
-     "gap": 2.7,
+     "gap": 1.7,
      "side": "home",
      "early": false,
-     "price": -112,
+     "price": -104,
      "flag": false
     },
     "total": {
@@ -5723,11 +5651,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.07,
+     "by": 0.17,
      "bet": false
     },
     "total": {
-     "by": 1.27,
+     "by": 1.31,
      "bet": true
     }
    },
@@ -5762,12 +5690,12 @@
    "markets": {
     "spread": {
      "ours": 37.5,
-     "vegas": 39.5,
+     "vegas": 38.5,
      "open": 39.5,
-     "gap": -2.0,
+     "gap": -1.0,
      "side": "away",
      "early": false,
-     "price": -115,
+     "price": -108,
      "flag": false
     },
     "total": {
@@ -6075,11 +6003,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.02,
+     "by": 0.05,
      "bet": false
     },
     "total": {
-     "by": -0.7,
+     "by": -0.99,
      "bet": false
     }
    },
@@ -6129,7 +6057,7 @@
      "gap": -0.4,
      "side": "under",
      "early": false,
-     "price": -105,
+     "price": -110,
      "flag": false
     }
    }
@@ -6527,13 +6455,13 @@
    "qbs": null,
    "ours": {
     "spread": 9.8,
-    "total": 219.5
+    "total": 219.4
    },
    "book": "DraftKings",
    "winner": {
     "side": "home",
-    "chance": 69.4,
-    "home_probability": 0.6943508524207124
+    "chance": 69.5,
+    "home_probability": 0.6946904501489654
    },
    "markets": {
     "spread": {
@@ -6547,10 +6475,10 @@
      "flag": false
     },
     "total": {
-     "ours": 219.5,
+     "ours": 219.4,
      "vegas": 222.5,
      "open": 222.5,
-     "gap": -3.0,
+     "gap": -3.1,
      "side": "under",
      "early": false,
      "price": -110,
@@ -6595,18 +6523,18 @@
    "winner": {
     "side": "away",
     "chance": 76.5,
-    "home_probability": 0.2350147158350009
+    "home_probability": 0.23521251489938552
    },
    "markets": {}
   },
   {
    "moves": {
     "spread": {
-     "by": 0.59,
+     "by": 0.27,
      "bet": false
     },
     "total": {
-     "by": -0.18,
+     "by": -0.22,
      "bet": false
     }
    },
@@ -6641,12 +6569,12 @@
    "markets": {
     "spread": {
      "ours": 11.2,
-     "vegas": 11.5,
+     "vegas": 12.5,
      "open": 10.5,
-     "gap": -0.3,
+     "gap": -1.3,
      "side": "away",
      "early": false,
-     "price": -104,
+     "price": -113,
      "flag": false
     },
     "total": {
@@ -6850,11 +6778,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.45,
+     "by": -0.41,
      "bet": false
     },
     "total": {
-     "by": -0.21,
+     "by": -0.58,
      "bet": false
     }
    },
@@ -6899,12 +6827,12 @@
     },
     "total": {
      "ours": 133.0,
-     "vegas": 132.5,
+     "vegas": 133.5,
      "open": 134.5,
-     "gap": 0.5,
-     "side": "over",
+     "gap": -0.5,
+     "side": "under",
      "early": false,
-     "price": -116,
+     "price": -111,
      "flag": false
     }
    }
@@ -6998,7 +6926,7 @@
    "winner": {
     "side": "away",
     "chance": 54.9,
-    "home_probability": 0.4509027754280959
+    "home_probability": 0.45103437418309794
    },
    "markets": {
     "spread": {
@@ -7055,12 +6983,12 @@
    "markets": {
     "spread": {
      "ours": 0.1,
-     "vegas": 10.5,
+     "vegas": 11.5,
      "open": 7.0,
-     "gap": -10.4,
+     "gap": -11.4,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -112,
      "flag": false
     },
     "total": {
@@ -8604,14 +8532,14 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 9.0,
+    "spread": 9.1,
     "total": 222.4
    },
    "book": null,
    "winner": {
     "side": "home",
     "chance": 81.2,
-    "home_probability": 0.8118107099553625
+    "home_probability": 0.8122148157777257
    },
    "markets": {}
   },
@@ -9369,14 +9297,14 @@
    },
    "qbs": null,
    "ours": {
-    "spread": 5.4,
-    "total": 220.8
+    "spread": 5.8,
+    "total": 220.9
    },
    "book": null,
    "winner": {
     "side": "home",
     "chance": 66.9,
-    "home_probability": 0.6688157316375236
+    "home_probability": 0.6691580864163127
    },
    "markets": {}
   },
@@ -9555,14 +9483,14 @@
    },
    "qbs": null,
    "ours": {
-    "spread": -10.4,
-    "total": 223.1
+    "spread": -11.9,
+    "total": 222.9
    },
    "book": null,
    "winner": {
     "side": "away",
-    "chance": 76.6,
-    "home_probability": 0.2341127190107645
+    "chance": 77.0,
+    "home_probability": 0.22986194854742084
    },
    "markets": {}
   },
@@ -9995,8 +9923,8 @@
    "book": null,
    "winner": {
     "side": "home",
-    "chance": 53.0,
-    "home_probability": 0.5301792075032513
+    "chance": 53.1,
+    "home_probability": 0.5305395850211853
    },
    "markets": {}
   },
@@ -10020,14 +9948,14 @@
    },
    "qbs": null,
    "ours": {
-    "spread": -6.8,
-    "total": 224.1
+    "spread": -6.7,
+    "total": 224.2
    },
    "book": null,
    "winner": {
     "side": "away",
     "chance": 69.1,
-    "home_probability": 0.308862220732319
+    "home_probability": 0.30943268804088203
    },
    "markets": {}
   },
@@ -10368,7 +10296,7 @@
    "winner": {
     "side": "away",
     "chance": 69.9,
-    "home_probability": 0.3009597273159524
+    "home_probability": 0.3009620477801992
    },
    "markets": {}
   },
@@ -10606,7 +10534,7 @@
      "gap": -0.6,
      "side": "away",
      "early": false,
-     "price": -115,
+     "price": -110,
      "flag": false
     },
     "total": {
@@ -10869,17 +10797,17 @@
      "gap": 0.8,
      "side": "home",
      "early": false,
-     "price": 100,
+     "price": -102,
      "flag": false
     },
     "total": {
      "ours": 49.5,
-     "vegas": 46.5,
+     "vegas": 45.5,
      "open": 51.5,
-     "gap": 3.0,
+     "gap": 4.0,
      "side": "over",
      "early": false,
-     "price": -108,
+     "price": -112,
      "flag": false
     }
    }
@@ -10916,12 +10844,12 @@
    "markets": {
     "spread": {
      "ours": -5.7,
-     "vegas": -3.0,
+     "vegas": -2.5,
      "open": -5.5,
-     "gap": -2.7,
+     "gap": -3.2,
      "side": "away",
      "early": false,
-     "price": -102,
+     "price": -115,
      "flag": false
     },
     "total": {
@@ -11090,7 +11018,7 @@
      "gap": 0.1,
      "side": "over",
      "early": false,
-     "price": -105,
+     "price": -110,
      "flag": false
     }
    }
@@ -12199,15 +12127,6 @@
    "away_name": "Culver Stock"
   },
   {
-   "league": "ncaab",
-   "id": "401925667",
-   "kickoff": "2026-12-30T23:00Z",
-   "tbd": false,
-   "neutral": 0,
-   "home_name": "Alabama St",
-   "away_name": "Talladega"
-  },
-  {
    "league": "wcbb",
    "id": "401919920",
    "kickoff": "2026-12-30T23:00Z",
@@ -12242,6 +12161,15 @@
    "neutral": 0,
    "home_name": "Florida A&M",
    "away_name": "Thomas"
+  },
+  {
+   "league": "ncaab",
+   "id": "401925667",
+   "kickoff": "2026-12-31T00:00Z",
+   "tbd": false,
+   "neutral": 0,
+   "home_name": "Alabama St",
+   "away_name": "Talladega"
   },
   {
    "league": "wcbb",
