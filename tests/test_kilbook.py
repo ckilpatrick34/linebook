@@ -921,3 +921,11 @@ def test_nhl_schedule_holds(monkeypatch):
 
     monkeypatch.setattr(espn, "_json", down)
     assert live.nhl_schedule_holds([game], game["day"]) == {"1": "Schedule unavailable"}
+
+
+def test_price_picks_leave_the_front_page_once_stopped():
+    lock = lambda i: {"type": "lock", "id": f"nba-{i}-shop", "rule": "shop", "league": "nba", "game": str(i), "kickoff": "2026-12-25T00:00Z", "home": "A", "away": "B", "market": "total", "side": "over", "ours": .5, "vegas": 200, "gap": .02, "price": -110, "flag": True}
+    grade = lambda i, v: {"type": "grade", "id": f"nba-{i}-shop", "home": 101, "away": 100, "close": .5, "result": "W", "units": .9, "clv": None, "value": v}
+    rows = lambda n, v: [x for i in range(n) for x in (lock(i), grade(i, v + (i % 2)))]
+    assert not live.record(rows(99, -5))["shop_stopped"] and live.record(rows(100, -5))["shop_stopped"] and not live.record(rows(100, 5))["shop_stopped"]
+    assert "shop_stopped" in (live.ROOT / "site" / "app.js").read_text()

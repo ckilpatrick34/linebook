@@ -182,6 +182,7 @@ def record(rows):
     pick = lambda flag, lg=None, m=None: summary([p for p in picks if p["rule"] not in (*shop.RULES, "deep") and (p["flag"] or not flag) and (lg in (None, p["league"])) and (m in (None, p["market"]))])
     return {"flagged": pick(True), "all": pick(False),
             **{k: summary([p for p in picks if p["rule"] == k]) for k in shop.RULES},
+            "shop_stopped": shop.stopped(rows),
             "groups": [{"league": a, "market": b, "flagged": pick(True, a, b), "all": pick(False, a, b)} for a, b in groups],
             "deep": summary(tried := [p for p in picks if p["rule"] == "deep"]) | deep.verdict(tried), "winners": winners.summary(called), "picks": picks}
 
