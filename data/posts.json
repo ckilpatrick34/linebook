@@ -1,30 +1,30 @@
 {
 "open": {
-"nba-401910208-spread": {
+"nba-401910210-spread": {
 "league": "nba",
-"game": "401910208",
+"game": "401910210",
 "market": "spread",
-"line": -8.5,
+"line": -5.5,
 "side": "home",
 "price": 0.54,
-"ticker": "KXNBASPREAD-26DEC28CLEBOS-BOS9",
+"ticker": "KXNBASPREAD-26DEC28MINDEN-DEN6",
 "yes": true,
 "book": "Kalshi",
 "main": false,
 "fair": 0.5568,
 "edge": 0.0229,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T01:00:00Z",
-"hours": 0.51,
-"drift": 0.0,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-29T03:30:00Z",
+"hours": 2.51,
+"drift": 0.6,
 "preds": {
-"1": -2.2,
-"2": -3.18,
-"3": -2.04,
-"4": -3.46,
-"5": -2.49,
-"6": -2.05
+"1": -2.19,
+"2": -3.13,
+"3": -1.9,
+"4": -2.99,
+"5": -2.47,
+"6": -2.41
 }
 },
 "nba-401910209-total": {
@@ -41,17 +41,44 @@
 "fair": 0.5202,
 "edge": 0.0314,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:00:00Z",
-"hours": 1.51,
+"hours": 1.01,
 "drift": 0.0,
 "preds": {
-"1": -2.94,
-"2": -3.45,
-"3": -2.16,
-"4": -3.78,
-"5": -3.2,
-"6": -2.95
+"1": -2.85,
+"2": -3.39,
+"3": -2.08,
+"4": -3.72,
+"5": -3.08,
+"6": -2.78
+}
+},
+"nba-401910210-total": {
+"league": "nba",
+"game": "401910210",
+"market": "total",
+"line": 227.5,
+"side": "under",
+"price": 0.44,
+"ticker": "KXNBATOTAL-26DEC28MINDEN-228",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4544,
+"edge": 0.0228,
+"kal": 0.0128,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-29T03:30:00Z",
+"hours": 2.51,
+"drift": 0.0,
+"preds": {
+"1": -4.9,
+"2": -4.24,
+"3": -3.57,
+"4": -3.4,
+"5": -4.41,
+"6": -3.82
 }
 },
 "nba-401910209-total-over-scout": {
@@ -68,45 +95,18 @@
 "fair": 0.5202,
 "edge": 0.0314,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:00:00Z",
-"hours": 1.51,
+"hours": 1.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.94,
-"2": -3.45,
-"3": -2.16,
-"4": -3.78,
-"5": -3.2,
-"6": -2.95
-}
-},
-"ncaab-401922258-moneyline": {
-"league": "ncaab",
-"game": "401922258",
-"market": "moneyline",
-"line": 0,
-"side": "away",
-"price": 0.23,
-"ticker": "KXNCAAMBGAME-26DEC28UWFLTARL-UWFL",
-"yes": true,
-"book": "Kalshi",
-"main": true,
-"fair": 0.2495,
-"edge": 0.0704,
-"kal": 0.0082,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T01:00:00Z",
-"hours": 0.51,
-"drift": -0.0,
-"preds": {
-"1": -6.41,
-"2": -5.36,
-"3": -2.86,
-"4": -5.24,
-"5": -6.01,
-"6": -5.53
+"1": -2.85,
+"2": -3.39,
+"3": -2.08,
+"4": -3.72,
+"5": -3.08,
+"6": -2.78
 }
 },
 "ncaab-401918095-moneyline": {
@@ -123,17 +123,98 @@
 "fair": 0.8331,
 "edge": 0.0251,
 "kal": 0.0028,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
-"drift": 0.08,
+"hours": 16.01,
+"drift": 0.0,
 "preds": {
-"1": -4.62,
-"2": -3.4,
-"3": -2.76,
-"4": -3.48,
-"5": -4.33,
-"6": -4.32
+"1": -4.48,
+"2": -3.35,
+"3": -2.77,
+"4": -3.49,
+"5": -4.23,
+"6": -4.26
+}
+},
+"ncaab-401922521-moneyline": {
+"league": "ncaab",
+"game": "401922521",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.64,
+"ticker": "KXNCAAMBGAME-26DEC29DRKEINST-DRKE",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6625,
+"edge": 0.0286,
+"kal": 0.0015,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -4.46,
+"2": -3.34,
+"3": -2.7,
+"4": -3.61,
+"5": -4.3,
+"6": -4.39
+}
+},
+"ncaab-401920929-moneyline": {
+"league": "ncaab",
+"game": "401920929",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.46,
+"ticker": "KXNCAAMBGAME-26DEC29MRSTMSM-MSM",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.4976,
+"edge": 0.0717,
+"kal": 0.0014,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": null,
+"preds": {
+"1": -5.81,
+"2": -4.65,
+"3": -2.81,
+"4": -5.24,
+"5": -5.83,
+"6": -5.87
+}
+},
+"ncaab-401924864-moneyline": {
+"league": "ncaab",
+"game": "401924864",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.66,
+"ticker": "KXNCAAMBGAME-26DEC29QUINRID-RID",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6829,
+"edge": 0.0286,
+"kal": 0.0091,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": -0.0,
+"preds": {
+"1": -5.87,
+"2": -4.06,
+"3": -3.59,
+"4": -3.61,
+"5": -5.27,
+"6": -5.13
 }
 },
 "ncaab-401918095-spread": {
@@ -149,18 +230,18 @@
 "main": false,
 "fair": 0.5605,
 "edge": 0.0297,
-"kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
-"drift": 0.4,
+"hours": 16.01,
+"drift": 0.0,
 "preds": {
-"1": -4.97,
-"2": -4.26,
-"3": -3.47,
-"4": -3.43,
-"5": -4.57,
-"6": -4.14
+"1": -3.33,
+"2": -3.34,
+"3": -2.58,
+"4": -3.65,
+"5": -3.5,
+"6": -3.23
 }
 },
 "ncaab-401918093-spread": {
@@ -177,17 +258,152 @@
 "fair": 0.5266,
 "edge": 0.0238,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
-"drift": -2.18,
+"hours": 22.01,
+"drift": 0.0,
 "preds": {
-"1": -4.71,
-"2": -3.2,
+"1": -3.23,
+"2": -3.16,
+"3": -2.66,
+"4": -3.44,
+"5": -3.37,
+"6": -3.14
+}
+},
+"ncaab-401922521-spread": {
+"league": "ncaab",
+"game": "401922521",
+"market": "spread",
+"line": 4.5,
+"side": "away",
+"price": 0.5,
+"ticker": "KXNCAAMBSPREAD-26DEC29DRKEINST-DRKE5",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5174,
+"edge": 0.0257,
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": -0.0,
+"preds": {
+"1": -5.17,
+"2": -4.17,
 "3": -3.84,
-"4": -5.06,
-"5": -4.7,
-"6": -3.15
+"4": -3.51,
+"5": -4.73,
+"6": -4.19
+}
+},
+"ncaab-401920929-spread": {
+"league": "ncaab",
+"game": "401920929",
+"market": "spread",
+"line": -1.5,
+"side": "home",
+"price": 0.44,
+"ticker": "KXNCAAMBSPREAD-26DEC29MRSTMSM-MSM2",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4611,
+"edge": 0.0379,
+"kal": 0.0241,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": null,
+"preds": {
+"1": -7.95,
+"2": -5.78,
+"3": -5.46,
+"4": -4.02,
+"5": -6.77,
+"6": -5.87
+}
+},
+"ncaab-401924864-spread": {
+"league": "ncaab",
+"game": "401924864",
+"market": "spread",
+"line": 5.5,
+"side": "home",
+"price": 0.49,
+"ticker": "KXNCAAMBSPREAD-26DEC29QUINRID-QUIN6",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.5093,
+"edge": 0.0303,
+"kal": 0.0215,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -7.24,
+"2": -5.3,
+"3": -5.04,
+"4": -3.68,
+"5": -6.2,
+"6": -5.36
+}
+},
+"ncaab-401913534-spread": {
+"league": "ncaab",
+"game": "401913534",
+"market": "spread",
+"line": -28.5,
+"side": "away",
+"price": 0.52,
+"ticker": "KXNCAAMBSPREAD-26DEC29SEAILL-ILL29",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5452,
+"edge": 0.0397,
+"kal": 0.0107,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.53,
+"preds": {
+"1": -5.22,
+"2": -4.56,
+"3": -3.5,
+"4": -3.65,
+"5": -4.89,
+"6": -4.63
+}
+},
+"ncaab-401922524-spread": {
+"league": "ncaab",
+"game": "401922524",
+"market": "spread",
+"line": -6.5,
+"side": "home",
+"price": 0.45,
+"ticker": "KXNCAAMBSPREAD-26DEC29UNIBEL-BEL7",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4678,
+"edge": 0.0296,
+"kal": 0.0125,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -5.54,
+"2": -4.42,
+"3": -3.99,
+"4": -3.65,
+"5": -5.04,
+"6": -4.46
 }
 },
 "ncaab-401918095-total": {
@@ -204,17 +420,17 @@
 "fair": 0.4806,
 "edge": 0.035,
 "kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
-"drift": -2.63,
+"hours": 16.01,
+"drift": 0.0,
 "preds": {
-"1": -5.59,
-"2": -3.58,
-"3": -4.04,
-"4": -5.81,
-"5": -5.53,
-"6": -3.86
+"1": -3.75,
+"2": -3.52,
+"3": -2.61,
+"4": -3.85,
+"5": -3.87,
+"6": -3.73
 }
 },
 "ncaab-401918093-total": {
@@ -231,17 +447,206 @@
 "fair": 0.5263,
 "edge": 0.0231,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "drift": 0.0,
 "preds": {
-"1": -3.63,
-"2": -3.18,
+"1": -3.41,
+"2": -3.14,
+"3": -2.66,
+"4": -3.42,
+"5": -3.5,
+"6": -3.41
+}
+},
+"ncaab-401922521-total": {
+"league": "ncaab",
+"game": "401922521",
+"market": "total",
+"line": 139.5,
+"side": "over",
+"price": 0.5,
+"ticker": "KXNCAAMBTOTAL-26DEC29DRKEINST-140",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.525,
+"edge": 0.0409,
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -5.87,
+"2": -4.64,
+"3": -3.84,
+"4": -4.06,
+"5": -5.44,
+"6": -5.01
+}
+},
+"ncaab-401921196-total": {
+"league": "ncaab",
+"game": "401921196",
+"market": "total",
+"line": 128.5,
+"side": "under",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29IONAMRMK-129",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5171,
+"edge": 0.046,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -4.19,
+"2": -3.85,
 "3": -2.68,
-"4": -3.47,
-"5": -3.68,
-"6": -3.53
+"4": -4.25,
+"5": -4.37,
+"6": -4.23
+}
+},
+"ncaab-401920929-total": {
+"league": "ncaab",
+"game": "401920929",
+"market": "total",
+"line": 129.5,
+"side": "over",
+"price": 0.42,
+"ticker": "KXNCAAMBTOTAL-26DEC29MRSTMSM-130",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4446,
+"edge": 0.0478,
+"kal": 0.0135,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": null,
+"preds": {
+"1": -6.5,
+"2": -5.07,
+"3": -4.22,
+"4": -4.38,
+"5": -5.94,
+"6": -5.48
+}
+},
+"ncaab-401924864-total": {
+"league": "ncaab",
+"game": "401924864",
+"market": "total",
+"line": 143.5,
+"side": "under",
+"price": 0.53,
+"ticker": "KXNCAAMBTOTAL-26DEC29QUINRID-144",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5501,
+"edge": 0.0294,
+"kal": 0.0106,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -5.38,
+"2": -4.23,
+"3": -3.77,
+"4": -3.64,
+"5": -4.94,
+"6": -4.56
+}
+},
+"ncaab-401913534-total": {
+"league": "ncaab",
+"game": "401913534",
+"market": "total",
+"line": 168.5,
+"side": "under",
+"price": 0.51,
+"ticker": "KXNCAAMBTOTAL-26DEC29SEAILL-169",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5373,
+"edge": 0.0447,
+"kal": 0.0109,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.22,
+"preds": {
+"1": -5.81,
+"2": -4.73,
+"3": -3.69,
+"4": -4.05,
+"5": -5.42,
+"6": -5.12
+}
+},
+"ncaab-401924767-total": {
+"league": "ncaab",
+"game": "401924767",
+"market": "total",
+"line": 166.5,
+"side": "under",
+"price": 0.5,
+"ticker": "KXNCAAMBTOTAL-26DEC29SIEFAIR-167",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5285,
+"edge": 0.0479,
+"kal": 0.0211,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 1.02,
+"preds": {
+"1": -7.35,
+"2": -5.8,
+"3": -4.47,
+"4": -3.6,
+"5": -6.41,
+"6": -6.22
+}
+},
+"ncaab-401922524-total": {
+"league": "ncaab",
+"game": "401922524",
+"market": "total",
+"line": 146.5,
+"side": "under",
+"price": 0.53,
+"ticker": "KXNCAAMBTOTAL-26DEC29UNIBEL-147",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5572,
+"edge": 0.0428,
+"kal": 0.0199,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"drift": 0.0,
+"preds": {
+"1": -7.55,
+"2": -5.53,
+"3": -4.85,
+"4": -4.13,
+"5": -6.61,
+"6": -5.93
 }
 },
 "ncaab-401918095-moneyline-away-scout": {
@@ -258,18 +663,18 @@
 "fair": 0.8331,
 "edge": 0.0251,
 "kal": 0.0028,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
+"hours": 16.01,
 "scout": true,
-"drift": 0.08,
+"drift": 0.0,
 "preds": {
-"1": -4.62,
-"2": -3.4,
-"3": -2.76,
-"4": -3.48,
-"5": -4.33,
-"6": -4.32
+"1": -4.48,
+"2": -3.35,
+"3": -2.77,
+"4": -3.49,
+"5": -4.23,
+"6": -4.26
 }
 },
 "ncaab-401918093-moneyline-home-scout": {
@@ -286,18 +691,18 @@
 "fair": 0.4895,
 "edge": -0.0098,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
-"drift": -2.33,
+"drift": 0.0,
 "preds": {
-"1": -4.74,
+"1": -3.16,
 "2": -2.14,
-"3": -3.94,
-"4": -3.91,
-"5": -4.25,
-"6": -3.03
+"3": -2.67,
+"4": -2.22,
+"5": -2.86,
+"6": -3.02
 }
 },
 "ncaab-401918093-moneyline-away-scout": {
@@ -314,18 +719,354 @@
 "fair": 0.5105,
 "edge": 0.0121,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
-"drift": 2.33,
+"drift": 0.0,
 "preds": {
-"1": -2.6,
-"2": -2.83,
-"3": -1.44,
-"4": -1.37,
-"5": -2.47,
-"6": -3.81
+"1": -3.85,
+"2": -2.8,
+"3": -2.66,
+"4": -3.02,
+"5": -3.65,
+"6": -3.77
+}
+},
+"ncaab-401922521-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401922521",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.35,
+"ticker": "KXNCAAMBGAME-26DEC29DRKEINST-DRKE",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.3375,
+"edge": -0.0465,
+"kal": 0.0029,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -2.28,
+"2": -1.16,
+"3": -2.87,
+"4": -0.89,
+"5": -1.73,
+"6": -1.92
+}
+},
+"ncaab-401922521-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401922521",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.64,
+"ticker": "KXNCAAMBGAME-26DEC29DRKEINST-DRKE",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6625,
+"edge": 0.0286,
+"kal": 0.0015,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.46,
+"2": -3.34,
+"3": -2.7,
+"4": -3.61,
+"5": -4.3,
+"6": -4.39
+}
+},
+"ncaab-401921196-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.61,
+"ticker": "KXNCAAMBGAME-26DEC29IONAMRMK-MRMK",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6188,
+"edge": 0.0076,
+"kal": 0.0095,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -5.27,
+"2": -3.45,
+"3": -3.64,
+"4": -2.85,
+"5": -4.55,
+"6": -4.44
+}
+},
+"ncaab-401921196-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.37,
+"ticker": "KXNCAAMBGAME-26DEC29IONAMRMK-MRMK",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.3812,
+"edge": 0.0189,
+"kal": 0.0158,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -6.81,
+"2": -4.4,
+"3": -4.37,
+"4": -3.26,
+"5": -5.76,
+"6": -5.44
+}
+},
+"ncaab-401920929-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.48,
+"ticker": "KXNCAAMBGAME-26DEC29MRSTMSM-MRST",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.4976,
+"edge": 0.0274,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -4.36,
+"2": -3.28,
+"3": -2.79,
+"4": -3.64,
+"5": -4.19,
+"6": -4.33
+}
+},
+"ncaab-401920929-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.51,
+"ticker": "KXNCAAMBGAME-26DEC29MRSTMSM-MRST",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.5024,
+"edge": -0.0234,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -2.7,
+"2": -1.71,
+"3": -2.78,
+"4": -1.8,
+"5": -2.32,
+"6": -2.55
+}
+},
+"ncaab-401924864-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.32,
+"ticker": "KXNCAAMBGAME-26DEC29QUINRID-RID",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.3171,
+"edge": -0.0208,
+"kal": 0.0191,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -6.14,
+"2": -3.5,
+"3": -4.76,
+"4": -1.82,
+"5": -4.73,
+"6": -4.38
+}
+},
+"ncaab-401924864-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.66,
+"ticker": "KXNCAAMBGAME-26DEC29QUINRID-RID",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6829,
+"edge": 0.0286,
+"kal": 0.0091,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -0.0,
+"preds": {
+"1": -5.87,
+"2": -4.06,
+"3": -3.59,
+"4": -3.61,
+"5": -5.27,
+"6": -5.13
+}
+},
+"ncaab-401924767-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.39,
+"ticker": "KXNCAAMBGAME-26DEC29SIEFAIR-SIE",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.3895,
+"edge": -0.0117,
+"kal": 0.0021,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -3.26,
+"2": -2.15,
+"3": -2.77,
+"4": -2.15,
+"5": -2.9,
+"6": -3.05
+}
+},
+"ncaab-401924767-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.6,
+"ticker": "KXNCAAMBGAME-26DEC29SIEFAIR-SIE",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.6105,
+"edge": 0.0104,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -3.83,
+"2": -2.76,
+"3": -2.68,
+"4": -2.95,
+"5": -3.61,
+"6": -3.74
+}
+},
+"ncaab-401922524-moneyline-home-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "moneyline",
+"line": 0,
+"side": "home",
+"price": 0.7,
+"ticker": "KXNCAAMBGAME-26DEC29UNIBEL-UNI",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.7016,
+"edge": -0.003,
+"kal": 0.0019,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -3.51,
+"2": -2.4,
+"3": -2.75,
+"4": -2.47,
+"5": -3.2,
+"6": -3.33
+}
+},
+"ncaab-401922524-moneyline-away-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "moneyline",
+"line": 0,
+"side": "away",
+"price": 0.29,
+"ticker": "KXNCAAMBGAME-26DEC29UNIBEL-UNI",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.2984,
+"edge": 0.0165,
+"kal": 0.0048,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.68,
+"2": -3.28,
+"3": -3.09,
+"4": -3.18,
+"5": -4.28,
+"6": -4.29
 }
 },
 "ncaab-401909749-spread-home-scout": {
@@ -339,21 +1080,21 @@
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5596,
-"edge": 0.0096,
+"fair": 0.5577,
+"edge": 0.006,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:00:00Z",
-"hours": 1.51,
+"hours": 1.01,
 "scout": true,
-"drift": 0.0,
+"drift": -0.19,
 "preds": {
-"1": -2.17,
-"2": -2.75,
-"3": -2.16,
-"4": -2.96,
-"5": -2.22,
-"6": -1.77
+"1": -2.04,
+"2": -2.61,
+"3": -2.17,
+"4": -2.93,
+"5": -2.09,
+"6": -1.61
 }
 },
 "ncaab-401918095-spread-away-scout": {
@@ -369,19 +1110,19 @@
 "main": false,
 "fair": 0.515,
 "edge": 0.0211,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
+"hours": 16.01,
 "scout": true,
-"drift": 0.34,
+"drift": 0.0,
 "preds": {
-"1": -2.98,
-"2": -3.12,
-"3": -2.43,
-"4": -3.15,
-"5": -3.1,
-"6": -2.94
+"1": -4.92,
+"2": -4.03,
+"3": -3.75,
+"4": -3.34,
+"5": -4.45,
+"6": -3.91
 }
 },
 "ncaab-401918095-spread-home-scout": {
@@ -390,26 +1131,26 @@
 "market": "spread",
 "line": 9.5,
 "side": "home",
-"price": 0.49,
+"price": 0.48,
 "ticker": "KXNCAAMBSPREAD-26DEC29UVACLEM-UVA10",
 "yes": false,
 "book": "Kalshi",
 "main": false,
 "fair": 0.485,
-"edge": -0.019,
-"kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"edge": 0.0012,
+"kal": 0.0116,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
+"hours": 16.01,
 "scout": true,
-"drift": -0.34,
+"drift": 0.0,
 "preds": {
-"1": -2.07,
-"2": -1.84,
-"3": -2.81,
-"4": -2.13,
-"5": -1.96,
-"6": -1.5
+"1": -4.35,
+"2": -3.46,
+"3": -3.8,
+"4": -2.62,
+"5": -3.78,
+"6": -3.25
 }
 },
 "ncaab-401918093-spread-home-scout": {
@@ -426,18 +1167,18 @@
 "fair": 0.5266,
 "edge": 0.0238,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
-"drift": -2.18,
+"drift": 0.0,
 "preds": {
-"1": -4.71,
-"2": -3.2,
-"3": -3.84,
-"4": -5.06,
-"5": -4.7,
-"6": -3.15
+"1": -3.23,
+"2": -3.16,
+"3": -2.66,
+"4": -3.44,
+"5": -3.37,
+"6": -3.14
 }
 },
 "ncaab-401918093-spread-away-scout": {
@@ -454,46 +1195,410 @@
 "fair": 0.4734,
 "edge": -0.0227,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
-"drift": 2.18,
+"drift": -0.0,
 "preds": {
-"1": -0.49,
-"2": -1.73,
-"3": -1.53,
-"4": -0.18,
-"5": -0.51,
-"6": -1.48
+"1": -1.75,
+"2": -1.74,
+"3": -2.67,
+"4": -1.76,
+"5": -1.68,
+"6": -1.54
 }
 },
-"ncaab-401921814-total-under-scout": {
+"ncaab-401922521-spread-away-scout": {
 "league": "ncaab",
-"game": "401921814",
-"market": "total",
-"line": 152.5,
-"side": "under",
-"price": 0.53,
-"ticker": "KXNCAAMBTOTAL-26DEC28WSULSU-153",
+"game": "401922521",
+"market": "spread",
+"line": 4.5,
+"side": "away",
+"price": 0.5,
+"ticker": "KXNCAAMBSPREAD-26DEC29DRKEINST-DRKE5",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5174,
+"edge": 0.0257,
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -0.0,
+"preds": {
+"1": -5.17,
+"2": -4.17,
+"3": -3.84,
+"4": -3.51,
+"5": -4.73,
+"6": -4.19
+}
+},
+"ncaab-401922521-spread-home-scout": {
+"league": "ncaab",
+"game": "401922521",
+"market": "spread",
+"line": 4.5,
+"side": "home",
+"price": 0.48,
+"ticker": "KXNCAAMBSPREAD-26DEC29DRKEINST-DRKE5",
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5241,
-"edge": -0.0191,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T01:00:00Z",
-"hours": 0.51,
+"fair": 0.4826,
+"edge": -0.0035,
+"kal": 0.0116,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.32,
-"2": -1.83,
-"3": -2.04,
-"4": -1.88,
-"5": -1.19,
-"6": -0.93
+"1": -4.3,
+"2": -3.31,
+"3": -3.88,
+"4": -2.45,
+"5": -3.71,
+"6": -3.22
+}
+},
+"ncaab-401921196-spread-home-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "spread",
+"line": -4.5,
+"side": "home",
+"price": 0.46,
+"ticker": "KXNCAAMBSPREAD-26DEC29IONAMRMK-MRMK5",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4666,
+"edge": 0.0048,
+"kal": 0.0122,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.68,
+"2": -3.63,
+"3": -3.95,
+"4": -2.75,
+"5": -4.09,
+"6": -3.57
+}
+},
+"ncaab-401921196-spread-away-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "spread",
+"line": -4.5,
+"side": "away",
+"price": 0.52,
+"ticker": "KXNCAAMBSPREAD-26DEC29IONAMRMK-MRMK5",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5334,
+"edge": 0.0172,
+"kal": 0.0107,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.8,
+"2": -3.86,
+"3": -3.78,
+"4": -3.2,
+"5": -4.35,
+"6": -3.85
+}
+},
+"ncaab-401920929-spread-home-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "spread",
+"line": 1.5,
+"side": "home",
+"price": 0.51,
+"ticker": "KXNCAAMBSPREAD-26DEC29MRSTMSM-MRST2",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5266,
+"edge": 0.0238,
+"kal": 0.0207,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -6.86,
+"2": -5.02,
+"3": -5.06,
+"4": -3.51,
+"5": -5.82,
+"6": -5.05
+}
+},
+"ncaab-401920929-spread-away-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "spread",
+"line": 1.5,
+"side": "away",
+"price": 0.46,
+"ticker": "KXNCAAMBSPREAD-26DEC29MRSTMSM-MRST2",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4734,
+"edge": 0.0195,
+"kal": 0.0229,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -7.13,
+"2": -5.1,
+"3": -5.32,
+"4": -3.35,
+"5": -5.95,
+"6": -5.12
+}
+},
+"ncaab-401924864-spread-away-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "spread",
+"line": 5.5,
+"side": "away",
+"price": 0.48,
+"ticker": "KXNCAAMBSPREAD-26DEC29QUINRID-QUIN6",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.4907,
+"edge": 0.013,
+"kal": 0.022,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -6.77,
+"2": -4.81,
+"3": -5.1,
+"4": -3.05,
+"5": -5.63,
+"6": -4.8
+}
+},
+"ncaab-401924864-spread-home-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "spread",
+"line": 5.5,
+"side": "home",
+"price": 0.49,
+"ticker": "KXNCAAMBSPREAD-26DEC29QUINRID-QUIN6",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.5093,
+"edge": 0.0303,
+"kal": 0.0215,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -7.24,
+"2": -5.3,
+"3": -5.04,
+"4": -3.68,
+"5": -6.2,
+"6": -5.36
+}
+},
+"ncaab-401913534-spread-home-scout": {
+"league": "ncaab",
+"game": "401913534",
+"market": "spread",
+"line": -27.5,
+"side": "home",
+"price": 0.5,
+"ticker": "KXNCAAMBSPREAD-26DEC29SEAILL-ILL28",
+"yes": true,
+"book": "Kalshi",
+"main": true,
+"fair": 0.5,
+"edge": -0.0087,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -0.93,
+"preds": {
+"1": -2.73,
+"2": -2.16,
+"3": -3.15,
+"4": -2.91,
+"5": -2.69,
+"6": -2.03
+}
+},
+"ncaab-401913534-spread-away-scout": {
+"league": "ncaab",
+"game": "401913534",
+"market": "spread",
+"line": -27.5,
+"side": "away",
+"price": 0.49,
+"ticker": "KXNCAAMBSPREAD-26DEC29SEAILL-ILL28",
+"yes": false,
+"book": "Kalshi",
+"main": true,
+"fair": 0.5,
+"edge": 0.0114,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.93,
+"preds": {
+"1": -2.32,
+"2": -2.79,
+"3": -2.2,
+"4": -2.34,
+"5": -2.45,
+"6": -2.74
+}
+},
+"ncaab-401924767-spread-away-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "spread",
+"line": 3.5,
+"side": "away",
+"price": 0.51,
+"ticker": "KXNCAAMBSPREAD-26DEC29SIEFAIR-SIE4",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5174,
+"edge": 0.0058,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -0.12,
+"preds": {
+"1": -2.73,
+"2": -2.61,
+"3": -2.73,
+"4": -2.87,
+"5": -2.79,
+"6": -2.53
+}
+},
+"ncaab-401924767-spread-home-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "spread",
+"line": 3.5,
+"side": "home",
+"price": 0.48,
+"ticker": "KXNCAAMBSPREAD-26DEC29SIEFAIR-SIE4",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4826,
+"edge": -0.0035,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.12,
+"preds": {
+"1": -2.31,
+"2": -2.33,
+"3": -2.62,
+"4": -2.37,
+"5": -2.33,
+"6": -2.22
+}
+},
+"ncaab-401922524-spread-home-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "spread",
+"line": -6.5,
+"side": "home",
+"price": 0.45,
+"ticker": "KXNCAAMBSPREAD-26DEC29UNIBEL-BEL7",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4678,
+"edge": 0.0296,
+"kal": 0.0125,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -5.54,
+"2": -4.42,
+"3": -3.99,
+"4": -3.65,
+"5": -5.04,
+"6": -4.46
+}
+},
+"ncaab-401922524-spread-away-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "spread",
+"line": -6.5,
+"side": "away",
+"price": 0.53,
+"ticker": "KXNCAAMBSPREAD-26DEC29UNIBEL-BEL7",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5322,
+"edge": -0.004,
+"kal": 0.0106,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.1,
+"2": -3.2,
+"3": -3.77,
+"4": -2.43,
+"5": -3.56,
+"6": -3.11
 }
 },
 "ncaab-401918095-total-over-scout": {
@@ -510,18 +1615,18 @@
 "fair": 0.4931,
 "edge": -0.0025,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
+"hours": 16.01,
 "scout": true,
-"drift": 2.82,
+"drift": 0.0,
 "preds": {
-"1": -0.97,
-"2": -2.37,
-"3": -1.12,
-"4": -0.47,
-"5": -1.05,
-"6": -2.49
+"1": -2.51,
+"2": -2.36,
+"3": -2.6,
+"4": -2.49,
+"5": -2.49,
+"6": -2.42
 }
 },
 "ncaab-401918095-total-under-scout": {
@@ -538,18 +1643,18 @@
 "fair": 0.5069,
 "edge": 0.0049,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T17:00:00Z",
-"hours": 16.51,
+"hours": 16.01,
 "scout": true,
-"drift": -2.82,
+"drift": 0.0,
 "preds": {
-"1": -4.65,
-"2": -2.6,
-"3": -4.12,
-"4": -4.81,
-"5": -4.47,
-"6": -2.75
+"1": -2.73,
+"2": -2.58,
+"3": -2.58,
+"4": -2.76,
+"5": -2.74,
+"6": -2.66
 }
 },
 "ncaab-401918093-total-over-scout": {
@@ -566,18 +1671,18 @@
 "fair": 0.4737,
 "edge": -0.0219,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.14,
-"2": -1.75,
-"3": -2.69,
+"1": -1.97,
+"2": -1.76,
+"3": -2.67,
 "4": -1.78,
-"5": -1.98,
-"6": -1.9
+"5": -1.87,
+"6": -1.86
 }
 },
 "ncaab-401918093-total-under-scout": {
@@ -594,18 +1699,410 @@
 "fair": 0.5263,
 "edge": 0.0231,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T23:00:00Z",
-"hours": 22.51,
+"hours": 22.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.63,
-"2": -3.18,
+"1": -3.41,
+"2": -3.14,
+"3": -2.66,
+"4": -3.42,
+"5": -3.5,
+"6": -3.41
+}
+},
+"ncaab-401922521-total-over-scout": {
+"league": "ncaab",
+"game": "401922521",
+"market": "total",
+"line": 139.5,
+"side": "over",
+"price": 0.5,
+"ticker": "KXNCAAMBTOTAL-26DEC29DRKEINST-140",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.525,
+"edge": 0.0409,
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -5.87,
+"2": -4.64,
+"3": -3.84,
+"4": -4.06,
+"5": -5.44,
+"6": -5.01
+}
+},
+"ncaab-401922521-total-under-scout": {
+"league": "ncaab",
+"game": "401922521",
+"market": "total",
+"line": 139.5,
+"side": "under",
+"price": 0.48,
+"ticker": "KXNCAAMBTOTAL-26DEC29DRKEINST-140",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.475,
+"edge": -0.0194,
+"kal": 0.0116,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -3.99,
+"2": -2.82,
+"3": -3.88,
+"4": -1.87,
+"5": -3.28,
+"6": -2.96
+}
+},
+"ncaab-401921196-total-over-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "total",
+"line": 128.5,
+"side": "over",
+"price": 0.5,
+"ticker": "KXNCAAMBTOTAL-26DEC29IONAMRMK-129",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4829,
+"edge": -0.0426,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -1.3,
+"2": -1.12,
+"3": -2.67,
+"4": -1.03,
+"5": -1.11,
+"6": -1.14
+}
+},
+"ncaab-401921196-total-under-scout": {
+"league": "ncaab",
+"game": "401921196",
+"market": "total",
+"line": 128.5,
+"side": "under",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29IONAMRMK-129",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5171,
+"edge": 0.046,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -4.19,
+"2": -3.85,
 "3": -2.68,
-"4": -3.47,
-"5": -3.68,
-"6": -3.53
+"4": -4.25,
+"5": -4.37,
+"6": -4.23
+}
+},
+"ncaab-401920929-total-over-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "total",
+"line": 127.5,
+"side": "over",
+"price": 0.48,
+"ticker": "KXNCAAMBTOTAL-26DEC29MRSTMSM-128",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5023,
+"edge": 0.037,
+"kal": 0.0013,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -3.87,
+"2": -3.58,
+"3": -2.79,
+"4": -3.99,
+"5": -4.0,
+"6": -3.92
+}
+},
+"ncaab-401920929-total-under-scout": {
+"league": "ncaab",
+"game": "401920929",
+"market": "total",
+"line": 127.5,
+"side": "under",
+"price": 0.51,
+"ticker": "KXNCAAMBTOTAL-26DEC29MRSTMSM-128",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4977,
+"edge": -0.0324,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": null,
+"preds": {
+"1": -1.61,
+"2": -1.43,
+"3": -2.78,
+"4": -1.47,
+"5": -1.44,
+"6": -1.5
+}
+},
+"ncaab-401924864-total-over-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "total",
+"line": 141.5,
+"side": "over",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29QUINRID-142",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5046,
+"edge": 0.0206,
+"kal": 0.0215,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -7.13,
+"2": -5.0,
+"3": -5.04,
+"4": -3.32,
+"5": -6.0,
+"6": -5.31
+}
+},
+"ncaab-401924864-total-under-scout": {
+"league": "ncaab",
+"game": "401924864",
+"market": "total",
+"line": 141.5,
+"side": "under",
+"price": 0.48,
+"ticker": "KXNCAAMBTOTAL-26DEC29QUINRID-142",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4954,
+"edge": 0.0228,
+"kal": 0.022,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -7.29,
+"2": -5.12,
+"3": -5.1,
+"4": -3.4,
+"5": -6.15,
+"6": -5.44
+}
+},
+"ncaab-401913534-total-over-scout": {
+"league": "ncaab",
+"game": "401913534",
+"market": "total",
+"line": 167.5,
+"side": "over",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29SEAILL-168",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.492,
+"edge": -0.0048,
+"kal": 0.0114,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -0.11,
+"preds": {
+"1": -4.49,
+"2": -3.25,
+"3": -3.92,
+"4": -2.48,
+"5": -3.85,
+"6": -3.45
+}
+},
+"ncaab-401913534-total-under-scout": {
+"league": "ncaab",
+"game": "401913534",
+"market": "total",
+"line": 167.5,
+"side": "under",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29SEAILL-168",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.508,
+"edge": 0.0275,
+"kal": 0.0114,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.11,
+"preds": {
+"1": -5.41,
+"2": -4.25,
+"3": -3.8,
+"4": -3.5,
+"5": -4.91,
+"6": -4.57
+}
+},
+"ncaab-401924767-total-over-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "total",
+"line": 166.5,
+"side": "over",
+"price": 0.47,
+"ticker": "KXNCAAMBTOTAL-26DEC29SIEFAIR-167",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4715,
+"edge": -0.0061,
+"kal": 0.0224,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": -1.02,
+"preds": {
+"1": -7.02,
+"2": -4.26,
+"3": -5.67,
+"4": -3.07,
+"5": -5.69,
+"6": -4.47
+}
+},
+"ncaab-401924767-total-under-scout": {
+"league": "ncaab",
+"game": "401924767",
+"market": "total",
+"line": 166.5,
+"side": "under",
+"price": 0.5,
+"ticker": "KXNCAAMBTOTAL-26DEC29SIEFAIR-167",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5285,
+"edge": 0.0479,
+"kal": 0.0211,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 1.02,
+"preds": {
+"1": -7.35,
+"2": -5.8,
+"3": -4.47,
+"4": -3.6,
+"5": -6.41,
+"6": -6.22
+}
+},
+"ncaab-401922524-total-over-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "total",
+"line": 144.5,
+"side": "over",
+"price": 0.49,
+"ticker": "KXNCAAMBTOTAL-26DEC29UNIBEL-145",
+"yes": true,
+"book": "Kalshi",
+"main": false,
+"fair": 0.4977,
+"edge": 0.0068,
+"kal": 0.0215,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -6.68,
+"2": -4.57,
+"3": -5.04,
+"4": -2.82,
+"5": -5.5,
+"6": -4.83
+}
+},
+"ncaab-401922524-total-under-scout": {
+"league": "ncaab",
+"game": "401922524",
+"market": "total",
+"line": 144.5,
+"side": "under",
+"price": 0.48,
+"ticker": "KXNCAAMBTOTAL-26DEC29UNIBEL-145",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5023,
+"edge": 0.037,
+"kal": 0.022,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-30T00:00:00Z",
+"hours": 23.01,
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -7.75,
+"2": -5.55,
+"3": -5.1,
+"4": -3.92,
+"5": -6.67,
+"6": -5.93
 }
 },
 "nfl-401873156-moneyline": {
@@ -622,17 +2119,17 @@
 "fair": 0.221,
 "edge": 0.0381,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "drift": 0.0,
 "preds": {
-"1": -5.9,
-"2": -4.47,
-"3": -3.95,
-"4": -4.03,
-"5": -5.66,
-"6": -6.03
+"1": -5.78,
+"2": -4.42,
+"3": -3.94,
+"4": -3.96,
+"5": -5.55,
+"6": -5.94
 }
 },
 "nfl-401873160-moneyline": {
@@ -642,24 +2139,24 @@
 "line": 0,
 "side": "away",
 "price": 0.25,
-"ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
-"yes": true,
+"ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
+"yes": false,
 "book": "Kalshi",
 "main": true,
-"fair": 0.2595,
-"edge": 0.0245,
-"kal": 0.0265,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.2584,
+"edge": 0.0203,
+"kal": 0.0068,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "drift": 0.0,
 "preds": {
-"1": -8.75,
-"2": -5.62,
-"3": -6.02,
-"4": -3.52,
-"5": -7.44,
-"6": -7.33
+"1": -4.78,
+"2": -3.59,
+"3": -3.7,
+"4": -3.31,
+"5": -4.66,
+"6": -5.21
 }
 },
 "nfl-401873158-moneyline": {
@@ -676,17 +2173,17 @@
 "fair": 0.24,
 "edge": 0.0295,
 "kal": 0.0082,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T01:00:00Z",
-"hours": 120.51,
+"hours": 120.01,
 "drift": 0.0,
 "preds": {
-"1": -5.47,
-"2": -4.05,
-"3": -3.88,
-"4": -3.71,
-"5": -5.29,
-"6": -5.76
+"1": -5.35,
+"2": -4.0,
+"3": -3.87,
+"4": -3.65,
+"5": -5.18,
+"6": -5.68
 }
 },
 "nfl-401873162-moneyline": {
@@ -703,17 +2200,17 @@
 "fair": 0.3243,
 "edge": 0.0337,
 "kal": 0.004,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": -0.0,
 "preds": {
-"1": -4.86,
-"2": -3.79,
-"3": -3.42,
-"4": -3.86,
-"5": -4.95,
-"6": -5.56
+"1": -4.74,
+"2": -3.73,
+"3": -3.41,
+"4": -3.8,
+"5": -4.84,
+"6": -5.46
 }
 },
 "nfl-401873163-moneyline": {
@@ -730,17 +2227,17 @@
 "fair": 0.6718,
 "edge": 0.0273,
 "kal": 0.0016,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -4.19,
-"2": -3.35,
-"3": -3.14,
-"4": -3.62,
-"5": -4.4,
-"6": -5.09
+"1": -4.09,
+"2": -3.31,
+"3": -3.13,
+"4": -3.57,
+"5": -4.3,
+"6": -5.01
 }
 },
 "nfl-401873164-moneyline": {
@@ -756,18 +2253,18 @@
 "main": true,
 "fair": 0.4024,
 "edge": 0.021,
-"kal": 0.0148,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.0021,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -6.47,
-"2": -4.4,
-"3": -4.69,
-"4": -3.39,
-"5": -5.85,
-"6": -6.14
+"1": -3.98,
+"2": -3.16,
+"3": -3.19,
+"4": -3.34,
+"5": -4.14,
+"6": -4.84
 }
 },
 "nfl-401873166-moneyline": {
@@ -784,17 +2281,17 @@
 "fair": 0.4662,
 "edge": 0.0261,
 "kal": 0.0015,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -4.13,
-"2": -3.31,
-"3": -3.13,
-"4": -3.58,
-"5": -4.34,
-"6": -5.04
+"1": -4.03,
+"2": -3.26,
+"3": -3.12,
+"4": -3.52,
+"5": -4.25,
+"6": -4.96
 }
 },
 "nfl-401873167-moneyline": {
@@ -811,17 +2308,17 @@
 "fair": 0.6281,
 "edge": 0.0227,
 "kal": 0.0095,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -5.53,
-"2": -3.95,
-"3": -4.07,
-"4": -3.45,
-"5": -5.24,
-"6": -5.69
+"1": -5.41,
+"2": -3.92,
+"3": -4.05,
+"4": -3.4,
+"5": -5.14,
+"6": -5.62
 }
 },
 "nfl-401873168-moneyline": {
@@ -838,17 +2335,17 @@
 "fair": 0.3007,
 "edge": 0.0243,
 "kal": 0.0048,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:05:00Z",
-"hours": 140.6,
+"hours": 140.1,
 "drift": 0.0,
 "preds": {
-"1": -4.7,
-"2": -3.56,
-"3": -3.52,
-"4": -3.51,
-"5": -4.71,
-"6": -5.3
+"1": -4.6,
+"2": -3.52,
+"3": -3.51,
+"4": -3.46,
+"5": -4.61,
+"6": -5.22
 }
 },
 "nfl-401873157-moneyline": {
@@ -865,17 +2362,17 @@
 "fair": 0.4041,
 "edge": 0.0251,
 "kal": 0.0021,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-04T01:20:00Z",
-"hours": 144.85,
+"hours": 144.35,
 "drift": 0.0,
 "preds": {
-"1": -4.23,
-"2": -3.33,
-"3": -3.21,
-"4": -3.54,
-"5": -4.4,
-"6": -5.08
+"1": -4.13,
+"2": -3.29,
+"3": -3.2,
+"4": -3.49,
+"5": -4.3,
+"6": -5.0
 }
 },
 "nfl-401873171-moneyline": {
@@ -892,44 +2389,17 @@
 "fair": 0.6391,
 "edge": 0.024,
 "kal": 0.0094,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-05T01:15:00Z",
-"hours": 168.76,
+"hours": 168.26,
 "drift": 0.0,
 "preds": {
-"1": -5.62,
-"2": -3.99,
-"3": -4.1,
-"4": -3.5,
-"5": -5.34,
-"6": -5.81
-}
-},
-"nfl-401873155-spread": {
-"league": "nfl",
-"game": "401873155",
-"market": "spread",
-"line": -14.5,
-"side": "away",
-"price": 0.72,
-"ticker": "KXNFLSPREAD-26DEC28NYGDET-DET15",
-"yes": false,
-"book": "Kalshi",
-"main": false,
-"fair": 0.7521,
-"edge": 0.0395,
-"kal": 0.002,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T01:15:00Z",
-"hours": 0.76,
-"drift": -0.78,
-"preds": {
-"1": -2.69,
-"2": -3.78,
-"3": -2.58,
-"4": -4.64,
-"5": -3.21,
-"6": -2.79
+"1": -5.5,
+"2": -3.95,
+"3": -4.09,
+"4": -3.45,
+"5": -5.24,
+"6": -5.73
 }
 },
 "nfl-401873156-spread": {
@@ -946,44 +2416,44 @@
 "fair": 0.4306,
 "edge": 0.0396,
 "kal": 0.0019,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "drift": 0.0,
 "preds": {
-"1": -3.41,
-"2": -3.78,
-"3": -3.03,
-"4": -4.08,
-"5": -3.97,
-"6": -4.24
+"1": -3.36,
+"2": -3.71,
+"3": -3.01,
+"4": -4.01,
+"5": -3.9,
+"6": -4.19
 }
 },
 "nfl-401873160-spread": {
 "league": "nfl",
 "game": "401873160",
 "market": "spread",
-"line": -3.5,
+"line": -14.5,
 "side": "away",
-"price": 0.39,
-"ticker": "KXNFLSPREAD-27JAN02WASJAC-JAC4",
+"price": 0.72,
+"ticker": "KXNFLSPREAD-27JAN02WASJAC-JAC15",
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.4074,
-"edge": 0.0335,
-"kal": 0.0021,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.7459,
+"edge": 0.0309,
+"kal": 0.002,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "drift": 0.0,
 "preds": {
-"1": -3.4,
-"2": -3.6,
-"3": -3.16,
-"4": -3.86,
-"5": -3.92,
-"6": -4.22
+"1": -3.23,
+"2": -3.46,
+"3": -3.14,
+"4": -3.7,
+"5": -3.74,
+"6": -4.08
 }
 },
 "nfl-401873158-spread": {
@@ -1000,17 +2470,17 @@
 "fair": 0.4764,
 "edge": 0.0722,
 "kal": 0.0128,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T01:00:00Z",
-"hours": 120.51,
+"hours": 120.01,
 "drift": 0.0,
 "preds": {
-"1": -6.73,
-"2": -5.85,
-"3": -4.42,
-"4": -5.31,
-"5": -6.77,
-"6": -6.67
+"1": -6.59,
+"2": -5.76,
+"3": -4.41,
+"4": -5.2,
+"5": -6.63,
+"6": -6.57
 }
 },
 "nfl-401873161-spread": {
@@ -1027,17 +2497,17 @@
 "fair": 0.5402,
 "edge": 0.0502,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -3.84,
-"2": -4.05,
-"3": -3.1,
-"4": -4.48,
-"5": -4.49,
-"6": -4.8
+"1": -3.76,
+"2": -3.97,
+"3": -3.08,
+"4": -4.4,
+"5": -4.39,
+"6": -4.73
 }
 },
 "nfl-401873162-spread": {
@@ -1054,17 +2524,17 @@
 "fair": 0.5713,
 "edge": 0.0494,
 "kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -5.55,
-"2": -4.89,
-"3": -4.17,
-"4": -4.45,
-"5": -5.64,
-"6": -5.66
+"1": -5.45,
+"2": -4.83,
+"3": -4.16,
+"4": -4.37,
+"5": -5.53,
+"6": -5.59
 }
 },
 "nfl-401873159-spread": {
@@ -1081,44 +2551,44 @@
 "fair": 0.7806,
 "edge": 0.0228,
 "kal": 0.0024,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -3.15,
-"2": -3.29,
-"3": -3.24,
-"4": -3.45,
-"5": -3.6,
-"6": -3.92
+"1": -3.09,
+"2": -3.24,
+"3": -3.22,
+"4": -3.4,
+"5": -3.54,
+"6": -3.89
 }
 },
 "nfl-401873163-spread": {
 "league": "nfl",
 "game": "401873163",
 "market": "spread",
-"line": 4.5,
+"line": 3.5,
 "side": "away",
-"price": 0.47,
-"ticker": "KXNFLSPREAD-27JAN03MINNYJ-MIN5",
+"price": 0.51,
+"ticker": "KXNFLSPREAD-27JAN03MINNYJ-MIN4",
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.4988,
-"edge": 0.0515,
-"kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.5381,
+"edge": 0.0462,
+"kal": 0.0012,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -3.92,
-"2": -4.11,
-"3": -3.12,
-"4": -4.53,
-"5": -4.56,
-"6": -4.87
+"1": -3.63,
+"2": -3.85,
+"3": -3.08,
+"4": -4.25,
+"5": -4.24,
+"6": -4.59
 }
 },
 "nfl-401873164-spread": {
@@ -1135,17 +2605,17 @@
 "fair": 0.3047,
 "edge": 0.0377,
 "kal": 0.0218,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -7.31,
-"2": -5.6,
-"3": -5.5,
-"4": -4.01,
-"5": -6.65,
-"6": -6.33
+"1": -7.19,
+"2": -5.55,
+"3": -5.49,
+"4": -3.94,
+"5": -6.55,
+"6": -6.3
 }
 },
 "nfl-401873166-spread": {
@@ -1162,17 +2632,17 @@
 "fair": 0.3896,
 "edge": 0.0414,
 "kal": 0.0292,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -8.83,
-"2": -6.41,
-"3": -6.37,
-"4": -4.15,
-"5": -7.74,
-"6": -7.18
+"1": -8.69,
+"2": -6.37,
+"3": -6.36,
+"4": -4.08,
+"5": -7.63,
+"6": -7.14
 }
 },
 "nfl-401873168-spread": {
@@ -1189,17 +2659,17 @@
 "fair": 0.3284,
 "edge": 0.0469,
 "kal": 0.0359,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:05:00Z",
-"hours": 140.6,
+"hours": 140.1,
 "drift": 0.0,
 "preds": {
-"1": -10.29,
-"2": -7.22,
-"3": -7.16,
-"4": -4.36,
-"5": -8.82,
-"6": -8.04
+"1": -10.13,
+"2": -7.18,
+"3": -7.15,
+"4": -4.28,
+"5": -8.69,
+"6": -7.99
 }
 },
 "nfl-401873170-spread": {
@@ -1213,74 +2683,47 @@
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.3125,
-"edge": 0.0292,
+"fair": 0.3136,
+"edge": 0.0325,
 "kal": 0.0373,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:25:00Z",
-"hours": 140.93,
-"drift": 0.0,
+"hours": 140.43,
+"drift": 0.11,
 "preds": {
-"1": -9.96,
-"2": -6.79,
-"3": -7.32,
-"4": -3.69,
-"5": -8.32,
-"6": -7.53
+"1": -9.86,
+"2": -6.87,
+"3": -7.26,
+"4": -3.68,
+"5": -8.28,
+"6": -7.63
 }
 },
 "nfl-401873157-spread": {
 "league": "nfl",
 "game": "401873157",
 "market": "spread",
-"line": 2.5,
-"side": "home",
-"price": 0.44,
-"ticker": "KXNFLSPREAD-27JAN03DENNE-DEN3",
-"yes": false,
-"book": "Kalshi",
-"main": false,
-"fair": 0.4597,
-"edge": 0.0347,
-"kal": 0.0015,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2027-01-04T01:20:00Z",
-"hours": 144.85,
-"drift": 0.0,
-"preds": {
-"1": -3.39,
-"2": -3.58,
-"3": -3.14,
-"4": -3.9,
-"5": -3.95,
-"6": -4.29
-}
-},
-"nfl-401873155-total": {
-"league": "nfl",
-"game": "401873155",
-"market": "total",
-"line": 48.5,
-"side": "over",
-"price": 0.55,
-"ticker": "KXNFLTOTAL-26DEC28NYGDET-49",
+"line": 7.5,
+"side": "away",
+"price": 0.29,
+"ticker": "KXNFLSPREAD-27JAN03DENNE-DEN8",
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5795,
-"edge": 0.0455,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T01:15:00Z",
-"hours": 0.76,
-"drift": 0.0,
+"fair": 0.3161,
+"edge": 0.0767,
+"kal": 0.0558,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2027-01-04T01:20:00Z",
+"hours": 144.35,
+"drift": -0.0,
 "preds": {
-"1": -2.54,
-"2": -3.9,
-"3": -2.07,
-"4": -4.31,
-"5": -3.13,
-"6": -3.33
+"1": -14.81,
+"2": -10.0,
+"3": -9.48,
+"4": -5.36,
+"5": -12.32,
+"6": -10.98
 }
 },
 "nfl-401873156-total": {
@@ -1297,17 +2740,17 @@
 "fair": 0.5268,
 "edge": 0.0241,
 "kal": 0.0109,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "drift": 0.0,
 "preds": {
-"1": -4.87,
-"2": -4.13,
-"3": -4.08,
-"4": -3.5,
-"5": -4.76,
-"6": -4.94
+"1": -4.73,
+"2": -4.1,
+"3": -4.07,
+"4": -3.45,
+"5": -4.63,
+"6": -4.82
 }
 },
 "nfl-401873160-total": {
@@ -1321,20 +2764,20 @@
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5378,
-"edge": 0.0456,
+"fair": 0.5368,
+"edge": 0.0436,
 "kal": 0.0207,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "drift": 0.0,
 "preds": {
-"1": -7.6,
-"2": -5.74,
-"3": -5.34,
-"4": -4.31,
-"5": -6.99,
-"6": -6.85
+"1": -7.33,
+"2": -5.63,
+"3": -5.33,
+"4": -4.16,
+"5": -6.73,
+"6": -6.63
 }
 },
 "nfl-401873158-total": {
@@ -1351,17 +2794,17 @@
 "fair": 0.5993,
 "edge": 0.0435,
 "kal": 0.0274,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T01:00:00Z",
-"hours": 120.51,
+"hours": 120.01,
 "drift": 0.0,
 "preds": {
-"1": -8.8,
-"2": -6.31,
-"3": -6.13,
-"4": -4.23,
-"5": -7.78,
-"6": -7.43
+"1": -8.59,
+"2": -6.27,
+"3": -6.12,
+"4": -4.15,
+"5": -7.59,
+"6": -7.28
 }
 },
 "nfl-401873161-total": {
@@ -1378,44 +2821,44 @@
 "fair": 0.4732,
 "edge": 0.0416,
 "kal": 0.0015,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -3.89,
-"2": -3.8,
-"3": -3.13,
-"4": -4.16,
-"5": -4.42,
-"6": -4.92
+"1": -3.74,
+"2": -3.74,
+"3": -3.12,
+"4": -4.09,
+"5": -4.27,
+"6": -4.75
 }
 },
 "nfl-401873162-total": {
 "league": "nfl",
 "game": "401873162",
 "market": "total",
-"line": 37.5,
+"line": 41.5,
 "side": "over",
-"price": 0.55,
-"ticker": "KXNFLTOTAL-27JAN03INDCLE-38",
+"price": 0.43,
+"ticker": "KXNFLTOTAL-27JAN03INDCLE-42",
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.6033,
-"edge": 0.0884,
-"kal": 0.0283,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.461,
+"edge": 0.0616,
+"kal": 0.0247,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -10.52,
-"2": -7.83,
-"3": -6.26,
-"4": -5.92,
-"5": -9.65,
-"6": -9.2
+"1": -8.71,
+"2": -6.57,
+"3": -5.83,
+"4": -4.81,
+"5": -7.95,
+"6": -7.7
 }
 },
 "nfl-401873159-total": {
@@ -1432,17 +2875,17 @@
 "fair": 0.4755,
 "edge": 0.0467,
 "kal": 0.0235,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": -0.0,
 "preds": {
-"1": -8.22,
-"2": -6.04,
-"3": -5.7,
-"4": -4.35,
-"5": -7.44,
-"6": -7.22
+"1": -8.0,
+"2": -5.99,
+"3": -5.69,
+"4": -4.27,
+"5": -7.25,
+"6": -7.07
 }
 },
 "nfl-401873163-total": {
@@ -1459,17 +2902,17 @@
 "fair": 0.5674,
 "edge": 0.0423,
 "kal": 0.0288,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -9.07,
-"2": -6.4,
-"3": -6.32,
-"4": -4.19,
-"5": -7.95,
-"6": -7.57
+"1": -8.85,
+"2": -6.36,
+"3": -6.31,
+"4": -4.11,
+"5": -7.76,
+"6": -7.43
 }
 },
 "nfl-401873164-total": {
@@ -1486,17 +2929,17 @@
 "fair": 0.41,
 "edge": 0.0401,
 "kal": 0.0275,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -8.75,
-"2": -6.21,
-"3": -6.17,
-"4": -4.1,
-"5": -7.7,
-"6": -7.37
+"1": -8.54,
+"2": -6.17,
+"3": -6.16,
+"4": -4.03,
+"5": -7.52,
+"6": -7.23
 }
 },
 "nfl-401873166-total": {
@@ -1513,17 +2956,17 @@
 "fair": 0.5198,
 "edge": 0.0306,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -5.35,
-"2": -4.37,
-"3": -4.27,
-"4": -3.75,
-"5": -5.25,
-"6": -5.45
+"1": -5.19,
+"2": -4.32,
+"3": -4.25,
+"4": -3.69,
+"5": -5.1,
+"6": -5.31
 }
 },
 "nfl-401873167-total": {
@@ -1540,17 +2983,17 @@
 "fair": 0.5712,
 "edge": 0.0493,
 "kal": 0.0196,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "drift": 0.0,
 "preds": {
-"1": -7.57,
-"2": -5.76,
-"3": -5.25,
-"4": -4.45,
-"5": -7.04,
-"6": -6.94
+"1": -7.36,
+"2": -5.7,
+"3": -5.24,
+"4": -4.36,
+"5": -6.85,
+"6": -6.78
 }
 },
 "nfl-401873168-total": {
@@ -1567,44 +3010,44 @@
 "fair": 0.4288,
 "edge": 0.0879,
 "kal": 0.0782,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:05:00Z",
-"hours": 140.6,
+"hours": 140.1,
 "drift": 0.0,
 "preds": {
-"1": -19.93,
-"2": -12.53,
+"1": -19.54,
+"2": -12.48,
 "3": -12.1,
-"4": -5.9,
-"5": -16.03,
-"6": -14.0
+"4": -5.76,
+"5": -15.72,
+"6": -13.82
 }
 },
 "nfl-401873157-total": {
 "league": "nfl",
 "game": "401873157",
 "market": "total",
-"line": 39.5,
-"side": "over",
-"price": 0.43,
-"ticker": "KXNFLTOTAL-27JAN03DENNE-40",
-"yes": true,
+"line": 36.5,
+"side": "under",
+"price": 0.4,
+"ticker": "KXNFLTOTAL-27JAN03DENNE-37",
+"yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.4632,
-"edge": 0.0666,
-"kal": 0.0592,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.4269,
+"edge": 0.0563,
+"kal": 0.0267,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-04T01:20:00Z",
-"hours": 144.85,
+"hours": 144.35,
 "drift": 0.0,
 "preds": {
-"1": -15.64,
-"2": -10.05,
-"3": -9.89,
-"4": -5.1,
-"5": -12.79,
-"6": -11.41
+"1": -8.93,
+"2": -6.6,
+"3": -6.08,
+"4": -4.62,
+"5": -8.03,
+"6": -7.73
 }
 },
 "nfl-401873156-moneyline-home-scout": {
@@ -1621,18 +3064,18 @@
 "fair": 0.779,
 "edge": -0.0051,
 "kal": 0.0026,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.09,
-"2": -2.41,
-"3": -3.11,
-"4": -2.41,
-"5": -3.09,
-"6": -3.77
+"1": -3.04,
+"2": -2.4,
+"3": -3.1,
+"4": -2.39,
+"5": -3.05,
+"6": -3.74
 }
 },
 "nfl-401873156-moneyline-away-scout": {
@@ -1649,18 +3092,18 @@
 "fair": 0.221,
 "edge": 0.0381,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.9,
-"2": -4.47,
-"3": -3.95,
-"4": -4.03,
-"5": -5.66,
-"6": -6.03
+"1": -5.78,
+"2": -4.42,
+"3": -3.94,
+"4": -3.96,
+"5": -5.55,
+"6": -5.94
 }
 },
 "nfl-401873160-moneyline-away-scout": {
@@ -1670,25 +3113,25 @@
 "line": 0,
 "side": "away",
 "price": 0.25,
-"ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
-"yes": false,
+"ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
+"yes": true,
 "book": "Kalshi",
 "main": true,
-"fair": 0.2595,
-"edge": 0.0245,
-"kal": 0.0068,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.2584,
+"edge": 0.0203,
+"kal": 0.0265,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.03,
-"2": -3.76,
-"3": -3.71,
-"4": -3.52,
-"5": -4.91,
-"6": -5.43
+"1": -8.46,
+"2": -5.47,
+"3": -6.0,
+"4": -3.31,
+"5": -7.16,
+"6": -7.12
 }
 },
 "nfl-401873158-moneyline-home-scout": {
@@ -1705,18 +3148,18 @@
 "fair": 0.24,
 "edge": 0.0295,
 "kal": 0.0082,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T01:00:00Z",
-"hours": 120.51,
+"hours": 120.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.47,
-"2": -4.05,
-"3": -3.88,
-"4": -3.71,
-"5": -5.29,
-"6": -5.76
+"1": -5.35,
+"2": -4.0,
+"3": -3.87,
+"4": -3.65,
+"5": -5.18,
+"6": -5.68
 }
 },
 "nfl-401873162-moneyline-away-scout": {
@@ -1733,18 +3176,18 @@
 "fair": 0.3243,
 "edge": 0.0337,
 "kal": 0.004,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -4.86,
-"2": -3.79,
-"3": -3.42,
-"4": -3.86,
-"5": -4.95,
-"6": -5.56
+"1": -4.74,
+"2": -3.73,
+"3": -3.41,
+"4": -3.8,
+"5": -4.84,
+"6": -5.46
 }
 },
 "nfl-401873159-moneyline-home-scout": {
@@ -1761,18 +3204,18 @@
 "fair": 0.3506,
 "edge": -0.0097,
 "kal": 0.0029,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.19,
+"1": -3.13,
 "2": -2.29,
-"3": -3.3,
+"3": -3.28,
 "4": -2.23,
-"5": -3.16,
-"6": -3.88
+"5": -3.11,
+"6": -3.85
 }
 },
 "nfl-401873163-moneyline-home-scout": {
@@ -1789,18 +3232,18 @@
 "fair": 0.3282,
 "edge": -0.0459,
 "kal": 0.0031,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.02,
-"2": -1.15,
-"3": -3.32,
-"4": -0.88,
-"5": -1.8,
-"6": -2.59
+"1": -2.0,
+"2": -1.2,
+"3": -3.3,
+"4": -0.91,
+"5": -1.81,
+"6": -2.61
 }
 },
 "nfl-401873163-moneyline-away-scout": {
@@ -1817,18 +3260,18 @@
 "fair": 0.6718,
 "edge": 0.0273,
 "kal": 0.0016,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.19,
-"2": -3.35,
-"3": -3.14,
-"4": -3.62,
-"5": -4.4,
-"6": -5.09
+"1": -4.09,
+"2": -3.31,
+"3": -3.13,
+"4": -3.57,
+"5": -4.3,
+"6": -5.01
 }
 },
 "nfl-401873164-moneyline-away-scout": {
@@ -1845,18 +3288,18 @@
 "fair": 0.5976,
 "edge": 0.0056,
 "kal": 0.0097,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.99,
-"2": -3.43,
-"3": -4.09,
-"4": -2.81,
-"5": -4.61,
-"6": -5.09
+"1": -4.9,
+"2": -3.41,
+"3": -4.08,
+"4": -2.78,
+"5": -4.54,
+"6": -5.04
 }
 },
 "nfl-401873167-moneyline-home-scout": {
@@ -1873,18 +3316,18 @@
 "fair": 0.3719,
 "edge": -0.0058,
 "kal": 0.0025,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.25,
-"2": -2.38,
-"3": -3.25,
-"4": -2.38,
-"5": -3.26,
-"6": -3.98
+"1": -3.19,
+"2": -2.37,
+"3": -3.23,
+"4": -2.37,
+"5": -3.21,
+"6": -3.95
 }
 },
 "nfl-401873171-moneyline-home-scout": {
@@ -1901,18 +3344,18 @@
 "fair": 0.6391,
 "edge": 0.024,
 "kal": 0.0094,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-05T01:15:00Z",
-"hours": 168.76,
+"hours": 168.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.62,
-"2": -3.99,
-"3": -4.1,
-"4": -3.5,
-"5": -5.34,
-"6": -5.81
+"1": -5.5,
+"2": -3.95,
+"3": -4.09,
+"4": -3.45,
+"5": -5.24,
+"6": -5.73
 }
 },
 "nfl-401873156-spread-home-scout": {
@@ -1929,18 +3372,18 @@
 "fair": 0.5178,
 "edge": -0.0124,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.53,
+"1": -1.54,
 "2": -2.05,
-"3": -2.95,
+"3": -2.93,
 "4": -2.13,
 "5": -1.9,
-"6": -2.29
+"6": -2.32
 }
 },
 "nfl-401873160-spread-away-scout": {
@@ -1954,21 +3397,21 @@
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.4964,
-"edge": 0.0249,
+"fair": 0.4953,
+"edge": 0.0225,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.96,
-"2": -3.25,
-"3": -3.07,
-"4": -3.53,
-"5": -3.49,
-"6": -3.83
+"1": -2.83,
+"2": -3.13,
+"3": -3.06,
+"4": -3.39,
+"5": -3.34,
+"6": -3.72
 }
 },
 "nfl-401873160-spread-home-scout": {
@@ -1982,21 +3425,21 @@
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5036,
-"edge": -0.021,
+"fair": 0.5047,
+"edge": -0.0187,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.4,
-"2": -1.77,
-"3": -3.06,
-"4": -1.81,
-"5": -1.72,
-"6": -2.16
+"1": -1.48,
+"2": -1.85,
+"3": -3.04,
+"4": -1.9,
+"5": -1.82,
+"6": -2.28
 }
 },
 "nfl-401873162-spread-away-scout": {
@@ -2013,46 +3456,18 @@
 "fair": 0.5,
 "edge": 0.0323,
 "kal": 0.0116,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.2,
-"2": -4.46,
-"3": -4.31,
-"4": -3.81,
-"5": -5.14,
-"6": -5.16
-}
-},
-"nfl-401873159-spread-home-scout": {
-"league": "nfl",
-"game": "401873159",
-"market": "spread",
-"line": 3.5,
-"side": "home",
-"price": 0.49,
-"ticker": "KXNFLSPREAD-27JAN03LARTB-LAR4",
-"yes": false,
-"book": "Kalshi",
-"main": true,
-"fair": 0.4881,
-"edge": -0.0128,
-"kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -1.74,
-"2": -2.04,
-"3": -3.11,
-"4": -2.12,
-"5": -2.1,
-"6": -2.53
+"1": -5.12,
+"2": -4.42,
+"3": -4.3,
+"4": -3.75,
+"5": -5.06,
+"6": -5.12
 }
 },
 "nfl-401873164-spread-away-scout": {
@@ -2069,18 +3484,18 @@
 "fair": 0.5371,
 "edge": 0.0242,
 "kal": 0.0107,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.76,
-"2": -4.11,
-"3": -4.21,
-"4": -3.51,
-"5": -4.72,
-"6": -4.77
+"1": -4.69,
+"2": -4.08,
+"3": -4.19,
+"4": -3.46,
+"5": -4.65,
+"6": -4.75
 }
 },
 "nfl-401873164-spread-home-scout": {
@@ -2097,18 +3512,18 @@
 "fair": 0.4629,
 "edge": -0.003,
 "kal": 0.0122,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.13,
+"1": -4.09,
 "2": -3.39,
-"3": -4.38,
-"4": -2.49,
-"5": -3.87,
-"6": -3.93
+"3": -4.37,
+"4": -2.47,
+"5": -3.84,
+"6": -3.95
 }
 },
 "nfl-401873166-spread-away-scout": {
@@ -2125,18 +3540,18 @@
 "fair": 0.5012,
 "edge": -0.0063,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.94,
-"2": -2.24,
-"3": -3.1,
-"4": -2.36,
-"5": -2.33,
-"6": -2.75
+"1": -1.93,
+"2": -2.23,
+"3": -3.08,
+"4": -2.35,
+"5": -2.32,
+"6": -2.77
 }
 },
 "nfl-401873170-spread-home-scout": {
@@ -2150,21 +3565,21 @@
 "yes": true,
 "book": "Kalshi",
 "main": false,
-"fair": 0.5201,
-"edge": -0.0082,
+"fair": 0.5177,
+"edge": -0.0127,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:25:00Z",
-"hours": 140.93,
+"hours": 140.43,
 "scout": true,
-"drift": 0.0,
+"drift": -0.24,
 "preds": {
-"1": -1.89,
-"2": -2.18,
-"3": -3.1,
-"4": -2.29,
-"5": -2.27,
-"6": -2.69
+"1": -1.87,
+"2": -2.04,
+"3": -3.21,
+"4": -2.28,
+"5": -2.22,
+"6": -2.55
 }
 },
 "nfl-401873170-spread-away-scout": {
@@ -2178,21 +3593,21 @@
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.4799,
-"edge": 0.0117,
+"fair": 0.4823,
+"edge": 0.0167,
 "kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:25:00Z",
-"hours": 140.93,
+"hours": 140.43,
 "scout": true,
-"drift": 0.0,
+"drift": 0.24,
 "preds": {
-"1": -2.59,
-"2": -2.84,
-"3": -3.13,
-"4": -3.04,
-"5": -3.05,
-"6": -3.43
+"1": -2.58,
+"2": -2.96,
+"3": -2.99,
+"4": -3.02,
+"5": -3.07,
+"6": -3.59
 }
 },
 "nfl-401873156-total-over-scout": {
@@ -2209,18 +3624,18 @@
 "fair": 0.5118,
 "edge": -0.0051,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.06,
-"2": -2.28,
-"3": -2.95,
-"4": -2.41,
-"5": -2.4,
-"6": -2.95
+"1": -1.98,
+"2": -2.27,
+"3": -2.93,
+"4": -2.39,
+"5": -2.33,
+"6": -2.86
 }
 },
 "nfl-401873156-total-under-scout": {
@@ -2237,18 +3652,18 @@
 "fair": 0.4882,
 "edge": 0.008,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T01:15:00Z",
-"hours": 72.76,
+"hours": 72.26,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.52,
-"2": -2.71,
-"3": -2.96,
-"4": -2.9,
-"5": -2.91,
-"6": -3.43
+"1": -2.42,
+"2": -2.68,
+"3": -2.94,
+"4": -2.87,
+"5": -2.82,
+"6": -3.33
 }
 },
 "nfl-401873160-total-over-scout": {
@@ -2265,18 +3680,18 @@
 "fair": 0.5,
 "edge": 0.0114,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.79,
-"2": -2.82,
-"3": -3.07,
-"4": -3.03,
-"5": -3.2,
-"6": -3.74
+"1": -2.67,
+"2": -2.79,
+"3": -3.06,
+"4": -2.99,
+"5": -3.09,
+"6": -3.62
 }
 },
 "nfl-401873160-total-under-scout": {
@@ -2293,18 +3708,18 @@
 "fair": 0.5,
 "edge": -0.0087,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.09,
+"1": -2.0,
 "2": -2.16,
-"3": -3.06,
-"4": -2.27,
-"5": -2.42,
-"6": -3.0
+"3": -3.04,
+"4": -2.26,
+"5": -2.34,
+"6": -2.91
 }
 },
 "nfl-401873161-total-under-scout": {
@@ -2321,18 +3736,18 @@
 "fair": 0.4872,
 "edge": 0.027,
 "kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.38,
-"2": -3.33,
-"3": -3.12,
-"4": -3.61,
-"5": -3.85,
-"6": -4.38
+"1": -3.25,
+"2": -3.28,
+"3": -3.11,
+"4": -3.56,
+"5": -3.72,
+"6": -4.23
 }
 },
 "nfl-401873162-total-over-scout": {
@@ -2349,18 +3764,18 @@
 "fair": 0.4953,
 "edge": 0.0442,
 "kal": 0.0224,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.92,
-"2": -5.86,
-"3": -5.57,
-"4": -4.26,
-"5": -7.2,
-"6": -7.03
+"1": -7.72,
+"2": -5.81,
+"3": -5.56,
+"4": -4.18,
+"5": -7.02,
+"6": -6.87
 }
 },
 "nfl-401873159-total-under-scout": {
@@ -2377,18 +3792,18 @@
 "fair": 0.5141,
 "edge": 0.0193,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.97,
-"2": -4.01,
-"3": -4.27,
-"4": -3.32,
-"5": -4.82,
-"6": -5.04
+"1": -4.82,
+"2": -3.98,
+"3": -4.25,
+"4": -3.28,
+"5": -4.68,
+"6": -4.92
 }
 },
 "nfl-401873163-total-under-scout": {
@@ -2405,18 +3820,18 @@
 "fair": 0.4953,
 "edge": -0.018,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.72,
-"2": -2.81,
-"3": -4.27,
-"4": -1.92,
-"5": -3.39,
-"6": -3.69
+"1": -3.61,
+"2": -2.83,
+"3": -4.25,
+"4": -1.93,
+"5": -3.32,
+"6": -3.62
 }
 },
 "nfl-401873164-total-over-scout": {
@@ -2433,18 +3848,18 @@
 "fair": 0.5175,
 "edge": 0.026,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.31,
-"2": -3.27,
-"3": -3.1,
-"4": -3.57,
-"5": -3.79,
-"6": -4.32
+"1": -3.18,
+"2": -3.23,
+"3": -3.08,
+"4": -3.52,
+"5": -3.66,
+"6": -4.18
 }
 },
 "nfl-401873164-total-under-scout": {
@@ -2461,18 +3876,18 @@
 "fair": 0.4825,
 "edge": -0.024,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -1.65,
-"2": -1.68,
-"3": -3.11,
-"4": -1.7,
-"5": -1.9,
-"6": -2.52
+"1": -1.57,
+"2": -1.7,
+"3": -3.09,
+"4": -1.71,
+"5": -1.84,
+"6": -2.45
 }
 },
 "nfl-401873166-total-under-scout": {
@@ -2481,26 +3896,26 @@
 "market": "total",
 "line": 38.5,
 "side": "under",
-"price": 0.52,
+"price": 0.51,
 "ticker": "KXNFLTOTAL-27JAN03PITTEN-39",
 "yes": false,
 "book": "Kalshi",
 "main": true,
 "fair": 0.5176,
-"edge": -0.0129,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"edge": 0.0063,
+"kal": 0.0109,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -2.0,
-"2": -2.03,
-"3": -3.1,
-"4": -2.11,
-"5": -2.31,
-"6": -2.91
+"1": -4.35,
+"2": -3.55,
+"3": -4.22,
+"4": -2.81,
+"5": -4.17,
+"6": -4.44
 }
 },
 "nfl-401873167-total-over-scout": {
@@ -2517,18 +3932,18 @@
 "fair": 0.4976,
 "edge": 0.0274,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.38,
-"2": -3.33,
-"3": -3.11,
-"4": -3.63,
-"5": -3.86,
-"6": -4.38
+"1": -3.24,
+"2": -3.28,
+"3": -3.09,
+"4": -3.57,
+"5": -3.72,
+"6": -4.24
 }
 },
 "nfl-401873167-total-under-scout": {
@@ -2545,18 +3960,18 @@
 "fair": 0.5024,
 "edge": -0.0234,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T18:00:00Z",
-"hours": 137.51,
+"hours": 137.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.65,
-"2": -1.69,
-"3": -3.1,
-"4": -1.72,
-"5": -1.91,
-"6": -2.53
+"1": -1.58,
+"2": -1.71,
+"3": -3.08,
+"4": -1.73,
+"5": -1.85,
+"6": -2.46
 }
 },
 "nfl-401873168-total-over-scout": {
@@ -2573,18 +3988,18 @@
 "fair": 0.5,
 "edge": 0.0114,
 "kal": 0.0114,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:05:00Z",
-"hours": 140.6,
+"hours": 140.1,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.75,
-"2": -3.77,
-"3": -4.29,
-"4": -3.03,
-"5": -4.55,
-"6": -4.78
+"1": -4.61,
+"2": -3.75,
+"3": -4.28,
+"4": -2.99,
+"5": -4.43,
+"6": -4.67
 }
 },
 "nfl-401873170-total-under-scout": {
@@ -2593,26 +4008,26 @@
 "market": "total",
 "line": 42.5,
 "side": "under",
-"price": 0.53,
+"price": 0.54,
 "ticker": "KXNFLTOTAL-27JAN03PHISF-43",
 "yes": false,
 "book": "Kalshi",
-"main": true,
-"fair": 0.5118,
-"edge": -0.0423,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"main": false,
+"fair": 0.5324,
+"edge": -0.022,
+"kal": 0.0104,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T21:25:00Z",
-"hours": 140.93,
+"hours": 140.43,
 "scout": true,
-"drift": 0.0,
+"drift": 2.06,
 "preds": {
-"1": -1.02,
-"2": -1.09,
+"1": -2.15,
+"2": -2.63,
 "3": -3.1,
-"4": -1.01,
-"5": -1.19,
-"6": -1.86
+"4": -0.35,
+"5": -1.97,
+"6": -3.42
 }
 },
 "nfl-401873157-total-over-scout": {
@@ -2628,19 +4043,19 @@
 "main": true,
 "fair": 0.5024,
 "edge": 0.0371,
-"kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.022,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-04T01:20:00Z",
-"hours": 144.85,
+"hours": 144.35,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -9.57,
-"2": -6.57,
-"3": -6.74,
-"4": -3.99,
-"5": -8.22,
-"6": -7.74
+"1": -7.43,
+"2": -5.56,
+"3": -5.53,
+"4": -3.92,
+"5": -6.72,
+"6": -6.61
 }
 },
 "nfl-401873157-total-under-scout": {
@@ -2649,26 +4064,26 @@
 "market": "total",
 "line": 38.5,
 "side": "under",
-"price": 0.48,
+"price": 0.49,
 "ticker": "KXNFLTOTAL-27JAN03DENNE-39",
 "yes": false,
 "book": "Kalshi",
 "main": true,
 "fair": 0.4976,
-"edge": 0.0274,
-"kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"edge": 0.0066,
+"kal": 0.0215,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-04T01:20:00Z",
-"hours": 144.85,
+"hours": 144.35,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -9.25,
-"2": -6.26,
-"3": -6.74,
-"4": -3.63,
-"5": -7.85,
-"6": -7.39
+"1": -6.35,
+"2": -4.57,
+"3": -5.47,
+"4": -2.82,
+"5": -5.54,
+"6": -5.5
 }
 },
 "cfb-401874429-moneyline": {
@@ -2685,17 +4100,17 @@
 "fair": 0.5675,
 "edge": 0.0238,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T17:00:00Z",
-"hours": 64.51,
+"hours": 64.01,
 "drift": 0.0,
 "preds": {
-"1": -6.14,
-"2": -3.2,
-"3": -2.92,
-"4": -3.49,
-"5": -5.29,
-"6": -4.64
+"1": -6.07,
+"2": -3.16,
+"3": -2.9,
+"4": -3.44,
+"5": -5.21,
+"6": -4.57
 }
 },
 "cfb-401874396-moneyline": {
@@ -2712,17 +4127,17 @@
 "fair": 0.2747,
 "edge": 0.0432,
 "kal": 0.0062,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T19:00:00Z",
-"hours": 66.51,
-"drift": -0.28,
+"hours": 66.01,
+"drift": -0.0,
 "preds": {
-"1": -7.92,
-"2": -4.3,
-"3": -3.66,
-"4": -4.42,
-"5": -6.83,
-"6": -5.83
+"1": -7.64,
+"2": -4.24,
+"3": -3.5,
+"4": -4.14,
+"5": -6.57,
+"6": -5.74
 }
 },
 "cfb-401874321-moneyline": {
@@ -2739,17 +4154,17 @@
 "fair": 0.3935,
 "edge": 0.0244,
 "kal": 0.0023,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T01:00:00Z",
-"hours": 96.51,
+"hours": 96.01,
 "drift": 0.0,
 "preds": {
-"1": -6.5,
-"2": -3.33,
-"3": -3.14,
-"4": -3.51,
-"5": -5.58,
-"6": -4.92
+"1": -6.41,
+"2": -3.28,
+"3": -3.13,
+"4": -3.46,
+"5": -5.49,
+"6": -4.84
 }
 },
 "cfb-401874432-moneyline": {
@@ -2759,24 +4174,24 @@
 "line": 0,
 "side": "away",
 "price": 0.56,
-"ticker": "KXNCAAFGAME-27JAN02OKLAWIS-OKLA",
-"yes": true,
+"ticker": "KXNCAAFGAME-27JAN02OKLAWIS-WIS",
+"yes": false,
 "book": "Kalshi",
 "main": true,
 "fair": 0.5822,
 "edge": 0.0317,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T17:00:00Z",
-"hours": 112.51,
+"hours": 112.01,
 "drift": 0.0,
 "preds": {
-"1": -6.58,
-"2": -3.46,
-"3": -3.05,
-"4": -3.79,
-"5": -5.76,
-"6": -5.14
+"1": -6.49,
+"2": -3.4,
+"3": -3.04,
+"4": -3.73,
+"5": -5.67,
+"6": -5.05
 }
 },
 "cfb-401923399-moneyline": {
@@ -2793,17 +4208,17 @@
 "fair": 0.793,
 "edge": 0.0257,
 "kal": 0.0025,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
-"drift": 0.1,
+"hours": 116.51,
+"drift": 0.0,
 "preds": {
-"1": -6.58,
-"2": -3.39,
-"3": -3.16,
-"4": -3.49,
-"5": -5.66,
-"6": -5.06
+"1": -6.55,
+"2": -3.34,
+"3": -3.2,
+"4": -3.51,
+"5": -5.62,
+"6": -4.98
 }
 },
 "cfb-401874395-moneyline": {
@@ -2820,17 +4235,44 @@
 "fair": 0.7142,
 "edge": 0.0295,
 "kal": 0.0018,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "drift": 0.0,
 "preds": {
-"1": -6.64,
-"2": -3.44,
-"3": -3.14,
-"4": -3.71,
-"5": -5.78,
-"6": -5.14
+"1": -6.55,
+"2": -3.39,
+"3": -3.12,
+"4": -3.65,
+"5": -5.68,
+"6": -5.05
+}
+},
+"cfb-401874425-spread": {
+"league": "cfb",
+"game": "401874425",
+"market": "spread",
+"line": -3.5,
+"side": "away",
+"price": 0.53,
+"ticker": "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM4",
+"yes": false,
+"book": "Kalshi",
+"main": false,
+"fair": 0.5494,
+"edge": 0.0281,
+"kal": 0.0106,
+"at": "2026-12-29T00:59:14Z",
+"kickoff": "2026-12-29T22:30:00Z",
+"hours": 21.51,
+"drift": 0.0,
+"preds": {
+"1": -6.65,
+"2": -4.19,
+"3": -3.75,
+"4": -3.6,
+"5": -5.54,
+"6": -4.2
 }
 },
 "cfb-401874426-spread": {
@@ -2847,17 +4289,17 @@
 "fair": 0.5094,
 "edge": 0.0304,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "drift": -0.0,
 "preds": {
-"1": -5.04,
-"2": -3.43,
-"3": -2.72,
-"4": -3.74,
-"5": -4.52,
-"6": -3.45
+"1": -5.03,
+"2": -3.37,
+"3": -2.7,
+"4": -3.68,
+"5": -4.49,
+"6": -3.43
 }
 },
 "cfb-401874396-spread": {
@@ -2874,17 +4316,17 @@
 "fair": 0.4445,
 "edge": 0.0234,
 "kal": 0.0016,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T19:00:00Z",
-"hours": 66.51,
-"drift": -0.2,
+"hours": 66.01,
+"drift": 0.0,
 "preds": {
-"1": -5.29,
-"2": -3.23,
-"3": -3.08,
-"4": -3.62,
-"5": -4.71,
-"6": -3.59
+"1": -5.14,
+"2": -3.19,
+"3": -2.96,
+"4": -3.43,
+"5": -4.55,
+"6": -3.57
 }
 },
 "cfb-401923399-spread": {
@@ -2901,44 +4343,17 @@
 "fair": 0.4678,
 "edge": 0.0771,
 "kal": 0.0707,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "drift": 0.0,
 "preds": {
-"1": -20.2,
-"2": -11.48,
+"1": -19.93,
+"2": -11.43,
 "3": -11.18,
-"4": -5.49,
-"5": -15.68,
-"6": -12.41
-}
-},
-"cfb-401874424-total": {
-"league": "cfb",
-"game": "401874424",
-"market": "total",
-"line": 45.5,
-"side": "under",
-"price": 0.46,
-"ticker": "KXNCAAFTOTAL-26DEC29ECUSCAR-46",
-"yes": false,
-"book": "Kalshi",
-"main": false,
-"fair": 0.4759,
-"edge": 0.0248,
-"kal": 0.0122,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-29T19:00:00Z",
-"hours": 18.51,
-"drift": 0.0,
-"preds": {
-"1": -7.09,
-"2": -4.28,
-"3": -3.92,
-"4": -3.53,
-"5": -5.83,
-"6": -4.57
+"4": -5.37,
+"5": -15.48,
+"6": -12.36
 }
 },
 "cfb-401874427-total": {
@@ -2955,17 +4370,17 @@
 "fair": 0.4954,
 "edge": 0.0228,
 "kal": 0.022,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T16:30:00Z",
-"hours": 40.01,
+"hours": 39.51,
 "drift": 0.0,
 "preds": {
-"1": -9.12,
-"2": -5.14,
-"3": -5.24,
-"4": -3.45,
-"5": -7.25,
-"6": -5.74
+"1": -8.98,
+"2": -5.12,
+"3": -5.22,
+"4": -3.4,
+"5": -7.13,
+"6": -5.63
 }
 },
 "cfb-401874428-total": {
@@ -2982,17 +4397,17 @@
 "fair": 0.4581,
 "edge": 0.0311,
 "kal": 0.0241,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T20:00:00Z",
-"hours": 43.51,
+"hours": 43.01,
 "drift": 0.0,
 "preds": {
-"1": -9.82,
-"2": -5.6,
-"3": -5.51,
-"4": -3.77,
-"5": -7.87,
-"6": -6.27
+"1": -9.66,
+"2": -5.57,
+"3": -5.49,
+"4": -3.71,
+"5": -7.72,
+"6": -6.16
 }
 },
 "cfb-401874299-total": {
@@ -3009,17 +4424,17 @@
 "fair": 0.5289,
 "edge": 0.0282,
 "kal": 0.0207,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T00:30:00Z",
-"hours": 48.01,
+"hours": 47.51,
 "drift": 0.0,
 "preds": {
-"1": -9.11,
-"2": -5.19,
-"3": -5.13,
-"4": -3.66,
-"5": -7.35,
-"6": -5.88
+"1": -8.96,
+"2": -5.16,
+"3": -5.12,
+"4": -3.6,
+"5": -7.21,
+"6": -5.76
 }
 },
 "cfb-401874429-total": {
@@ -3036,17 +4451,17 @@
 "fair": 0.4702,
 "edge": 0.035,
 "kal": 0.0235,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T17:00:00Z",
-"hours": 64.51,
+"hours": 64.01,
 "drift": 0.0,
 "preds": {
-"1": -9.96,
-"2": -5.67,
-"3": -5.53,
-"4": -3.91,
-"5": -8.06,
-"6": -6.51
+"1": -9.79,
+"2": -5.63,
+"3": -5.51,
+"4": -3.85,
+"5": -7.91,
+"6": -6.38
 }
 },
 "cfb-401874431-total": {
@@ -3063,17 +4478,17 @@
 "fair": 0.5184,
 "edge": 0.0279,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T00:30:00Z",
-"hours": 72.01,
+"hours": 71.51,
 "drift": 0.0,
 "preds": {
-"1": -7.44,
-"2": -4.28,
-"3": -4.12,
-"4": -3.65,
-"5": -6.25,
-"6": -5.11
+"1": -7.3,
+"2": -4.24,
+"3": -4.1,
+"4": -3.59,
+"5": -6.12,
+"6": -4.98
 }
 },
 "cfb-401874320-total": {
@@ -3090,17 +4505,17 @@
 "fair": 0.5,
 "edge": 0.0323,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T17:00:00Z",
-"hours": 88.51,
+"hours": 88.01,
 "drift": 0.0,
 "preds": {
-"1": -5.78,
-"2": -3.49,
-"3": -3.01,
-"4": -3.81,
-"5": -5.21,
-"6": -4.39
+"1": -5.66,
+"2": -3.43,
+"3": -2.99,
+"4": -3.75,
+"5": -5.08,
+"6": -4.24
 }
 },
 "cfb-401874342-total": {
@@ -3117,17 +4532,17 @@
 "fair": 0.5483,
 "edge": 0.026,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T21:00:00Z",
-"hours": 92.51,
+"hours": 92.01,
 "drift": 0.0,
 "preds": {
-"1": -5.57,
-"2": -3.27,
-"3": -3.0,
-"4": -3.57,
-"5": -4.97,
-"6": -4.17
+"1": -5.45,
+"2": -3.23,
+"3": -2.99,
+"4": -3.52,
+"5": -4.85,
+"6": -4.03
 }
 },
 "cfb-401874432-total": {
@@ -3144,17 +4559,17 @@
 "fair": 0.4262,
 "edge": 0.0289,
 "kal": 0.026,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T17:00:00Z",
-"hours": 112.51,
+"hours": 112.01,
 "drift": 0.0,
 "preds": {
-"1": -10.41,
-"2": -5.71,
-"3": -5.95,
-"4": -3.68,
-"5": -8.33,
-"6": -6.74
+"1": -10.23,
+"2": -5.68,
+"3": -5.94,
+"4": -3.63,
+"5": -8.17,
+"6": -6.62
 }
 },
 "cfb-401874433-total": {
@@ -3171,17 +4586,17 @@
 "fair": 0.5493,
 "edge": 0.0678,
 "kal": 0.0595,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T20:30:00Z",
-"hours": 116.01,
+"hours": 115.51,
 "drift": 0.0,
 "preds": {
-"1": -18.05,
-"2": -10.12,
-"3": -9.87,
-"4": -5.14,
-"5": -14.12,
-"6": -11.39
+"1": -17.74,
+"2": -10.08,
+"3": -9.86,
+"4": -5.04,
+"5": -13.86,
+"6": -11.24
 }
 },
 "cfb-401923399-total": {
@@ -3198,17 +4613,17 @@
 "fair": 0.4456,
 "edge": 0.0758,
 "kal": 0.0743,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "drift": 0.0,
 "preds": {
-"1": -21.12,
-"2": -11.78,
+"1": -20.76,
+"2": -11.74,
 "3": -11.6,
-"4": -5.44,
-"5": -16.32,
-"6": -13.11
+"4": -5.33,
+"5": -16.04,
+"6": -12.95
 }
 },
 "cfb-401874395-total": {
@@ -3225,17 +4640,17 @@
 "fair": 0.4805,
 "edge": 0.0575,
 "kal": 0.0455,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "drift": 0.0,
 "preds": {
-"1": -15.07,
-"2": -8.47,
-"3": -8.24,
-"4": -4.76,
-"5": -11.94,
-"6": -9.68
+"1": -14.81,
+"2": -8.43,
+"3": -8.23,
+"4": -4.66,
+"5": -11.72,
+"6": -9.53
 }
 },
 "cfb-401874429-moneyline-home-scout": {
@@ -3252,16 +4667,16 @@
 "fair": 0.4325,
 "edge": -0.0266,
 "kal": 0.0015,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T17:00:00Z",
-"hours": 64.51,
+"hours": 64.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.5,
-"2": -1.62,
-"3": -2.96,
-"4": -1.6,
+"1": -4.49,
+"2": -1.64,
+"3": -2.94,
+"4": -1.61,
 "5": -3.4,
 "6": -2.84
 }
@@ -3280,18 +4695,18 @@
 "fair": 0.4187,
 "edge": 0.0107,
 "kal": 0.0139,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T00:30:00Z",
-"hours": 72.01,
+"hours": 71.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -8.13,
-"2": -3.99,
-"3": -4.43,
-"4": -3.0,
-"5": -6.45,
-"6": -5.43
+"1": -8.05,
+"2": -3.97,
+"3": -4.42,
+"4": -2.97,
+"5": -6.38,
+"6": -5.39
 }
 },
 "cfb-401874320-moneyline-away-scout": {
@@ -3308,17 +4723,17 @@
 "fair": 0.2183,
 "edge": -0.0209,
 "kal": 0.009,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T17:00:00Z",
-"hours": 88.51,
+"hours": 88.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -6.21,
-"2": -2.51,
-"3": -3.91,
-"4": -1.81,
-"5": -4.68,
+"1": -6.17,
+"2": -2.53,
+"3": -3.89,
+"4": -1.82,
+"5": -4.66,
 "6": -3.89
 }
 },
@@ -3336,18 +4751,18 @@
 "fair": 0.2176,
 "edge": 0.0219,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T20:30:00Z",
-"hours": 116.01,
+"hours": 115.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.89,
-"2": -3.96,
-"3": -4.06,
-"4": -3.42,
-"5": -6.5,
-"6": -5.62
+"1": -7.79,
+"2": -3.92,
+"3": -4.05,
+"4": -3.37,
+"5": -6.41,
+"6": -5.55
 }
 },
 "cfb-401923399-moneyline-home-scout": {
@@ -3364,18 +4779,18 @@
 "fair": 0.793,
 "edge": 0.0257,
 "kal": 0.0025,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
-"drift": 0.1,
+"drift": 0.0,
 "preds": {
-"1": -6.58,
-"2": -3.39,
-"3": -3.16,
-"4": -3.49,
-"5": -5.66,
-"6": -5.06
+"1": -6.55,
+"2": -3.34,
+"3": -3.2,
+"4": -3.51,
+"5": -5.62,
+"6": -4.98
 }
 },
 "cfb-401874395-moneyline-home-scout": {
@@ -3392,18 +4807,18 @@
 "fair": 0.7142,
 "edge": 0.0295,
 "kal": 0.0018,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.64,
-"2": -3.44,
-"3": -3.14,
-"4": -3.71,
-"5": -5.78,
-"6": -5.14
+"1": -6.55,
+"2": -3.39,
+"3": -3.12,
+"4": -3.65,
+"5": -5.68,
+"6": -5.05
 }
 },
 "cfb-401874425-spread-home-scout": {
@@ -3420,18 +4835,18 @@
 "fair": 0.5266,
 "edge": 0.0043,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T22:30:00Z",
-"hours": 22.01,
+"hours": 21.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.1,
-"2": -2.58,
-"3": -2.68,
-"4": -2.76,
+"1": -4.12,
+"2": -2.56,
+"3": -2.65,
+"4": -2.73,
 "5": -3.47,
-"6": -2.44
+"6": -2.46
 }
 },
 "cfb-401874427-spread-home-scout": {
@@ -3448,18 +4863,18 @@
 "fair": 0.4907,
 "edge": -0.0271,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T16:30:00Z",
-"hours": 40.01,
+"hours": 39.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.23,
-"2": -1.58,
-"3": -2.81,
-"4": -1.58,
-"5": -2.46,
-"6": -1.53
+"1": -3.28,
+"2": -1.59,
+"3": -2.79,
+"4": -1.6,
+"5": -2.5,
+"6": -1.59
 }
 },
 "cfb-401874428-spread-home-scout": {
@@ -3476,18 +4891,18 @@
 "fair": 0.5,
 "edge": -0.0087,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T20:00:00Z",
-"hours": 43.51,
+"hours": 43.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
 "1": -5.77,
 "2": -3.11,
-"3": -4.0,
-"4": -2.27,
+"3": -3.98,
+"4": -2.26,
 "5": -4.47,
-"6": -3.19
+"6": -3.23
 }
 },
 "cfb-401874431-spread-away-scout": {
@@ -3504,18 +4919,18 @@
 "fair": 0.4688,
 "edge": 0.0097,
 "kal": 0.0122,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T00:30:00Z",
-"hours": 72.01,
+"hours": 71.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.73,
-"2": -3.79,
-"3": -4.23,
-"4": -2.96,
-"5": -5.46,
-"6": -4.14
+"1": -6.7,
+"2": -3.78,
+"3": -4.22,
+"4": -2.93,
+"5": -5.42,
+"6": -4.15
 }
 },
 "cfb-401874433-spread-away-scout": {
@@ -3532,18 +4947,18 @@
 "fair": 0.5212,
 "edge": -0.0246,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T20:30:00Z",
-"hours": 116.01,
+"hours": 115.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.66,
-"2": -1.66,
-"3": -3.06,
-"4": -1.68,
-"5": -2.89,
-"6": -2.02
+"1": -3.68,
+"2": -1.67,
+"3": -3.04,
+"4": -1.69,
+"5": -2.91,
+"6": -2.07
 }
 },
 "cfb-401923399-spread-home-scout": {
@@ -3560,18 +4975,18 @@
 "fair": 0.4929,
 "edge": 0.0177,
 "kal": 0.0116,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.05,
-"2": -3.99,
-"3": -4.27,
-"4": -3.26,
-"5": -5.84,
-"6": -4.56
+"1": -6.99,
+"2": -3.97,
+"3": -4.26,
+"4": -3.22,
+"5": -5.79,
+"6": -4.55
 }
 },
 "cfb-401874395-spread-home-scout": {
@@ -3588,18 +5003,18 @@
 "fair": 0.4688,
 "edge": 0.0097,
 "kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.86,
-"2": -2.77,
-"3": -3.09,
-"4": -2.96,
-"5": -4.24,
-"6": -3.3
+"1": -4.83,
+"2": -2.75,
+"3": -3.07,
+"4": -2.93,
+"5": -4.2,
+"6": -3.29
 }
 },
 "cfb-401874424-total-over-scout": {
@@ -3616,18 +5031,18 @@
 "fair": 0.5092,
 "edge": -0.01,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T19:00:00Z",
-"hours": 18.51,
+"hours": 18.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.85,
+"1": -3.81,
 "2": -2.12,
-"3": -2.64,
+"3": -2.61,
 "4": -2.22,
-"5": -3.1,
-"6": -2.25
+"5": -3.05,
+"6": -2.19
 }
 },
 "cfb-401874426-total-over-scout": {
@@ -3636,26 +5051,26 @@
 "market": "total",
 "line": 59.5,
 "side": "over",
-"price": 0.5,
+"price": 0.51,
 "ticker": "KXNCAAFTOTAL-26DEC29HOUORE-60",
 "yes": true,
 "book": "Kalshi",
 "main": false,
 "fair": 0.5092,
-"edge": 0.0096,
-"kal": 0.0211,
-"at": "2026-12-29T00:29:14Z",
+"edge": -0.01,
+"kal": 0.0109,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -8.36,
-"2": -4.63,
-"3": -5.04,
-"4": -2.96,
-"5": -6.49,
-"6": -5.0
+"1": -5.71,
+"2": -3.05,
+"3": -3.82,
+"4": -2.22,
+"5": -4.38,
+"6": -3.25
 }
 },
 "cfb-401874427-total-over-scout": {
@@ -3672,18 +5087,18 @@
 "fair": 0.5046,
 "edge": 0.0207,
 "kal": 0.0215,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T16:30:00Z",
-"hours": 40.01,
+"hours": 39.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -8.95,
-"2": -5.02,
-"3": -5.18,
-"4": -3.38,
-"5": -7.11,
-"6": -5.61
+"1": -8.82,
+"2": -5.0,
+"3": -5.17,
+"4": -3.33,
+"5": -6.99,
+"6": -5.51
 }
 },
 "cfb-401874427-total-under-scout": {
@@ -3700,18 +5115,18 @@
 "fair": 0.4954,
 "edge": 0.0228,
 "kal": 0.022,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T16:30:00Z",
-"hours": 40.01,
+"hours": 39.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -9.12,
-"2": -5.14,
-"3": -5.24,
-"4": -3.45,
-"5": -7.25,
-"6": -5.74
+"1": -8.98,
+"2": -5.12,
+"3": -5.22,
+"4": -3.4,
+"5": -7.13,
+"6": -5.63
 }
 },
 "cfb-401874428-total-over-scout": {
@@ -3728,18 +5143,18 @@
 "fair": 0.4977,
 "edge": 0.0275,
 "kal": 0.0116,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T20:00:00Z",
-"hours": 43.51,
+"hours": 43.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.34,
-"2": -4.31,
-"3": -4.05,
-"4": -3.63,
-"5": -6.13,
-"6": -4.94
+"1": -7.21,
+"2": -4.27,
+"3": -4.03,
+"4": -3.57,
+"5": -6.0,
+"6": -4.81
 }
 },
 "cfb-401874428-total-under-scout": {
@@ -3756,18 +5171,18 @@
 "fair": 0.5023,
 "edge": -0.0041,
 "kal": 0.0112,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T20:00:00Z",
-"hours": 43.51,
+"hours": 43.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.2,
+"1": -6.12,
 "2": -3.26,
-"3": -4.0,
-"4": -2.44,
-"5": -4.87,
-"6": -3.75
+"3": -3.98,
+"4": -2.43,
+"5": -4.79,
+"6": -3.68
 }
 },
 "cfb-401874429-total-over-scout": {
@@ -3784,18 +5199,18 @@
 "fair": 0.5138,
 "edge": -0.0011,
 "kal": 0.0109,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T17:00:00Z",
-"hours": 64.51,
+"hours": 64.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.37,
+"1": -6.27,
 "2": -3.32,
-"3": -4.06,
-"4": -2.56,
-"5": -5.07,
-"6": -3.98
+"3": -4.04,
+"4": -2.54,
+"5": -4.98,
+"6": -3.9
 }
 },
 "cfb-401874396-total-over-scout": {
@@ -3812,18 +5227,18 @@
 "fair": 0.5,
 "edge": 0.0114,
 "kal": 0.0114,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-31T19:00:00Z",
-"hours": 66.51,
+"hours": 66.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.9,
-"2": -3.77,
-"3": -4.12,
-"4": -3.03,
-"5": -5.62,
-"6": -4.5
+"1": -6.78,
+"2": -3.75,
+"3": -4.1,
+"4": -2.99,
+"5": -5.51,
+"6": -4.39
 }
 },
 "cfb-401874431-total-over-scout": {
@@ -3840,18 +5255,18 @@
 "fair": 0.4965,
 "edge": 0.0251,
 "kal": 0.0116,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-01T00:30:00Z",
-"hours": 72.01,
+"hours": 71.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.42,
-"2": -4.23,
-"3": -4.16,
-"4": -3.54,
-"5": -6.19,
-"6": -5.04
+"1": -7.29,
+"2": -4.19,
+"3": -4.15,
+"4": -3.49,
+"5": -6.07,
+"6": -4.92
 }
 },
 "cfb-401874432-total-over-scout": {
@@ -3868,18 +5283,18 @@
 "fair": 0.5,
 "edge": 0.0114,
 "kal": 0.0114,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T17:00:00Z",
-"hours": 112.51,
+"hours": 112.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.07,
-"2": -3.77,
-"3": -4.24,
-"4": -3.03,
-"5": -5.79,
-"6": -4.7
+"1": -6.94,
+"2": -3.75,
+"3": -4.23,
+"4": -2.99,
+"5": -5.67,
+"6": -4.59
 }
 },
 "cfb-401874432-total-under-scout": {
@@ -3896,18 +5311,18 @@
 "fair": 0.5,
 "edge": 0.0114,
 "kal": 0.0114,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T17:00:00Z",
-"hours": 112.51,
+"hours": 112.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.07,
-"2": -3.77,
-"3": -4.24,
-"4": -3.03,
-"5": -5.79,
-"6": -4.7
+"1": -6.94,
+"2": -3.75,
+"3": -4.23,
+"4": -2.99,
+"5": -5.67,
+"6": -4.59
 }
 },
 "cfb-401874433-total-over-scout": {
@@ -3924,18 +5339,18 @@
 "fair": 0.5069,
 "edge": 0.0465,
 "kal": 0.0529,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T20:30:00Z",
-"hours": 116.01,
+"hours": 115.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -16.09,
-"2": -8.82,
-"3": -9.1,
-"4": -4.34,
-"5": -12.46,
-"6": -9.98
+"1": -15.82,
+"2": -8.79,
+"3": -9.09,
+"4": -4.26,
+"5": -12.24,
+"6": -9.85
 }
 },
 "cfb-401874433-total-under-scout": {
@@ -3952,18 +5367,18 @@
 "fair": 0.4931,
 "edge": 0.0619,
 "kal": 0.0552,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T20:30:00Z",
-"hours": 116.01,
+"hours": 115.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -17.04,
-"2": -9.53,
-"3": -9.37,
-"4": -4.92,
-"5": -13.34,
-"6": -10.76
+"1": -16.75,
+"2": -9.49,
+"3": -9.36,
+"4": -4.82,
+"5": -13.1,
+"6": -10.61
 }
 },
 "cfb-401923399-total-over-scout": {
@@ -3980,18 +5395,18 @@
 "fair": 0.4977,
 "edge": 0.0274,
 "kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -11.56,
-"2": -6.26,
-"3": -6.69,
-"4": -3.63,
-"5": -9.09,
-"6": -7.31
+"1": -11.36,
+"2": -6.24,
+"3": -6.68,
+"4": -3.57,
+"5": -8.93,
+"6": -7.19
 }
 },
 "cfb-401923399-total-under-scout": {
@@ -4008,18 +5423,18 @@
 "fair": 0.5023,
 "edge": 0.0371,
 "kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-02T21:30:00Z",
-"hours": 117.01,
+"hours": 116.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -11.89,
-"2": -6.57,
-"3": -6.69,
-"4": -3.99,
-"5": -9.46,
-"6": -7.66
+"1": -11.68,
+"2": -6.54,
+"3": -6.68,
+"4": -3.92,
+"5": -9.28,
+"6": -7.53
 }
 },
 "cfb-401874395-total-over-scout": {
@@ -4036,18 +5451,18 @@
 "fair": 0.4977,
 "edge": 0.0275,
 "kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.72,
-"2": -3.33,
-"3": -3.08,
-"4": -3.63,
-"5": -5.13,
-"6": -4.33
+"1": -5.59,
+"2": -3.28,
+"3": -3.06,
+"4": -3.57,
+"5": -5.0,
+"6": -4.19
 }
 },
 "cfb-401874395-total-under-scout": {
@@ -4064,18 +5479,18 @@
 "fair": 0.5023,
 "edge": -0.0235,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2027-01-03T00:30:00Z",
-"hours": 120.01,
+"hours": 119.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.99,
-"2": -1.69,
-"3": -3.06,
-"4": -1.72,
-"5": -3.17,
-"6": -2.48
+"1": -3.92,
+"2": -1.7,
+"3": -3.05,
+"4": -1.73,
+"5": -3.12,
+"6": -2.41
 }
 },
 "nhl-401893018-moneyline": {
@@ -4092,17 +5507,17 @@
 "fair": 0.3219,
 "edge": 0.026,
 "kal": 0.004,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "drift": 0.0,
 "preds": {
-"1": -2.17,
-"2": -3.54,
-"3": -2.53,
-"4": -3.57,
-"5": -2.91,
-"6": -3.79
+"1": -2.11,
+"2": -3.5,
+"3": -2.46,
+"4": -3.52,
+"5": -2.83,
+"6": -3.7
 }
 },
 "nhl-401893018-spread": {
@@ -4119,44 +5534,44 @@
 "fair": 0.6839,
 "edge": 0.0363,
 "kal": 0.0076,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "drift": 0.0,
 "preds": {
-"1": -2.15,
-"2": -4.21,
-"3": -2.95,
-"4": -3.96,
-"5": -3.03,
-"6": -3.42
+"1": -2.11,
+"2": -4.16,
+"3": -2.88,
+"4": -3.89,
+"5": -2.97,
+"6": -3.37
 }
 },
 "nhl-401893019-spread": {
 "league": "nhl",
 "game": "401893019",
 "market": "spread",
-"line": 1.5,
+"line": -1.5,
 "side": "home",
-"price": 0.77,
-"ticker": "KXNHLSPREAD-26DEC29CBJMTL-CBJ2",
-"yes": false,
+"price": 0.34,
+"ticker": "KXNHLSPREAD-26DEC29CBJMTL-MTL2",
+"yes": true,
 "book": "Kalshi",
-"main": false,
-"fair": 0.7919,
-"edge": 0.0285,
-"kal": 0.013,
-"at": "2026-12-29T00:29:14Z",
+"main": true,
+"fair": 0.3487,
+"edge": 0.0257,
+"kal": 0.0294,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "drift": 0.0,
 "preds": {
-"1": -3.59,
-"2": -4.47,
-"3": -4.07,
-"4": -3.67,
-"5": -4.1,
-"6": -4.48
+"1": -6.51,
+"2": -5.91,
+"3": -5.97,
+"4": -3.51,
+"5": -6.03,
+"6": -5.96
 }
 },
 "nhl-401893020-spread": {
@@ -4173,16 +5588,16 @@
 "fair": 0.2187,
 "edge": 0.0414,
 "kal": 0.0476,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "drift": 0.0,
 "preds": {
-"1": -10.56,
-"2": -8.15,
-"3": -8.11,
-"4": -4.15,
-"5": -9.03,
+"1": -10.41,
+"2": -8.13,
+"3": -8.1,
+"4": -4.08,
+"5": -8.92,
 "6": -8.28
 }
 },
@@ -4190,27 +5605,27 @@
 "league": "nhl",
 "game": "401893027",
 "market": "spread",
-"line": -1.5,
+"line": 2.5,
 "side": "home",
-"price": 0.27,
-"ticker": "KXNHLSPREAD-26DEC29NJUTA-UTA2",
-"yes": true,
+"price": 0.8,
+"ticker": "KXNHLSPREAD-26DEC29NJUTA-NJ3",
+"yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.2774,
-"edge": 0.0273,
-"kal": 0.037,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.8175,
+"edge": 0.0219,
+"kal": 0.0125,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "drift": 0.0,
 "preds": {
-"1": -8.11,
-"2": -6.7,
-"3": -6.89,
-"4": -3.62,
-"5": -7.16,
-"6": -6.78
+"1": -3.26,
+"2": -4.18,
+"3": -4.01,
+"4": -3.37,
+"5": -3.77,
+"6": -4.22
 }
 },
 "nhl-401893026-spread": {
@@ -4227,17 +5642,17 @@
 "fair": 0.8319,
 "edge": 0.027,
 "kal": 0.0123,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "drift": 0.0,
 "preds": {
-"1": -3.43,
-"2": -4.36,
-"3": -4.01,
-"4": -3.61,
-"5": -3.98,
-"6": -4.39
+"1": -3.39,
+"2": -4.32,
+"3": -3.98,
+"4": -3.56,
+"5": -3.93,
+"6": -4.38
 }
 },
 "nhl-401893028-spread": {
@@ -4253,45 +5668,45 @@
 "main": false,
 "fair": 0.1575,
 "edge": 0.05,
-"kal": 0.0667,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.1,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "drift": 0.0,
 "preds": {
-"1": -14.48,
-"2": -10.23,
-"3": -10.37,
-"4": -4.48,
-"5": -11.84,
-"6": -10.47
+"1": -20.49,
+"2": -13.4,
+"3": -14.25,
+"4": -4.39,
+"5": -15.93,
+"6": -13.71
 }
 },
 "nhl-401893029-spread": {
 "league": "nhl",
 "game": "401893029",
 "market": "spread",
-"line": 2.5,
+"line": 1.5,
 "side": "home",
-"price": 0.81,
-"ticker": "KXNHLSPREAD-26DEC29TORANA-TOR3",
+"price": 0.72,
+"ticker": "KXNHLSPREAD-26DEC29TORANA-TOR2",
 "yes": false,
 "book": "Kalshi",
 "main": false,
-"fair": 0.834,
-"edge": 0.0296,
-"kal": 0.0123,
-"at": "2026-12-29T00:29:14Z",
+"fair": 0.7389,
+"edge": 0.0262,
+"kal": 0.0139,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "drift": 0.0,
 "preds": {
-"1": -3.53,
-"2": -4.44,
-"3": -4.02,
-"4": -3.71,
-"5": -4.09,
-"6": -4.49
+"1": -3.67,
+"2": -4.45,
+"3": -4.18,
+"4": -3.53,
+"5": -4.12,
+"6": -4.52
 }
 },
 "nhl-401893018-total": {
@@ -4308,17 +5723,17 @@
 "fair": 0.426,
 "edge": 0.0389,
 "kal": 0.0122,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "drift": -0.0,
 "preds": {
-"1": -3.38,
-"2": -4.73,
-"3": -3.49,
-"4": -4.06,
-"5": -3.95,
-"6": -4.36
+"1": -3.26,
+"2": -4.68,
+"3": -3.42,
+"4": -3.99,
+"5": -3.8,
+"6": -4.2
 }
 },
 "nhl-401893019-total": {
@@ -4335,44 +5750,17 @@
 "fair": 0.1559,
 "edge": 0.0392,
 "kal": 0.0667,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "drift": 0.0,
 "preds": {
-"1": -14.37,
+"1": -14.1,
 "2": -9.89,
-"3": -10.35,
-"4": -4.07,
-"5": -11.62,
-"6": -10.44
-}
-},
-"nhl-401893020-total": {
-"league": "nhl",
-"game": "401893020",
-"market": "total",
-"line": 4.5,
-"side": "under",
-"price": 0.26,
-"ticker": "KXNHLTOTAL-26DEC29DALOTT-5",
-"yes": false,
-"book": "Kalshi",
-"main": false,
-"fair": 0.2731,
-"edge": 0.0502,
-"kal": 0.0385,
-"at": "2026-12-29T00:29:14Z",
-"kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
-"drift": 0.0,
-"preds": {
-"1": -9.41,
-"2": -7.57,
-"3": -7.05,
-"4": -4.48,
-"5": -8.42,
-"6": -8.12
+"3": -10.33,
+"4": -4.0,
+"5": -11.42,
+"6": -10.35
 }
 },
 "nhl-401893027-total": {
@@ -4389,17 +5777,17 @@
 "fair": 0.2786,
 "edge": 0.0318,
 "kal": 0.0185,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "drift": 0.0,
 "preds": {
-"1": -5.05,
-"2": -5.1,
-"3": -4.73,
-"4": -3.79,
-"5": -5.18,
-"6": -5.56
+"1": -4.9,
+"2": -5.06,
+"3": -4.71,
+"4": -3.73,
+"5": -5.05,
+"6": -5.44
 }
 },
 "nhl-401893029-total": {
@@ -4416,17 +5804,17 @@
 "fair": 0.3724,
 "edge": 0.0345,
 "kal": 0.0139,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "drift": 0.0,
 "preds": {
-"1": -4.28,
-"2": -4.75,
-"3": -4.2,
-"4": -3.89,
-"5": -4.71,
-"6": -5.22
+"1": -4.14,
+"2": -4.7,
+"3": -4.18,
+"4": -3.83,
+"5": -4.57,
+"6": -5.1
 }
 },
 "nhl-401893018-moneyline-home-scout": {
@@ -4443,18 +5831,18 @@
 "fair": 0.3219,
 "edge": 0.026,
 "kal": 0.004,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.17,
-"2": -3.54,
-"3": -2.53,
-"4": -3.57,
-"5": -2.91,
-"6": -3.79
+"1": -2.11,
+"2": -3.5,
+"3": -2.46,
+"4": -3.52,
+"5": -2.83,
+"6": -3.7
 }
 },
 "nhl-401893018-moneyline-away-scout": {
@@ -4471,18 +5859,18 @@
 "fair": 0.6781,
 "edge": -0.0083,
 "kal": 0.0017,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -0.58,
+"1": -0.57,
 "2": -2.22,
-"3": -2.26,
-"4": -2.29,
-"5": -1.31,
-"6": -2.32
+"3": -2.19,
+"4": -2.28,
+"5": -1.28,
+"6": -2.28
 }
 },
 "nhl-401893019-moneyline-home-scout": {
@@ -4499,18 +5887,18 @@
 "fair": 0.5857,
 "edge": 0.0198,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.11,
-"2": -3.08,
-"3": -2.69,
-"4": -3.34,
-"5": -2.99,
-"6": -4.11
+"1": -2.06,
+"2": -3.04,
+"3": -2.67,
+"4": -3.3,
+"5": -2.93,
+"6": -4.05
 }
 },
 "nhl-401893019-moneyline-away-scout": {
@@ -4527,18 +5915,18 @@
 "fair": 0.4143,
 "edge": -0.0234,
 "kal": 0.0017,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -0.76,
-"2": -1.74,
-"3": -2.75,
-"4": -1.72,
+"1": -0.75,
+"2": -1.76,
+"3": -2.73,
+"4": -1.73,
 "5": -1.41,
-"6": -2.59
+"6": -2.6
 }
 },
 "nhl-401893020-moneyline-home-scout": {
@@ -4555,18 +5943,18 @@
 "fair": 0.5608,
 "edge": 0.0116,
 "kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.84,
-"2": -2.81,
-"3": -2.69,
-"4": -3.03,
-"5": -2.68,
-"6": -3.81
+"1": -1.79,
+"2": -2.79,
+"3": -2.67,
+"4": -3.0,
+"5": -2.63,
+"6": -3.77
 }
 },
 "nhl-401893020-moneyline-away-scout": {
@@ -4583,17 +5971,17 @@
 "fair": 0.4392,
 "edge": -0.0115,
 "kal": 0.0015,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -1.12,
+"1": -1.1,
 "2": -2.1,
-"3": -2.73,
-"4": -2.17,
-"5": -1.84,
+"3": -2.7,
+"4": -2.16,
+"5": -1.82,
 "6": -3.0
 }
 },
@@ -4610,19 +5998,19 @@
 "main": true,
 "fair": 0.4928,
 "edge": 0.0174,
-"kal": 0.0013,
-"at": "2026-12-29T00:29:14Z",
+"kal": 0.0116,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.08,
-"2": -3.01,
-"3": -2.72,
-"4": -3.25,
-"5": -2.94,
-"6": -4.06
+"1": -3.94,
+"2": -3.96,
+"3": -3.9,
+"4": -3.21,
+"5": -4.19,
+"6": -5.01
 }
 },
 "nhl-401893027-moneyline-away-scout": {
@@ -4631,26 +6019,26 @@
 "market": "moneyline",
 "line": 0,
 "side": "away",
-"price": 0.51,
+"price": 0.5,
 "ticker": "KXNHLGAME-26DEC29NJUTA-UTA",
 "yes": false,
 "book": "Kalshi",
 "main": true,
 "fair": 0.5072,
-"edge": -0.0139,
-"kal": 0.0012,
-"at": "2026-12-29T00:29:14Z",
+"edge": 0.0056,
+"kal": 0.0112,
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.01,
-"2": -2.0,
-"3": -2.71,
-"4": -2.08,
-"5": -1.73,
-"6": -2.92
+"1": -3.49,
+"2": -3.55,
+"3": -3.86,
+"4": -2.78,
+"5": -3.71,
+"6": -4.56
 }
 },
 "nhl-401893026-moneyline-home-scout": {
@@ -4667,18 +6055,18 @@
 "fair": 0.6573,
 "edge": 0.005,
 "kal": 0.0016,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.72,
-"2": -2.64,
-"3": -2.76,
-"4": -2.79,
-"5": -2.5,
-"6": -3.64
+"1": -1.68,
+"2": -2.62,
+"3": -2.73,
+"4": -2.76,
+"5": -2.47,
+"6": -3.61
 }
 },
 "nhl-401893026-moneyline-away-scout": {
@@ -4695,18 +6083,18 @@
 "fair": 0.3427,
 "edge": -0.0034,
 "kal": 0.0031,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.72,
-"2": -2.51,
-"3": -2.93,
-"4": -2.47,
-"5": -2.38,
-"6": -3.48
+"1": -1.69,
+"2": -2.5,
+"3": -2.91,
+"4": -2.45,
+"5": -2.35,
+"6": -3.46
 }
 },
 "nhl-401893028-moneyline-home-scout": {
@@ -4723,18 +6111,18 @@
 "fair": 0.4596,
 "edge": 0.0117,
 "kal": 0.0125,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.01,
-"2": -3.89,
-"3": -4.04,
-"4": -3.04,
-"5": -4.17,
-"6": -4.95
+"1": -3.93,
+"2": -3.87,
+"3": -4.01,
+"4": -3.0,
+"5": -4.1,
+"6": -4.91
 }
 },
 "nhl-401893028-moneyline-away-scout": {
@@ -4751,18 +6139,18 @@
 "fair": 0.5404,
 "edge": 0.0112,
 "kal": 0.0106,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.63,
-"2": -3.69,
-"3": -3.81,
-"4": -3.02,
-"5": -3.9,
-"6": -4.74
+"1": -3.56,
+"2": -3.67,
+"3": -3.79,
+"4": -2.98,
+"5": -3.84,
+"6": -4.71
 }
 },
 "nhl-401893029-moneyline-away-scout": {
@@ -4779,18 +6167,18 @@
 "fair": 0.4706,
 "edge": -0.008,
 "kal": 0.0014,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.26,
-"2": -2.21,
-"3": -2.74,
-"4": -2.3,
-"5": -1.99,
-"6": -3.17
+"1": -1.23,
+"2": -2.2,
+"3": -2.72,
+"4": -2.29,
+"5": -1.97,
+"6": -3.15
 }
 },
 "nhl-401893018-spread-away-scout": {
@@ -4807,18 +6195,18 @@
 "fair": 0.4472,
 "edge": -0.0062,
 "kal": 0.0111,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -1.38,
+"1": -1.39,
 "2": -3.18,
-"3": -3.36,
-"4": -2.37,
-"5": -1.86,
-"6": -2.22
+"3": -3.29,
+"4": -2.35,
+"5": -1.85,
+"6": -2.23
 }
 },
 "nhl-401893019-spread-home-scout": {
@@ -4835,17 +6223,17 @@
 "fair": 0.3487,
 "edge": 0.0257,
 "kal": 0.0294,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.59,
-"2": -5.93,
-"3": -5.99,
-"4": -3.56,
-"5": -6.1,
+"1": -6.51,
+"2": -5.91,
+"3": -5.97,
+"4": -3.51,
+"5": -6.03,
 "6": -5.96
 }
 },
@@ -4863,18 +6251,18 @@
 "fair": 0.6513,
 "edge": 0.0176,
 "kal": 0.0156,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.71,
-"2": -4.37,
-"3": -4.37,
-"4": -3.26,
-"5": -4.02,
-"6": -4.33
+"1": -3.67,
+"2": -4.34,
+"3": -4.35,
+"4": -3.22,
+"5": -3.98,
+"6": -4.34
 }
 },
 "nhl-401893020-spread-home-scout": {
@@ -4891,17 +6279,17 @@
 "fair": 0.3201,
 "edge": 0.0325,
 "kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -7.37,
-"2": -6.42,
-"3": -6.33,
-"4": -3.82,
-"5": -6.73,
+"1": -7.27,
+"2": -6.4,
+"3": -6.31,
+"4": -3.76,
+"5": -6.65,
 "6": -6.48
 }
 },
@@ -4919,18 +6307,18 @@
 "fair": 0.6799,
 "edge": 0.0148,
 "kal": 0.0149,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.49,
-"2": -4.21,
-"3": -4.29,
-"4": -3.15,
-"5": -3.82,
-"6": -4.16
+"1": -3.45,
+"2": -4.19,
+"3": -4.27,
+"4": -3.11,
+"5": -3.79,
+"6": -4.18
 }
 },
 "nhl-401893027-spread-home-scout": {
@@ -4947,17 +6335,17 @@
 "fair": 0.7117,
 "edge": 0.0167,
 "kal": 0.0071,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.1,
-"2": -3.53,
-"3": -3.4,
-"4": -3.23,
-"5": -2.92,
+"1": -2.08,
+"2": -3.51,
+"3": -3.38,
+"4": -3.18,
+"5": -2.89,
 "6": -3.51
 }
 },
@@ -4975,18 +6363,18 @@
 "fair": 0.2883,
 "edge": -0.0059,
 "kal": 0.0172,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.25,
+"1": -3.23,
 "2": -3.77,
-"3": -4.58,
-"4": -2.38,
+"3": -4.56,
+"4": -2.36,
 "5": -3.35,
-"6": -3.67
+"6": -3.71
 }
 },
 "nhl-401893026-spread-home-scout": {
@@ -5003,18 +6391,18 @@
 "fair": 0.4287,
 "edge": 0.0207,
 "kal": 0.0238,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -5.39,
-"2": -5.24,
-"3": -5.35,
-"4": -3.38,
-"5": -5.21,
-"6": -5.27
+"1": -5.33,
+"2": -5.22,
+"3": -5.33,
+"4": -3.33,
+"5": -5.16,
+"6": -5.28
 }
 },
 "nhl-401893026-spread-away-scout": {
@@ -5031,18 +6419,18 @@
 "fair": 0.5713,
 "edge": 0.0202,
 "kal": 0.0179,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -4.26,
-"2": -4.67,
-"3": -4.66,
-"4": -3.36,
-"5": -4.44,
-"6": -4.68
+"1": -4.21,
+"2": -4.64,
+"3": -4.64,
+"4": -3.31,
+"5": -4.39,
+"6": -4.69
 }
 },
 "nhl-401893028-spread-home-scout": {
@@ -5059,17 +6447,17 @@
 "fair": 0.6846,
 "edge": 0.0218,
 "kal": 0.0149,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.76,
-"2": -4.44,
-"3": -4.32,
-"4": -3.42,
-"5": -4.12,
+"1": -3.71,
+"2": -4.41,
+"3": -4.29,
+"4": -3.37,
+"5": -4.08,
 "6": -4.46
 }
 },
@@ -5087,18 +6475,18 @@
 "fair": 0.3154,
 "edge": 0.0175,
 "kal": 0.0323,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -6.9,
-"2": -5.94,
-"3": -6.35,
-"4": -3.26,
-"5": -6.19,
-"6": -5.98
+"1": -6.81,
+"2": -5.93,
+"3": -6.33,
+"4": -3.21,
+"5": -6.13,
+"6": -6.0
 }
 },
 "nhl-401893029-spread-home-scout": {
@@ -5115,18 +6503,18 @@
 "fair": 0.316,
 "edge": 0.0192,
 "kal": 0.0161,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.9,
-"2": -4.47,
-"3": -4.46,
-"4": -3.32,
-"5": -4.18,
-"6": -4.48
+"1": -3.85,
+"2": -4.44,
+"3": -4.44,
+"4": -3.27,
+"5": -4.14,
+"6": -4.49
 }
 },
 "nhl-401893029-spread-away-scout": {
@@ -5143,18 +6531,18 @@
 "fair": 0.684,
 "edge": 0.0059,
 "kal": 0.0074,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.81,
-"2": -3.22,
-"3": -3.44,
-"4": -2.82,
-"5": -2.56,
-"6": -3.16
+"1": -1.8,
+"2": -3.2,
+"3": -3.42,
+"4": -2.79,
+"5": -2.54,
+"6": -3.18
 }
 },
 "nhl-401893018-total-over-scout": {
@@ -5171,18 +6559,18 @@
 "fair": 0.4588,
 "edge": 0.0195,
 "kal": 0.0111,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.52,
-"2": -4.0,
-"3": -3.36,
-"4": -3.33,
-"5": -3.06,
-"6": -3.55
+"1": -2.42,
+"2": -3.97,
+"3": -3.29,
+"4": -3.28,
+"5": -2.95,
+"6": -3.42
 }
 },
 "nhl-401893018-total-under-scout": {
@@ -5199,18 +6587,18 @@
 "fair": 0.5412,
 "edge": 0.0023,
 "kal": 0.0093,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-29T02:30:00Z",
-"hours": 2.01,
+"hours": 1.51,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -1.61,
-"2": -3.28,
-"3": -3.15,
-"4": -2.69,
-"5": -2.18,
-"6": -2.75
+"1": -1.53,
+"2": -3.27,
+"3": -3.08,
+"4": -2.66,
+"5": -2.09,
+"6": -2.64
 }
 },
 "nhl-401893019-total-over-scout": {
@@ -5227,18 +6615,18 @@
 "fair": 0.5443,
 "edge": 0.0079,
 "kal": 0.0093,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.48,
-"2": -3.46,
-"3": -3.64,
-"4": -2.9,
-"5": -3.07,
-"6": -3.77
+"1": -2.39,
+"2": -3.44,
+"3": -3.61,
+"4": -2.86,
+"5": -2.98,
+"6": -3.68
 }
 },
 "nhl-401893019-total-under-scout": {
@@ -5255,18 +6643,18 @@
 "fair": 0.4557,
 "edge": 0.0127,
 "kal": 0.0111,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.98,
-"2": -3.78,
-"3": -3.85,
-"4": -3.08,
-"5": -3.48,
-"6": -4.12
+"1": -2.88,
+"2": -3.76,
+"3": -3.83,
+"4": -3.04,
+"5": -3.38,
+"6": -4.03
 }
 },
 "nhl-401893020-total-over-scout": {
@@ -5283,18 +6671,18 @@
 "fair": 0.473,
 "edge": 0.0064,
 "kal": 0.0106,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.68,
-"2": -3.54,
-"3": -3.79,
-"4": -2.84,
-"5": -3.18,
-"6": -3.84
+"1": -2.58,
+"2": -3.52,
+"3": -3.77,
+"4": -2.81,
+"5": -3.09,
+"6": -3.76
 }
 },
 "nhl-401893020-total-under-scout": {
@@ -5311,18 +6699,18 @@
 "fair": 0.527,
 "edge": 0.0135,
 "kal": 0.0096,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T00:00:00Z",
-"hours": 23.51,
+"hours": 23.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.73,
-"2": -3.67,
-"3": -3.67,
-"4": -3.11,
-"5": -3.32,
-"6": -4.0
+"1": -2.62,
+"2": -3.65,
+"3": -3.65,
+"4": -3.07,
+"5": -3.22,
+"6": -3.91
 }
 },
 "nhl-401893027-total-over-scout": {
@@ -5339,18 +6727,18 @@
 "fair": 0.4905,
 "edge": 0.0219,
 "kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.18,
-"2": -4.01,
-"3": -3.78,
-"4": -3.42,
-"5": -3.77,
-"6": -4.42
+"1": -3.07,
+"2": -3.98,
+"3": -3.76,
+"4": -3.37,
+"5": -3.66,
+"6": -4.31
 }
 },
 "nhl-401893027-total-under-scout": {
@@ -5367,18 +6755,18 @@
 "fair": 0.5095,
 "edge": -0.001,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -2.3,
+"1": -2.21,
 "2": -3.22,
-"3": -3.71,
-"4": -2.56,
-"5": -2.82,
-"6": -3.53
+"3": -3.69,
+"4": -2.54,
+"5": -2.74,
+"6": -3.45
 }
 },
 "nhl-401893026-total-over-scout": {
@@ -5395,18 +6783,18 @@
 "fair": 0.5119,
 "edge": 0.0036,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.46,
-"2": -3.37,
-"3": -3.71,
-"4": -2.73,
-"5": -2.99,
-"6": -3.69
+"1": -2.36,
+"2": -3.36,
+"3": -3.69,
+"4": -2.71,
+"5": -2.91,
+"6": -3.61
 }
 },
 "nhl-401893026-total-under-scout": {
@@ -5423,18 +6811,18 @@
 "fair": 0.4881,
 "edge": 0.017,
 "kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:00:00Z",
-"hours": 25.51,
+"hours": 25.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.02,
-"2": -3.86,
-"3": -3.78,
-"4": -3.24,
-"5": -3.58,
-"6": -4.24
+"1": -2.91,
+"2": -3.83,
+"3": -3.76,
+"4": -3.19,
+"5": -3.48,
+"6": -4.14
 }
 },
 "nhl-401893028-total-over-scout": {
@@ -5451,18 +6839,18 @@
 "fair": 0.4846,
 "edge": 0.0097,
 "kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.78,
-"2": -3.62,
-"3": -3.79,
-"4": -2.96,
-"5": -3.31,
-"6": -3.98
+"1": -2.68,
+"2": -3.6,
+"3": -3.77,
+"4": -2.93,
+"5": -3.22,
+"6": -3.89
 }
 },
 "nhl-401893028-total-under-scout": {
@@ -5479,18 +6867,18 @@
 "fair": 0.5154,
 "edge": 0.0105,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T02:40:00Z",
-"hours": 26.18,
+"hours": 25.68,
 "scout": true,
 "drift": -0.0,
 "preds": {
-"1": -2.7,
-"2": -3.59,
-"3": -3.72,
-"4": -2.99,
-"5": -3.26,
-"6": -3.95
+"1": -2.59,
+"2": -3.57,
+"3": -3.7,
+"4": -2.96,
+"5": -3.17,
+"6": -3.86
 }
 },
 "nhl-401893029-total-over-scout": {
@@ -5507,18 +6895,18 @@
 "fair": 0.5201,
 "edge": 0.0198,
 "kal": 0.0098,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -3.01,
-"2": -3.89,
-"3": -3.72,
-"4": -3.34,
-"5": -3.62,
-"6": -4.3
+"1": -2.9,
+"2": -3.86,
+"3": -3.7,
+"4": -3.3,
+"5": -3.51,
+"6": -4.19
 }
 },
 "nhl-401893029-total-under-scout": {
@@ -5535,18 +6923,18 @@
 "fair": 0.4799,
 "edge": -0.0002,
 "kal": 0.0104,
-"at": "2026-12-29T00:29:14Z",
+"at": "2026-12-29T00:59:14Z",
 "kickoff": "2026-12-30T03:00:00Z",
-"hours": 26.51,
+"hours": 26.01,
 "scout": true,
 "drift": 0.0,
 "preds": {
-"1": -2.45,
-"2": -3.31,
-"3": -3.79,
-"4": -2.59,
-"5": -2.94,
-"6": -3.63
+"1": -2.36,
+"2": -3.3,
+"3": -3.77,
+"4": -2.57,
+"5": -2.86,
+"6": -3.55
 }
 }
 },
@@ -5572,7 +6960,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.4732,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874299-spread-home-scout": {
 "main": true,
@@ -5595,7 +6983,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5268,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874427-moneyline-home-scout": {
 "main": true,
@@ -5618,7 +7006,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.7796,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874299-moneyline-away-scout": {
 "main": true,
@@ -5641,7 +7029,7 @@
 "drift": null,
 "preds": {},
 "last": 0.5072,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874425-moneyline-home-scout": {
 "main": true,
@@ -5664,7 +7052,7 @@
 "drift": null,
 "preds": {},
 "last": 0.5768,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874425-moneyline-away-scout": {
 "main": true,
@@ -5687,7 +7075,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4232,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874299-moneyline-home-scout": {
 "main": true,
@@ -5710,7 +7098,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4928,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874424-spread-home-scout": {
 "main": false,
@@ -5733,7 +7121,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4711,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874299-total-under-scout": {
 "main": true,
@@ -5756,7 +7144,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.48,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-moneyline-home-scout": {
 "main": true,
@@ -5778,8 +7166,8 @@
 "scout": true,
 "drift": 0.0,
 "preds": {},
-"last": 0.746,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.7477,
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874424-moneyline-home-scout": {
 "main": true,
@@ -5802,7 +7190,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.8448,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874425-total": {
 "main": true,
@@ -5824,7 +7212,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.468,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874425-total-over-scout": {
 "main": true,
@@ -5847,7 +7235,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.468,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874427-moneyline-away-scout": {
 "main": true,
@@ -5870,7 +7258,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.2204,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874425-spread-away-scout": {
 "main": false,
@@ -5893,7 +7281,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4734,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874424-moneyline-away-scout": {
 "main": true,
@@ -5916,7 +7304,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.1552,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874427-spread-away-scout": {
 "main": true,
@@ -5962,7 +7350,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.52,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874428-spread": {
 "main": false,
@@ -5984,7 +7372,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4678,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-moneyline-home-scout": {
 "main": true,
@@ -6007,7 +7395,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.7253,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874428-spread-away-scout": {
 "main": false,
@@ -6030,7 +7418,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.3983,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874424-spread-away-scout": {
 "main": false,
@@ -6053,7 +7441,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5289,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-spread": {
 "main": false,
@@ -6075,7 +7463,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4445,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874342-spread-home-scout": {
 "main": true,
@@ -6098,7 +7486,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4882,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874342-spread": {
 "main": false,
@@ -6120,7 +7508,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4803,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874342-spread-away-scout": {
 "main": true,
@@ -6143,7 +7531,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.5118,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-total-over-scout": {
 "main": false,
@@ -6166,7 +7554,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.3669,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-spread-home-scout": {
 "main": false,
@@ -6189,7 +7577,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5289,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-spread-home-scout": {
 "main": true,
@@ -6212,7 +7600,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5163,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-total-under-scout": {
 "main": true,
@@ -6235,7 +7623,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4327,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874429-moneyline-away-scout": {
 "main": true,
@@ -6258,7 +7646,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5675,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-total-under-scout": {
 "main": false,
@@ -6281,7 +7669,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.6331,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-spread-home-scout": {
 "main": false,
@@ -6303,8 +7691,8 @@
 "scout": true,
 "drift": null,
 "preds": {},
-"last": 0.5327,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.536,
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-moneyline-home-scout": {
 "main": true,
@@ -6327,7 +7715,7 @@
 "drift": null,
 "preds": {},
 "last": 0.7817,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-spread-away-scout": {
 "main": false,
@@ -6350,7 +7738,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.4711,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874424-total-under-scout": {
 "main": false,
@@ -6373,7 +7761,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4908,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874428-moneyline-home-scout": {
 "main": true,
@@ -6396,7 +7784,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.6508,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874429-total-under-scout": {
 "main": false,
@@ -6419,7 +7807,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4862,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874429-spread-home-scout": {
 "main": false,
@@ -6442,7 +7830,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4835,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-moneyline": {
 "main": true,
@@ -6464,7 +7852,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.7817,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-spread-away-scout": {
 "main": true,
@@ -6510,7 +7898,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4931,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-moneyline-away-scout": {
 "main": true,
@@ -6533,7 +7921,7 @@
 "drift": null,
 "preds": {},
 "last": 0.6065,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874431-total-under-scout": {
 "main": true,
@@ -6556,7 +7944,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5343,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-spread-home-scout": {
 "main": false,
@@ -6579,7 +7967,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4906,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-total": {
 "main": false,
@@ -6601,7 +7989,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4591,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-moneyline": {
 "main": true,
@@ -6623,7 +8011,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.618,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-moneyline-home-scout": {
 "main": true,
@@ -6646,7 +8034,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.618,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874342-total-under-scout": {
 "main": false,
@@ -6669,7 +8057,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5069,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874395-moneyline-away-scout": {
 "main": true,
@@ -6692,7 +8080,7 @@
 "drift": null,
 "preds": {},
 "last": 0.2858,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-spread-away-scout": {
 "main": true,
@@ -6715,7 +8103,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4837,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874429-spread": {
 "main": false,
@@ -6737,7 +8125,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.4049,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-total-over-scout": {
 "main": false,
@@ -6760,7 +8148,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874431-spread": {
 "main": false,
@@ -6782,7 +8170,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4527,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874433-moneyline-away-scout": {
 "main": true,
@@ -6805,7 +8193,7 @@
 "drift": null,
 "preds": {},
 "last": 0.7824,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874431-spread-home-scout": {
 "main": false,
@@ -6828,7 +8216,7 @@
 "drift": null,
 "preds": {},
 "last": 0.4527,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874432-moneyline-home-scout": {
 "main": true,
@@ -6851,7 +8239,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4178,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-total": {
 "main": false,
@@ -6873,7 +8261,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.5,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-total-under-scout": {
 "main": false,
@@ -6896,7 +8284,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.5,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874299-spread": {
 "main": false,
@@ -6941,7 +8329,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.532,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874428-moneyline-away-scout": {
 "main": true,
@@ -6964,7 +8352,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.3492,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-moneyline-home-scout": {
 "main": true,
@@ -6987,7 +8375,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.3935,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874432-moneyline-away-scout": {
 "main": true,
@@ -7010,7 +8398,7 @@
 "drift": null,
 "preds": {},
 "last": 0.5822,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-total-over-scout": {
 "main": false,
@@ -7032,8 +8420,8 @@
 "scout": true,
 "drift": 0.0,
 "preds": {},
-"last": 0.5072,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4976,
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-total-under-scout": {
 "main": false,
@@ -7056,7 +8444,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874433-moneyline": {
 "main": true,
@@ -7078,7 +8466,7 @@
 "drift": null,
 "preds": {},
 "last": 0.2176,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-moneyline-away-scout": {
 "main": true,
@@ -7101,7 +8489,7 @@
 "drift": -0.0,
 "preds": {},
 "last": 0.2747,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874396-spread-home-scout": {
 "main": true,
@@ -7124,7 +8512,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.5555,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874320-spread": {
 "main": false,
@@ -7146,7 +8534,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4896,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874432-spread": {
 "main": false,
@@ -7168,7 +8556,7 @@
 "drift": 0.0,
 "preds": {},
 "last": 0.4424,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874433-spread": {
 "main": false,
@@ -7227,7 +8615,7 @@
 "6": -3.23
 },
 "last": 0.478,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874432-spread-away-scout": {
 "main": false,
@@ -7257,7 +8645,7 @@
 "6": -2.36
 },
 "last": 0.522,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-spread-away-scout": {
 "main": false,
@@ -7287,7 +8675,7 @@
 "6": -1.99
 },
 "last": 0.5094,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874433-spread-home-scout": {
 "main": false,
@@ -7317,7 +8705,7 @@
 "6": -4.89
 },
 "last": 0.4601,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874429-spread-away-scout": {
 "main": false,
@@ -7347,7 +8735,7 @@
 "6": -3.6
 },
 "last": 0.5165,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401923399-spread-away-scout": {
 "main": true,
@@ -7377,7 +8765,7 @@
 "6": -3.35
 },
 "last": 0.5071,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-moneyline-away-scout": {
 "main": true,
@@ -7406,8 +8794,8 @@
 "5": -3.48,
 "6": -3.78
 },
-"last": 0.254,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.2523,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-total-under-scout": {
 "main": false,
@@ -7436,8 +8824,8 @@
 "5": -2.27,
 "6": -2.37
 },
-"last": 0.4928,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5024,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873158-moneyline-away-scout": {
 "main": true,
@@ -7467,7 +8855,7 @@
 "6": -2.95
 },
 "last": 0.76,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873163-spread-away-scout": {
 "main": true,
@@ -7497,7 +8885,7 @@
 "6": -3.14
 },
 "last": 0.5381,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873167-spread-away-scout": {
 "main": true,
@@ -7527,7 +8915,7 @@
 "6": -4.03
 },
 "last": 0.4775,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873167-moneyline-away-scout": {
 "main": true,
@@ -7557,7 +8945,7 @@
 "6": -2.39
 },
 "last": 0.6281,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873168-moneyline-away-scout": {
 "main": true,
@@ -7587,7 +8975,7 @@
 "6": -4.0
 },
 "last": 0.6993,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873155-spread-away-scout": {
 "main": false,
@@ -7616,8 +9004,8 @@
 "5": -2.09,
 "6": -2.36
 },
-"last": 0.4673,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.464,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873157-spread-away-scout": {
 "main": true,
@@ -7647,7 +9035,7 @@
 "6": -10.74
 },
 "last": 0.4422,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873163-spread-home-scout": {
 "main": true,
@@ -7677,7 +9065,7 @@
 "6": -2.46
 },
 "last": 0.4619,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873157-spread-home-scout": {
 "main": true,
@@ -7707,7 +9095,7 @@
 "6": -1.77
 },
 "last": 0.5578,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873162-moneyline-home-scout": {
 "main": true,
@@ -7737,7 +9125,7 @@
 "6": -3.33
 },
 "last": 0.6757,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873157-moneyline-away-scout": {
 "main": true,
@@ -7767,7 +9155,7 @@
 "6": -3.21
 },
 "last": 0.5959,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873161-spread-away-scout": {
 "main": false,
@@ -7797,37 +9185,7 @@
 "6": -4.99
 },
 "last": 0.5607,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-moneyline-home-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 21.39,
-"league": "nba",
-"game": "401910207",
-"market": "moneyline",
-"line": 0,
-"side": "home",
-"price": 0.66,
-"ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
-"yes": true,
-"fair": 0.6651,
-"edge": 0.0017,
-"kal": 0.0016,
-"at": "2026-12-28T03:06:20Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -3.07,
-"2": -2.48,
-"3": -2.4,
-"4": -2.51,
-"5": -2.95,
-"6": -3.01
-},
-"last": 0.6141,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873162-spread-home-scout": {
 "main": false,
@@ -7857,7 +9215,7 @@
 "6": -3.81
 },
 "last": 0.4707,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-total-under-scout": {
 "main": false,
@@ -7886,8 +9244,8 @@
 "5": -5.94,
 "6": -4.96
 },
-"last": 0.4115,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4096,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-spread": {
 "main": false,
@@ -7915,8 +9273,8 @@
 "5": -3.5,
 "6": -3.28
 },
-"last": 0.461,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4484,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-spread-away-scout": {
 "main": false,
@@ -7945,8 +9303,8 @@
 "5": -3.5,
 "6": -3.28
 },
-"last": 0.461,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4484,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873161-spread-home-scout": {
 "main": false,
@@ -7976,7 +9334,7 @@
 "6": -2.66
 },
 "last": 0.4393,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-spread-home-scout": {
 "main": false,
@@ -8005,8 +9363,8 @@
 "5": -2.91,
 "6": -2.49
 },
-"last": 0.539,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5516,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873163-total-over-scout": {
 "main": false,
@@ -8036,7 +9394,7 @@
 "6": -4.1
 },
 "last": 0.4676,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873157-moneyline-home-scout": {
 "main": true,
@@ -8066,7 +9424,7 @@
 "6": -3.0
 },
 "last": 0.4041,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873156-spread-away-scout": {
 "main": true,
@@ -8096,7 +9454,7 @@
 "6": -2.35
 },
 "last": 0.4822,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873158-total-over-scout": {
 "main": false,
@@ -8126,66 +9484,7 @@
 "6": -3.55
 },
 "last": 0.4699,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-moneyline": {
-"main": true,
-"book": "Kalshi",
-"hours": 19.14,
-"league": "nba",
-"game": "401910207",
-"market": "moneyline",
-"line": 0,
-"side": "home",
-"price": 0.64,
-"ticker": "KXNBAGAME-26DEC28NOPTOR-NOP",
-"yes": false,
-"fair": 0.6639,
-"edge": 0.0309,
-"kal": 0.0015,
-"at": "2026-12-28T05:21:21Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"drift": 0.0,
-"preds": {
-"1": -3.83,
-"2": -3.27,
-"3": -2.39,
-"4": -3.46,
-"5": -3.82,
-"6": -3.83
-},
-"last": 0.6141,
-"seen": "2026-12-29T00:14:13Z"
-},
-"nba-401910207-spread-home-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 19.14,
-"league": "nba",
-"game": "401910207",
-"market": "spread",
-"line": -5.5,
-"side": "home",
-"price": 0.51,
-"ticker": "KXNBASPREAD-26DEC28NOPTOR-TOR6",
-"yes": true,
-"fair": 0.5047,
-"edge": -0.0187,
-"kal": 0.0012,
-"at": "2026-12-28T05:21:21Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -1.63,
-"2": -1.87,
-"3": -2.35,
-"4": -1.85,
-"5": -1.72,
-"6": -1.57
-},
-"last": 0.4513,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873166-moneyline-home-scout": {
 "main": true,
@@ -8215,7 +9514,7 @@
 "6": -4.26
 },
 "last": 0.4662,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873168-spread-home-scout": {
 "main": true,
@@ -8245,7 +9544,7 @@
 "6": -1.06
 },
 "last": 0.5024,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874426-moneyline-away-scout": {
 "main": true,
@@ -8275,37 +9574,7 @@
 "6": -2.54
 },
 "last": 0.382,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401906799-total-under-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 18.89,
-"league": "ncaab",
-"game": "401906799",
-"market": "total",
-"line": 153.5,
-"side": "under",
-"price": 0.48,
-"ticker": "KXNCAAMBTOTAL-26DEC28CAMPMSST-154",
-"yes": false,
-"fair": 0.4931,
-"edge": 0.018,
-"kal": 0.0013,
-"at": "2026-12-28T05:36:20Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -2.98,
-"2": -2.9,
-"3": -2.36,
-"4": -3.04,
-"5": -3.05,
-"6": -2.98
-},
-"last": 0.5241,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873166-moneyline-away-scout": {
 "main": true,
@@ -8335,7 +9604,7 @@
 "6": -1.9
 },
 "last": 0.5338,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873159-total-over-scout": {
 "main": true,
@@ -8365,7 +9634,7 @@
 "6": -8.04
 },
 "last": 0.4859,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873158-spread-away-scout": {
 "main": false,
@@ -8395,7 +9664,7 @@
 "6": -2.26
 },
 "last": 0.4641,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873166-total-over-scout": {
 "main": true,
@@ -8425,7 +9694,7 @@
 "6": -6.58
 },
 "last": 0.4824,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873166-spread-home-scout": {
 "main": false,
@@ -8455,37 +9724,7 @@
 "6": -4.42
 },
 "last": 0.4988,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-spread-away-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 17.16,
-"league": "nba",
-"game": "401910207",
-"market": "spread",
-"line": -4.5,
-"side": "away",
-"price": 0.5,
-"ticker": "KXNBASPREAD-26DEC28NOPTOR-TOR5",
-"yes": false,
-"fair": 0.5,
-"edge": -0.0087,
-"kal": 0.0012,
-"at": "2026-12-28T07:20:39Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 2.01,
-"preds": {
-"1": -1.06,
-"2": -2.15,
-"3": -1.65,
-"4": -1.21,
-"5": -1.26,
-"6": -1.84
-},
-"last": 0.5072,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-spread-home-scout": {
 "main": true,
@@ -8514,8 +9753,8 @@
 "5": -2.86,
 "6": -2.33
 },
-"last": 0.4752,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4729,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nba-401910209-moneyline-home-scout": {
 "main": true,
@@ -8544,8 +9783,8 @@
 "5": -3.41,
 "6": -3.12
 },
-"last": 0.759,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.743,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910209-moneyline-away-scout": {
 "main": true,
@@ -8574,8 +9813,8 @@
 "5": -2.65,
 "6": -2.59
 },
-"last": 0.241,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.257,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910210-spread-away-scout": {
 "main": true,
@@ -8604,8 +9843,8 @@
 "5": -2.07,
 "6": -1.9
 },
-"last": 0.4482,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4432,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910210-moneyline-away-scout": {
 "main": true,
@@ -8634,8 +9873,8 @@
 "5": -2.44,
 "6": -2.19
 },
-"last": 0.3062,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.3019,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-spread-away-scout": {
 "main": true,
@@ -8664,8 +9903,8 @@
 "5": -1.44,
 "6": -0.99
 },
-"last": 0.5248,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5271,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nba-401910209-spread-away-scout": {
 "main": true,
@@ -8694,8 +9933,8 @@
 "5": -2.48,
 "6": -2.27
 },
-"last": 0.5132,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5371,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873167-spread-home-scout": {
 "main": true,
@@ -8725,37 +9964,7 @@
 "6": -2.29
 },
 "last": 0.5225,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-moneyline-away-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 12.74,
-"league": "nba",
-"game": "401910207",
-"market": "moneyline",
-"line": 0,
-"side": "away",
-"price": 0.37,
-"ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
-"yes": false,
-"fair": 0.3609,
-"edge": -0.0352,
-"kal": 0.0025,
-"at": "2026-12-28T11:45:47Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.89,
-"preds": {
-"1": -2.55,
-"2": -1.56,
-"3": -2.81,
-"4": -1.75,
-"5": -2.22,
-"6": -1.98
-},
-"last": 0.3859,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910209-spread-home-scout": {
 "main": true,
@@ -8784,8 +9993,8 @@
 "5": -2.14,
 "6": -1.96
 },
-"last": 0.4868,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4629,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910210-spread-home-scout": {
 "main": true,
@@ -8814,8 +10023,8 @@
 "5": -2.44,
 "6": -2.23
 },
-"last": 0.5518,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5568,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910210-total-under-scout": {
 "main": false,
@@ -8844,8 +10053,8 @@
 "5": -2.23,
 "6": -2.18
 },
-"last": 0.4976,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5024,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873171-moneyline-away-scout": {
 "main": true,
@@ -8875,7 +10084,7 @@
 "6": -4.15
 },
 "last": 0.3609,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nhl-401893018-spread-home-scout": {
 "main": true,
@@ -8905,7 +10114,7 @@
 "6": -2.76
 },
 "last": 0.5528,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874431-moneyline-home-scout": {
 "main": true,
@@ -8935,7 +10144,7 @@
 "6": -2.98
 },
 "last": 0.5813,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874395-spread-away-scout": {
 "main": false,
@@ -8965,37 +10174,7 @@
 "6": -2.47
 },
 "last": 0.4678,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401906799-spread-away-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 10.74,
-"league": "ncaab",
-"game": "401906799",
-"market": "spread",
-"line": -19.5,
-"side": "away",
-"price": 0.55,
-"ticker": "KXNCAAMBSPREAD-26DEC28CAMPMSST-MSST20",
-"yes": false,
-"fair": 0.5506,
-"edge": -0.0068,
-"kal": 0.0012,
-"at": "2026-12-28T13:45:51Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -1.93,
-"2": -2.2,
-"3": -2.33,
-"4": -2.24,
-"5": -2.0,
-"6": -1.84
-},
-"last": 0.5378,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873159-spread-away-scout": {
 "main": true,
@@ -9025,7 +10204,7 @@
 "6": -1.58
 },
 "last": 0.5119,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910209-spread": {
 "main": false,
@@ -9053,8 +10232,8 @@
 "5": -2.26,
 "6": -2.82
 },
-"last": 0.5282,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5072,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-total-under-scout": {
 "main": false,
@@ -9083,8 +10262,8 @@
 "5": -2.66,
 "6": -2.57
 },
-"last": 0.5201,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5224,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nba-401910209-total-under-scout": {
 "main": true,
@@ -9114,36 +10293,7 @@
 "6": -2.28
 },
 "last": 0.4798,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401921138-total": {
-"main": false,
-"book": "Kalshi",
-"hours": 9.99,
-"league": "ncaab",
-"game": "401921138",
-"market": "total",
-"line": 133.5,
-"side": "under",
-"price": 0.52,
-"ticker": "KXNCAAMBTOTAL-26DEC28MVSUTTU-134",
-"yes": false,
-"fair": 0.5395,
-"edge": 0.0289,
-"kal": 0.0012,
-"at": "2026-12-28T14:30:46Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"drift": null,
-"preds": {
-"1": -3.74,
-"2": -3.19,
-"3": -2.95,
-"4": -4.04,
-"5": -3.63,
-"6": -3.2
-},
-"last": 0.515,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-total": {
 "main": false,
@@ -9171,8 +10321,8 @@
 "5": -5.52,
 "6": -5.08
 },
-"last": 0.4635,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4613,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401909749-spread-away-scout": {
 "main": false,
@@ -9201,68 +10351,8 @@
 "5": -2.79,
 "6": -2.28
 },
-"last": 0.4404,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401906799-total-over-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 9.99,
-"league": "ncaab",
-"game": "401906799",
-"market": "total",
-"line": 153.5,
-"side": "over",
-"price": 0.49,
-"ticker": "KXNCAAMBTOTAL-26DEC28CAMPMSST-154",
-"yes": true,
-"fair": 0.4954,
-"edge": 0.0021,
-"kal": 0.0013,
-"at": "2026-12-28T14:30:46Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.23,
-"preds": {
-"1": -2.57,
-"2": -2.46,
-"3": -2.42,
-"4": -2.64,
-"5": -2.59,
-"6": -2.44
-},
-"last": 0.4759,
-"seen": "2026-12-29T00:14:13Z"
-},
-"ncaab-401921138-total-under-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 9.99,
-"league": "ncaab",
-"game": "401921138",
-"market": "total",
-"line": 133.5,
-"side": "under",
-"price": 0.52,
-"ticker": "KXNCAAMBTOTAL-26DEC28MVSUTTU-134",
-"yes": false,
-"fair": 0.5395,
-"edge": 0.0289,
-"kal": 0.0012,
-"at": "2026-12-28T14:30:46Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": null,
-"preds": {
-"1": -3.74,
-"2": -3.19,
-"3": -2.95,
-"4": -4.04,
-"5": -3.63,
-"6": -3.2
-},
-"last": 0.515,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.4423,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-spread-home-scout": {
 "main": false,
@@ -9292,7 +10382,7 @@
 "6": -2.33
 },
 "last": 0.4404,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401922258-total-over-scout": {
 "main": false,
@@ -9322,37 +10412,7 @@
 "6": -3.61
 },
 "last": 0.364,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-total-under-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 9.49,
-"league": "nba",
-"game": "401910207",
-"market": "total",
-"line": 223.5,
-"side": "under",
-"price": 0.51,
-"ticker": "KXNBATOTAL-26DEC28NOPTOR-224",
-"yes": false,
-"fair": 0.5096,
-"edge": -0.0094,
-"kal": 0.0012,
-"at": "2026-12-28T15:00:46Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -2.09,
-"2": -2.13,
-"3": -2.33,
-"4": -2.15,
-"5": -2.16,
-"6": -2.1
-},
-"last": 0.5096,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "nfl-401873162-total-under-scout": {
 "main": false,
@@ -9382,7 +10442,7 @@
 "6": -2.12
 },
 "last": 0.4654,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873168-total-under-scout": {
 "main": true,
@@ -9412,7 +10472,7 @@
 "6": -5.21
 },
 "last": 0.5,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874427-spread": {
 "main": false,
@@ -9441,7 +10501,7 @@
 "6": -3.25
 },
 "last": 0.4465,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-spread": {
 "main": false,
@@ -9470,7 +10530,7 @@
 "6": -2.89
 },
 "last": 0.4404,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "nba-401910210-total-over-scout": {
 "main": false,
@@ -9499,97 +10559,8 @@
 "5": -3.25,
 "6": -2.81
 },
-"last": 0.4534,
-"seen": "2026-12-29T00:29:14Z"
-},
-"nba-401910207-spread": {
-"main": false,
-"book": "Kalshi",
-"hours": 7.97,
-"league": "nba",
-"game": "401910207",
-"market": "spread",
-"line": -4.5,
-"side": "away",
-"price": 0.51,
-"ticker": "KXNBASPREAD-26DEC28NOPTOR-TOR5",
-"yes": false,
-"fair": 0.5282,
-"edge": 0.0269,
-"kal": 0.0012,
-"at": "2026-12-28T16:31:56Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"drift": 0.57,
-"preds": {
-"1": -2.52,
-"2": -3.13,
-"3": -2.12,
-"4": -3.06,
-"5": -2.82,
-"6": -2.77
-},
-"last": 0.5072,
-"seen": "2026-12-29T00:14:13Z"
-},
-"nba-401910207-total-over-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 7.97,
-"league": "nba",
-"game": "401910207",
-"market": "total",
-"line": 223.5,
-"side": "over",
-"price": 0.49,
-"ticker": "KXNBATOTAL-26DEC28NOPTOR-224",
-"yes": true,
-"fair": 0.4833,
-"edge": -0.0224,
-"kal": 0.0013,
-"at": "2026-12-28T16:31:56Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.71,
-"preds": {
-"1": -2.03,
-"2": -1.78,
-"3": -2.58,
-"4": -2.07,
-"5": -2.03,
-"6": -1.71
-},
-"last": 0.4904,
-"seen": "2026-12-29T00:14:13Z"
-},
-"ncaab-401906799-spread-home-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 7.97,
-"league": "ncaab",
-"game": "401906799",
-"market": "spread",
-"line": -19.5,
-"side": "home",
-"price": 0.47,
-"ticker": "KXNCAAMBSPREAD-26DEC28CAMPMSST-MSST20",
-"yes": true,
-"fair": 0.4578,
-"edge": -0.0348,
-"kal": 0.0014,
-"at": "2026-12-28T16:31:56Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.32,
-"preds": {
-"1": -1.31,
-"2": -1.45,
-"3": -2.46,
-"4": -1.48,
-"5": -1.26,
-"6": -1.02
-},
-"last": 0.4622,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.4513,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-spread-away-scout": {
 "main": false,
@@ -9619,7 +10590,7 @@
 "6": -0.68
 },
 "last": 0.5596,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401909749-total-under-scout": {
 "main": false,
@@ -9649,7 +10620,7 @@
 "6": -2.78
 },
 "last": 0.5023,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401924726-total-over-scout": {
 "main": false,
@@ -9678,8 +10649,8 @@
 "5": -1.27,
 "6": -1.29
 },
-"last": 0.5365,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.5387,
+"seen": "2026-12-29T00:59:14Z"
 },
 "cfb-401874321-total": {
 "main": true,
@@ -9708,7 +10679,7 @@
 "6": -4.27
 },
 "last": 0.3669,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873170-total": {
 "main": true,
@@ -9736,8 +10707,8 @@
 "5": -7.66,
 "6": -7.01
 },
-"last": 0.389,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.3687,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-total-over-scout": {
 "main": false,
@@ -9766,38 +10737,8 @@
 "5": -2.2,
 "6": -2.09
 },
-"last": 0.4799,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401917946-total-under-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 7.16,
-"league": "ncaab",
-"game": "401917946",
-"market": "total",
-"line": 156.5,
-"side": "under",
-"price": 0.48,
-"ticker": "KXNCAAMBTOTAL-26DEC28STETCARK-157",
-"yes": false,
-"fair": 0.4759,
-"edge": -0.0176,
-"kal": 0.0013,
-"at": "2026-12-28T17:20:11Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -1.9,
-"2": -1.91,
-"3": -2.33,
-"4": -1.89,
-"5": -1.87,
-"6": -1.84
-},
-"last": 0.5,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.4776,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nfl-401873158-total-under-scout": {
 "main": false,
@@ -9827,7 +10768,7 @@
 "6": -2.0
 },
 "last": 0.4907,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873170-total-over-scout": {
 "main": false,
@@ -9856,38 +10797,8 @@
 "5": -8.07,
 "6": -7.65
 },
-"last": 0.3573,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401917946-spread-home-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 6.66,
-"league": "ncaab",
-"game": "401917946",
-"market": "spread",
-"line": -13.5,
-"side": "home",
-"price": 0.5,
-"ticker": "KXNCAAMBSPREAD-26DEC28STETCARK-CARK14",
-"yes": true,
-"fair": 0.5117,
-"edge": 0.0145,
-"kal": 0.0112,
-"at": "2026-12-28T17:50:11Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.94,
-"preds": {
-"1": -4.77,
-"2": -3.87,
-"3": -3.95,
-"4": -3.38,
-"5": -4.31,
-"6": -3.44
-},
-"last": 0.4906,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.337,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873159-moneyline-away-scout": {
 "main": true,
@@ -9917,7 +10828,7 @@
 "6": -2.94
 },
 "last": 0.6494,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-moneyline-home-scout": {
 "main": true,
@@ -9946,8 +10857,8 @@
 "5": -3.46,
 "6": -3.43
 },
-"last": 0.778,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.7743,
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401921814-spread-home-scout": {
 "main": true,
@@ -9976,8 +10887,8 @@
 "5": -1.47,
 "6": -1.33
 },
-"last": 0.4976,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4929,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nba-401910210-moneyline-home-scout": {
 "main": true,
@@ -10006,8 +10917,8 @@
 "5": -2.91,
 "6": -2.94
 },
-"last": 0.6938,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.6981,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401909749-total": {
 "main": true,
@@ -10036,7 +10947,7 @@
 "6": -2.94
 },
 "last": 0.5023,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-moneyline-away-scout": {
 "main": true,
@@ -10066,7 +10977,7 @@
 "6": -2.1
 },
 "last": 0.2495,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401921814-total-over-scout": {
 "main": true,
@@ -10095,8 +11006,8 @@
 "5": -2.31,
 "6": -2.25
 },
-"last": 0.4759,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4657,
+"seen": "2026-12-29T00:44:14Z"
 },
 "cfb-401874428-moneyline": {
 "main": true,
@@ -10125,7 +11036,7 @@
 "6": -4.65
 },
 "last": 0.3492,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910208-moneyline-away-scout": {
 "main": true,
@@ -10154,8 +11065,8 @@
 "5": -2.32,
 "6": -2.13
 },
-"last": 0.222,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.2257,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nfl-401873168-spread-away-scout": {
 "main": true,
@@ -10185,37 +11096,7 @@
 "6": -2.25
 },
 "last": 0.4976,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401917946-total-over-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 5.16,
-"league": "ncaab",
-"game": "401917946",
-"market": "total",
-"line": 156.5,
-"side": "over",
-"price": 0.51,
-"ticker": "KXNCAAMBTOTAL-26DEC28STETCARK-157",
-"yes": true,
-"fair": 0.5046,
-"edge": -0.0189,
-"kal": 0.0012,
-"at": "2026-12-28T19:20:10Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": 0.0,
-"preds": {
-"1": -1.49,
-"2": -1.62,
-"3": -2.34,
-"4": -1.59,
-"5": -1.35,
-"6": -1.3
-},
-"last": 0.5,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873158-spread-home-scout": {
 "main": true,
@@ -10245,7 +11126,7 @@
 "6": -4.72
 },
 "last": 0.4764,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401921814-total": {
 "main": false,
@@ -10273,8 +11154,8 @@
 "5": -3.72,
 "6": -3.58
 },
-"last": 0.4759,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.4657,
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401921814-spread-away-scout": {
 "main": true,
@@ -10303,37 +11184,8 @@
 "5": -1.41,
 "6": -1.12
 },
-"last": 0.5024,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401917946-spread": {
-"main": false,
-"book": "Kalshi",
-"hours": 2.91,
-"league": "ncaab",
-"game": "401917946",
-"market": "spread",
-"line": -13.5,
-"side": "home",
-"price": 0.5,
-"ticker": "KXNCAAMBSPREAD-26DEC28STETCARK-CARK14",
-"yes": true,
-"fair": 0.5221,
-"edge": 0.0352,
-"kal": 0.0012,
-"at": "2026-12-28T21:35:11Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"drift": 0.0,
-"preds": {
-"1": -3.5,
-"2": -4.13,
-"3": -2.23,
-"4": -4.28,
-"5": -3.81,
-"6": -3.42
-},
-"last": 0.4906,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.5071,
+"seen": "2026-12-29T00:44:14Z"
 },
 "nfl-401873160-moneyline-home-scout": {
 "main": true,
@@ -10362,38 +11214,8 @@
 "5": -3.64,
 "6": -4.35
 },
-"last": 0.7405,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401921138-total-over-scout": {
-"main": true,
-"book": "Kalshi",
-"hours": 2.64,
-"league": "ncaab",
-"game": "401921138",
-"market": "total",
-"line": 133.5,
-"side": "over",
-"price": 0.5,
-"ticker": "KXNCAAMBTOTAL-26DEC28MVSUTTU-134",
-"yes": true,
-"fair": 0.4884,
-"edge": -0.0317,
-"kal": 0.0012,
-"at": "2026-12-28T21:51:30Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": null,
-"preds": {
-"1": -1.15,
-"2": -1.02,
-"3": -2.81,
-"4": -1.41,
-"5": -0.67,
-"6": -0.37
-},
-"last": 0.485,
-"seen": "2026-12-29T00:14:13Z"
+"last": 0.7416,
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873161-total-over-scout": {
 "main": true,
@@ -10423,7 +11245,7 @@
 "6": -3.05
 },
 "last": 0.4732,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873164-moneyline-home-scout": {
 "main": true,
@@ -10453,7 +11275,7 @@
 "6": -3.96
 },
 "last": 0.4024,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401909749-total-over-scout": {
 "main": true,
@@ -10483,7 +11305,7 @@
 "6": -0.81
 },
 "last": 0.4977,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nfl-401873168-moneyline-home-scout": {
 "main": true,
@@ -10513,7 +11335,7 @@
 "6": -4.01
 },
 "last": 0.3007,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nhl-401893029-moneyline-home-scout": {
 "main": true,
@@ -10543,36 +11365,7 @@
 "6": -3.1
 },
 "last": 0.5294,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401906799-spread": {
-"main": false,
-"book": "Kalshi",
-"hours": 1.26,
-"league": "ncaab",
-"game": "401906799",
-"market": "spread",
-"line": -19.5,
-"side": "away",
-"price": 0.54,
-"ticker": "KXNCAAMBSPREAD-26DEC28CAMPMSST-MSST20",
-"yes": false,
-"fair": 0.5596,
-"edge": 0.0281,
-"kal": 0.0012,
-"at": "2026-12-28T23:14:13Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"drift": -1.16,
-"preds": {
-"1": -3.55,
-"2": -3.39,
-"3": -2.8,
-"4": -4.57,
-"5": -3.63,
-"6": -2.45
-},
-"last": 0.5378,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "nba-401910210-moneyline": {
 "main": true,
@@ -10600,8 +11393,8 @@
 "5": -4.14,
 "6": -4.04
 },
-"last": 0.3062,
-"seen": "2026-12-29T00:29:14Z"
+"last": 0.3019,
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-total": {
 "main": false,
@@ -10630,37 +11423,7 @@
 "6": -2.91
 },
 "last": 0.4907,
-"seen": "2026-12-29T00:29:14Z"
-},
-"ncaab-401921138-spread-away-scout": {
-"main": false,
-"book": "Kalshi",
-"hours": 0.76,
-"league": "ncaab",
-"game": "401921138",
-"market": "spread",
-"line": -36.5,
-"side": "away",
-"price": 0.46,
-"ticker": "KXNCAAMBSPREAD-26DEC28MVSUTTU-TTU37",
-"yes": false,
-"fair": 0.4578,
-"edge": -0.014,
-"kal": 0.0014,
-"at": "2026-12-28T23:44:13Z",
-"kickoff": "2026-12-29T00:30:00Z",
-"scout": true,
-"drift": -0.54,
-"preds": {
-"1": -1.63,
-"2": -1.99,
-"3": -2.43,
-"4": -2.46,
-"5": -1.52,
-"6": -0.77
-},
-"last": 0.4515,
-"seen": "2026-12-29T00:14:13Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "cfb-401874427-moneyline": {
 "main": true,
@@ -10689,9 +11452,12 @@
 "6": -5.78
 },
 "last": 0.2204,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:59:14Z"
 },
 "ncaab-401922258-moneyline-home-scout": {
+"main": true,
+"book": "Kalshi",
+"hours": 0.76,
 "league": "ncaab",
 "game": "401922258",
 "market": "moneyline",
@@ -10700,14 +11466,11 @@
 "price": 0.76,
 "ticker": "KXNCAAMBGAME-26DEC28UWFLTARL-UWFL",
 "yes": false,
-"book": "Kalshi",
-"main": true,
 "fair": 0.7505,
 "edge": -0.0166,
 "kal": 0.0024,
 "at": "2026-12-29T00:14:13Z",
 "kickoff": "2026-12-29T01:00:00Z",
-"hours": 0.76,
 "scout": true,
 "drift": -0.26,
 "preds": {
@@ -10719,9 +11482,12 @@
 "6": -1.85
 },
 "last": 0.7505,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
 },
 "ncaab-401922258-total-under-scout": {
+"main": true,
+"book": "Kalshi",
+"hours": 0.76,
 "league": "ncaab",
 "game": "401922258",
 "market": "total",
@@ -10730,14 +11496,11 @@
 "price": 0.52,
 "ticker": "KXNCAAMBTOTAL-26DEC28UWFLTARL-139",
 "yes": false,
-"book": "Kalshi",
-"main": true,
 "fair": 0.5093,
 "edge": -0.0288,
 "kal": 0.0012,
 "at": "2026-12-29T00:14:13Z",
 "kickoff": "2026-12-29T01:00:00Z",
-"hours": 0.76,
 "scout": true,
 "drift": 0.47,
 "preds": {
@@ -10749,11 +11512,41 @@
 "6": -0.61
 },
 "last": 0.5093,
-"seen": "2026-12-29T00:29:14Z"
+"seen": "2026-12-29T00:44:14Z"
+},
+"nfl-401873159-spread-home-scout": {
+"main": true,
+"book": "Kalshi",
+"hours": 137.51,
+"league": "nfl",
+"game": "401873159",
+"market": "spread",
+"line": 3.5,
+"side": "home",
+"price": 0.49,
+"ticker": "KXNFLSPREAD-27JAN03LARTB-LAR4",
+"yes": false,
+"fair": 0.4881,
+"edge": -0.0128,
+"kal": 0.0013,
+"at": "2026-12-29T00:29:14Z",
+"kickoff": "2027-01-03T18:00:00Z",
+"scout": true,
+"drift": 0.0,
+"preds": {
+"1": -1.74,
+"2": -2.04,
+"3": -3.11,
+"4": -2.12,
+"5": -2.1,
+"6": -2.53
+},
+"last": 0.4881,
+"seen": "2026-12-29T00:59:14Z"
 }
 },
 "count": {
-"posted": 49306,
-"at": 7302
+"posted": 49490,
+"at": 7336
 }
 }
