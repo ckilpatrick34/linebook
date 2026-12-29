@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:44:10Z",
+ "updated": "2026-12-29T11:14:10Z",
  "trained": {
   "nfl": {
    "games": 7516,
@@ -37,14 +37,14 @@
  "ratings": {
   "nfl": [
    {
-    "team": "SF",
-    "rating": 7.5,
-    "qb": "Brock Purdy"
-   },
-   {
     "team": "BUF",
     "rating": 7.5,
     "qb": "Josh Allen"
+   },
+   {
+    "team": "SF",
+    "rating": 7.5,
+    "qb": "Brock Purdy"
    },
    {
     "team": "SEA",
@@ -219,11 +219,11 @@
     "rating": 22.2
    },
    {
-    "team": "LSU",
+    "team": "Miami",
     "rating": 21.6
    },
    {
-    "team": "Miami",
+    "team": "LSU",
     "rating": 21.6
    },
    {
@@ -1107,7 +1107,17 @@
      "side": "home",
      "early": false,
      "price": -113,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-29T11:14:43Z",
+      "side": "home",
+      "ours": -10.1,
+      "vegas": -10.5,
+      "gap": 0.4,
+      "price": -113,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 139.6,
@@ -1117,7 +1127,17 @@
      "side": "under",
      "early": false,
      "price": -105,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-29T11:14:43Z",
+      "side": "under",
+      "ours": 139.6,
+      "vegas": 140.5,
+      "gap": -0.9,
+      "price": -105,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -2653,11 +2673,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.07,
+     "by": 0.08,
      "bet": false
     },
     "total": {
-     "by": -0.07,
+     "by": -0.19,
      "bet": false
     }
    },
@@ -2702,12 +2722,12 @@
     },
     "total": {
      "ours": 148.8,
-     "vegas": 146.5,
+     "vegas": 147.5,
      "open": 149.5,
-     "gap": 2.3,
+     "gap": 1.3,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -108,
      "flag": false
     }
    }
@@ -3068,11 +3088,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.09,
+     "by": 0.95,
      "bet": true
     },
     "total": {
-     "by": 1.28,
+     "by": 1.26,
      "bet": true
     }
    },
@@ -3112,7 +3132,7 @@
      "gap": 1.0,
      "side": "home",
      "early": false,
-     "price": -112,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-29T02:14:26Z",
@@ -3127,12 +3147,12 @@
     },
     "total": {
      "ours": 140.7,
-     "vegas": 141.5,
+     "vegas": 140.5,
      "open": 139.5,
-     "gap": -0.8,
-     "side": "under",
+     "gap": 0.2,
+     "side": "over",
      "early": false,
-     "price": -111,
+     "price": -109,
      "flag": false,
      "locked": {
       "at": "2026-12-29T02:14:26Z",
@@ -4184,11 +4204,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.61,
+     "by": 1.45,
      "bet": true
     },
     "total": {
-     "by": 0.32,
+     "by": 0.3,
      "bet": false
     }
    },
@@ -4228,7 +4248,7 @@
      "gap": 3.2,
      "side": "home",
      "early": false,
-     "price": -119,
+     "price": -114,
      "flag": false,
      "locked": {
       "at": "2026-12-29T02:14:26Z",
@@ -4867,11 +4887,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.4,
+     "by": 0.42,
      "bet": false
     },
     "total": {
-     "by": 0.04,
+     "by": -0.19,
      "bet": false
     }
    },
@@ -4921,7 +4941,7 @@
      "gap": -0.5,
      "side": "under",
      "early": false,
-     "price": -108,
+     "price": -112,
      "flag": false
     }
    }
