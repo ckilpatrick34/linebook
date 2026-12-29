@@ -133,11 +133,20 @@ def to_lock(games, picks, locked, now, window, margin):
     for g in games:
         pid, x = f"{g['league']}-{g['id']}-winner", picks.get((g["league"], g["id"]))
         if x and pid not in locked and not g["tbd"] and margin < when(g["kickoff"]) - now <= window:
-            ml = vegas(g)
+            source = g.get("winner_source")
+            quote = dict(source or {"reason": "no_snapshot"})
+            if source and when(source["received_at"]) > now:
+                quote["reason"] = "late_receipt"
+            ml = None if source and quote["reason"] else vegas(g)
+            if ml and source:
+                quote.update(home=ml[0], away=ml[1])
+            elif source and not quote["reason"]:
+                quote["reason"] = "invalid_price"
             # Legacy calls have only a rounded percentage. Never reconstruct their probability.
             precision = {"home_probability": x["home_probability"]} if "home_probability" in x else {}
             out.append({"type": "lock", "id": pid, "rule": "winner", "league": g["league"], "game": g["id"], "kickoff": g["kickoff"], "home": g["home_name"], "away": g["away_name"], "market": "moneyline",
-                        "side": x["side"], "ours": x["chance"], **precision, "vegas": round(100 * daily.fair(*ml), 1) if ml else None, "price": ml[x["side"] == "away"] if ml else None, "flag": False, "early": False})
+                        "side": x["side"], "ours": x["chance"], **precision, "winner_display": quote,
+                        "vegas": round(100 * daily.fair(*ml), 1) if ml else None, "price": ml[x["side"] == "away"] if ml else None, "flag": False, "early": False})
     return out
 
 
