@@ -12,14 +12,14 @@
  },
  "all": {
   "w": 237,
-  "l": 223,
+  "l": 225,
   "p": 3,
-  "pending": 123,
-  "units": -4.67,
-  "roi": -1.0,
+  "pending": 124,
+  "units": -6.67,
+  "roi": -1.4,
   "clv": 0.11,
   "value": null,
-  "beat_close": 31.1
+  "beat_close": 31.2
  },
  "shop": {
   "w": 63,
@@ -219,7 +219,7 @@
     "w": 52,
     "l": 46,
     "p": 0,
-    "pending": 40,
+    "pending": 42,
     "units": 0.92,
     "roi": 0.9,
     "clv": 0.33,
@@ -245,7 +245,7 @@
     "w": 54,
     "l": 45,
     "p": 0,
-    "pending": 40,
+    "pending": 41,
     "units": 3.97,
     "roi": 4.0,
     "clv": 0.29,
@@ -425,14 +425,14 @@
    },
    "all": {
     "w": 7,
-    "l": 8,
+    "l": 9,
     "p": 0,
-    "pending": 7,
-    "units": -1.59,
-    "roi": -10.6,
-    "clv": 0.07,
+    "pending": 6,
+    "units": -2.59,
+    "roi": -16.2,
+    "clv": 0.12,
     "value": null,
-    "beat_close": 26.7
+    "beat_close": 31.2
    }
   },
   {
@@ -451,27 +451,27 @@
    },
    "all": {
     "w": 9,
-    "l": 6,
+    "l": 7,
     "p": 0,
-    "pending": 7,
-    "units": 2.23,
-    "roi": 14.8,
-    "clv": -0.07,
+    "pending": 6,
+    "units": 1.23,
+    "roi": 7.7,
+    "clv": -0.06,
     "value": null,
-    "beat_close": 6.7
+    "beat_close": 6.2
    }
   }
  ],
  "deep": {
   "w": 11,
-  "l": 6,
+  "l": 7,
   "p": 0,
-  "pending": 29,
-  "units": 4.07,
-  "roi": 23.9,
-  "clv": 0.88,
-  "value": 1.63,
-  "beat_close": 58.8,
+  "pending": 28,
+  "units": 3.07,
+  "roi": 17.1,
+  "clv": 0.89,
+  "value": 1.67,
+  "beat_close": 61.1,
   "next": 100,
   "passed": false,
   "stopped": false
@@ -479,9 +479,9 @@
  "winners": {
   "all": {
    "right": 155,
-   "wrong": 40,
-   "pending": 112,
-   "pct": 79.5,
+   "wrong": 41,
+   "pending": 113,
+   "pct": 79.1,
    "expected": 76.6,
    "both": 96,
    "us": 72.9,
@@ -490,12 +490,24 @@
    "priced": 96
   },
   "leagues": {
+   "ncaab": {
+    "right": 55,
+    "wrong": 1,
+    "pending": 62,
+    "pct": 98.2,
+    "expected": 90.4,
+    "both": 19,
+    "us": 100.0,
+    "favorite": 100.0,
+    "units": 4.46,
+    "priced": 19
+   },
    "wcbb": {
     "right": 35,
-    "wrong": 4,
-    "pending": 37,
-    "pct": 89.7,
-    "expected": 94.0,
+    "wrong": 5,
+    "pending": 36,
+    "pct": 87.5,
+    "expected": 93.3,
     "both": 2,
     "us": 100.0,
     "favorite": 100.0,
@@ -513,18 +525,6 @@
     "favorite": 56.0,
     "units": -2.44,
     "priced": 25
-   },
-   "ncaab": {
-    "right": 55,
-    "wrong": 1,
-    "pending": 60,
-    "pct": 98.2,
-    "expected": 90.4,
-    "both": 19,
-    "us": 100.0,
-    "favorite": 100.0,
-    "units": 4.46,
-    "priced": 19
    },
    "nba": {
     "right": 31,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-29T18:00Z",
+    "home": "Illinois",
+    "away": "Iowa",
+    "side": "home",
+    "ours": 64.9,
+    "vegas": null,
+    "home_score": 61,
+    "away_score": 85,
+    "result": "L",
+    "at": "2026-12-29T12:03:43Z",
+    "hash": "d59785d4e4d7b392fce8a36008616892dd6ec6f0ddab212b11792e0f4384c32b"
+   },
    {
     "league": "ncaab",
     "kickoff": "2026-12-29T17:00Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-28T14:00:58Z",
     "hash": "4cde69c7174fb9cdd21b02b256b7c10c37b0c7360514ef3c36629f19a35ece15"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-28T20:00Z",
-    "home": "Grambling",
-    "away": "Biblical Stud",
-    "side": "home",
-    "ours": 98.3,
-    "vegas": null,
-    "home_score": 77,
-    "away_score": 70,
-    "result": "W",
-    "at": "2026-12-28T14:00:58Z",
-    "hash": "9a9ed37f473c3baf4baf5e1deb1ad4f9c42f45a76419d0e2db2e6eeb205024c8"
    }
   ]
  },
@@ -1828,6 +1828,27 @@
    "edge": false
   },
   {
+   "id": "ncaab-401920805-spread",
+   "at": "2026-12-29T19:32:08Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-30T01:30Z",
+   "home": "Auburn",
+   "away": "Morgan St",
+   "market": "spread",
+   "side": "away",
+   "ours": 37.6,
+   "vegas": 39.5,
+   "gap": -1.9,
+   "price": -108,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "84e590b95fa425b5a42654b677ef52c0549d3311f5c2017f54f166391bc8ba84",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
    "id": "ncaab-401920731-total-deep",
    "at": "2026-12-28T20:50:25Z",
    "league": "ncaab",
@@ -1849,6 +1870,27 @@
    "edge": 0.0249
   },
   {
+   "id": "ncaab-401920731-total",
+   "at": "2026-12-29T19:32:08Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-30T01:30Z",
+   "home": "Iowa",
+   "away": "South Dakota",
+   "market": "total",
+   "side": "over",
+   "ours": 139.2,
+   "vegas": 134.5,
+   "gap": 4.7,
+   "price": -111,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "7f7fab23c946b1aacc1ab85eab032818c0d20390cdcce54fd10f37f4f40c3de2",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
    "id": "ncaab-401920731-spread-deep",
    "at": "2026-12-28T20:50:25Z",
    "league": "ncaab",
@@ -1868,6 +1910,27 @@
    "rule": "deep",
    "line": false,
    "edge": 0.0475
+  },
+  {
+   "id": "ncaab-401920731-spread",
+   "at": "2026-12-29T19:32:08Z",
+   "league": "ncaab",
+   "kickoff": "2026-12-30T01:30Z",
+   "home": "Iowa",
+   "away": "South Dakota",
+   "market": "spread",
+   "side": "home",
+   "ours": 25.1,
+   "vegas": 21.5,
+   "gap": 3.6,
+   "price": -113,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "8ebb12010da709dc6b3eaa5f8f64e4112a6b84ab298bf1fa0b4c93f28ca61938",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
   },
   {
    "id": "wcbb-401922063-total",
@@ -4933,7 +4996,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 61,
+   "away_score": 85,
+   "close": 140.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "wcbb-401921856-spread-deep",
@@ -4954,7 +5023,14 @@
    "early": true,
    "rule": "deep",
    "line": false,
-   "edge": 0.1982
+   "edge": 0.1982,
+   "home_score": 61,
+   "away_score": 85,
+   "close": -3.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0,
+   "value": 2.2
   },
   {
    "id": "wcbb-401921856-spread",
@@ -4975,7 +5051,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 61,
+   "away_score": 85,
+   "close": -3.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.0
   },
   {
    "id": "ncaab-401918095-total",
