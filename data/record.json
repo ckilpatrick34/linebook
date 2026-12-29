@@ -12,11 +12,11 @@
  },
  "all": {
   "w": 241,
-  "l": 231,
+  "l": 233,
   "p": 3,
-  "pending": 164,
-  "units": -8.98,
-  "roi": -1.9,
+  "pending": 162,
+  "units": -10.98,
+  "roi": -2.3,
   "clv": 0.11,
   "value": null,
   "beat_close": 31.4
@@ -113,14 +113,14 @@
    },
    "all": {
     "w": 4,
-    "l": 11,
+    "l": 12,
     "p": 1,
-    "pending": 3,
-    "units": -7.35,
-    "roi": -45.9,
-    "clv": -0.94,
+    "pending": 2,
+    "units": -8.35,
+    "roi": -49.1,
+    "clv": -0.79,
     "value": null,
-    "beat_close": 18.8
+    "beat_close": 23.5
    }
   },
   {
@@ -139,14 +139,14 @@
    },
    "all": {
     "w": 7,
-    "l": 9,
+    "l": 10,
     "p": 0,
-    "pending": 3,
-    "units": -2.78,
-    "roi": -17.4,
-    "clv": -0.62,
+    "pending": 2,
+    "units": -3.78,
+    "roi": -22.3,
+    "clv": -0.65,
     "value": null,
-    "beat_close": 12.5
+    "beat_close": 11.8
    }
   },
   {
@@ -478,16 +478,16 @@
  },
  "winners": {
   "all": {
-   "right": 174,
+   "right": 176,
    "wrong": 43,
-   "pending": 114,
-   "pct": 80.2,
-   "expected": 77.8,
-   "both": 99,
-   "us": 71.7,
-   "favorite": 77.8,
-   "units": 2.38,
-   "priced": 99
+   "pending": 112,
+   "pct": 80.4,
+   "expected": 77.9,
+   "both": 100,
+   "us": 72.0,
+   "favorite": 78.0,
+   "units": 2.55,
+   "priced": 100
   },
   "leagues": {
    "nba": {
@@ -515,10 +515,10 @@
     "priced": 25
    },
    "ncaab": {
-    "right": 62,
+    "right": 63,
     "wrong": 3,
-    "pending": 67,
-    "pct": 95.4,
+    "pending": 66,
+    "pct": 95.5,
     "expected": 90.3,
     "both": 22,
     "us": 90.9,
@@ -527,16 +527,16 @@
     "priced": 22
    },
    "cfb": {
-    "right": 7,
+    "right": 8,
     "wrong": 6,
-    "pending": 3,
-    "pct": 53.8,
-    "expected": 58.2,
-    "both": 10,
-    "us": 60.0,
-    "favorite": 90.0,
-    "units": -1.07,
-    "priced": 10
+    "pending": 2,
+    "pct": 57.1,
+    "expected": 60.4,
+    "both": 11,
+    "us": 63.6,
+    "favorite": 90.9,
+    "units": -0.9,
+    "priced": 11
    },
    "wcbb": {
     "right": 47,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-29T20:30Z",
+    "home": "C Michigan",
+    "away": "UM Dearborn",
+    "side": "home",
+    "ours": 93.3,
+    "vegas": null,
+    "home_score": 92,
+    "away_score": 75,
+    "result": "W",
+    "at": "2026-12-29T14:33:43Z",
+    "hash": "2ed9e2fd019bc323500fc63d97744fdfd6ff7144cea0bcf2e401691e8cc9fd43"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-29T20:00Z",
@@ -843,6 +857,20 @@
     "result": "W",
     "at": "2026-12-29T13:03:43Z",
     "hash": "5ad928a8c61ee0cbf451f960cd348f9e455cec1c01f3c3ae21778bd0dc1613c3"
+   },
+   {
+    "league": "cfb",
+    "kickoff": "2026-12-29T19:00Z",
+    "home": "South Carolina",
+    "away": "East Carolina",
+    "side": "home",
+    "ours": 88.4,
+    "vegas": 82.2,
+    "home_score": 35,
+    "away_score": 27,
+    "result": "W",
+    "at": "2026-12-29T13:03:43Z",
+    "hash": "4614f85d16db43647b3c66b5ba1d976c7116641d52acdf4b3792129b636eb901"
    },
    {
     "league": "wcbb",
@@ -1375,34 +1403,6 @@
     "result": "L",
     "at": "2026-12-28T18:05:24Z",
     "hash": "8ae29ecd45d41da41b5b6e4b6941f9f67c89ea06dc73a7265f43cb07912bca51"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-29T00:00Z",
-    "home": "South Alabama",
-    "away": "Mobile",
-    "side": "home",
-    "ours": 94.2,
-    "vegas": null,
-    "home_score": 100,
-    "away_score": 51,
-    "result": "W",
-    "at": "2026-12-28T18:05:24Z",
-    "hash": "17f9cb468b9bfa8ef040d4c743b616db31c389e5dd933aba600159fd02fd41d1"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-29T00:00Z",
-    "home": "James Madison",
-    "away": "Notre Dame MD",
-    "side": "home",
-    "ours": 99.7,
-    "vegas": null,
-    "home_score": 111,
-    "away_score": 47,
-    "result": "W",
-    "at": "2026-12-28T18:05:24Z",
-    "hash": "1e10f9c6f4b7b59756627d64092b752544bd340d3e346a7f9fe740a971fb14aa"
    }
   ]
  },
@@ -6659,7 +6659,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 35,
+   "away_score": 27,
+   "close": 48.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -1.0
   },
   {
    "id": "cfb-401874424-spread",
@@ -6680,7 +6686,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 35,
+   "away_score": 27,
+   "close": 15.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 1.5
   },
   {
    "id": "wcbb-401921856-total",
