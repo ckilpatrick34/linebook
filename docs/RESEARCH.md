@@ -706,3 +706,17 @@ At 0.75 points ridge was worth +0.6%, on 76 bets, under half the minimum. The mi
 - **NHL**, 18 games: log loss .7376 for the new chance, .7051 for the plain one, .7434 for the close; distance from the close 2.84 against 3.55. The new chance follows the close better, and the close has done badly in those games. Shot quality on paper: 10 first-look bets, -5.6 units, worth +0.5%.
 - **Silent NBA line**, 40 games: average miss 13.34 against 13.09, distance from the close 1.56 against 2.19.
 - **Others**: every line 205-194-1 (-3.9 units); winners 80-36 (69.0% against 67.9% expected; on 73 games with a favorite, 68% against 74% for the favorite); posting 89 games (worth -3.4%); following Kalshi 25 games at Bovada (+3.4%, -9.9 units) and 27 at DraftKings (+2.8%, -8.8 units); learner 158 games, 39 of 1,274 prices dropped.
+
+### Decision on price picks (section 8), 2026-12-29: stopped
+At its first check, 100 graded picks with a closing price, they were worth **-2.8% (-4.7% to -0.8%)** at Pinnacle's last price. The whole range is below zero, which is the stop written down before the first pick. The code stopped itself; its last pick was locked at 05:00 UTC on December 29.
+- **The record is good and that does not save them**: 62-42-1, +11.8 units, +11.2%. The bets were on average made at a worse price than Pinnacle's last one, so the wins are luck. 19 picks locked before the stop are still waiting and will be graded.
+- **Why it failed**: when Kalshi or Bovada looks cheap against Pinnacle, Pinnacle is usually the one about to move (sections 9 and 13). The gap was the news arriving, not a mistake to pick off.
+- The picks are off the site's front page. The record stays, with the reason. The learner (section 9) may still earn its way to picks of its own.
+
+**Nightly notes, 2026-12-29**: 57 publishes, longest gap 31 minutes; two refused price checks (401), each fine on the next pass. The site's address sometimes answers automated checks with a robot test (403, "Vercel Security Checkpoint"); that is also what the odd page on December 26 was. People pass it unseen, and the Chaptiv app reads the file from GitHub.
+- **Deep model**: 11-6 (+4.1 units, +23.9%), worth +1.6% at the close (-4.8 to +8.1). Men's 7-1 and women's 4-5 before today's games. 26 more are waiting. Of 43 picks, 39 were made at ESPN's opener; the other four were 1 to 3 points later because the line moved between two of our looks, and they are graded at the number we got.
+  Since they were made 23 lines moved our way, 7 against and 13 not at all, +0.79 points on average. It is the pattern the backtest showed, on far too few games.
+- **Flagged**: 22-11 (+8.9 units, +1.52 points of closing value). Most are in college games where the deep model has a pick too, so the two are not separate evidence.
+- **NHL**, 24 games: log loss .6803 for the new chance, .6680 for the plain one, .6861 for the close; distance from the close 2.79 against 3.51. Shot quality on paper: 13 first-look bets, -4.0 units, worth +0.6%.
+- **Silent NBA line**, 44 games: average miss 12.88 against 12.74, distance from the close 1.63 against 2.30.
+- **Others**: every line 235-223-3 (-6.5 units); winners 154-40 (79.4% against 76.6% expected; on 95 games with a favorite 73% against 78% for the favorite); posting 103 games (worth -3.6%); following Kalshi 31 games at Bovada (+3.5%, -9.2 units) and 32 at DraftKings (+4.8%, -6.2 units); learner 181 games, 56 of 1,447 prices dropped.

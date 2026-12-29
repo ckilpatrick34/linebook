@@ -51,7 +51,7 @@ Football markets that failed their tests (NFL totals, college football) are pric
 Since December 23, 2026, college football spreads also learn from every play and passer (`kilbook/cfb.py`): 12.15 points off on average over 2,390 unseen games, against 12.29 before and 11.83 for Vegas.
 
 **Price picks** (`kilbook/shop.py`) are a separate live test. They compare Kalshi and Bovada with Pinnacle's no-vig price and lock a bet that is
-at least 1.5% cheap after fees. The rules are in [RESEARCH.md](docs/RESEARCH.md), section 8. Also unproven.
+at least 1.5% cheap after fees. The rules are in [RESEARCH.md](docs/RESEARCH.md), section 8. They stopped themselves on December 29, 2026: after 100 results they were worth 2.8% less than they cost.
 
 To refresh a sport: `research/fetch_espn.py` collects games, `research/daily_sports.py` tunes and scores, `research/snapshot.py`
 freezes the result into `kilbook/state` and `kilbook/config.json`.

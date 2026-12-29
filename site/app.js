@@ -66,11 +66,11 @@ function renderDeep(r) {
 }
 
 function renderShop(r) {
-  const s = r.shop, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => ["shop", "learned"].includes(p.rule) && !p.result && new Date(p.kickoff) > Date.now()).reverse();
+  const s = r.shop, tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`, open = r.picks.filter((p) => (p.rule === "learned" || (p.rule === "shop" && !r.shop_stopped)) && !p.result && new Date(p.kickoff) > Date.now()).reverse();
   $("#shop").innerHTML = tile(wlp(s), "Wins, losses, pushes") + tile(s.roi == null ? "–" : `${plus(s.roi)}%`, `Return on stakes (${plus(s.units, 2) || 0} units)`) +
-    tile(s.value == null ? "–" : `${plus(s.value, 1)}%`, "Average worth at Pinnacle’s last price") + tile(s.pending, "Locked, waiting on a result");
+    tile(s.value == null ? "–" : `${plus(s.value, 1)}%`, `Average worth at Pinnacle’s last price${r.shop_stopped ? ". Stopped at its first check: losing" : ""}`) + tile(s.pending, "Locked, waiting on a result");
   const rows = (ps) => ps.map((p) => `<tr><td><span class="flag">⚑ ${bet(p)}</span><br><small>${esc(p.away)} at ${esc(p.home)}</small></td><td>${esc(p.book)}</td><td class="n">${price(p.price)}</td><td class="n">${plus(p.gap * 100)}%</td><td class="n">${Math.round(p.ours * 100)}%</td><td>${time(p.kickoff, { weekday: "short", hour: "numeric", minute: "2-digit" })}</td></tr>`).join("");
-  $("#buys").innerHTML = `<h2 class="day">Price picks</h2><p class="sub">Bets on sale for less than Pinnacle says they are worth. New and unproven, and Pinnacle has moved against several since we locked them. Treat these as a test, not advice.</p>` + (open.length ? `<div class="scroll"><table><thead><tr><th>Bet</th><th>Where</th><th class="n">Price</th><th class="n">Edge</th><th class="n">Chance</th><th>Starts</th></tr></thead><tbody>${rows(open.slice(0, 5))}</tbody></table></div>${open.length > 5 ? `<details><summary>${open.length - 5} more</summary><div class="scroll"><table><tbody>${rows(open.slice(5))}</tbody></table></div></details>` : ""}` : `<p class="empty">Nothing is priced wrong right now.</p>`);
+  if (!r.shop_stopped || open.length) $("#buys").innerHTML = `<h2 class="day">Price picks</h2><p class="sub">Bets on sale for less than Pinnacle says they are worth. New and unproven, and Pinnacle has moved against several since we locked them. Treat these as a test, not advice.</p>` + (open.length ? `<div class="scroll"><table><thead><tr><th>Bet</th><th>Where</th><th class="n">Price</th><th class="n">Edge</th><th class="n">Chance</th><th>Starts</th></tr></thead><tbody>${rows(open.slice(0, 5))}</tbody></table></div>${open.length > 5 ? `<details><summary>${open.length - 5} more</summary><div class="scroll"><table><tbody>${rows(open.slice(5))}</tbody></table></div></details>` : ""}` : `<p class="empty">Nothing is priced wrong right now.</p>`);
 }
 
 function renderWinners(r, test) {
