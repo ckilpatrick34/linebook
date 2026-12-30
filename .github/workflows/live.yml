@@ -13,7 +13,7 @@ permissions:
   actions: write # to start the next job
 concurrency:
   group: live
-  cancel-in-progress: true # new code takes over at once; an unfinished pass publishes nothing
+  cancel-in-progress: ${{ github.event_name == 'push' }} # only new code takes over at once. A scheduled run waits for the loop: cancelling it loses what it has not published yet
 jobs:
   deep: # predicts the next two days of college basketball from box scores; the loop below bets on it (kilbook/deep.py)
     runs-on: ubuntu-latest
