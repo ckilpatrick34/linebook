@@ -12,14 +12,14 @@
  },
  "all": {
   "w": 241,
-  "l": 233,
+  "l": 235,
   "p": 3,
-  "pending": 162,
-  "units": -10.98,
-  "roi": -2.3,
+  "pending": 160,
+  "units": -12.98,
+  "roi": -2.7,
   "clv": 0.11,
   "value": null,
-  "beat_close": 31.4
+  "beat_close": 31.3
  },
  "shop": {
   "w": 63,
@@ -217,14 +217,14 @@
    },
    "all": {
     "w": 53,
-    "l": 49,
+    "l": 50,
     "p": 0,
-    "pending": 54,
-    "units": -1.12,
-    "roi": -1.1,
+    "pending": 53,
+    "units": -2.12,
+    "roi": -2.1,
     "clv": 0.33,
     "value": null,
-    "beat_close": 31.4
+    "beat_close": 31.1
    }
   },
   {
@@ -243,14 +243,14 @@
    },
    "all": {
     "w": 55,
-    "l": 48,
+    "l": 49,
     "p": 0,
-    "pending": 56,
-    "units": 1.87,
-    "roi": 1.8,
+    "pending": 55,
+    "units": 0.87,
+    "roi": 0.8,
     "clv": 0.27,
     "value": null,
-    "beat_close": 44.7
+    "beat_close": 44.2
    }
   },
   {
@@ -478,16 +478,16 @@
  },
  "winners": {
   "all": {
-   "right": 176,
+   "right": 177,
    "wrong": 43,
-   "pending": 112,
-   "pct": 80.4,
-   "expected": 77.9,
-   "both": 100,
-   "us": 72.0,
-   "favorite": 78.0,
-   "units": 2.55,
-   "priced": 100
+   "pending": 111,
+   "pct": 80.5,
+   "expected": 78.0,
+   "both": 101,
+   "us": 72.3,
+   "favorite": 78.2,
+   "units": 2.57,
+   "priced": 101
   },
   "leagues": {
    "nba": {
@@ -515,16 +515,16 @@
     "priced": 25
    },
    "ncaab": {
-    "right": 63,
+    "right": 64,
     "wrong": 3,
-    "pending": 66,
+    "pending": 65,
     "pct": 95.5,
-    "expected": 90.3,
-    "both": 22,
-    "us": 90.9,
-    "favorite": 95.5,
-    "units": 2.48,
-    "priced": 22
+    "expected": 90.4,
+    "both": 23,
+    "us": 91.3,
+    "favorite": 95.7,
+    "units": 2.5,
+    "priced": 23
    },
    "cfb": {
     "right": 8,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2026-12-29T22:00Z",
+    "home": "Cincinnati",
+    "away": "Bethune",
+    "side": "home",
+    "ours": 92.9,
+    "vegas": 95.8,
+    "home_score": 94,
+    "away_score": 59,
+    "result": "W",
+    "at": "2026-12-29T16:03:44Z",
+    "hash": "16fcd0608b7909e44dc91d669533e25a254577a2d9fbba47c59529c2d14b736e"
+   },
    {
     "league": "ncaab",
     "kickoff": "2026-12-29T20:30Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-28T18:05:24Z",
     "hash": "410e426c7dc0e22a31301fd92c31d2986bf6791dc9a7a348100494bb3c31828e"
-   },
-   {
-    "league": "nhl",
-    "kickoff": "2026-12-29T00:00Z",
-    "home": "Sabres",
-    "away": "Red Wings",
-    "side": "home",
-    "ours": 59.1,
-    "vegas": 55.1,
-    "home_score": 2,
-    "away_score": 6,
-    "result": "L",
-    "at": "2026-12-28T18:05:24Z",
-    "hash": "8ae29ecd45d41da41b5b6e4b6941f9f67c89ea06dc73a7265f43cb07912bca51"
    }
   ]
  },
@@ -6235,7 +6235,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 94,
+   "away_score": 59,
+   "close": 147.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401921752-spread",
@@ -6256,7 +6262,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 94,
+   "away_score": 59,
+   "close": 22.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "wcbb-401922062-total",
