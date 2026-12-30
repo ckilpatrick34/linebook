@@ -478,10 +478,10 @@
  },
  "winners": {
   "all": {
-   "right": 280,
+   "right": 281,
    "wrong": 69,
-   "pending": 103,
-   "pct": 80.2,
+   "pending": 102,
+   "pct": 80.3,
    "expected": 79.1,
    "both": 168,
    "us": 75.0,
@@ -491,11 +491,11 @@
   },
   "leagues": {
    "wcbb": {
-    "right": 70,
+    "right": 71,
     "wrong": 16,
-    "pending": 48,
-    "pct": 81.4,
-    "expected": 88.0,
+    "pending": 47,
+    "pct": 81.6,
+    "expected": 88.1,
     "both": 7,
     "us": 85.7,
     "favorite": 85.7,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-30T20:00Z",
+    "home": "Colorado St",
+    "away": "SD Mines",
+    "side": "home",
+    "ours": 99.3,
+    "vegas": null,
+    "home_score": 92,
+    "away_score": 53,
+    "result": "W",
+    "at": "2026-12-30T14:01:35Z",
+    "hash": "37600ca9c7414a5c1b2753c05f764230cfca78c0766e642ecd2875398ee88afb"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-30T19:00Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-29T19:02:08Z",
     "hash": "49dd6c7c255cdc40950a6a8052d169c384eb0e9e69a4e0b153d1f9855f78c4dd"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-30T01:00Z",
-    "home": "Kansas St",
-    "away": "Omaha",
-    "side": "home",
-    "ours": 90.0,
-    "vegas": 93.5,
-    "home_score": 76,
-    "away_score": 59,
-    "result": "W",
-    "at": "2026-12-29T19:02:08Z",
-    "hash": "d8a431e83dcf27f2338c1cc30736f530068690b9602d8052bf0ff57b8dcec0fa"
    }
   ]
  },
