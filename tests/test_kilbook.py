@@ -929,3 +929,7 @@ def test_price_picks_leave_the_front_page_once_stopped():
     rows = lambda n, v: [x for i in range(n) for x in (lock(i), grade(i, v + (i % 2)))]
     assert not live.record(rows(99, -5))["shop_stopped"] and live.record(rows(100, -5))["shop_stopped"] and not live.record(rows(100, 5))["shop_stopped"]
     assert "shop_stopped" in (live.ROOT / "site" / "app.js").read_text()
+
+
+def test_only_new_code_interrupts_the_live_loop():
+    assert "cancel-in-progress: ${{ github.event_name == 'push' }}" in (live.ROOT / ".github" / "workflows" / "live.yml").read_text()
