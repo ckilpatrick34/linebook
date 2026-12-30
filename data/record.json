@@ -14,7 +14,7 @@
   "w": 323,
   "l": 320,
   "p": 3,
-  "pending": 125,
+  "pending": 126,
   "units": -25.03,
   "roi": -3.9,
   "clv": 0.08,
@@ -427,7 +427,7 @@
     "w": 11,
     "l": 12,
     "p": 0,
-    "pending": 8,
+    "pending": 9,
     "units": -1.89,
     "roi": -8.2,
     "clv": -0.13,
@@ -478,11 +478,11 @@
  },
  "winners": {
   "all": {
-   "right": 281,
+   "right": 282,
    "wrong": 69,
-   "pending": 103,
+   "pending": 102,
    "pct": 80.3,
-   "expected": 79.1,
+   "expected": 79.2,
    "both": 168,
    "us": 75.0,
    "favorite": 76.8,
@@ -491,11 +491,11 @@
   },
   "leagues": {
    "wcbb": {
-    "right": 71,
+    "right": 72,
     "wrong": 16,
-    "pending": 48,
-    "pct": 81.6,
-    "expected": 88.1,
+    "pending": 47,
+    "pct": 81.8,
+    "expected": 88.3,
     "both": 7,
     "us": 85.7,
     "favorite": 85.7,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-30T21:00Z",
+    "home": "Florida A&M",
+    "away": "Ft Lauderdale",
+    "side": "home",
+    "ours": 98.6,
+    "vegas": null,
+    "home_score": 104,
+    "away_score": 24,
+    "result": "W",
+    "at": "2026-12-30T15:01:34Z",
+    "hash": "4b89d51e3ff1d43f2fc6375c65302958caf1fafe684641689dd3e46afd555b08"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-30T20:00Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-29T19:02:08Z",
     "hash": "0810fa92e5e1db0af0f540ad6bd934c55c371d73e55cd414257882a2ac1e5303"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-30T01:00Z",
-    "home": "Grand Canyon",
-    "away": "Justice",
-    "side": "home",
-    "ours": 99.9,
-    "vegas": null,
-    "home_score": 114,
-    "away_score": 84,
-    "result": "W",
-    "at": "2026-12-29T19:02:08Z",
-    "hash": "49dd6c7c255cdc40950a6a8052d169c384eb0e9e69a4e0b153d1f9855f78c4dd"
    }
   ]
  },
@@ -3653,6 +3653,27 @@
    "rule": "deep",
    "line": false,
    "edge": 0.0421
+  },
+  {
+   "id": "wcbb-401922868-spread",
+   "at": "2026-12-30T22:47:47Z",
+   "league": "wcbb",
+   "kickoff": "2026-12-31T00:00Z",
+   "home": "West Virginia",
+   "away": "Kansas",
+   "market": "spread",
+   "side": "home",
+   "ours": 13.7,
+   "vegas": 13.5,
+   "gap": 0.2,
+   "price": -105,
+   "flag": false,
+   "book": "DraftKings",
+   "hash": "938cd9d72a3adead19e58e3d2b396e73f04cfb03a7ef84ab55cc178a62e709cd",
+   "early": false,
+   "rule": false,
+   "line": false,
+   "edge": false
   },
   {
    "id": "nhl-401893031-total",
