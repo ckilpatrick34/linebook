@@ -479,9 +479,9 @@
  "winners": {
   "all": {
    "right": 355,
-   "wrong": 96,
-   "pending": 2,
-   "pct": 78.7,
+   "wrong": 97,
+   "pending": 1,
+   "pct": 78.5,
    "expected": 78.0,
    "both": 226,
    "us": 73.9,
@@ -492,9 +492,9 @@
   "leagues": {
    "wcbb": {
     "right": 106,
-    "wrong": 28,
-    "pending": 1,
-    "pct": 79.1,
+    "wrong": 29,
+    "pending": 0,
+    "pct": 78.5,
     "expected": 85.2,
     "both": 16,
     "us": 75.0,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "wcbb",
+    "kickoff": "2026-12-31T04:00Z",
+    "home": "Hawai'i",
+    "away": "Nevada",
+    "side": "home",
+    "ours": 85.1,
+    "vegas": null,
+    "home_score": 60,
+    "away_score": 64,
+    "result": "L",
+    "at": "2026-12-30T22:02:47Z",
+    "hash": "1b8e0bd7f4ce2c146981e59cca4d1bb0db1f64c2f5b6ed4b211bd904afcd0519"
+   },
    {
     "league": "wcbb",
     "kickoff": "2026-12-31T03:00Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-30T18:01:34Z",
     "hash": "01f97be7200491c7a7593af43be15d5553109e9311cd26c25cf0a3e65624e95a"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-31T00:00Z",
-    "home": "Bucknell",
-    "away": "Colgate",
-    "side": "away",
-    "ours": 66.7,
-    "vegas": 42.5,
-    "home_score": 45,
-    "away_score": 68,
-    "result": "W",
-    "at": "2026-12-30T18:01:34Z",
-    "hash": "93a26c5b06f001b3d9d51c0deccb1914f94e23fc74f2347440cd074b5b1249f4"
    }
   ]
  },
