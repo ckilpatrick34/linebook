@@ -734,3 +734,22 @@ At its first check, 100 graded picks with a closing price, they were worth **-2.
 - **Silent NBA line**, 53 games: average miss 13.13 for both; distance from the close 1.69 against 2.32.
 - **Others**: posting 143 games (worth -3.8%; its check is at 150); learner 247 games, 62 of 1,968 prices dropped, no version live.
 - No new strategy tested tonight.
+
+### Decision on posting our own price (section 11), 2026-12-31: stopped
+At its first check, 150 games with a fill, the fills were worth **-3.7% (-4.9% to -2.6%)** at Pinnacle's last price. The whole range is below zero, which is the stop written down before the first order.
+- **Why it failed**: an offer that looks 2% good by Pinnacle is taken mostly when Pinnacle is about to move against it. The people taking it know first. It is the same lesson as price picks (section 8), from the other side of the trade.
+- **A bug in the stop, fixed.** The stop also switched off two things it should not have: the scouts that section 12's learner feeds on, and the grading of fills already held. Both were off from 2026-12-30 21:02 UTC until this fix. Now the stop only blocks new offers.
+  171 held fills (33 of them section 11's) belonged to games that started or were about to start while it was off. Their last price is hours old, so they are left out, not graded. None can change the decision, which counts the first 150 games only. The 264 offers left standing when it stopped were never pulled and are dropped too.
+
+**Nightly notes, 2026-12-31**: 58 publishes, longest gap 30 minutes. Yesterday's fix to the restarts works: five loops in a row ran to their end and handed over, and the scheduled runs only waited.
+- **Deep model**: 45-36 (+5.3 units, +6.5%), 20-15 on the day, but worth -1.4% at the close (-3.7 to +1.0). Men's spreads 22-11 (worth +0.9%), men's totals 17-13 (-2.5%), women's 6-12 (-3.4%). Of 109 picks 46 lines moved our way, 24 against and 39 not at all, +0.39 points on average, down from +0.79 two days ago.
+  A price at -110 needs about half a point of movement to be worth its cost, so the average move is not enough yet. The record looks better than the prices do, as price picks did. The check at 100 is next, 19 results away.
+- **Late picks**: 12 of 109 were not at ESPN's opener. For picks locked after the split was written down: 6 graded at the opener worth -4.3%, none late yet.
+- **Kalshi leads Pinnacle, third measurement** (only prices since 2026-12-24 09:00 UTC, 198 games, 791 numbers): Pinnacle then moved 0.89 of the gap towards Kalshi (0.70 to 1.11). By market, totals 1.21, spreads 0.60, moneylines 0.59; by sport, college 1.05, NBA 0.75, NHL 0.34.
+  The finding is solid by now. Making money from it is not: following it at Bovada is worth +0.7% over 64 games (-9.1 units; its first check neither passed nor stopped it) and at DraftKings +2.3% over 84 (-9.6 units), and prices that lasted ten minutes were worth -1.9% and -3.2%.
+- **Flagged**: 40-23 (+13.3 units, +1.17 points of closing value). **Every line**: 382-377-3 (-29.9 units).
+- **Winners**: 355-97 (78.5% against 78.0% expected); on 226 games with a favorite, 73.9% against 76.1% for the favorite.
+- **NHL**, 40 games: log loss .6540 for the new chance, .6603 for the plain one, .6511 for the close; distance from the close 3.38 against 3.95. Shot quality on paper: first look 24 bets, -0.9 units, worth -0.1%; last look 22 bets, -1.0 units, worth -1.8%.
+- **Silent NBA line**, 59 games: average miss 12.39 against 12.47, distance from the close 1.75 against 2.32.
+- **Learner**: 299 games, 68 of 2,452 prices dropped, no version live. **Price picks** 69-46-1, worth -2.8%, still stopped.
+- No new strategy tested tonight.

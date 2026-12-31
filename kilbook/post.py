@@ -39,6 +39,7 @@ class Poster:
         self.before = before or {}
         self.herd = Herd(folder / "posters.json", POSTERS, self.done, now or datetime.now(timezone.utc), "posting")
         self.over = {r["key"] for r in self.done}
+        self.off = self.report()["stopped"]  # no new offers; the learner's scouts and fills already held go on
 
     def check(self, now):
         """See which standing orders were taken since the last look, then pull the rest."""
@@ -80,7 +81,7 @@ class Poster:
             r = {"league": lg, **p, "book": "Kalshi", "main": f[4], "fair": round(fair, 4), "edge": round(edge, 4), "kal": round(p.pop("mid") / pay - 1, 4), "at": stamp(now), "kickoff": stamp(start),
                  "hours": round((start - now).total_seconds() / 3600, 2)}
             r.pop("mid", None)
-            if edge >= LOW and key not in self.filled and key not in self.over and edge > best.get(key, {"edge": 0})["edge"]:
+            if not self.off and edge >= LOW and key not in self.filled and key not in self.over and edge > best.get(key, {"edge": 0})["edge"]:
                 best[key] = r
             key += f"-{p['side']}-scout"
             if edge >= SCOUT and key not in self.filled and key not in self.over and abs(fair - .5) < abs(scouts.get(key, {"fair": 9})["fair"] - .5):
