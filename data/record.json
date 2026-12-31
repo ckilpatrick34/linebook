@@ -1,21 +1,21 @@
 {
  "flagged": {
   "w": 40,
-  "l": 22,
+  "l": 23,
   "p": 0,
-  "pending": 16,
-  "units": 14.33,
-  "roi": 23.1,
-  "clv": 1.15,
+  "pending": 15,
+  "units": 13.33,
+  "roi": 21.2,
+  "clv": 1.17,
   "value": null,
-  "beat_close": 61.3
+  "beat_close": 61.9
  },
  "all": {
-  "w": 380,
-  "l": 375,
+  "w": 382,
+  "l": 377,
   "p": 3,
-  "pending": 19,
-  "units": -29.33,
+  "pending": 15,
+  "units": -29.89,
   "roi": -3.9,
   "clv": 0.11,
   "value": null,
@@ -165,14 +165,14 @@
    },
    "all": {
     "w": 31,
-    "l": 31,
+    "l": 32,
     "p": 0,
-    "pending": 1,
-    "units": -3.07,
-    "roi": -4.9,
-    "clv": 0.05,
+    "pending": 0,
+    "units": -4.07,
+    "roi": -6.5,
+    "clv": 0.02,
     "value": null,
-    "beat_close": 35.5
+    "beat_close": 34.9
    }
   },
   {
@@ -180,25 +180,25 @@
    "market": "total",
    "flagged": {
     "w": 7,
-    "l": 7,
+    "l": 8,
     "p": 0,
-    "pending": 4,
-    "units": -0.62,
-    "roi": -4.4,
-    "clv": 0.86,
+    "pending": 3,
+    "units": -1.62,
+    "roi": -10.8,
+    "clv": 1.0,
     "value": null,
-    "beat_close": 71.4
+    "beat_close": 73.3
    },
    "all": {
     "w": 28,
-    "l": 35,
+    "l": 36,
     "p": 0,
-    "pending": 4,
-    "units": -9.42,
-    "roi": -14.9,
-    "clv": 0.1,
+    "pending": 3,
+    "units": -10.42,
+    "roi": -16.3,
+    "clv": 0.14,
     "value": null,
-    "beat_close": 42.9
+    "beat_close": 43.8
    }
   },
   {
@@ -268,15 +268,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 29,
+    "w": 30,
     "l": 23,
     "p": 0,
-    "pending": 1,
-    "units": 6.65,
-    "roi": 12.8,
+    "pending": 0,
+    "units": 7.3,
+    "roi": 13.8,
     "clv": 0.06,
     "value": null,
-    "beat_close": 32.7
+    "beat_close": 32.1
    }
   },
   {
@@ -294,15 +294,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 29,
+    "w": 30,
     "l": 20,
     "p": 0,
-    "pending": 1,
-    "units": 4.07,
-    "roi": 8.3,
+    "pending": 0,
+    "units": 4.87,
+    "roi": 9.7,
     "clv": 0.06,
     "value": null,
-    "beat_close": 6.1
+    "beat_close": 6.0
    }
   },
   {
@@ -478,16 +478,16 @@
  },
  "winners": {
   "all": {
-   "right": 354,
-   "wrong": 95,
-   "pending": 4,
-   "pct": 78.8,
-   "expected": 78.1,
-   "both": 224,
-   "us": 74.1,
-   "favorite": 76.3,
-   "units": 5.73,
-   "priced": 224
+   "right": 355,
+   "wrong": 96,
+   "pending": 2,
+   "pct": 78.7,
+   "expected": 78.0,
+   "both": 226,
+   "us": 73.9,
+   "favorite": 76.1,
+   "units": 5.37,
+   "priced": 226
   },
   "leagues": {
    "wcbb": {
@@ -503,16 +503,16 @@
     "priced": 16
    },
    "nhl": {
-    "right": 24,
+    "right": 25,
     "wrong": 17,
-    "pending": 1,
-    "pct": 58.5,
-    "expected": 57.3,
-    "both": 40,
-    "us": 60.0,
-    "favorite": 60.0,
-    "units": -0.69,
-    "priced": 40
+    "pending": 0,
+    "pct": 59.5,
+    "expected": 57.5,
+    "both": 41,
+    "us": 61.0,
+    "favorite": 61.0,
+    "units": -0.04,
+    "priced": 41
    },
    "ncaab": {
     "right": 154,
@@ -528,15 +528,15 @@
    },
    "nba": {
     "right": 44,
-    "wrong": 15,
-    "pending": 1,
-    "pct": 74.6,
-    "expected": 66.4,
-    "both": 41,
-    "us": 78.0,
-    "favorite": 78.0,
-    "units": 6.26,
-    "priced": 41
+    "wrong": 16,
+    "pending": 0,
+    "pct": 73.3,
+    "expected": 66.3,
+    "both": 42,
+    "us": 76.2,
+    "favorite": 76.2,
+    "units": 5.26,
+    "priced": 42
    },
    "cfb": {
     "right": 13,
@@ -579,6 +579,20 @@
     "hash": "87f6cb27745e7e3907de03dd5d4f68cdd363f391bfc09e6fb8c6d4b2d0c23054"
    },
    {
+    "league": "nhl",
+    "kickoff": "2026-12-31T03:00Z",
+    "home": "Kings",
+    "away": "Maple Leafs",
+    "side": "home",
+    "ours": 63.5,
+    "vegas": 58.3,
+    "home_score": 3,
+    "away_score": 2,
+    "result": "W",
+    "at": "2026-12-30T21:02:46Z",
+    "hash": "ee167c93e4828cd458759a745a18931b83d5d4477048dbfce9d43e9219347637"
+   },
+   {
     "league": "ncaab",
     "kickoff": "2026-12-31T03:00Z",
     "home": "Oregon St",
@@ -591,6 +605,20 @@
     "result": "W",
     "at": "2026-12-30T21:02:46Z",
     "hash": "a7cc6579741dacb132970e4fce5cfba8e5303a5c6483e3256365bc6ca8e7f054"
+   },
+   {
+    "league": "nba",
+    "kickoff": "2026-12-31T03:00Z",
+    "home": "Warriors",
+    "away": "Rockets",
+    "side": "away",
+    "ours": 60.8,
+    "vegas": 28.6,
+    "home_score": 106,
+    "away_score": 105,
+    "result": "L",
+    "at": "2026-12-30T21:02:46Z",
+    "hash": "bb8dd28124792960c6172f23a0fcb999d6e2e8e327f7a40400a613e4bccc8f50"
    },
    {
     "league": "wcbb",
@@ -1375,34 +1403,6 @@
     "result": "W",
     "at": "2026-12-30T18:01:34Z",
     "hash": "93a26c5b06f001b3d9d51c0deccb1914f94e23fc74f2347440cd074b5b1249f4"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-31T00:00Z",
-    "home": "Purdue FW",
-    "away": "Robert Morris",
-    "side": "home",
-    "ours": 72.6,
-    "vegas": 52.5,
-    "home_score": 59,
-    "away_score": 65,
-    "result": "L",
-    "at": "2026-12-30T18:01:34Z",
-    "hash": "13230fb9447a099d13905e07d4cb4e525bbdf7d26d8737141700a67700c25496"
-   },
-   {
-    "league": "ncaab",
-    "kickoff": "2026-12-31T00:00Z",
-    "home": "Cleveland St",
-    "away": "Wright St",
-    "side": "away",
-    "ours": 85.6,
-    "vegas": 15.8,
-    "home_score": 66,
-    "away_score": 100,
-    "result": "W",
-    "at": "2026-12-30T18:01:34Z",
-    "hash": "502cf99cee6263262f8b30e9d0ec1a675db9b8993cfd09d05aeffee1b7068c84"
    }
   ]
  },
@@ -2497,7 +2497,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 6.5,
+   "result": "W",
+   "units": 0.8,
+   "clv": -0.0
   },
   {
    "id": "nhl-401893034-moneyline",
@@ -2518,7 +2524,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 3,
+   "away_score": 2,
+   "close": 58.3,
+   "result": "W",
+   "units": 0.6452,
+   "clv": 0.0
   },
   {
    "id": "nba-401910225-total",
@@ -2539,7 +2551,13 @@
    "early": true,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 106,
+   "away_score": 105,
+   "close": 222.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 3.0
   },
   {
    "id": "nba-401910225-spread",
@@ -2560,7 +2578,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 106,
+   "away_score": 105,
+   "close": -5.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -2.0
   },
   {
    "id": "nhl-401893033-total",
