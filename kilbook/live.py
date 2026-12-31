@@ -318,7 +318,7 @@ def main():
         poster.open = {}
     follower = follow.Follower(ROOT / "data")
     edge = nhl_edge.Edge(ROOT / "data")
-    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, None if poster.report()["stopped"] else poster, follower, edge)
+    bought, kept = shop.run(soon, rows, datetime.now(timezone.utc), last, learner, poster, follower, edge)
     edge.close(leagues["nhl"].done, now)
     follower.close(datetime.now(timezone.utc), {(g["league"], g["id"]): g for g in games})
     write(ROOT / "data" / "learning.json", learner.report() | {"posting": poster.report(), "following": follower.report()})

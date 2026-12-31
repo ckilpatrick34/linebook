@@ -933,3 +933,17 @@ def test_price_picks_leave_the_front_page_once_stopped():
 
 def test_only_new_code_interrupts_the_live_loop():
     assert "cancel-in-progress: ${{ github.event_name == 'push' }}" in (live.ROOT / ".github" / "workflows" / "live.yml").read_text()
+
+
+def test_a_stopped_posting_test_still_feeds_its_learner_and_grades_its_fills(tmp_path):
+    now, start = datetime(2026, 12, 31, 12, tzinfo=timezone.utc), datetime(2026, 12, 31, 20, tzinfo=timezone.utc)
+    done = [{"key": str(i), "league": "nba", "game": str(i), "kickoff": str(1000 + i), "at": "a", "seen": "b", "value": -3 + i % 2} for i in range(150)]
+    offers = lambda: [{"game": "9", "market": "total", "line": 220.5, "side": "over", "price": .47, "ticker": "T", "yes": True, "mid": .5}]
+    for rows, kinds in ((done[:149], {True, False}), (done, {True})):
+        p = post.Poster(tmp_path, None, now=now)
+        p.done, p.off = rows, False
+        p.off = p.report()["stopped"]
+        p.filled = {"held": {"league": "nba", "game": "9", "market": "total", "line": 220.5, "side": "over", "last": .5}}
+        p.see("nba", {"9": {"start": start}}, offers(), {("9", "total", 220.5): (.5, .5, 0, 0, True)}, now, lambda *a: .52)
+        assert {bool(o.get("scout")) for o in p.open.values()} == kinds and p.filled["held"]["last"] == .52
+    assert "poster.report()[\"stopped\"] else" not in (live.ROOT / "kilbook" / "live.py").read_text()
