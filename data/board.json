@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:43:14Z",
+ "updated": "2026-12-31T11:13:14Z",
  "trained": {
   "nfl": {
    "games": 7516,
@@ -275,15 +275,15 @@
     "rating": 14.6
    },
    {
-    "team": "Missouri",
-    "rating": 13.6
-   },
-   {
     "team": "Louisville",
     "rating": 13.6
    },
    {
     "team": "Nebraska",
+    "rating": 13.6
+   },
+   {
+    "team": "Missouri",
     "rating": 13.6
    },
    {
@@ -1097,7 +1097,17 @@
      "side": "home",
      "early": false,
      "price": -110,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-31T11:13:50Z",
+      "side": "home",
+      "ours": 0.9,
+      "vegas": -2.5,
+      "gap": 3.4,
+      "price": -110,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 49.5,
@@ -1107,7 +1117,17 @@
      "side": "over",
      "early": false,
      "price": -108,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2026-12-31T11:13:50Z",
+      "side": "over",
+      "ours": 49.5,
+      "vegas": 47.5,
+      "gap": 2.0,
+      "price": -108,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -1277,12 +1297,12 @@
     },
     "total": {
      "ours": 205.9,
-     "vegas": 206.5,
+     "vegas": 205.5,
      "open": 209.5,
-     "gap": -0.6,
-     "side": "under",
+     "gap": 0.4,
+     "side": "over",
      "early": false,
-     "price": -112,
+     "price": -113,
      "flag": false,
      "locked": {
       "at": "2026-12-31T00:04:10Z",
