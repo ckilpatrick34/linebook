@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:48:10Z",
+ "updated": "2027-01-01T05:18:11Z",
  "trained": {
   "nfl": {
    "games": 7517,
@@ -37,14 +37,14 @@
  "ratings": {
   "nfl": [
    {
-    "team": "BUF",
-    "rating": 7.5,
-    "qb": "Josh Allen"
-   },
-   {
     "team": "SF",
     "rating": 7.5,
     "qb": "Brock Purdy"
+   },
+   {
+    "team": "BUF",
+    "rating": 7.5,
+    "qb": "Josh Allen"
    },
    {
     "team": "SEA",
@@ -62,14 +62,14 @@
     "qb": "Patrick Mahomes"
    },
    {
-    "team": "CIN",
-    "rating": 4.8,
-    "qb": "Joe Burrow"
-   },
-   {
     "team": "JAX",
     "rating": 4.8,
     "qb": "Trevor Lawrence"
+   },
+   {
+    "team": "CIN",
+    "rating": 4.8,
+    "qb": "Joe Burrow"
    },
    {
     "team": "LA",
@@ -92,14 +92,14 @@
     "qb": "Bo Nix"
    },
    {
-    "team": "MIN",
-    "rating": 3.2,
-    "qb": "Kirk Cousins"
-   },
-   {
     "team": "DET",
     "rating": 3.2,
     "qb": "Jared Goff"
+   },
+   {
+    "team": "MIN",
+    "rating": 3.2,
+    "qb": "Kirk Cousins"
    },
    {
     "team": "CAR",
@@ -1101,12 +1101,12 @@
     },
     "total": {
      "ours": 43.5,
-     "vegas": 43.5,
+     "vegas": 44.5,
      "open": 44.5,
-     "gap": 0.0,
-     "side": null,
+     "gap": -1.0,
+     "side": "under",
      "early": false,
-     "price": -110,
+     "price": -118,
      "flag": false
     }
    }
@@ -1672,11 +1672,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.18,
+     "by": 1.25,
      "bet": true
     },
     "total": {
-     "by": 0.96,
+     "by": 0.97,
      "bet": false
     }
    },
@@ -1716,7 +1716,7 @@
      "gap": 3.0,
      "side": "home",
      "early": false,
-     "price": -110,
+     "price": -112,
      "flag": false,
      "locked": {
       "at": "2027-01-01T03:17:36Z",
@@ -1744,11 +1744,11 @@
   {
    "moves": {
     "spread": {
-     "by": -1.41,
+     "by": -1.4,
      "bet": true
     },
     "total": {
-     "by": -0.59,
+     "by": -0.67,
      "bet": false
     }
    },
@@ -1808,7 +1808,7 @@
      "gap": -0.5,
      "side": "under",
      "early": false,
-     "price": -111,
+     "price": -113,
      "flag": false
     }
    }
@@ -1878,11 +1878,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.53,
+     "by": 0.64,
      "bet": false
     },
     "total": {
-     "by": 1.67,
+     "by": 1.98,
      "bet": true
     }
    },
@@ -1922,17 +1922,17 @@
      "gap": 1.5,
      "side": "home",
      "early": false,
-     "price": -111,
+     "price": -115,
      "flag": false
     },
     "total": {
      "ours": 156.7,
-     "vegas": 155.5,
+     "vegas": 154.5,
      "open": 152.5,
-     "gap": 1.2,
+     "gap": 2.2,
      "side": "over",
      "early": false,
-     "price": -106,
+     "price": -111,
      "flag": false
     }
    }
@@ -2303,11 +2303,11 @@
   {
    "moves": {
     "spread": {
-     "by": 1.15,
+     "by": 0.9,
      "bet": true
     },
     "total": {
-     "by": 1.52,
+     "by": 1.49,
      "bet": false
     }
    },
@@ -2347,7 +2347,7 @@
      "gap": 0.8,
      "side": "home",
      "early": false,
-     "price": -115,
+     "price": -108,
      "flag": false,
      "locked": {
       "at": "2026-12-31T19:46:17Z",
@@ -2385,11 +2385,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.45,
-     "bet": true
+     "by": -0.4,
+     "bet": false
     },
     "total": {
-     "by": 0.74,
+     "by": 0.25,
      "bet": false
     }
    },
@@ -2449,7 +2449,7 @@
      "gap": 1.4,
      "side": "over",
      "early": false,
-     "price": -113,
+     "price": -105,
      "flag": false
     }
    }
@@ -3158,12 +3158,12 @@
    "markets": {
     "spread": {
      "ours": 10.6,
-     "vegas": 15.5,
+     "vegas": 14.5,
      "open": 16.5,
-     "gap": -4.9,
+     "gap": -3.9,
      "side": "away",
      "early": false,
-     "price": -112,
+     "price": -106,
      "flag": false
     },
     "total": {
@@ -12074,6 +12074,161 @@
    "markets": {}
   },
   {
+   "league": "wcbb",
+   "id": "401928887",
+   "kickoff": "2027-01-03T16:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DAY",
+    "name": "Dayton",
+    "id": "2168"
+   },
+   "away": {
+    "abbr": "DAV",
+    "name": "Davidson",
+    "id": "2166"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.1,
+    "total": 126.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 60.1,
+    "home_probability": 0.39946210371503094
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912837",
+   "kickoff": "2027-01-03T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UK",
+    "name": "Kentucky",
+    "id": "96"
+   },
+   "away": {
+    "abbr": "AUB",
+    "name": "Auburn",
+    "id": "2"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 31.8,
+    "total": 130.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 98.4,
+    "home_probability": 0.9842148023516385
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401916106",
+   "kickoff": "2027-01-03T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NIA",
+    "name": "Niagara",
+    "id": "315"
+   },
+   "away": {
+    "abbr": "MRST",
+    "name": "Marist",
+    "id": "2368"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.5,
+    "total": 122.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 87.0,
+    "home_probability": 0.130126152437805
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918280",
+   "kickoff": "2027-01-03T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UVA",
+    "name": "Virginia",
+    "id": "258"
+   },
+   "away": {
+    "abbr": "GT",
+    "name": "Georgia Tech",
+    "id": "59"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.1,
+    "total": 140.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 82.8,
+    "home_probability": 0.8278806022589467
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920588",
+   "kickoff": "2027-01-03T17:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "GTWN",
+    "name": "Georgetown",
+    "id": "46"
+   },
+   "away": {
+    "abbr": "VILL",
+    "name": "Villanova",
+    "id": "222"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -0.7,
+    "total": 152.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.3,
+    "home_probability": 0.47744497505765193
+   },
+   "markets": {}
+  },
+  {
    "league": "nfl",
    "id": "401873159",
    "kickoff": "2027-01-03T18:00Z",
@@ -12514,6 +12669,1897 @@
    }
   },
   {
+   "league": "wcbb",
+   "id": "401903585",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "COFC",
+    "name": "Charleston",
+    "id": "232"
+   },
+   "away": {
+    "abbr": "MONM",
+    "name": "Monmouth",
+    "id": "2405"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -6.3,
+    "total": 140.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 56.1,
+    "home_probability": 0.43924735500373
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401903586",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNCW",
+    "name": "UNC Wilmington",
+    "id": "350"
+   },
+   "away": {
+    "abbr": "NCAT",
+    "name": "NC A&T",
+    "id": "2448"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -15.1,
+    "total": 125.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 53.2,
+    "home_probability": 0.5321517512610714
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401903588",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TOW",
+    "name": "Towson",
+    "id": "119"
+   },
+   "away": {
+    "abbr": "ELON",
+    "name": "Elon",
+    "id": "2210"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.3,
+    "total": 129.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 51.9,
+    "home_probability": 0.518675262648619
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401903589",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NE",
+    "name": "Northeastern",
+    "id": "111"
+   },
+   "away": {
+    "abbr": "DREX",
+    "name": "Drexel",
+    "id": "2182"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -9.1,
+    "total": 116.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 85.8,
+    "home_probability": 0.14175391891358774
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401903590",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "STBK",
+    "name": "Stony Brook",
+    "id": "2619"
+   },
+   "away": {
+    "abbr": "HOF",
+    "name": "Hofstra",
+    "id": "2275"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.9,
+    "total": 124.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.5,
+    "home_probability": 0.8548738322430337
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912834",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LSU",
+    "name": "LSU",
+    "id": "99"
+   },
+   "away": {
+    "abbr": "VAN",
+    "name": "Vanderbilt",
+    "id": "238"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 16.8,
+    "total": 159.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 88.0,
+    "home_probability": 0.8804064905149781
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401913350",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNH",
+    "name": "New Hampshire",
+    "id": "160"
+   },
+   "away": {
+    "abbr": "UML",
+    "name": "UMass Lowell",
+    "id": "2349"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.4,
+    "total": 118.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 84.5,
+    "home_probability": 0.8447793885442612
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401914500",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "COR",
+    "name": "Cornell",
+    "id": "172"
+   },
+   "away": {
+    "abbr": "COLU",
+    "name": "Columbia",
+    "id": "171"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -17.7,
+    "total": 130.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 98.0,
+    "home_probability": 0.02044980141825315
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401915605",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CAN",
+    "name": "Canisius",
+    "id": "2099"
+   },
+   "away": {
+    "abbr": "SHU",
+    "name": "Sacred Heart",
+    "id": "2529"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.6,
+    "total": 119.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 58.0,
+    "home_probability": 0.5800217713496671
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919220",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DETM",
+    "name": "Detroit Mercy",
+    "id": "2174"
+   },
+   "away": {
+    "abbr": "GB",
+    "name": "Green Bay",
+    "id": "2739"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -5.5,
+    "total": 149.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 67.8,
+    "home_probability": 0.3223530122666131
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921198",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "IONA",
+    "name": "Iona",
+    "id": "314"
+   },
+   "away": {
+    "abbr": "FAIR",
+    "name": "Fairfield",
+    "id": "2217"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.0,
+    "total": 134.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 70.5,
+    "home_probability": 0.7053327634444537
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923033",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "XAV",
+    "name": "Xavier",
+    "id": "2752"
+   },
+   "away": {
+    "abbr": "PROV",
+    "name": "Providence",
+    "id": "2507"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.5,
+    "total": 124.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 83.5,
+    "home_probability": 0.8349010771547376
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924814",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MRMK",
+    "name": "Merrimack",
+    "id": "2771"
+   },
+   "away": {
+    "abbr": "QUIN",
+    "name": "Quinnipiac",
+    "id": "2514"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.6,
+    "total": 133.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.4,
+    "home_probability": 0.8541135765500951
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927641",
+   "kickoff": "2027-01-03T18:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "USF",
+    "name": "South Florida",
+    "id": "58"
+   },
+   "away": {
+    "abbr": "MEM",
+    "name": "Memphis",
+    "id": "235"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.6,
+    "total": 169.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.9,
+    "home_probability": 0.6285832514692568
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401903587",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CAM",
+    "name": "Campbell",
+    "id": "2097"
+   },
+   "away": {
+    "abbr": "HAMP",
+    "name": "Hampton",
+    "id": "2261"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.5,
+    "total": 129.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.5,
+    "home_probability": 0.4748867193989974
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912833",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ARK",
+    "name": "Arkansas",
+    "id": "8"
+   },
+   "away": {
+    "abbr": "FLA",
+    "name": "Florida",
+    "id": "57"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.7,
+    "total": 155.9
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 65.9,
+    "home_probability": 0.3407986259211567
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401913349",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UMBC",
+    "name": "UMBC",
+    "id": "2378"
+   },
+   "away": {
+    "abbr": "NJIT",
+    "name": "NJIT",
+    "id": "2885"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.2,
+    "total": 125.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 87.5,
+    "home_probability": 0.8753645892579255
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401915650",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "FAIR",
+    "name": "Fairfield",
+    "id": "2217"
+   },
+   "away": {
+    "abbr": "IONA",
+    "name": "Iona",
+    "id": "314"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 24.0,
+    "total": 137.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 97.2,
+    "home_probability": 0.97156842195721
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401916220",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "QUIN",
+    "name": "Quinnipiac",
+    "id": "2514"
+   },
+   "away": {
+    "abbr": "MRMK",
+    "name": "Merrimack",
+    "id": "2771"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 26.2,
+    "total": 142.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 88.5,
+    "home_probability": 0.8851554137476784
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918045",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BC",
+    "name": "Boston College",
+    "id": "103"
+   },
+   "away": {
+    "abbr": "FSU",
+    "name": "Florida St",
+    "id": "52"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -8.1,
+    "total": 142.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 70.1,
+    "home_probability": 0.29897442518366835
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918278",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LOU",
+    "name": "Louisville",
+    "id": "97"
+   },
+   "away": {
+    "abbr": "CAL",
+    "name": "California",
+    "id": "25"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 21.4,
+    "total": 140.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 94.4,
+    "home_probability": 0.9440469144191146
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918281",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CLEM",
+    "name": "Clemson",
+    "id": "228"
+   },
+   "away": {
+    "abbr": "UNC",
+    "name": "North Carolina",
+    "id": "153"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.5,
+    "total": 125.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 69.8,
+    "home_probability": 0.30151046392916736
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918283",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WAKE",
+    "name": "Wake Forest",
+    "id": "154"
+   },
+   "away": {
+    "abbr": "PITT",
+    "name": "Pitt",
+    "id": "221"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.3,
+    "total": 147.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 55.6,
+    "home_probability": 0.5556066839250536
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918444",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TAR",
+    "name": "Tarleton St",
+    "id": "2627"
+   },
+   "away": {
+    "abbr": "STET",
+    "name": "Stetson",
+    "id": "56"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 15.6,
+    "total": 122.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 86.6,
+    "home_probability": 0.8659017455005816
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919222",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RMU",
+    "name": "Robert Morris",
+    "id": "2523"
+   },
+   "away": {
+    "abbr": "NIU",
+    "name": "N Illinois",
+    "id": "2459"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.8,
+    "total": 136.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 69.1,
+    "home_probability": 0.3092127684881169
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919223",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WRST",
+    "name": "Wright St",
+    "id": "2750"
+   },
+   "away": {
+    "abbr": "PFW",
+    "name": "Purdue FW",
+    "id": "2870"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 18.7,
+    "total": 147.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.1,
+    "home_probability": 0.9511977340178147
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919224",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NKU",
+    "name": "N Kentucky",
+    "id": "94"
+   },
+   "away": {
+    "abbr": "CLE",
+    "name": "Cleveland St",
+    "id": "325"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.2,
+    "total": 152.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 83.4,
+    "home_probability": 0.8340805269382764
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919433",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RID",
+    "name": "Rider",
+    "id": "2520"
+   },
+   "away": {
+    "abbr": "SPU",
+    "name": "Saint Peter's",
+    "id": "2612"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 22.4,
+    "total": 108.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 89.9,
+    "home_probability": 0.8987347795401573
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920285",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SHU",
+    "name": "Sacred Heart",
+    "id": "2529"
+   },
+   "away": {
+    "abbr": "CAN",
+    "name": "Canisius",
+    "id": "2099"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.2,
+    "total": 153.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.4,
+    "home_probability": 0.8536987357484921
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920586",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CREI",
+    "name": "Creighton",
+    "id": "156"
+   },
+   "away": {
+    "abbr": "CONN",
+    "name": "UConn",
+    "id": "41"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.2,
+    "total": 146.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 61.3,
+    "home_probability": 0.3868767855744911
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920930",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MSM",
+    "name": "Mount St Marys",
+    "id": "116"
+   },
+   "away": {
+    "abbr": "MAN",
+    "name": "Manhattan",
+    "id": "2363"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 1.0,
+    "total": 142.9
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 50.7,
+    "home_probability": 0.4925066525248671
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922392",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "INST",
+    "name": "Indiana St",
+    "id": "282"
+   },
+   "away": {
+    "abbr": "DRKE",
+    "name": "Drake",
+    "id": "2181"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -2.8,
+    "total": 149.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 59.7,
+    "home_probability": 0.4027135347411438
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924036",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "HPU",
+    "name": "High Point",
+    "id": "2272"
+   },
+   "away": {
+    "abbr": "UPST",
+    "name": "SC Upstate",
+    "id": "2908"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 27.6,
+    "total": 149.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 97.1,
+    "home_probability": 0.9714215703018394
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924038",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNCA",
+    "name": "UNC Asheville",
+    "id": "2427"
+   },
+   "away": {
+    "abbr": "WIN",
+    "name": "Winthrop",
+    "id": "2737"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.5,
+    "total": 163.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 65.7,
+    "home_probability": 0.6571706986535368
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924799",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MRST",
+    "name": "Marist",
+    "id": "2368"
+   },
+   "away": {
+    "abbr": "NIA",
+    "name": "Niagara",
+    "id": "315"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.9,
+    "total": 133.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 76.9,
+    "home_probability": 0.7689805414903889
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924871",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SPU",
+    "name": "Saint Peter's",
+    "id": "2612"
+   },
+   "away": {
+    "abbr": "RID",
+    "name": "Rider",
+    "id": "2520"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 11.9,
+    "total": 129.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 84.2,
+    "home_probability": 0.8424239547156103
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927640",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TLSA",
+    "name": "Tulsa",
+    "id": "202"
+   },
+   "away": {
+    "abbr": "FAU",
+    "name": "FAU",
+    "id": "2226"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.8,
+    "total": 154.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 88.1,
+    "home_probability": 0.8807784827126576
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401928888",
+   "kickoff": "2027-01-03T19:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "JOES",
+    "name": "Saint Joseph's",
+    "id": "2603"
+   },
+   "away": {
+    "abbr": "GW",
+    "name": "G Washington",
+    "id": "45"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.2,
+    "total": 119.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 77.5,
+    "home_probability": 0.7748562913417096
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893061",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "PIT",
+    "name": "Penguins",
+    "id": "16"
+   },
+   "away": {
+    "abbr": "EDM",
+    "name": "Oilers",
+    "id": "6"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 45.1,
+    "total": 6.6
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 60.1,
+    "home_probability": 0.39916578894076205
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912835",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MSST",
+    "name": "Mississippi St",
+    "id": "344"
+   },
+   "away": {
+    "abbr": "TA&M",
+    "name": "Texas A&M",
+    "id": "245"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 16.9,
+    "total": 141.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 97.2,
+    "home_probability": 0.972027755791397
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912839",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TEX",
+    "name": "Texas",
+    "id": "251"
+   },
+   "away": {
+    "abbr": "SC",
+    "name": "South Carolina",
+    "id": "2579"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.2,
+    "total": 153.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 58.9,
+    "home_probability": 0.41091591851640175
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918279",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NCSU",
+    "name": "NC State",
+    "id": "152"
+   },
+   "away": {
+    "abbr": "DUKE",
+    "name": "Duke",
+    "id": "150"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.9,
+    "total": 137.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 73.6,
+    "home_probability": 0.26357598063174464
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918284",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SMU",
+    "name": "SMU",
+    "id": "2567"
+   },
+   "away": {
+    "abbr": "STAN",
+    "name": "Stanford",
+    "id": "24"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -0.1,
+    "total": 124.6
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 55.0,
+    "home_probability": 0.4500859090184869
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919221",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OAK",
+    "name": "Oakland",
+    "id": "2473"
+   },
+   "away": {
+    "abbr": "MILW",
+    "name": "Milwaukee",
+    "id": "270"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.7,
+    "total": 152.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.5,
+    "home_probability": 0.6248245421437933
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401919225",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "IUIN",
+    "name": "IU Indy",
+    "id": "85"
+   },
+   "away": {
+    "abbr": "YSU",
+    "name": "Youngstown St",
+    "id": "2754"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.9,
+    "total": 159.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 65.7,
+    "home_probability": 0.656746459998021
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922391",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "EVAN",
+    "name": "Evansville",
+    "id": "339"
+   },
+   "away": {
+    "abbr": "BEL",
+    "name": "Belmont",
+    "id": "2057"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -16.3,
+    "total": 127.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 95.1,
+    "home_probability": 0.049332655943269604
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922393",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MUR",
+    "name": "Murray St",
+    "id": "93"
+   },
+   "away": {
+    "abbr": "UIC",
+    "name": "UIC",
+    "id": "82"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 9.8,
+    "total": 142.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 85.9,
+    "home_probability": 0.8587544109395261
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922394",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SIU",
+    "name": "S Illinois",
+    "id": "79"
+   },
+   "away": {
+    "abbr": "ILST",
+    "name": "Illinois St",
+    "id": "2287"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 0.3,
+    "total": 132.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 75.6,
+    "home_probability": 0.24361669179149834
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922395",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VAL",
+    "name": "Valparaiso",
+    "id": "2674"
+   },
+   "away": {
+    "abbr": "UNI",
+    "name": "Northern Iowa",
+    "id": "2460"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 2.5,
+    "total": 129.1
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 69.4,
+    "home_probability": 0.3060523159424379
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923034",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MARQ",
+    "name": "Marquette",
+    "id": "269"
+   },
+   "away": {
+    "abbr": "HALL",
+    "name": "Seton Hall",
+    "id": "2550"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.2,
+    "total": 127.9
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 56.9,
+    "home_probability": 0.43092867343641134
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924037",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "LONG",
+    "name": "Longwood",
+    "id": "2344"
+   },
+   "away": {
+    "abbr": "PRES",
+    "name": "Presbyterian",
+    "id": "2506"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 2.5,
+    "total": 153.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 60.3,
+    "home_probability": 0.6025670073080024
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401927525",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "UNT",
+    "name": "North Texas",
+    "id": "249"
+   },
+   "away": {
+    "abbr": "FAU",
+    "name": "FAU",
+    "id": "2226"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.0,
+    "total": 129.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 82.4,
+    "home_probability": 0.8244731599343821
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927639",
+   "kickoff": "2027-01-03T20:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "CLT",
+    "name": "Charlotte",
+    "id": "2429"
+   },
+   "away": {
+    "abbr": "WICH",
+    "name": "Wichita St",
+    "id": "2724"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -0.8,
+    "total": 150.8
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 53.6,
+    "home_probability": 0.4644256872141086
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401909354",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TOL",
+    "name": "Toledo",
+    "id": "2649"
+   },
+   "away": {
+    "abbr": "KENT",
+    "name": "Kent State",
+    "id": "2309"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 20.5,
+    "total": 135.0
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 95.4,
+    "home_probability": 0.9536296132181892
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912836",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OU",
+    "name": "Oklahoma",
+    "id": "201"
+   },
+   "away": {
+    "abbr": "MIZ",
+    "name": "Missouri",
+    "id": "142"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 26.4,
+    "total": 160.4
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 97.1,
+    "home_probability": 0.9714908271055859
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918285",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "VT",
+    "name": "Virginia Tech",
+    "id": "259"
+   },
+   "away": {
+    "abbr": "SYR",
+    "name": "Syracuse",
+    "id": "183"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 11.4,
+    "total": 139.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 90.6,
+    "home_probability": 0.9056944968969493
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401919105",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DETM",
+    "name": "Detroit Mercy",
+    "id": "2174"
+   },
+   "away": {
+    "abbr": "IUIN",
+    "name": "IU Indy",
+    "id": "85"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.4,
+    "total": 126.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 63.4,
+    "home_probability": 0.6343856447402301
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922878",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ARIZ",
+    "name": "Arizona",
+    "id": "12"
+   },
+   "away": {
+    "abbr": "ISU",
+    "name": "Iowa State",
+    "id": "66"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.1,
+    "total": 141.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 57.2,
+    "home_probability": 0.427878602668715
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401923035",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DEP",
+    "name": "DePaul",
+    "id": "305"
+   },
+   "away": {
+    "abbr": "CONN",
+    "name": "UConn",
+    "id": "41"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -39.1,
+    "total": 148.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 99.6,
+    "home_probability": 0.004217612562386633
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401924035",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "RAD",
+    "name": "Radford",
+    "id": "2515"
+   },
+   "away": {
+    "abbr": "CHSO",
+    "name": "Charleston So",
+    "id": "2127"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 5.7,
+    "total": 150.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 68.3,
+    "home_probability": 0.6826292602653291
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927754",
+   "kickoff": "2027-01-03T21:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "FRES",
+    "name": "Fresno St",
+    "id": "278"
+   },
+   "away": {
+    "abbr": "WSU",
+    "name": "Washington St",
+    "id": "265"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.8,
+    "total": 147.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 55.4,
+    "home_probability": 0.44602875633926126
+   },
+   "markets": {}
+  },
+  {
    "league": "nfl",
    "id": "401873168",
    "kickoff": "2027-01-03T21:05Z",
@@ -12677,6 +14723,657 @@
      "flag": false
     }
    }
+  },
+  {
+   "league": "wcbb",
+   "id": "401927524",
+   "kickoff": "2027-01-03T21:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TLSA",
+    "name": "Tulsa",
+    "id": "202"
+   },
+   "away": {
+    "abbr": "ECU",
+    "name": "East Carolina",
+    "id": "151"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 13.5,
+    "total": 126.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 94.2,
+    "home_probability": 0.9415877180948596
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910251",
+   "kickoff": "2027-01-03T22:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "DEN",
+    "name": "Nuggets",
+    "id": "7"
+   },
+   "away": {
+    "abbr": "DET",
+    "name": "Pistons",
+    "id": "8"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 6.2,
+    "total": 223.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 52.0,
+    "home_probability": 0.4798718675442245
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912838",
+   "kickoff": "2027-01-03T22:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TENN",
+    "name": "Tennessee",
+    "id": "2633"
+   },
+   "away": {
+    "abbr": "MISS",
+    "name": "Ole Miss",
+    "id": "145"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 13.2,
+    "total": 159.5
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 86.8,
+    "home_probability": 0.8684290504367902
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401920587",
+   "kickoff": "2027-01-03T22:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "BTLR",
+    "name": "Butler",
+    "id": "2086"
+   },
+   "away": {
+    "abbr": "SJU",
+    "name": "St John's",
+    "id": "2599"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -7.5,
+    "total": 157.2
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 71.6,
+    "home_probability": 0.28381520368328467
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401927642",
+   "kickoff": "2027-01-03T22:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TULN",
+    "name": "Tulane",
+    "id": "2655"
+   },
+   "away": {
+    "abbr": "RICE",
+    "name": "Rice",
+    "id": "242"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 2.4,
+    "total": 153.6
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 62.8,
+    "home_probability": 0.6282881651452517
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910252",
+   "kickoff": "2027-01-03T22:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MIL",
+    "name": "Bucks",
+    "id": "15"
+   },
+   "away": {
+    "abbr": "CHA",
+    "name": "Hornets",
+    "id": "30"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.2,
+    "total": 216.3
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 75.6,
+    "home_probability": 0.24392366564966067
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893062",
+   "kickoff": "2027-01-03T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NYR",
+    "name": "Rangers",
+    "id": "13"
+   },
+   "away": {
+    "abbr": "CBJ",
+    "name": "Blue Jackets",
+    "id": "29"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 52.1,
+    "total": 6.2
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 53.7,
+    "home_probability": 0.5368742025345394
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910253",
+   "kickoff": "2027-01-03T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ORL",
+    "name": "Magic",
+    "id": "19"
+   },
+   "away": {
+    "abbr": "MEM",
+    "name": "Grizzlies",
+    "id": "29"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -1.7,
+    "total": 216.6
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 50.9,
+    "home_probability": 0.49138649864022554
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401912832",
+   "kickoff": "2027-01-03T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ALA",
+    "name": "Alabama",
+    "id": "333"
+   },
+   "away": {
+    "abbr": "UGA",
+    "name": "Georgia",
+    "id": "61"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 7.7,
+    "total": 129.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 74.2,
+    "home_probability": 0.7418148624864848
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401915700",
+   "kickoff": "2027-01-03T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MAN",
+    "name": "Manhattan",
+    "id": "2363"
+   },
+   "away": {
+    "abbr": "MSM",
+    "name": "Mount St Marys",
+    "id": "116"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 31.4,
+    "total": 122.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 70.9,
+    "home_probability": 0.7085315181736854
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401918282",
+   "kickoff": "2027-01-03T23:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MIA",
+    "name": "Miami",
+    "id": "2390"
+   },
+   "away": {
+    "abbr": "ND",
+    "name": "Notre Dame",
+    "id": "87"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -4.5,
+    "total": 144.7
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 66.3,
+    "home_probability": 0.3371223928751383
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893063",
+   "kickoff": "2027-01-04T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "STL",
+    "name": "Blues",
+    "id": "19"
+   },
+   "away": {
+    "abbr": "CGY",
+    "name": "Flames",
+    "id": "3"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 57.0,
+    "total": 6.1
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 61.2,
+    "home_probability": 0.612476398545728
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910254",
+   "kickoff": "2027-01-04T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "TOR",
+    "name": "Raptors",
+    "id": "28"
+   },
+   "away": {
+    "abbr": "LAL",
+    "name": "Lakers",
+    "id": "13"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -5.9,
+    "total": 222.4
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 63.3,
+    "home_probability": 0.3671454382172335
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910255",
+   "kickoff": "2027-01-04T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "WSH",
+    "name": "Wizards",
+    "id": "27"
+   },
+   "away": {
+    "abbr": "LAC",
+    "name": "Clippers",
+    "id": "12"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 3.0,
+    "total": 220.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 52.4,
+    "home_probability": 0.5240150232298144
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910256",
+   "kickoff": "2027-01-04T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "HOU",
+    "name": "Rockets",
+    "id": "10"
+   },
+   "away": {
+    "abbr": "CLE",
+    "name": "Cavaliers",
+    "id": "5"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 10.0,
+    "total": 228.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 69.3,
+    "home_probability": 0.6933074486833624
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910257",
+   "kickoff": "2027-01-04T00:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "MIN",
+    "name": "Timberwolves",
+    "id": "16"
+   },
+   "away": {
+    "abbr": "SA",
+    "name": "Spurs",
+    "id": "24"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -3.2,
+    "total": 218.5
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 65.7,
+    "home_probability": 0.3428086152517212
+   },
+   "markets": {}
+  },
+  {
+   "league": "ncaab",
+   "id": "401921899",
+   "kickoff": "2027-01-04T00:30Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "NU",
+    "name": "Northwestern",
+    "id": "77"
+   },
+   "away": {
+    "abbr": "MINN",
+    "name": "Minnesota",
+    "id": "135"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": -8.7,
+    "total": 138.0
+   },
+   "book": null,
+   "winner": {
+    "side": "away",
+    "chance": 79.4,
+    "home_probability": 0.20606732007544834
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893064",
+   "kickoff": "2027-01-04T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "ANA",
+    "name": "Ducks",
+    "id": "25"
+   },
+   "away": {
+    "abbr": "PHI",
+    "name": "Flyers",
+    "id": "15"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 57.7,
+    "total": 6.3
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 52.8,
+    "home_probability": 0.5283735732509474
+   },
+   "markets": {}
+  },
+  {
+   "league": "nhl",
+   "id": "401893065",
+   "kickoff": "2027-01-04T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "SEA",
+    "name": "Kraken",
+    "id": "124292"
+   },
+   "away": {
+    "abbr": "VAN",
+    "name": "Canucks",
+    "id": "22"
+   },
+   "qbs": null,
+   "ours": {
+    "moneyline": 56.4,
+    "total": 6.7
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 63.0,
+    "home_probability": 0.6297586454679167
+   },
+   "markets": {}
+  },
+  {
+   "league": "nba",
+   "id": "401910258",
+   "kickoff": "2027-01-04T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OKC",
+    "name": "Thunder",
+    "id": "25"
+   },
+   "away": {
+    "abbr": "SAC",
+    "name": "Kings",
+    "id": "23"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 12.8,
+    "total": 224.8
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 89.5,
+    "home_probability": 0.8954726293860281
+   },
+   "markets": {}
+  },
+  {
+   "league": "wcbb",
+   "id": "401922879",
+   "kickoff": "2027-01-04T01:00Z",
+   "tbd": false,
+   "state": "pre",
+   "neutral": 0,
+   "note": "",
+   "home": {
+    "abbr": "OKST",
+    "name": "Oklahoma St",
+    "id": "197"
+   },
+   "away": {
+    "abbr": "WVU",
+    "name": "West Virginia",
+    "id": "277"
+   },
+   "qbs": null,
+   "ours": {
+    "spread": 4.4,
+    "total": 147.9
+   },
+   "book": null,
+   "winner": {
+    "side": "home",
+    "chance": 71.4,
+    "home_probability": 0.7138854340001116
+   },
+   "markets": {}
   },
   {
    "league": "nfl",
