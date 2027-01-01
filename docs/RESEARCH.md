@@ -763,3 +763,28 @@ Live so far (207 games) opening lines moved 0.3 to 0.5 of a point for each point
 **Goes on to the live test** if a cell has 100 or more bets in 2025 and 2024 together, worth above zero with the 95% range above zero there, and worth above zero on 2026-27 and above the old rule's there.
 **Live test**, silent: from the day it ships, every college line seen for the first time is written to `data/deep_looks.jsonl` with its prices and the four predictions, bet or not. The new rule's bets are read from that file, at the number and price seen. Judged as section 17 is: worth at the closing line at every 100th graded bet, over all cells that went on, pass at one-sided error 0.01 / (j(j+1)), stop below zero with 95% confidence.
 Section 17 goes on unchanged. If the new rule passes and section 17 has not, it takes its place, and starts its own record from zero.
+
+### Results of test 33 (run once, 2027-01-01): both men's cells go on to the silent live test, both women's fail
+Worth at the closing line per bet. "Old" is section 17's rule on the same games.
+| | New rule, 2024 and 2025 | Old | New rule, 2026-27 | Old |
+|---|---|---|---|---|
+| Men's spreads | +1.4% (0.5 to 2.2), 909 bets | +0.1%, 2,921 | +4.0% (2.5 to 5.6), 475 | +2.4%, 2,022 |
+| Men's totals | +1.3% (0.5 to 2.0), 878 bets | -1.5%, 3,976 | +5.2% (4.3 to 6.1), 939 | +2.9%, 1,963 |
+| Women's spreads | -4.8%, 172 bets | -4.6%, 1,754 | 3 bets | +2.0%, 736 |
+| Women's totals | -0.4%, 39 bets | -4.1%, 1,829 | 2 bets | -2.4%, 660 |
+
+- **What it says**: aimed at the close, the same model bets a quarter to a half as often and each bet is worth about 1.3 to 2.8 points more. Returns were +6.0% and +2.0% on 2024-25 and +7.2% and +8.9% on 2026-27, with ranges of 6 to 9 points either way, so only the last clears zero.
+- **What it does not say**: that this will pay. These seasons were used before, the rule was suggested by live games, and the closing line came from several bookmakers in past data. Section 17 also looked good here and is worth -1.3% live.
+- **Live from today**: the settings are fitted on all seasons to 2026-12-21 and frozen in `kilbook/state/deep_move.json`. Every new line in section 17's three markets goes to `data/deep_looks.jsonl` with the new rule's call (women's spreads get no call). `python research/deep_close.py live` gives the score. Nothing is shown on the site and no pick changes.
+
+**Nightly notes, 2027-01-01**: 60 publishes, longest gap 30 minutes; all daily updates fine, no game missing a box score.
+- **Deep model, first check (100 graded): neither passed nor stopped.** The first 100 went 55-45 (+5.5 units), worth -1.3% at the close (-3.3 to +0.7). On to 200. All 122 so far: 68-54 (+8.3 units, +6.8%), worth -1.3% (-3.0 to +0.5). Men's spreads 34-19 (worth -0.2%), men's totals 20-18 (-2.7%), women's 14-17 (-1.4%).
+  This is well below the backtest (men's spreads +1.7%, men's totals +0.5%, women's +5.7% this season). The record is ahead of the prices, as price picks were.
+- **Is the live model fed the same as the tested one? Yes.** Across 207 games with DraftKings prices its disagreements with the opener centre on the same values as in the backtest, and are no wider. Openers moved 0.40 of a point for each point it leaned on men's spreads, 0.54 on men's totals and 0.31 on women's spreads. It knows something; most of its picks do not know enough to pay the bookmaker's cut. Hence test 33.
+- **Late picks**, as written down on December 30 (only picks locked since): 39 graded at ESPN's opener worth -1.1%, 8 later ones worth -3.6%. The same direction as before, too few to act on.
+- **Following Kalshi**: DraftKings reached 100 games and again neither passed nor stopped: +2.1% worth, -4.3 units, prices that lasted -3.4%. Bovada 85 games, +0.6%, -6.0 units.
+- **Flagged**: 49-30 (+14.3 units, +1.13 points of closing value). **Every line**: 464-458-3 (-36.6 units).
+- **Winners**: 448-144 (75.7% against 77.2% expected); on 286 games with a favorite, 71.0% against 74.8% for the favorite, now 6.0 units down.
+- **NHL**, 48 games: log loss .6622 for the new chance, .6656 for the plain one, .6572 for the close; distance from the close 3.20 against 3.83. Shot quality on paper: first look 28 bets, -1.6 units, worth -0.6%; last look 26 bets, -3.7 units, worth -1.8%.
+- **Silent NBA line**, 68 games: average miss 12.31 against 12.34, distance from the close 1.84 against 2.34.
+- **Learner**: 356 games, 77 of 2,964 prices dropped; its versions have made 33 to 56 practice bets each, worth -0.5% to +2.3%. The posting learner is running again after yesterday's fix. **Price picks** 69-47-1, worth -2.9%, still stopped.

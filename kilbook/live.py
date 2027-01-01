@@ -333,8 +333,11 @@ def main():
     late = not made or clock - ledger.when(made["made"]) > timedelta(hours=40)
     if late:
         print("deep: predictions are missing or over 40 hours old; no bets from them")
+    picks = deep.look(soon, {} if late else made, seen, clock, ledger.MARGIN, looks := [])
+    with open(ROOT / "data" / "deep_looks.jsonl", "a") as f:
+        f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in looks)
     if not deep.verdict([p for p in record(rows)["picks"] if p["rule"] == "deep"])["stopped"]:
-        locks += [r for r in deep.look(soon, {} if late else made, seen, clock, ledger.MARGIN) if r["id"] not in {x["id"] for x in rows if x["type"] == "lock"}]
+        locks += [r for r in picks if r["id"] not in {x["id"] for x in rows if x["type"] == "lock"}]
     write(path_seen, seen)
     bought = [r for r in bought if ledger.when(r["kickoff"]) - clock > ledger.MARGIN]
     grades = to_grade(rows, {(g["league"], g["id"]): g for g in games}, close_for, last)
