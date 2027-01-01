@@ -314,9 +314,15 @@ def posted(g, market):
     return (a[0] if market == "total" else -a[0] + 0.0, a[1], b[1]) if a[0] == b[0] and all(-160 <= p <= 140 for p in (a[1], b[1])) else None
 
 
-def look(games, made, seen, now, margin):
-    """Lock rows for lines posted since the last look. seen: {game and market: was there a line?}, updated in place."""
-    out, frozen = [], json.loads((STATE / "deep_stack.json").read_text())
+def aim(z, x, q, sd):
+    """Section 33: how far the line itself should move by the start, and whether that makes this price worth over 2%."""
+    by = lean(z, x, q[0])
+    return {"by": round(by, 2), "bet": bool(daily.N.cdf(abs(by) / sd) / daily.prob(q[1] if by > 0 else q[2]) - 1 > MORE)}
+
+
+def look(games, made, seen, now, margin, log=None):
+    """Lock rows for lines posted since the last look. seen: {game and market: was there a line?}, updated in place. log: gets every new line, for the silent test of section 33."""
+    out, frozen, moves = [], json.loads((STATE / "deep_stack.json").read_text()), {} if log is None else json.loads((STATE / "deep_move.json").read_text())
     for g in games:
         for market in CELLS.get(g["league"], ()):
             key, q = f"{g['league']}-{g['id']}-{market}", posted(g, market)
@@ -325,6 +331,8 @@ def look(games, made, seen, now, margin):
             if before is not False or not q or not x or when(g["kickoff"]) - now <= margin:
                 continue  # only a line that was missing at our last look is new
             z, k = frozen[g["league"]][KIND[market]], KIND[market]
+            if log is not None:
+                log.append({"id": key, "at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "league": g["league"], "game": g["id"], "kickoff": g["kickoff"], "market": market, "line": q[0], "up": q[1], "down": q[2], "x": x[k]} | (aim(moves[g["league"]][k], x[k], q, daily.SD[g["league"]][market == "total"]) if g["league"] in moves else {}))
             by = lean(z, x[k], q[0])
             price, up = q[1] if by > 0 else q[2], by > 0
             worth = daily.N.cdf(abs(by) / z["spread"]) / daily.prob(price) - 1

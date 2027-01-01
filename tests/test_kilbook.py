@@ -947,3 +947,15 @@ def test_a_stopped_posting_test_still_feeds_its_learner_and_grades_its_fills(tmp
         p.see("nba", {"9": {"start": start}}, offers(), {("9", "total", 220.5): (.5, .5, 0, 0, True)}, now, lambda *a: .52)
         assert {bool(o.get("scout")) for o in p.open.values()} == kinds and p.filled["held"]["last"] == .52
     assert "poster.report()[\"stopped\"] else" not in (live.ROOT / "kilbook" / "live.py").read_text()
+
+
+def test_every_new_college_line_is_written_down_with_the_rule_that_aims_at_the_close(monkeypatch, tmp_path):
+    made, seen = {"ncaab": {"1": {"margin": [3] * 4, "total": [170.5] * 4}}}, {"ncaab-1-total": False}
+    deep.look([deep_game()], made, seen, NOW, ledger.MARGIN, log := [])
+    r, = log
+    assert (r["id"], r["line"], r["x"], r["bet"]) == ("ncaab-1-total", 150.5, [170.5] * 4, True) and 1 < r["by"] < 20  # 20 over the line: it should move up, but not all the way
+    deep.look([deep_game()], made, seen, NOW, ledger.MARGIN, again := [])
+    assert again == []
+    z = {"mu": [0], "sd": [1], "w": [1], "b": 0}
+    assert not deep.aim(z, [150.9], (150.5, -110, -110), 17)["bet"] and deep.aim(z, [147.5], (150.5, -110, -110), 17) == {"by": -3.0, "bet": True}
+    assert "data/deep_looks.jsonl" in (live.ROOT / "scripts" / "loop.sh").read_text()
