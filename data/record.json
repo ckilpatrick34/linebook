@@ -11,11 +11,11 @@
   "beat_close": 57.3
  },
  "all": {
-  "w": 474,
-  "l": 466,
+  "w": 476,
+  "l": 468,
   "p": 3,
-  "pending": 50,
-  "units": -35.67,
+  "pending": 46,
+  "units": -35.82,
   "roi": -3.8,
   "clv": 0.14,
   "value": null,
@@ -216,15 +216,15 @@
     "beat_close": 46.3
    },
    "all": {
-    "w": 122,
+    "w": 123,
     "l": 119,
     "p": 0,
-    "pending": 13,
-    "units": -8.81,
-    "roi": -3.7,
+    "pending": 12,
+    "units": -7.89,
+    "roi": -3.3,
     "clv": 0.24,
     "value": null,
-    "beat_close": 29.0
+    "beat_close": 28.9
    }
   },
   {
@@ -242,15 +242,15 @@
     "beat_close": 66.7
    },
    "all": {
-    "w": 124,
+    "w": 125,
     "l": 119,
     "p": 0,
-    "pending": 11,
-    "units": -7.01,
-    "roi": -2.9,
+    "pending": 10,
+    "units": -6.08,
+    "roi": -2.5,
     "clv": 0.19,
     "value": null,
-    "beat_close": 38.7
+    "beat_close": 38.5
    }
   },
   {
@@ -269,14 +269,14 @@
    },
    "all": {
     "w": 33,
-    "l": 28,
+    "l": 29,
     "p": 0,
-    "pending": 5,
-    "units": 5.38,
-    "roi": 8.8,
-    "clv": 0.14,
+    "pending": 4,
+    "units": 4.38,
+    "roi": 7.1,
+    "clv": 0.26,
     "value": null,
-    "beat_close": 34.4
+    "beat_close": 35.5
    }
   },
   {
@@ -295,14 +295,14 @@
    },
    "all": {
     "w": 31,
-    "l": 27,
+    "l": 28,
     "p": 0,
-    "pending": 5,
-    "units": -1.26,
-    "roi": -2.2,
+    "pending": 4,
+    "units": -2.26,
+    "roi": -3.8,
     "clv": 0.05,
     "value": null,
-    "beat_close": 5.2
+    "beat_close": 5.1
    }
   },
   {
@@ -478,16 +478,16 @@
  },
  "winners": {
   "all": {
-   "right": 466,
+   "right": 468,
    "wrong": 147,
-   "pending": 24,
-   "pct": 76.0,
-   "expected": 77.1,
-   "both": 294,
-   "us": 71.4,
-   "favorite": 75.5,
-   "units": -4.16,
-   "priced": 294
+   "pending": 22,
+   "pct": 76.1,
+   "expected": 77.0,
+   "both": 295,
+   "us": 71.5,
+   "favorite": 75.3,
+   "units": -3.11,
+   "priced": 295
   },
   "leagues": {
    "nba": {
@@ -515,10 +515,10 @@
     "priced": 26
    },
    "ncaab": {
-    "right": 189,
+    "right": 190,
     "wrong": 44,
-    "pending": 8,
-    "pct": 81.1,
+    "pending": 7,
+    "pct": 81.2,
     "expected": 82.3,
     "both": 141,
     "us": 71.6,
@@ -527,16 +527,16 @@
     "priced": 141
    },
    "nhl": {
-    "right": 27,
+    "right": 28,
     "wrong": 23,
-    "pending": 5,
-    "pct": 54.0,
-    "expected": 57.6,
-    "both": 47,
-    "us": 57.4,
-    "favorite": 61.7,
-    "units": -3.19,
-    "priced": 47
+    "pending": 4,
+    "pct": 54.9,
+    "expected": 57.5,
+    "both": 48,
+    "us": 58.3,
+    "favorite": 60.4,
+    "units": -2.14,
+    "priced": 48
    },
    "cfb": {
     "right": 18,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "ncaab",
+    "kickoff": "2027-01-01T20:00Z",
+    "home": "Siena",
+    "away": "Iona",
+    "side": "home",
+    "ours": 81.0,
+    "vegas": null,
+    "home_score": 84,
+    "away_score": 71,
+    "result": "W",
+    "at": "2027-01-01T14:01:17Z",
+    "hash": "8d5c53c98df60dbac62df1945f6182655b098aa001867d262ef4f82d1fa75f8e"
+   },
    {
     "league": "wcbb",
     "kickoff": "2027-01-01T19:00Z",
@@ -633,6 +647,20 @@
     "result": "L",
     "at": "2027-01-01T13:00:11Z",
     "hash": "d1368f01f426bc348598709cda859e7a65701b45ed8bf81f828c6dbbe42e5139"
+   },
+   {
+    "league": "nhl",
+    "kickoff": "2027-01-01T19:00Z",
+    "home": "Predators",
+    "away": "Panthers",
+    "side": "home",
+    "ours": 50.2,
+    "vegas": 46.8,
+    "home_score": 4,
+    "away_score": 3,
+    "result": "W",
+    "at": "2027-01-01T13:00:11Z",
+    "hash": "7693756a0db2da90d8601b5786914c513e4878857aadce732a893560bcae894e"
    },
    {
     "league": "ncaab",
@@ -1375,34 +1403,6 @@
     "result": "W",
     "at": "2026-12-31T16:14:56Z",
     "hash": "e20b1e29abf7f0bb9ba205db836f06a96e91680b0ec987efb0f1426b01ecdf28"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2026-12-31T22:00Z",
-    "home": "UC San Diego",
-    "away": "Fullerton",
-    "side": "home",
-    "ours": 87.8,
-    "vegas": null,
-    "home_score": 84,
-    "away_score": 69,
-    "result": "W",
-    "at": "2026-12-31T16:14:56Z",
-    "hash": "3ed79072136a21c150b6f2e34fc3ddd54532d738d0ee28c033780efc87969598"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2026-12-31T22:00Z",
-    "home": "Notre Dame",
-    "away": "California",
-    "side": "home",
-    "ours": 94.6,
-    "vegas": 92.0,
-    "home_score": 83,
-    "away_score": 75,
-    "result": "W",
-    "at": "2026-12-31T16:14:56Z",
-    "hash": "ce16f45cf2c0706b924f17f5403f374d2e059f53743df888f4f48cbd68458f4d"
    }
   ]
  },
@@ -3085,7 +3085,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 84,
+   "away_score": 71,
+   "close": 165.5,
+   "result": "W",
+   "units": 0.9346,
+   "clv": -0.0
   },
   {
    "id": "ncaab-401921197-spread",
@@ -3106,7 +3112,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 84,
+   "away_score": 71,
+   "close": 7.5,
+   "result": "W",
+   "units": 0.9174,
+   "clv": -1.0
   },
   {
    "id": "wcbb-401922066-total",
@@ -3181,7 +3193,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 4,
+   "away_score": 3,
+   "close": 6.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": -0.0
   },
   {
    "id": "nhl-401893042-moneyline",
@@ -3202,7 +3220,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 4,
+   "away_score": 3,
+   "close": 39.6,
+   "result": "L",
+   "units": -1.0,
+   "clv": 7.2
   },
   {
    "id": "ncaab-401924865-total",
