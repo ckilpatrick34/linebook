@@ -753,3 +753,13 @@ At its first check, 150 games with a fill, the fills were worth **-3.7% (-4.9% t
 - **Silent NBA line**, 59 games: average miss 12.39 against 12.47, distance from the close 1.75 against 2.32.
 - **Learner**: 299 games, 68 of 2,452 prices dropped, no version live. **Price picks** 69-46-1, worth -2.8%, still stopped.
 - No new strategy tested tonight.
+
+## 33. Aim the deep model at the closing line, not the score (written 2027-01-01, before computing anything)
+**Why**: section 17's bets are chosen by a regression of the final score, minus the opening line, on the four models' disagreement with that line. A score is off by 11 points or more, so the regression is vague about which disagreements matter, and it promises 6.6% per bet where the closing line has given -1.3%.
+Live so far (207 games) opening lines moved 0.3 to 0.5 of a point for each point it leaned. Where the line ends up is known to within a point or two, so the same four numbers can be fitted to that far more sharply.
+**What**: the same frozen networks and trees, the same four disagreements, the same ridge penalty (100). Only the target changes: the closing line minus the opening line. The predicted move gives the worth of each side at the opening price, as `value` is worked out for the record. Bet when that is above 2%, as now. Nothing else is tried.
+**Cells**: men's spreads and totals, women's spreads and totals, each judged alone.
+**Past seasons**: fitted on 2024 and scored on 2025, and the other way round; then fitted on both and scored on 2026 and 2027 to 2026-12-21. Test 15 has used all of these for the old rule, and we know roughly how lines moved in them, so **no result here can prove anything**. It only decides what is worth watching live.
+**Goes on to the live test** if a cell has 100 or more bets in 2025 and 2024 together, worth above zero with the 95% range above zero there, and worth above zero on 2026-27 and above the old rule's there.
+**Live test**, silent: from the day it ships, every college line seen for the first time is written to `data/deep_looks.jsonl` with its prices and the four predictions, bet or not. The new rule's bets are read from that file, at the number and price seen. Judged as section 17 is: worth at the closing line at every 100th graded bet, over all cells that went on, pass at one-sided error 0.01 / (j(j+1)), stop below zero with 95% confidence.
+Section 17 goes on unchanged. If the new rule passes and section 17 has not, it takes its place, and starts its own record from zero.
