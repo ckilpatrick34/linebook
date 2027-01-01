@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:30:44Z",
+ "updated": "2027-01-01T16:00:44Z",
  "trained": {
   "nfl": {
    "games": 7517,
@@ -92,14 +92,14 @@
     "qb": "Bo Nix"
    },
    {
-    "team": "DET",
-    "rating": 3.2,
-    "qb": "Jared Goff"
-   },
-   {
     "team": "MIN",
     "rating": 3.2,
     "qb": "Kirk Cousins"
+   },
+   {
+    "team": "DET",
+    "rating": 3.2,
+    "qb": "Jared Goff"
    },
    {
     "team": "CAR",
@@ -1483,12 +1483,12 @@
    "markets": {
     "moneyline": {
      "ours": 45.8,
-     "vegas": 46.8,
+     "vegas": 43.7,
      "open": 47.8,
-     "gap": -1.0,
-     "side": "away",
+     "gap": 2.1,
+     "side": "home",
      "early": false,
-     "price": -125,
+     "price": 120,
      "flag": false,
      "locked": {
       "at": "2027-01-01T13:00:11Z",
@@ -1508,7 +1508,7 @@
      "gap": -0.3,
      "side": "under",
      "early": false,
-     "price": -130,
+     "price": -125,
      "flag": false,
      "locked": {
       "at": "2027-01-01T13:00:11Z",
@@ -1619,11 +1619,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.4,
+     "by": 0.35,
      "bet": false
     },
     "total": {
-     "by": -1.74,
+     "by": -1.25,
      "bet": true
     }
    },
@@ -1678,12 +1678,12 @@
     },
     "total": {
      "ours": 129.7,
-     "vegas": 131.5,
+     "vegas": 130.5,
      "open": 133.5,
-     "gap": -1.8,
+     "gap": -0.8,
      "side": "under",
      "early": false,
-     "price": -113,
+     "price": -105,
      "flag": false,
      "locked": {
       "at": "2026-12-31T19:46:17Z",
@@ -2132,11 +2132,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.78,
+     "by": -0.79,
      "bet": true
     },
     "total": {
-     "by": -0.92,
+     "by": -0.81,
      "bet": false
     }
    },
@@ -2191,12 +2191,12 @@
     },
     "total": {
      "ours": 131.5,
-     "vegas": 131.5,
+     "vegas": 130.5,
      "open": 133.5,
-     "gap": 0.0,
-     "side": null,
+     "gap": 1.0,
+     "side": "over",
      "early": false,
-     "price": -110,
+     "price": -111,
      "flag": false,
      "locked": {
       "at": "2027-01-01T13:00:11Z",
@@ -2243,12 +2243,12 @@
    "markets": {
     "moneyline": {
      "ours": 44.5,
-     "vegas": 41.7,
+     "vegas": 43.7,
      "open": 40.7,
-     "gap": 2.8,
+     "gap": 0.8,
      "side": "home",
      "early": false,
-     "price": 130,
+     "price": 120,
      "flag": false,
      "locked": {
       "at": "2027-01-01T14:01:17Z",
@@ -2286,11 +2286,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.52,
+     "by": 0.55,
      "bet": false
     },
     "total": {
-     "by": -0.58,
+     "by": -0.93,
      "bet": false
     }
    },
@@ -2350,7 +2350,7 @@
      "gap": -4.2,
      "side": "under",
      "early": false,
-     "price": -107,
+     "price": -113,
      "flag": false,
      "locked": {
       "at": "2027-01-01T14:01:17Z",
@@ -2422,7 +2422,7 @@
      "gap": -2.6,
      "side": "under",
      "early": false,
-     "price": -110,
+     "price": -105,
      "flag": false,
      "locked": {
       "at": "2027-01-01T15:01:19Z",
@@ -2738,11 +2738,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.76,
+     "by": -0.64,
      "bet": false
     },
     "total": {
-     "by": 0.29,
+     "by": 0.54,
      "bet": false
     }
    },
@@ -2782,7 +2782,7 @@
      "gap": -0.8,
      "side": "away",
      "early": false,
-     "price": -114,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2027-01-01T03:32:37Z",
@@ -2797,12 +2797,12 @@
     },
     "total": {
      "ours": 140.9,
-     "vegas": 140.5,
+     "vegas": 139.5,
      "open": 139.5,
-     "gap": 0.4,
+     "gap": 1.4,
      "side": "over",
      "early": false,
-     "price": -106,
+     "price": -110,
      "flag": false,
      "locked": {
       "at": "2027-01-01T15:01:19Z",
@@ -2886,17 +2886,37 @@
      "side": "away",
      "early": false,
      "price": -115,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2027-01-01T16:01:18Z",
+      "side": "away",
+      "ours": -12.6,
+      "vegas": -12.5,
+      "gap": -0.1,
+      "price": -115,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 216.4,
-     "vegas": 218.5,
+     "vegas": 217.5,
      "open": 218.5,
-     "gap": -2.1,
+     "gap": -1.1,
      "side": "under",
      "early": false,
-     "price": -115,
-     "flag": false
+     "price": -110,
+     "flag": false,
+     "locked": {
+      "at": "2027-01-01T16:01:18Z",
+      "side": "under",
+      "ours": 216.4,
+      "vegas": 217.5,
+      "gap": -1.1,
+      "price": -110,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
@@ -2948,7 +2968,17 @@
      "side": "home",
      "early": false,
      "price": -112,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2027-01-01T16:01:18Z",
+      "side": "home",
+      "ours": 0.9,
+      "vegas": -1.5,
+      "gap": 2.4,
+      "price": -112,
+      "flag": false,
+      "early": false
+     }
     },
     "total": {
      "ours": 136.3,
@@ -2958,18 +2988,28 @@
      "side": "over",
      "early": false,
      "price": -106,
-     "flag": false
+     "flag": false,
+     "locked": {
+      "at": "2027-01-01T16:01:18Z",
+      "side": "over",
+      "ours": 136.3,
+      "vegas": 135.5,
+      "gap": 0.8,
+      "price": -106,
+      "flag": false,
+      "early": false
+     }
     }
    }
   },
   {
    "moves": {
     "spread": {
-     "by": 1.05,
-     "bet": false
+     "by": 0.82,
+     "bet": true
     },
     "total": {
-     "by": -1.34,
+     "by": -1.84,
      "bet": true
     }
    },
@@ -3004,12 +3044,12 @@
    "markets": {
     "spread": {
      "ours": 7.4,
-     "vegas": 3.5,
+     "vegas": 4.5,
      "open": 5.5,
-     "gap": 3.9,
+     "gap": 2.9,
      "side": "home",
      "early": false,
-     "price": -115,
+     "price": -107,
      "flag": false,
      "locked": {
       "at": "2027-01-01T03:17:36Z",
@@ -3024,12 +3064,12 @@
     },
     "total": {
      "ours": 162.3,
-     "vegas": 161.5,
+     "vegas": 162.5,
      "open": 165.5,
-     "gap": 0.8,
-     "side": "over",
+     "gap": -0.2,
+     "side": "under",
      "early": false,
-     "price": -113,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2027-01-01T03:17:36Z",
@@ -3192,11 +3232,11 @@
   {
    "moves": {
     "spread": {
-     "by": 0.59,
+     "by": 0.64,
      "bet": true
     },
     "total": {
-     "by": -0.58,
+     "by": -1.1,
      "bet": false
     }
    },
@@ -3251,12 +3291,12 @@
     },
     "total": {
      "ours": 138.8,
-     "vegas": 138.5,
+     "vegas": 139.5,
      "open": 140.5,
-     "gap": 0.3,
-     "side": "over",
+     "gap": -0.7,
+     "side": "under",
      "early": false,
-     "price": -116,
+     "price": -113,
      "flag": false
     }
    }
@@ -3360,7 +3400,7 @@
      "gap": 0.7,
      "side": "over",
      "early": false,
-     "price": -110,
+     "price": -106,
      "flag": false,
      "locked": {
       "at": "2027-01-01T03:47:36Z",
@@ -8226,11 +8266,11 @@
   {
    "moves": {
     "spread": {
-     "by": -0.2,
+     "by": -0.17,
      "bet": false
     },
     "total": {
-     "by": 0.13,
+     "by": 0.14,
      "bet": false
     }
    },
@@ -8265,12 +8305,12 @@
    "markets": {
     "spread": {
      "ours": 2.2,
-     "vegas": 2.5,
+     "vegas": 3.5,
      "open": 2.5,
-     "gap": -0.3,
+     "gap": -1.3,
      "side": "away",
      "early": false,
-     "price": -110,
+     "price": -109,
      "flag": false
     },
     "total": {
@@ -11695,12 +11735,12 @@
   {
    "moves": {
     "spread": {
-     "by": -0.72,
-     "bet": true
+     "by": -1.04,
+     "bet": false
     },
     "total": {
-     "by": 1.28,
-     "bet": false
+     "by": 0.89,
+     "bet": true
     }
    },
    "league": "ncaab",
@@ -11739,7 +11779,7 @@
      "gap": -0.7,
      "side": "away",
      "early": false,
-     "price": -105,
+     "price": -115,
      "flag": false,
      "locked": {
       "at": "2027-01-01T15:01:19Z",
@@ -11754,12 +11794,12 @@
     },
     "total": {
      "ours": 148.5,
-     "vegas": 144.5,
+     "vegas": 145.5,
      "open": 145.5,
-     "gap": 4.0,
+     "gap": 3.0,
      "side": "over",
      "early": false,
-     "price": -111,
+     "price": -105,
      "flag": false,
      "locked": {
       "at": "2027-01-01T15:01:19Z",
