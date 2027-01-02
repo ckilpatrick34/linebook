@@ -788,3 +788,17 @@ Worth at the closing line per bet. "Old" is section 17's rule on the same games.
 - **NHL**, 48 games: log loss .6622 for the new chance, .6656 for the plain one, .6572 for the close; distance from the close 3.20 against 3.83. Shot quality on paper: first look 28 bets, -1.6 units, worth -0.6%; last look 26 bets, -3.7 units, worth -1.8%.
 - **Silent NBA line**, 68 games: average miss 12.31 against 12.34, distance from the close 1.84 against 2.34.
 - **Learner**: 356 games, 77 of 2,964 prices dropped; its versions have made 33 to 56 practice bets each, worth -0.5% to +2.3%. The posting learner is running again after yesterday's fix. **Price picks** 69-47-1, worth -2.9%, still stopped.
+
+**Nightly notes, 2027-01-02**: 60 publishes, longest gap 30 minutes; every job step and daily update fine.
+- **Deep model**: 71-58 (+7.0 units, +5.5%), 3-4 on a small day, worth -0.4% at the close (-2.4 to +1.5). Men's spreads 35-23 (worth 0.0%), men's totals 20-18 (-2.7%), women's 16-17 (+1.4%). 80 picks are waiting, most of them on a full Saturday.
+- **One pick flatters that number.** Michigan's women at Purdue was taken at -18.5, where our line was -27, and closed at -31.5. It counts as worth +62%. The opener was probably a mistake, and a real sportsbook can cancel a bet on an obviously wrong line. Without it the average is -0.9% and the women's -0.5%.
+  It stays in the record, which is never edited. From now on any pick whose line moved 10 points or more is named here and the numbers are also given without it.
+- **Test 33, first day**: 275 new lines written down, 15 bets by the new rule (all of them picks of the current rule too), none finished yet.
+- **Late picks** (locked since December 30): 44 graded at the opener worth -0.3%, 10 later ones +3.8%. The sign has flipped, as a sample this small can. Nothing to act on.
+- **Following Kalshi**: Bovada 98 games, +0.3%, -9.5 units; DraftKings 109 games, +2.0%, -3.6 units; prices that lasted ten minutes -4.8% and -4.4%.
+- **Flagged**: 54-36 (+12.8 units, +1.18 points of closing value). **Every line**: 499-479-3 (-25.9 units).
+- **Winners**: 484-152 (76.1% against 76.9% expected); on 301 games with a favorite, 71.8% against 75.4% for the favorite.
+- **NHL**, 53 games: log loss .6641 for the new chance, .6707 for the plain one, .6639 for the close; distance from the close 3.18 against 3.91. Shot quality on paper: first look 30 bets, -0.1 units, worth -0.6%; last look 28 bets, -2.1 units, worth -1.8%.
+- **Silent NBA line**, 74 games: average miss 12.28 against 12.26, distance from the close 1.83 against 2.31.
+- **Learner**: 380 games, 79 of 3,195 prices dropped, versions' practice bets worth -0.8% to +2.2%. **Price picks** 71-47-1, worth -2.9%, still stopped.
+- No new strategy tested tonight: test 33 is one day old and needs games.
