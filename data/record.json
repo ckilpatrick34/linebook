@@ -11,15 +11,15 @@
   "beat_close": 56.7
  },
  "all": {
-  "w": 496,
-  "l": 478,
+  "w": 497,
+  "l": 479,
   "p": 3,
-  "pending": 48,
-  "units": -27.63,
+  "pending": 46,
+  "units": -27.74,
   "roi": -2.8,
   "clv": 0.15,
   "value": null,
-  "beat_close": 30.4
+  "beat_close": 30.3
  },
  "shop": {
   "w": 71,
@@ -164,15 +164,15 @@
     "beat_close": null
    },
    "all": {
-    "w": 39,
+    "w": 40,
     "l": 37,
     "p": 0,
-    "pending": 2,
-    "units": -1.76,
-    "roi": -2.3,
+    "pending": 1,
+    "units": -0.87,
+    "roi": -1.1,
     "clv": 0.03,
     "value": null,
-    "beat_close": 32.9
+    "beat_close": 32.5
    }
   },
   {
@@ -191,14 +191,14 @@
    },
    "all": {
     "w": 35,
-    "l": 42,
+    "l": 43,
     "p": 0,
-    "pending": 4,
-    "units": -10.17,
-    "roi": -13.2,
+    "pending": 3,
+    "units": -11.17,
+    "roi": -14.3,
     "clv": 0.31,
     "value": null,
-    "beat_close": 42.9
+    "beat_close": 42.3
    }
   },
   {
@@ -479,28 +479,28 @@
  "winners": {
   "all": {
    "right": 483,
-   "wrong": 151,
-   "pending": 3,
-   "pct": 76.2,
+   "wrong": 152,
+   "pending": 2,
+   "pct": 76.1,
    "expected": 76.9,
-   "both": 299,
-   "us": 71.9,
-   "favorite": 75.6,
-   "units": -2.26,
-   "priced": 299
+   "both": 300,
+   "us": 71.7,
+   "favorite": 75.3,
+   "units": -3.26,
+   "priced": 300
   },
   "leagues": {
    "nba": {
     "right": 54,
-    "wrong": 19,
-    "pending": 2,
-    "pct": 74.0,
-    "expected": 67.0,
-    "both": 51,
-    "us": 76.5,
-    "favorite": 78.4,
-    "units": 5.25,
-    "priced": 51
+    "wrong": 20,
+    "pending": 1,
+    "pct": 73.0,
+    "expected": 66.9,
+    "both": 52,
+    "us": 75.0,
+    "favorite": 76.9,
+    "units": 4.25,
+    "priced": 52
    },
    "wcbb": {
     "right": 171,
@@ -564,6 +564,20 @@
    }
   },
   "recent": [
+   {
+    "league": "nba",
+    "kickoff": "2027-01-02T01:30Z",
+    "home": "Rockets",
+    "away": "Mavericks",
+    "side": "home",
+    "ours": 61.9,
+    "vegas": 84.8,
+    "home_score": 104,
+    "away_score": 114,
+    "result": "L",
+    "at": "2027-01-01T19:32:38Z",
+    "hash": "eae8ed876b5002774cb8905ba81cc6afb259303137366e43c32b1f1bce7f0c56"
+   },
    {
     "league": "nba",
     "kickoff": "2027-01-02T01:00Z",
@@ -1389,20 +1403,6 @@
     "result": "W",
     "at": "2026-12-31T18:31:17Z",
     "hash": "553c27f5bf2a662cc0ce0d24a0937f0c47f774bf5ab415406122b462980009d8"
-   },
-   {
-    "league": "wcbb",
-    "kickoff": "2027-01-01T00:30Z",
-    "home": "Louisiana Tech",
-    "away": "Coastal",
-    "side": "home",
-    "ours": 91.5,
-    "vegas": null,
-    "home_score": 48,
-    "away_score": 43,
-    "result": "W",
-    "at": "2026-12-31T18:31:17Z",
-    "hash": "a21f6902ecb319e8643140447878f02201889de078ace70956dfe9120a4ac171"
    }
   ]
  },
@@ -4135,7 +4135,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 104,
+   "away_score": 114,
+   "close": 219.5,
+   "result": "L",
+   "units": -1.0,
+   "clv": 0.0
   },
   {
    "id": "nba-401910239-spread",
@@ -4156,7 +4162,13 @@
    "early": false,
    "rule": false,
    "line": false,
-   "edge": false
+   "edge": false,
+   "home_score": 104,
+   "away_score": 114,
+   "close": 13.5,
+   "result": "W",
+   "units": 0.8929,
+   "clv": -0.0
   },
   {
    "id": "nba-401910238-total",
