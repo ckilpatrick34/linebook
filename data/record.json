@@ -14,7 +14,7 @@
   "w": 499,
   "l": 479,
   "p": 3,
-  "pending": 138,
+  "pending": 139,
   "units": -25.86,
   "roi": -2.6,
   "clv": 0.15,
@@ -245,7 +245,7 @@
     "w": 130,
     "l": 119,
     "p": 0,
-    "pending": 64,
+    "pending": 65,
     "units": -1.51,
     "roi": -0.6,
     "clv": 0.2,
@@ -480,7 +480,7 @@
   "all": {
    "right": 484,
    "wrong": 152,
-   "pending": 117,
+   "pending": 118,
    "pct": 76.1,
    "expected": 76.9,
    "both": 301,
@@ -490,6 +490,18 @@
    "priced": 301
   },
   "leagues": {
+   "ncaab": {
+    "right": 195,
+    "wrong": 45,
+    "pending": 55,
+    "pct": 81.2,
+    "expected": 82.2,
+    "both": 141,
+    "us": 71.6,
+    "favorite": 76.6,
+    "units": -10.65,
+    "priced": 141
+   },
    "wcbb": {
     "right": 171,
     "wrong": 53,
@@ -501,18 +513,6 @@
     "favorite": 85.2,
     "units": -1.71,
     "priced": 27
-   },
-   "ncaab": {
-    "right": 195,
-    "wrong": 45,
-    "pending": 54,
-    "pct": 81.2,
-    "expected": 82.2,
-    "both": 141,
-    "us": 71.6,
-    "favorite": 76.6,
-    "units": -10.65,
-    "priced": 141
    },
    "nhl": {
     "right": 30,
@@ -3041,6 +3041,27 @@
    "book": "DraftKings",
    "hash": "642e9cd5ea73e0bcd381c648cad8c8afcb4b3be9f0cf1758a3d5d7579d2c919f",
    "early": true,
+   "rule": false,
+   "line": false,
+   "edge": false
+  },
+  {
+   "id": "ncaab-401918100-total",
+   "at": "2027-01-02T13:21:47Z",
+   "league": "ncaab",
+   "kickoff": "2027-01-02T19:15Z",
+   "home": "Duke",
+   "away": "California",
+   "market": "total",
+   "side": "under",
+   "ours": 145.7,
+   "vegas": 147.5,
+   "gap": -1.8,
+   "price": -116,
+   "flag": false,
+   "book": "Draft Kings",
+   "hash": "a02bae6a8197ec7fb6e9f3873fd172ecf5a6a687e00cfe58d13441f8917cbe96",
+   "early": false,
    "rule": false,
    "line": false,
    "edge": false
